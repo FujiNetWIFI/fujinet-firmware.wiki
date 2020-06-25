@@ -25,6 +25,7 @@ For people testing #FujiNet:
 
 ## N: Device
 * [[Loading Binary Files from N: Device]]
+* [[Testing against FTP Server]]
 
 
 ## Other Tests
