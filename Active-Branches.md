@@ -1,7 +1,7 @@
 Active Branches
 ===============
 
-* [master](https://github.com/FujiNetWIFI/atariwifi/tree/master)
+* [fujinet-platformio](https://github.com/FujiNetWIFI/fujinet-platformio)
 
 Shelved Branches
 ================
