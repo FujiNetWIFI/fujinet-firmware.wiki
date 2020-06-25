@@ -23,6 +23,10 @@ For people testing #FujiNet:
 * [[Translation Test]]
 * [[Listen Test]]
 
+## N: Device
+* [[Loading Binary Files from N: Device]]
+
+
 ## Other Tests
 * [[S.A.M. Emulation on P4:]]
 
