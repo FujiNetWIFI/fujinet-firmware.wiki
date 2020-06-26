@@ -30,8 +30,5 @@ For people testing #FujiNet:
 * [[Load file from HTTP into AtariWriter]]
 * [[Using the N: Tools in DOS 2]]
 
-
 ## Other Tests
 * [[S.A.M. Emulation on P4:]]
-
-I will write the N: tests, tomorrow! -Thom
