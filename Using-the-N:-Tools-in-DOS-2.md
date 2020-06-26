@@ -19,7 +19,7 @@ The n-handler-dos2.atr disk contains a copy of Atari DOS 2.0D with the N: handle
 7. Once HOSTS/DEVICES appears, press D to select DEVICES
 8. Select device slot 2.
 9. Press 'N' to create a new disk. Enter filename of new ATR Image should appear. Cursor should appear in slot 2.
-10. enter a name like 'n-handler-dos2-work.atr'
+10. enter a name like 'scratch.atr'
 11. for Which Host SLot (1-8)? enter the host slot for your SD card slot. press RETURN.
 12. For size? Pick [3]180K to pick a single sided/double density disk. and press RETURN.
 13. Are you sure (Y/N)? press Y, hit return. Verify that the disk is in slot 2, mounted WRITE.
