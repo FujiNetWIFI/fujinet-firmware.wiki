@@ -24,6 +24,7 @@ For people testing #FujiNet:
 * [[Listen Test]]
 
 ## N: Device
+* [[Loading PLATOTERM to access IRATA.ONLINE]]
 * [[Loading Binary Files from N: Device]]
 * [[Testing against FTP Server]]
 * [[Load file from HTTP into AtariWriter]]
