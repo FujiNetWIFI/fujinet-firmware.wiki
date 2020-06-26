@@ -103,8 +103,7 @@ D2:FROG.EXE
 ```
 23. Verify that FROG runs.
 24. Power off Atari, test done.
-```
-```
+
 ## Expected Result
 
-* FMOUNT.DOC should load from the HTTP server, and should be editable.
+* The N: tools should be able to connect to FTP server, list a subset of files, and copy one of those files to the scratch disk made in D2:
