@@ -26,7 +26,7 @@ For people testing #FujiNet:
 ## N: Device
 * [[Loading Binary Files from N: Device]]
 * [[Testing against FTP Server]]
-
+* [[Load file from HTTP into AtariWriter]]
 
 ## Other Tests
 * [[S.A.M. Emulation on P4:]]
