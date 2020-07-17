@@ -13,7 +13,7 @@ User Documentation
 
 Hardware
 ----------
-Details on each hardware revision available [here](https://github.com/FujiNetWIFI/atariwifi/wiki/Prototype-Board-Revisions) which includes images & some schematics. Detailed hardware information when made available will be in the [hardware repo](https://github.com/FujiNetWIFI/fujinet-hardware/). Do you have a board? Please put in your info into [The Hacker List](Hacker-List)
+Details on each hardware revision available on the [Prototype Revisions Page](Prototype-Board-Revisions) which includes images & some schematics. Detailed hardware information as it is made available will be in the [hardware repo](https://github.com/FujiNetWIFI/fujinet-hardware/). Do you have a board? Please put in your info into [The Hacker List](Hacker-List)
 
 Programming Info
 ----------------
