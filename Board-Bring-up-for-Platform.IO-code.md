@@ -176,12 +176,25 @@ Select the Platform.IO tab (it has an "alien head" icon), and choose `Build`.
 
 ## Upload the firmware to your ESP32 board.
 
-Select the Upload task to upload the firmware to your board.
+There are two blocks of data to upload to your board: the file system image and the firmware. The file system image consists of files that the firmware makes use of while operating (e.g. printer emulation fonts). These are stored in the project's `data` directory and don't change very often.  The firmware is the actual code the board runs, and this changes with every new build.  
 
-Once this finishes, select the Upload File System Image task to upload the SPIFFS image to your board.
+Select the `Upload File System Image` task in the Platform.IO tab to upload the contents of the `data` directory.  
 
-Once this is done, you should be able to boot your #FujiNet from your Atari.
+Select the `Upload` task in the Platform.IO tab to upload the firmware to your board. This will also cause the firmware to be re-compiled if any changes have been made to any of the source code files.   
 
+If everything works, the FujiNet board should automatically reboot and start running the newly uploaded firmware image. You can use the `Monitor` option in the Platform.IO menu to view and debug logs the FujiNet generates as it operates.   
 
+Example debug output:
 
-
+```
+FujiNet 0.1.9ac27658 2020-07-20 02:55:52 Started @ 5
+Starting heap: 4096180
+PsramSize 3932108
+himem phys 4456448
+himem free 4456448
+himem reserved 262144
+SPIFFS mounted.
+SD mounted.
+Available heap: 4015444
+Setup complete @ 542 (537ms)
+```
