@@ -20,8 +20,6 @@ apt-get install build-essential
 
 Which also adds a bunch of useful things.
 
-#### Todo: Add more Linux distributions
-
 ### Windows
 
 Under Windows, git can simply be installed from here:
