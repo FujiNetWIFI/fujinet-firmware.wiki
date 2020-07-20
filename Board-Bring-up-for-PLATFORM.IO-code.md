@@ -1,8 +1,4 @@
-The production version of the #FujiNet firmware is being written in [Platform.IO](http://platformio.org/). It brings together all of the formerly compartmentalized Arduino tests into a cohesive modular firmware. If you want to help work on it, you'll need to bring up this version of the code on your hardware.
-
-## Special note for ESP8266 users
-
-The TNFSlib code currently targets the FS API that's present on the ESP32. The ESP8266 FS API is slightly different, and needs some help to get ported, so that the [Platform.IO](http://platformio.org/) code can cleanly work on e.g. the Mars Bar hardware. If you can help, please read on to do the bring-up.
+The production version of the #FujiNet firmware is being written in [Platform.IO](http://platformio.org/). If you want to help work on it, you'll need to bring up this version of the code on your hardware.
 
 ## Install git
 
@@ -31,43 +27,42 @@ Which also adds a bunch of useful things.
 Under Windows, git can simply be installed from here:
 https://git-scm.com/download/win
 
-### Mac OS
+### macOS
 
-I Highly suggest installing XCode, which will give you 'git', from the App Store.
+Installing XCode from the App Store will give you 'git'.
 
-## Install VS.Code
+## Install Visual Studio Code
 
-Microsoft VS.Code is used as the IDE for [Platform.IO](http://platformio.org/), in contrast to the Arduino IDE. You can get a copy of it for Windows, Linux, or Mac.
+Microsoft Visual Studio Code is used as the IDE for [Platform.IO](http://platformio.org/). You can get a copy of it for Windows, Linux, or Mac.
 
-* [Download a copy of VS.Code for Windows, Mac, or Linux](https://code.visualstudio.com/download)
+* [Download a copy of Visual Studio Code for Windows, Mac, or Linux](https://code.visualstudio.com/)
 
 ### Note for Linux users:
 
-As I was testing these instructions for Linux, I found that I had to install the following packages after installing VS.Code, due to only a limited Python environment being installed by default under Ubuntu based Linux distributions:
+As I was testing these instructions for Linux, I found that I had to install the following packages after installing Visual Studio Code, due to only a limited Python environment being installed by default under Ubuntu based Linux distributions:
 
 ```
 apt-get install python3-venv
 apt-get install python3-distutils
 ```
 
-## Install Platform.IO.
+## Install Platform.IO
 
-Once you've installed VS.Code, you will need to run VS.Code and install Platform.IO from the following Link:
+Once you've installed Visual Studio Code you will need to run Visual Studio Code and install the Platform.IO extension from the following Link:
 
-* [Install PlatformIO for VS.Code](https://platformio.org/install/ide?install=vscode)
+* [Install PlatformIO for Visual Studio Code](https://platformio.org/platformio-ide)
 
-## Restart Platform.IO.
+## Restart Visual Studio Code
 
-And let the resulting terminal window finish installing Platform.IO
+Let the resulting terminal window finish installing Platform.IO  
 
-Once the Reload Now button appears, press it.
+Once the `Reload Now` button appears, press it.  
 
-## Install Board support for your board.
+## Install board support for your board
 
-Once Platform.IO is installed, a new tab should appear with PIO Home, with icons down its left side. Select **Platforms**. You should then select **Embedded**. You should then select one of the two platforms for #Fujinet:
+Once Platform.IO is installed, a new tab should appear with PIO Home, with icons down its left side. Select **Platforms**. You should then select **Embedded**. You should then select the ESP32 platform for #FujiNet:
 
-* Espressif 8266 - for ESP8266 based boards (e.g. Mars Bar)
-* Espressif 32 - for ESP32 based boards (e.g. the Ice cream Sandwich)
+* Espressif 32 - for ESP32 based boards
 
 And press its install button.
 
@@ -82,17 +77,17 @@ cd Workspace
 
 ### Anonymously cloning the repository
 
-If you are only planning to test, You should then clone the repository with the following git command:
+If you are only planning to test, you should then clone the repository with the following git command:
 
 ```
-git clone http://github.com/fujinetwifi/atariwifi.git
+git clone https://github.com/FujiNetWIFI/fujinet-platformio.git
 ```
 
-### Using your Github account
+### Using your GitHub account
 
-If you intend to contribute to this code, you should have an account on [github.com](http://github.com/). It is easy enough to make one, and it's free.
+If you intend to contribute to this code, you should have an account on [github.com](http://github.com/). It is easy enough to make one, and it's free.  
 
-You should then have an SSH public key associated with your account that matches the one used by VS.Code. If there isn't one yet, you can run the following program, to generate one:
+You should then have an SSH public key associated with your account that matches the one used by Visual Studio Code. If there isn't one yet, you can run the following program to generate one:
 
 ```
 ssh-keygen
@@ -104,28 +99,17 @@ And then view the contents of the file it generated:
 cat ~/.ssh/id_rsa.pub
 ```
 
-Copy the contents to th clipboard. Go to your account settings, select SSH Keys, and add the key you just copied into the clipboard there.
+Copy the contents to the clipboard. Go to your account settings, select SSH Keys, and add the key you just copied into the clipboard there.   
 
 You can then check out the code with the following command:
 
 ```
-git clone git@github.com:fujinetwifi/atariwifi.git
+git clone git@github.com:FujiNetWIFI/fujinet-platformio.git
 ```
 
-Finally, use **Open Workspace** in the **File** menu and navigate to the atariwifi/platformio/FujiNet folder, and select the fujinet.code-workspace. It will open as a VS.Code workspace.
+Finally, use **Open Folder** in the **File** menu and navigate to open the fujinet-platformio folder.  
 
-You should now see "FUJINET (WORKSPACE)" in the Explorer, with various lib/ src/ include/ folders...
-
-## Create a new file under include/ called ssid.h
-
-For some features, such as Network Debugging, we need to know the SSID and PASSWORD of the network ahead of time. For this, a file inside include/ called ssid.h must be created, containing the following content:
-
-```
-#define WIFI_SSID "YourNetworkSSID"
-#define WIFI_PASS "YourNetworkPassword"
-```
-
-Save the file. It will not be checked into version control, as it has been explicitly excluded in git.
+You should now see "FUJINET-PLATFORMIO" in the Explorer with various folders including data/, lib/, src/.
 
 ## Fix for FujiNet with WROVER module
 
