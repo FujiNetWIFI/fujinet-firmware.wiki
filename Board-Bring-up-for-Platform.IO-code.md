@@ -71,8 +71,8 @@ And press its install button.
 You should then press CTRL-` (the backtick), to open a terminal and move to where you want your repository to be. If you haven't created a space for projects, you should make one. e.g.
 
 ```
-mkdir Workspace
-cd Workspace
+mkdir Projects
+cd Projects
 ```
 
 ### Anonymously cloning the repository
@@ -107,15 +107,19 @@ You can then check out the code with the following command:
 git clone git@github.com:FujiNetWIFI/fujinet-platformio.git
 ```
 
+### Create a platformio.ini file from the sample
+
+Before opening the project, copy the file in the project folder you just cloned (`fujinet-platformio`) named `platformio-sample.ini` to `platformio.ini`.  This file both tells the PlatformIO extension in Visual Studio Code that this is a PlatformIO project, and is the place you'll adjust settings for your particular hardware configuration (see below).  For example:
+
+```
+cp platformio-sample.ini platformio.ini
+```
+
 Finally, use **Open Folder** in the **File** menu and navigate to open the fujinet-platformio folder.  
 
-You should now see "FUJINET-PLATFORMIO" in the Explorer with various folders including data/, lib/, src/.
+You should now see "FUJINET-PLATFORMIO" in the Explorer menu bar (click on the top-left icon that looks like a couple of stacked pages) with various folders including data, lib, and src.
 
-## Fix for FujiNet with WROVER module
-
-The latest FujiNet hardware contains the ESP32 WROVER module which has a slightly different pinout than the previously used WROOM module. **IF** you have the WROVER module you **must** modify the ESP32 PlatformIO core. Open the file `your-platformio-dir/packages/framework-arduinoespressif32/cores/esp32/HardwareSerial.cpp` with a text editor and near the top change `#define RX2` to 33 and `#define TX2` to 21.
-
-## Alter platformio.ini to change your COM port for your ESP32 or ESP8266 board:
+## Modify platformio.ini for your hardware configuration
 
 Select the Explorer tab,and select the platformio.ini file.
 
