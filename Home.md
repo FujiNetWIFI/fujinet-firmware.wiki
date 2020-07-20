@@ -1,10 +1,10 @@
-Welcome to the #fujinet wiki!
+Welcome to the #FujiNet wiki!
 =============================
 
 [[What-is-FujiNet?]]
 
 More stuff to come, but for now:
-[The Original GoogleDoc](https://github.com/tschak909/atariwifi/wiki/The-Original-GoogleDoc)
+[The Original Google Doc](https://github.com/tschak909/atariwifi/wiki/The-Original-GoogleDoc)
 
 User Documentation
 ------------------
@@ -13,7 +13,7 @@ User Documentation
 
 Hardware
 ----------
-Details on each hardware revision available on the [Prototype Revisions Page](Prototype-Board-Revisions) which includes images & some schematics. Detailed hardware information as it is made available will be in the [hardware repo](https://github.com/FujiNetWIFI/fujinet-hardware/). Do you have a board? Please put in your info into [The Hacker List](Hacker-List)
+Details on each hardware revision available on the [Prototype Revisions Page](Prototype-Board-Revisions) which includes images and some schematics. Detailed hardware information will be in the [hardware repo](https://github.com/FujiNetWIFI/fujinet-hardware/) as it is made available. Do you have a board? Please add your info in the [The Hacker List](Hacker-List).
 
 Programming Info
 ----------------
