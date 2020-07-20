@@ -182,7 +182,7 @@ Select the `Upload File System Image` task in the Platform.IO tab to upload the 
 
 Select the `Upload` task in the Platform.IO tab to upload the firmware to your board. This will also cause the firmware to be re-compiled if any changes have been made to any of the source code files.   
 
-If everything works, the FujiNet board should automatically reboot and start running the newly uploaded firmware image. You can use the `Monitor` option in the Platform.IO menu to view and debug logs the FujiNet generates as it operates.   
+If everything works, the FujiNet board should automatically reboot and start running the newly uploaded firmware image. You can use the `Monitor` option in the Platform.IO menu to view any debug logs the FujiNet generates as it operates.   
 
 Example debug output:
 
