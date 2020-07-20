@@ -82,6 +82,7 @@ If you are only planning to test, you should then clone the repository with the 
 ```
 git clone https://github.com/FujiNetWIFI/fujinet-platformio.git
 ```
+This command will download the project to a folder named `fujinet-platformio` in the current directory.
 
 ### Using your GitHub account
 
@@ -106,6 +107,7 @@ You can then check out the code with the following command:
 ```
 git clone git@github.com:FujiNetWIFI/fujinet-platformio.git
 ```
+This command will download the project to a folder named `fujinet-platformio` in the current directory.
 
 ## Create a platformio.ini file from the sample before opening the project
 
@@ -121,9 +123,20 @@ You should now see "FUJINET-PLATFORMIO" in the Explorer menu bar (click on the t
 
 ## Modify platformio.ini for your hardware configuration
 
-Select the Explorer tab,and select the platformio.ini file.
+Select the Explorer tab (upper-left-most icon) and open the `platformio.ini` file.  
 
-Uncomment the appropriate [env:nodemcuv2] or [env:esp32] section. Alter the upload_port and monitor_port values. If using the WROVER module you should use the 16MB partition layout and uncomment the SPIRAM / PSRAM lines
+Changed the `default_envs` setting to one appropriate for your FujiNet board:
+
+* fujinet-v1 - This includes the officially-produced FujiNet board that started being delivered in July 2020.  This should work for any other boards based on the ESP32 WROVER module with 8MB of PSRAM and 16MB of flash storage.
+* fujinet-wroom - Should work for the older boards built with the ESP32 WROOM module. This module lacks PSRAM and only has 4MB of flash storage. Note that this module is deprecated do not know how much longer the firmware will continue to work with this module. All further testing is done on ESP32 WROVER based boards.
+* fujinet-v1-4mb - Like the fujinet-v1, this is also an ESP32 WROVER configuration with 8MB of PSRAM, but the module only has 4MB of flash storage. This configuration is provided for developers who build boards based on this module, but we cannot guarantee that the FujiNet firmware will continue to work with 4MB of flash storage.
+
+Example:
+
+```
+[platformio]
+default_envs = fujinet-v1
+```
 
 ```
 [env:esp32]
