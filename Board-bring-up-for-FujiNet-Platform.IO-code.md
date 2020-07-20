@@ -64,7 +64,7 @@ Once Platform.IO is installed, a new tab should appear with PIO Home, with icons
 
 And press its install button.
 
-## Clone the #FujiNet repository
+## Clone the FujiNet repository
 
 You should then press CTRL-` (the backtick), to open a terminal and move to where you want your repository to be. If you haven't created a space for projects, you should make one. e.g.
 
