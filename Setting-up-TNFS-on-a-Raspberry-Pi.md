@@ -9,10 +9,10 @@
 * sudo -i
 * apt-get install git
 * apt-get install samba samba-common-bin
-* git clone http://github.com/spectrumero/spectranet.git
+* git clone https://github.com/FujiNetWIFI/spectranet.git
 * cd tnfs/tnfsd
-* make OS=LINUX
-* copy tnfsd to /usr/local/sbin
+* make OS=LINUX DEBUG=Y
+* copy tnfsd from the project's bin directory to /usr/local/sbin
 * useradd -m tnfs
 * mkdir -p /tnfs
 * chown tnfs:tnfs /tnfs
