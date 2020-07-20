@@ -35,7 +35,7 @@ Development Info
 ### PLATFORM.IO code bring-up
 The PLATFORM.IO version of the code is also ready for a wider group of testers, which combines all of the individual Arduino tests into a single firmware, and this will be the production firmware.
 
-[[Board Bring up for PLATFORM.IO code]]
+[[Board bring up for FujiNet Platform.IO code]]
 
 ### Useful External Documentation
 Links to external documents/sites that are related to #FujiNet development.
