@@ -48,6 +48,14 @@ Info For Testers
 
 Setting up a TNFS Server
 ------------------------
-If you want to be able to expose files to #FujiNet users (e.g. for D: device use), you can set up a TNFS server.
+One of FujiNet's core features is its ability to access Atari disk images and files from a TNFS server.  We use a slightly updated version of the TNFSD server created for the Spectranet project.  Please see our fork of the project to build your own: https://github.com/FujiNetWIFI/spectranet   
+
+The TNFSD code found in the project's `tnfs/tnfsd` directory has been built and tested with current versions of Linux and Windows (using MSYS2). It should also build on macOS and BSD derivatives, although only minimal testing has been done outside Linux and Windows.  
+
+The project has current builds of the 64-bit Linux ("`tnfsd`") and 64-bit Windows ("`tnfsd.exe`") binaries included in the `tnfs/tnfsd/bin` directory.  
+
+Recent builds may also be found on the [FujiNet Online Firmware Page](https://fujinet.online/firmware/).   
+
+FujiNet has been tested accessing a TNFS server both on a local network and across the internet.
 
 [[Setting up TNFS on a Raspberry Pi]]
