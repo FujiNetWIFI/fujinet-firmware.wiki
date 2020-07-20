@@ -125,11 +125,11 @@ You should now see "FUJINET-PLATFORMIO" in the Explorer menu bar (click on the t
 
 Select the Explorer tab (upper-left-most icon) and open the `platformio.ini` file.  
 
-Changed the `default_envs` setting to one appropriate for your FujiNet board:
+In the top `[platformio]` section, change the `default_envs` setting to one appropriate for your FujiNet board:
 
-* fujinet-v1 - This includes the officially-produced FujiNet board that started being delivered in July 2020.  This should work for any other boards based on the ESP32 WROVER module with 8MB of PSRAM and 16MB of flash storage.
-* fujinet-wroom - Should work for the older boards built with the ESP32 WROOM module. This module lacks PSRAM and only has 4MB of flash storage. Note that this module is deprecated do not know how much longer the firmware will continue to work with this module. All further testing is done on ESP32 WROVER based boards.
-* fujinet-v1-4mb - Like the fujinet-v1, this is also an ESP32 WROVER configuration with 8MB of PSRAM, but the module only has 4MB of flash storage. This configuration is provided for developers who build boards based on this module, but we cannot guarantee that the FujiNet firmware will continue to work with 4MB of flash storage.
+* fujinet-v1: This includes the officially-produced FujiNet board. This should work for any other boards based on the ESP32 WROVER module with 8MB of PSRAM and 16MB of flash storage.
+* fujinet-wroom: For older boards built with the ESP32 WROOM module. This module lacks PSRAM and only has 4MB of flash storage. Note that this module is deprecated. We do not know how much longer the firmware will continue to work with this module. All further testing is done on ESP32 WROVER based boards.
+* fujinet-v1-4mb: Like the fujinet-v1, this is also an ESP32 WROVER configuration with 8MB of PSRAM, but the module only has 4MB of flash storage. This configuration is provided for developers who built boards based on this module, but we cannot guarantee that FujiNet firmware will continue to work with only 4MB of flash storage.
 
 Example:
 
@@ -138,34 +138,41 @@ Example:
 default_envs = fujinet-v1
 ```
 
+In the `[env]` section, you need to set the communications port your board is connected to. This port is used for both loading the FujiNet firmware on the board and viewing its debugging output. The speeds defined in the sample configuration file should work in most configurations, but you'll very likely need to change the port number.  `upload_port` and `monitor_port` are usually set to the same value, and `upload_speed` and `monitor_speed` are usually set to the same value.  
+
+Example:
+
 ```
-[env:esp32]
-platform = espressif32
-build_type = debug
-board = fujinet_board
-framework = arduino
-build_flags =
-    ;-D JTAG
-    -D ESP_32
-    -D DEBUG_S
-    -D BUG_UART=Serial
-    -D DEBUG_SPEED=921600
-    ;-D BLUETOOTH_SUPPORT
-    ;-D BOARD_HAS_PSRAM
-    ;-D CONFIG_SPIRAM_CACHE_WORKAROUND
-    ;-mfix-esp32-psram-cache-issue
-;board_build.partitions = fujinet_partitions_16MB.csv
-board_build.partitions = fujinet_partitions_4MB.csv
-upload_port = COM3
+[env]
+upload_port = /dev/ttyUSB0
 upload_speed = 921600
-monitor_port = COM3
+monitor_port = /dev/ttyUSB0
 monitor_speed = 921600
-lib_ldf_mode = deep+
+
+```
+
+If you'd like to change build settings, you should change them in the `[env:]` section specific to your board. The main setting that is of interest here is the `build_flags` which makes certain changes when building the firmware code. Build flags of interest are:
+
+* JTAG: Enables support for JTAG debugging.
+* DEBUG_SPEED: Set's the FujiNet's debug output log speed. This should match the `monitor_speed` setting in the `[env]` section.
+* BLUETOOTH_SUPPORT: Enables FujiNet's Bluetooth support. As the Bluetooth library is relatively large, disabling this can reduce required system resources.
+* FN_HISPEED_INDEX : This is the "POKEY divisor" value FujiNet uses when communicating over the SIO bus. The value is '6' by default, which is compatible with SpartDOS's high-speed mode. You can set this to '0' if you have an Atari OS that supports it.
+
+Note that a semicolon before a value makes it disabled or use the default value.  
+
+This example has JTAG disabled but Bluetooth enabled and debug monitor speed set to 921,600 baud:
+
+```
+[env:fujinet-v1]
+build_flags =
+   ; -D JTAG
+   -D BLUETOOTH_SUPPORT
+   -D DEBUG_SPEED=921600
 ```
 
 ## Attempt to compile
 
-Select the Platform.IO tab (it looks like an alien head, add picture.), and press Build.
+Select the Platform.IO tab (it has an "alien head" icon), and choose `Build`.
 
 ## Upload the firmware to your ESP32 board.
 
