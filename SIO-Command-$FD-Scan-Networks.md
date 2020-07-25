@@ -2,7 +2,9 @@
 
 ## Description
 
-Causes the ESP to scan for Wi-Fi Networks. There is always a pause, while this command executes.
+Causes the ESP to scan for Wi-Fi Networks. There is always a pause, while this command executes.  
+
+Note that the ESP will temporarily disconnect from any currently connected network in order to perform the scan, so any open sessions may be lost. 
 
 This command returns four bytes, with the first byte being the number of networks detected, and the other three bytes reserved for future use.
 
