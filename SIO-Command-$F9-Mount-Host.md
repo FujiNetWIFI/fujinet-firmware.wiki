@@ -2,7 +2,7 @@
 
 ## Description
 
-Mounts a host. Details of what happens are implementation-dependent. For example, in the case of a TNFS host, FujiNet simply establishes a connection to that host  
+Mounts a host. Details of what happens are implementation-dependent. For example, in the case of a TNFS host FujiNet simply establishes a connection to that host  
 
 A slot number is given in DAUX1.
 
