@@ -1,10 +1,12 @@
-# Mount TNFS Host ($F9)
+# Mount Host ($F9)
 
 ## Description
 
-Mounts a TNFS host, which connects to the TNFS server. Server returns a Session ID which is stored internally on the ESP. A Slot number is given in DAUX1.
+Mounts a host. Details of what happens are implementation-dependent. For example, in the case of a TNFS host, FujiNet simply establishes a connection to that host  
 
-**If Host name is already mounted in an available slot, then the existing session ID is used, internally, and a TNFS mount request is not sent.**
+A slot number is given in DAUX1.
+
+**If host name is already mounted in an available slot, then the existing session ID is used, internally, and a TNFS mount request is not sent.**
 
 ## Parameters
 
@@ -39,5 +41,5 @@ unsigned char hostname[256];
 
 ## See Also
 
-* Unmount TNFS Host
+* Unmount Host
 
