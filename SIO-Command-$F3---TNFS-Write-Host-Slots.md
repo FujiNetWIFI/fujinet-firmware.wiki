@@ -1,8 +1,7 @@
 # TNFS Read Device Slots ($F3) 
 
 ## Description
-
-Read the currently mounted device slots
+Called to store the list of 8 stored hosts onto the #FUJINET. All eight hosts are stored verbatim, regardless of whether they were changed or not. It is assumed that the implementor has previously called [TNFS Load Host Slots ($F4)](SIO-Command-%24F3---TNFS-Load-Host-Slots) to populate the buffer, before any editing has occurred.
 
 ## Parameters
 
