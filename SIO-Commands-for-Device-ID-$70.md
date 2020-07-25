@@ -11,7 +11,7 @@ The following table shows the currently proposed SIO commands for Device $70 - T
 | $B4       | [[DIAGNOSTIC: Alter SIO Timing for T4]] |
 | $B5       | [[DIAGNOSTIC: Alter SIO Timing for T5]] |
 | $E6       | [Unmount Host](SIO-Command-$E6---Umount-Host) |
-| $E7       | [New Disk](SIO-Command-$E7---TNFS-New-Disk) |
+| $E7       | [New Disk](SIO-Command-$E7-New-Disk) |
 | $E8       | [Get Adapter Config](SIO-Command-$E8---Get-Adapter-Config) |
 | $E9       | [Unmount Disk Image](SIO-Command-$E9---TNFS-Unmount-Disk-Image) |
 | $F0       | [Enable MidiMaze mode](SIO-Command-$F0---Enable-MidiMaze-Mode) |
