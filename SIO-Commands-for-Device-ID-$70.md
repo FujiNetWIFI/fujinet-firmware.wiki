@@ -1,5 +1,3 @@
-# SIO Commands for Device ID $70
-
 The following table shows the currently proposed SIO commands for Device $70 - The FujiNet Device itself.
 
 | Command   | Description |
