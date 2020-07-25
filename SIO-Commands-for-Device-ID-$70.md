@@ -15,7 +15,7 @@ The following table shows the currently proposed SIO commands for Device $70 - T
 | $E8       | [Get Adapter Config](SIO-Command-$E8---Get-Adapter-Config) |
 | $E9       | [Unmount Disk Image](SIO-Command-$E9-Unmount-Disk-Image) |
 | $F0       | [Enable MidiMaze mode](SIO-Command-$F0---Enable-MidiMaze-Mode) |
-| $F1       | [Write Device Slots](SIO-Command-$F1---TNFS-Write-Host-Slots) |
+| $F1       | [Write Device Slots](SIO-Command-$F1-Write-Host-Slots) |
 | $F2       | [Read Device Slots](SIO-Command-$F2-Read-Device-Slots) |
 | $F3       | [Write Host Slots](SIO-Command-$F3-Write-Host-Slots) |
 | $F4       | [Read Host Slots](SIO-Command-$F4-Read-Host-Slots) |
