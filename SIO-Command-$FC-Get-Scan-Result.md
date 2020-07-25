@@ -1,4 +1,4 @@
-# Scan Result ($FC)
+# Get Scan Result ($FC)
 
 ## Description
 
