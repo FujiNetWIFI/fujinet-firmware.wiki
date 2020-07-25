@@ -28,7 +28,7 @@ The following table shows the currently proposed SIO commands for Device $70 - T
 | $FB       | [Set SSID and Connect](SIO-Command-$FB---Set-SSID-and-Connect) |
 | $FC       | [Scan Result](SIO-Command-$FC---Scan-Result) |
 | $FD       | [Scan Networks](SIO-Command-$FD---Scan-Networks) |
-| $FE       | [Get SSID](SIO-Command-$FE---Get-SSID) |
-| $FF       | [Reset FujiNet](SIO-Command-$FF---Reset-FujiNet) |
+| $FE       | [Get SSID](SIO-Command-$FE-Get-SSID) |
+| $FF       | [Reset FujiNet](SIO-Command-$FF-Reset-FujiNet) |
 
 This list is very much in progress and is subject to change.
