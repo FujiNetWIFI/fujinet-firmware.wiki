@@ -19,7 +19,7 @@ As there can only be one directory open at a time per host, we do not need to sp
 | DBUF | No buffer, can be NULL |
 | DTIMLO | 0x0F | 
 | DBYT | 0 |
-| DAUX1 | requested host sloto |
+| DAUX1 | requested host slot |
 | DAUX2 | 0 |
 
 ## Examples
