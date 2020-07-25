@@ -24,8 +24,9 @@ DAUX1 specifies the host slot to perform the open directory function on.
 
 ### CC65
 
-unsigned char path[256]="/";
-unsigned short host_slot=0;
+
+    unsigned char path[256]="/";
+    unsigned short host_slot=0;
 
     // Open Dir
     OS.dcb.ddevic=0x70;
