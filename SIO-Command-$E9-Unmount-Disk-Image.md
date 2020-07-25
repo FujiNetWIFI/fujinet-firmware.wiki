@@ -1,10 +1,10 @@
-# TNFS Unmount Disk Image ($E9) 
+# Unmount Disk Image ($E9) 
 
 ## Description
 
 Unmount Disk image in slot (1-8, corresponding to D1 to D8) specified by DAUX1. 
 
-The ESP internally will issue a TNFS unMount command, and store the session ID to use internally when communicating with server, the implementer does not need to deal with this.
+The ESP internally will issue a unmount command, and store the session ID to use internally when communicating with server, the implementer does not need to deal with this.
 
 There is no explicit checking for whether a disk image is mounted in a given slot.
 
