@@ -4,8 +4,6 @@
 
 The current directory stream position will be returned as a 16-bit unsigned value. The directory must have been previously opened with Open Directory. This value can subsequently be used in a call to Set Directory Position.
 
-DAUX1 specifies the host slot to reference.
-
 ## Parameters
 
 | DCB    |Value |
@@ -17,8 +15,8 @@ DAUX1 specifies the host slot to reference.
 | DBUF   | pointer to a 2 byte buffer to store returned 16-bit index |
 | DTIMLO | 15   | 
 | DBYT   | 2    |
-| DAUX1  | host slot |
-| DAUX2  | 0 |
+| DAUX1  | 0    |
+| DAUX2  | 0    |
 
 ## Examples
 
