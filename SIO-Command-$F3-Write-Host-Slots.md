@@ -1,7 +1,7 @@
 # Read Device Slots ($F3) 
 
 ## Description
-Called to store the list of 8 stored hosts onto the #FUJINET. All eight hosts are stored verbatim, regardless of whether they were changed or not. It is assumed that the implementor has previously called [Read Host Slots ($F4)](SIO-Command-%24F3-Read-Host-Slots) to populate the buffer, before any editing has occurred.
+Called to store the list of 8 stored hosts onto the #FUJINET. All eight hosts are stored verbatim, regardless of whether they were changed or not. It is assumed that the implementor has previously called [Read Host Slots](SIO-Command-%24F4-Read-Host-Slots) to populate the buffer, before any editing has occurred.
 
 ## Parameters
 
@@ -40,4 +40,4 @@ Called to store the list of 8 stored hosts onto the #FUJINET. All eight hosts ar
     
 ## See Also
 
-* [Read Host Slots](SIO-Command-%24F3-Read-Host-Slots)
+* [Read Host Slots](SIO-Command-%24F4-Read-Host-Slots)
