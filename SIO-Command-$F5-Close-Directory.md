@@ -4,7 +4,9 @@
 
 Close the directory opened by Open Directory. Used both to end directory listings, as well as in preparation for Open Directory for further pagination.
 
-As there can only be one directory open at a time, we do not need to specify any parameters, and therefore there is no data frame. DSTATS is 0x00.
+DAUX1 specifies the host slot whose directory we want to close.   
+
+As there can only be one directory open at a time per host, we do not need to specify any parameters, and therefore there is no data frame. DSTATS is 0x00.
 
 ## Parameters
 
@@ -17,7 +19,7 @@ As there can only be one directory open at a time, we do not need to specify any
 | DBUF | No buffer, can be NULL |
 | DTIMLO | 0x0F | 
 | DBYT | 0 |
-| DAUX1 | 0 |
+| DAUX1 | requested host sloto |
 | DAUX2 | 0 |
 
 ## Examples
