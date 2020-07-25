@@ -10,11 +10,11 @@ The following table shows the currently proposed SIO commands for Device $70 - T
 | $B3       | [[DIAGNOSTIC: Alter SIO Timing for T3]] |
 | $B4       | [[DIAGNOSTIC: Alter SIO Timing for T4]] |
 | $B5       | [[DIAGNOSTIC: Alter SIO Timing for T5]] |
-| $E6       | [Unmount Host](SIO-Command-$E6---Umount-Host) |
+| $E6       | [Unmount Host](SIO-Command-$E6-Umount-Host) |
 | $E7       | [New Disk](SIO-Command-$E7-New-Disk) |
 | $E8       | [Get Adapter Config](SIO-Command-$E8---Get-Adapter-Config) |
 | $E9       | [Unmount Disk Image](SIO-Command-$E9-Unmount-Disk-Image) |
-| $F0       | [Enable MidiMaze mode](SIO-Command-$F0---Enable-MidiMaze-Mode) |
+| $F0       | [Enable MidiMaze mode](SIO-Command-$F0-Enable-MidiMaze-Mode) |
 | $F1       | [Write Device Slots](SIO-Command-$F1-Write-Device-Slots) |
 | $F2       | [Read Device Slots](SIO-Command-$F2-Read-Device-Slots) |
 | $F3       | [Write Host Slots](SIO-Command-$F3-Write-Host-Slots) |
