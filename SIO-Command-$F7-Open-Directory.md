@@ -1,8 +1,8 @@
-# Open TNFS Directory ($F7)
+# Open Directory ($F7)
 
 ## Description
 
-Opens TNFS Directory for reading, resets directory pointer to beginning of directory. Subsequently, calls to Read TNFS directory can be called to get directory entries, and calls to TNFS Close Directory can be used to close the handle to the directory.
+Opens directory for reading, resets directory pointer to beginning of directory. Subsequently, calls to Read Directory can be called to get directory entries, and calls to Close Directory can be used to close the handle to the directory.
 
 The DAUX1/2 bytes specify an offset to start reading directory from, so that you can e.g. re-set for pagination.
 
@@ -40,5 +40,5 @@ unsigned short offset=0;
 
 ## See Also
 
-* TNFS Read Directory
-* TNFS Close Directory
+* Read Directory
+* Close Directory
