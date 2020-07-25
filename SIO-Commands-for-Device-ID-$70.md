@@ -8,6 +8,8 @@ The following table shows the currently proposed SIO commands for Device $70 - T
 | $B3       | [[DIAGNOSTIC: Alter SIO Timing for T3]] |
 | $B4       | [[DIAGNOSTIC: Alter SIO Timing for T4]] |
 | $B5       | [[DIAGNOSTIC: Alter SIO Timing for T5]] |
+| $E4       | [Set Directory Position](SIO-Command-$E4-Set-Directory-Position) |
+| $E5       | [Get Directory Position](SIO-Command-$E5-Get-Directory-Position) |
 | $E6       | [Unmount Host](SIO-Command-$E6-Umount-Host) |
 | $E7       | [New Disk](SIO-Command-$E7-New-Disk) |
 | $E8       | [Get Adapter Config](SIO-Command-$E8-Get-Adapter-Config) |
