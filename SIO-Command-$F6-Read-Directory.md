@@ -2,9 +2,11 @@
 
 ## Description
 
-Retrieve the next directory entry text and place into buffer. AUX1 can be used to specify a maximum length to retrieve, which is subsequently truncated by the ESP. This is useful for making read commands more efficient for display, and using a subsequent Directory Open/Directory Read to get the full 256 character filename for mounting.
+Retrieve the next directory entry text and place into buffer.  
 
-AUX2 meanwhile, contains the requested host slot in which to read the directory entry, this is required because file descriptor numbers are not guaranteed to be mutually exclusive.
+AUX1 specifies a maximum length to retrieve, which is subsequently truncated by the ESP. This is useful for making read commands more efficient for display, and using a subsequent Directory Open/Directory Read to get the full 256 character filename for mounting.
+
+AUX2 contains the requested host slot in which to read the directory entry, this is required because file descriptor numbers are not guaranteed to be mutually exclusive.
 
 ## Parameters
 
@@ -17,7 +19,7 @@ AUX2 meanwhile, contains the requested host slot in which to read the directory 
 | DBUF | Buffer to contain the directory entry 0-255 bytes |
 | DTIMLO | # of seconds before timeout |
 | DBYT | # of bytes to return in directory entry |
-| DAUX1 | entry offset 0 being first entry |
+| DAUX1 | maximum length of entry |
 | DAUX2 | requested host slot |
 
 ## Returns
@@ -55,7 +57,7 @@ NUL terminated string with directory entry. or first byte contains 0x7F if no mo
         OS.dcb.dbuf=&path;
         OS.dcb.dtimlo=0x0F;
         OS.dcb.dbyt=36;
-        OS.dcb.daux1=offset;
+        OS.dcb.daux1=36;
         OS.dcb.daux2=hostSlot;
         siov();
     
