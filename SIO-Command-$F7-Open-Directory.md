@@ -4,7 +4,7 @@
 
 Opens directory for reading, resets directory pointer to beginning of directory. Subsequently, calls to Read Directory can be called to get directory entries, and calls to Close Directory can be used to close the handle to the directory.
 
-The DAUX1/2 bytes specify an offset to start reading directory from, so that you can e.g. re-set for pagination.
+DAUX1 specifies the host slot to perform the open directory function on.
 
 ## Parameters
 
@@ -17,15 +17,15 @@ The DAUX1/2 bytes specify an offset to start reading directory from, so that you
 | DBUF | Pointer to 256 bytes containing directory path, NUL terminated. |
 | DTIMLO | $0F |
 | DBYT | 256 |
-| DAUX1 | 0 | LO byte of directory entry offset
-| DAUX2 | 0 | HI byte of directory entry offset
+| DAUX1 | 0 | Host slot to perform directory operation on
+| DAUX2 | 0 | 
 
 ## Examples
 
 ### CC65
 
 unsigned char path[256]="/";
-unsigned short offset=0;
+unsigned short host_slot=0;
 
     // Open Dir
     OS.dcb.ddevic=0x70;
@@ -35,7 +35,7 @@ unsigned short offset=0;
     OS.dcb.dbuf=&path;
     OS.dcb.dtimlo=0x0F;
     OS.dcb.dbyt=256;
-    OS.dcb.daux=offset;
+    OS.dcb.daux=host_slot;
     siov();
 
 ## See Also
