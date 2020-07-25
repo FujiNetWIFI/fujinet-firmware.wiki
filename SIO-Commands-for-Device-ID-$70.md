@@ -23,7 +23,7 @@ The following table shows the currently proposed SIO commands for Device $70 - T
 | $F6       | [Read Directory](SIO-Command-$F6---Read-TNFS-Directory) |
 | $F7       | [Open Directory](SIO-Command-$F7---Open-TNFS-Directory) |
 | $F8       | [Mount Disk Image](SIO-Command-$F8---Mount-Disk-Image) |
-| $F9       | [Mount Host](SIO-Command-$F9---Mount-TNFS-Host) |
+| $F9       | [Mount Host](SIO-Command-$F9-Mount-Host) |
 | $FA       | [Get WiFi Status](SIO-Command-$FA-Get-WiFi-Status) |
 | $FB       | [Set SSID and Connect](SIO-Command-$FB-Set-SSID-and-Connect) |
 | $FC       | [Scan Result](SIO-Command-$FC-Scan-Result) |
