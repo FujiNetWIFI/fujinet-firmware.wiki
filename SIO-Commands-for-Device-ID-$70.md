@@ -19,7 +19,7 @@ The following table shows the currently proposed SIO commands for Device $70 - T
 | $F2       | [Read Device Slots](SIO-Command-$F2-Read-Device-Slots) |
 | $F3       | [Write Host Slots](SIO-Command-$F3-Write-Host-Slots) |
 | $F4       | [Read Host Slots](SIO-Command-$F4-Read-Host-Slots) |
-| $F5       | [Close Directory](SIO-Command-$F5---TNFS-Close-Directory) |
+| $F5       | [Close Directory](SIO-Command-$F5-Close-Directory) |
 | $F6       | [Read Directory](SIO-Command-$F6---Read-TNFS-Directory) |
 | $F7       | [Open Directory](SIO-Command-$F7---Open-TNFS-Directory) |
 | $F8       | [Mount Disk Image](SIO-Command-$F8---Mount-Disk-Image) |
