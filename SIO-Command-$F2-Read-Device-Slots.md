@@ -45,4 +45,4 @@ Read the currently mounted device slots
     
 ## See Also
 
-* [TNFS Write Device Slots](SIO-Command-%24F1---TNFS-Write-Device-Slots)
+* [Write Device Slots](SIO-Command-%24F1-Write-Device-Slots)
