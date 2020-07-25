@@ -26,7 +26,7 @@ The following table shows the currently proposed SIO commands for Device $70 - T
 | $F9       | [Mount Host](SIO-Command-$F9-Mount-Host) |
 | $FA       | [Get WiFi Status](SIO-Command-$FA-Get-WiFi-Status) |
 | $FB       | [Set SSID and Connect](SIO-Command-$FB-Set-SSID-and-Connect) |
-| $FC       | [Scan Result](SIO-Command-$FC-Scan-Result) |
+| $FC       | [Get Scan Result](SIO-Command-$FC-Get-Scan-Result) |
 | $FD       | [Scan Networks](SIO-Command-$FD-Scan-Networks) |
 | $FE       | [Get SSID](SIO-Command-$FE-Get-SSID) |
 | $FF       | [Reset FujiNet](SIO-Command-$FF-Reset-FujiNet) |
