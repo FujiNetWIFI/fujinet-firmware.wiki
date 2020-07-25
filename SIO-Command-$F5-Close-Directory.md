@@ -1,8 +1,8 @@
-# TNFS Close Directory ($F5)
+# Close Directory ($F5)
 
 ## Description
 
-Close the directory opened by TNFS Open Directory. Used both to end directory listings, as well as in preparation for TNFS Open Directory for further pagination.
+Close the directory opened by Open Directory. Used both to end directory listings, as well as in preparation for Open Directory for further pagination.
 
 As there can only be one directory open at a time, we do not need to specify any parameters, and therefore there is no data frame. DSTATS is 0x00.
 
@@ -37,6 +37,6 @@ As there can only be one directory open at a time, we do not need to specify any
 
 ## See Also
 
-* TNFS Directory Open
-* TNFS Directory Read
+* Open Directory
+* Read Directory
 
