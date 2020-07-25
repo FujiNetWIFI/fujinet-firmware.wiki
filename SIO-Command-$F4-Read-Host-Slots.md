@@ -41,4 +41,4 @@ Read the eight currently persisted hosts in #FujiNet. All eight hosts are return
     
 ## See Also
 
-* [Save Host Slots](SIO-Command-%24F3---TNFS-Save-Host-Slots)
+* [Write Host Slots](SIO-Command-%24F3-Write-Host-Slots)
