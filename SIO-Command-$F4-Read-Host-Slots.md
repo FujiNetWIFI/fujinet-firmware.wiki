@@ -1,4 +1,4 @@
-# TNSF Read Host Slots ($F4) 
+# Read Host Slots ($F4) 
 
 ## Description
 
@@ -41,4 +41,4 @@ Read the eight currently persisted hosts in #FujiNet. All eight hosts are return
     
 ## See Also
 
-* [TNFS Save Host Slots](SIO-Command-%24F3---TNFS-Save-Host-Slots)
+* [Save Host Slots](SIO-Command-%24F3---TNFS-Save-Host-Slots)
