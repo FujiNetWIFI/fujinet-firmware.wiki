@@ -1,8 +1,8 @@
-# Read TNFS Directory ($F6)
+# Read Directory ($F6)
 
 ## Description
 
-Retrieve the next TNFS directory Entry text and place into buffer. AUX1 can be used to specify a maximum length to retrieve, which is subsequently truncated by the ESP. This is useful for making read commands more efficient for display, and using a subsequent TNFS Directory Open/TNFS Directory Read to get the full 256 character filename for mounting.
+Retrieve the next directory entry text and place into buffer. AUX1 can be used to specify a maximum length to retrieve, which is subsequently truncated by the ESP. This is useful for making read commands more efficient for display, and using a subsequent Directory Open/Directory Read to get the full 256 character filename for mounting.
 
 AUX2 meanwhile, contains the requested host slot in which to read the directory entry, this is required because file descriptor numbers are not guaranteed to be mutually exclusive.
 
@@ -73,5 +73,5 @@ NUL terminated string with directory entry. or first byte contains 0x7F if no mo
 
 ## See Also
 
-* TNFS Open Directory
-* TNFS Close Directory
+* Open Directory
+* Close Directory
