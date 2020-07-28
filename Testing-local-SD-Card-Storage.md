@@ -25,3 +25,7 @@
 ## Expected Result
 
 * Atari DOS menu should load from the local SD card slot.
+
+# Updates
+
+* The microSD Contents ZIP was updated due to corrupted DOS 2.0S image. (2020-07-27)
