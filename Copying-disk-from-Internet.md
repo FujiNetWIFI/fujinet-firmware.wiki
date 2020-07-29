@@ -32,11 +32,11 @@
 23. Select test.atr we previously created
 24. Mount in Device 3
 25. Mount R/O. Verify that test.atr is in D3: and mounted W
-26. Press OPTION to boot.
+26. Press and HOLD OPTION to boot. (BASIC must be disabled for SCOPY810 to work)
 27. Ensure Sector Copier 810 boots.
 28. Set Source drive to 2.
 29. Set Destination Drive to 3.
-30. Set beginning sector to 0, end sector to 2D0
+30. Set beginning sector to 1, end sector to 2D0
 31. YES for all YES/NO options.
 32. Press START to do sector copy
 33. Wait for copy to complete. No errors should occur.
