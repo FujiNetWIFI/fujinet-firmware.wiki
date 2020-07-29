@@ -49,3 +49,7 @@
 
 * Jumpman should be copied from the Internet located disk image, onto a disk image located on the SD card slot.
 * The resulting image should boot and work just like the Jumpman that was booted from [[Boot a Game from Fujinet.Online]]
+
+# Revisions
+
+* Adjusted test instructions to account for SCOPY810 needing BASIC disabled, as well as starting sector number. thanks to Herb Schaltegger (2020-07-28)
