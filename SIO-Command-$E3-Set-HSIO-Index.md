@@ -17,7 +17,7 @@ DAUX1 provides the new index value while DAUX2 indicates whether or not to save 
 | DBUF   | 0    |
 | DTIMLO | 15   | 
 | DBYT   | 0    |
-| DAUX1  | requested HSIO index value  |
+| DAUX1  | requested HSIO index value (0 - 10)  |
 | DAUX2  | 1 = save setting |
 
 ## Examples
