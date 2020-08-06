@@ -1,0 +1,26 @@
+# Set HSIO Index ($E3)
+
+## Description
+
+Changes the high speed SIO index value. Note that the Atari will likely need to be rebooted after this is changed, as it normally only checks which baud rate to use for high speed HSIO once. The FujiNet itself does not need to be rebooted, however.
+
+DAUX1 provides the new index value while DAUX2 indicates whether or not to save this to the FujiNet configuration file.
+
+## Parameters
+
+| DCB    |Value |
+|---     |---   |
+| DDEVIC | $70  |
+| DUNIT	 | $01 	|
+| DCOMND | $E3  |
+| DSTATS | $40  |
+| DBUF   | 0    |
+| DTIMLO | 15   | 
+| DBYT   | 0    |
+| DAUX1  | requested HSIO index value  |
+| DAUX2  | 1 = save setting |
+
+## Examples
+
+
+## See Also
