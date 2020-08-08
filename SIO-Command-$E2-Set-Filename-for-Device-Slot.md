@@ -1,0 +1,47 @@
+# Set Filename for Device Slot ($E2)
+
+## Description
+
+Sets the filename for a given device slot.
+
+DAUX1 specifies the device slot to perform the open directory function on.
+
+## Parameters
+
+| DCB  	|Value 	|
+|---	|---	|
+| DDEVIC | $70 |
+| DUNIT	| $01 |
+| DCOMND | $E2 |
+| DSTATS | $80 |
+| DBUF | Pointer to 256 bytes containing path, NUL terminated. |
+| DTIMLO | $0F |
+| DBYT | 256 |
+| DAUX1 | Device slot to perform directory operation on |
+| DAUX2 | 0 | 
+
+## Examples
+
+### CC65
+
+```
+/**
+ * Set filename for device slot
+ */
+void fuji_sio_set_filename_for_device_slot(unsigned char slot, const char* filename)
+{
+  OS.dcb.ddevic=0x70;
+  OS.dcb.dunit=1;
+  OS.dcb.dcomnd=0xE2;
+  OS.dcb.dstats=0x80;
+  OS.dcb.dbuf=filename;
+  OS.dcb.dtimlo=0x0F;
+  OS.dcb.dbyt=256;
+  OS.dcb.daux1=slot;
+  OS.dcb.daux2=0;
+  siov();
+}
+```
+
+## See Also
+
