@@ -6,19 +6,28 @@ Opens directory for reading, resets directory pointer to beginning of directory.
 
 DAUX1 specifies the host slot to perform the open directory function on.
 
+A wildcard pattern may be specified following the directory path and a NULL, assuming the DIROPT_PATTERN bit is set on DAUX2.
+
 ## Parameters
 
-| DCB  	|Value 	|
-|---	|---	|
-| DDEVIC | $70 |
-| DUNIT	| $01 |
-| DCOMND | $F7 |
-| DSTATS | $80 |
-| DBUF | Pointer to 256 bytes containing directory path, NUL terminated. |
-| DTIMLO | $0F |
-| DBYT | 256 |
-| DAUX1 | Host slot to perform directory operation on |
-| DAUX2 | 0 | 
+| DCB  	 |Value	|
+|---	 |---	|
+| DDEVIC | $70  |
+| DUNIT	 | $01  |
+| DCOMND | $F7  |
+| DSTATS | $80  |
+| DBUF   | Pointer to 256 bytes containing directory path, NULL terminated. Optionally followed by wildcard pattern, NULL terminated. |
+| DTIMLO | $0F  |
+| DBYT   | 256  |
+| DAUX1  | Host slot to perform directory operation on |
+| DAUX2  | DIROPT options (see below) | 
+
+
+| DIROPT         | Bit  | Description |
+| ------         | ---  | ----------- |
+| DIROPT_PATTERN | 0x01 | Null-terminated wildcard pattern follows null-terminated directory path |
+| DIROPT_DESCEND | 0x02 | Results are sorted in descending order |
+
 
 ## Examples
 
