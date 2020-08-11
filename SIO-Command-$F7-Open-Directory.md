@@ -6,7 +6,9 @@ Opens directory for reading, resets directory pointer to beginning of directory.
 
 DAUX1 specifies the host slot to perform the open directory function on.
 
-A wildcard pattern may be specified following the directory path and a NULL, assuming the DIROPT_PATTERN bit is set on DAUX2.
+A wildcard pattern may be specified following the directory path and a NULL.
+
+DAUX2 specifies directory options.
 
 ## Parameters
 
@@ -25,8 +27,7 @@ A wildcard pattern may be specified following the directory path and a NULL, ass
 
 | DIROPT         | Bit  | Description |
 | ------         | ---  | ----------- |
-| DIROPT_PATTERN | 0x01 | Null-terminated wildcard pattern follows null-terminated directory path |
-| DIROPT_DESCEND | 0x02 | Results are sorted in descending order |
+| DIROPT_DESCEND | 0x01 | Results are sorted in descending order |
 
 
 ## Examples
