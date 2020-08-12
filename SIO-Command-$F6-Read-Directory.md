@@ -19,7 +19,7 @@ AUX2 indicates whether to return additional file details along with the entry te
 | DBUF   | Buffer to contain the directory entry 0-255 bytes |
 | DTIMLO | # of seconds before timeout |
 | DBYT   | # of bytes to return in directory entry |
-| DAUX1  | Maximum length of entry response |
+| DAUX1  | Maximum length of entry response                  |
 | DAUX2  | If bit 0x80 set, additional file details returned |
 
 ## Returns
@@ -45,10 +45,10 @@ If AUX2 bit 7 (0x80) is set on the request, the following data will be returned 
 
 The file's modified date-time value will be adjusted to the local time zone (if any) set on FujiNet.
 
-| File Flag | Value | Description                                   |
-| --------- | ----- | --------------------------------------------- |
-| FF_DIR    | 0x01  | Entry is a directory                          |
-| FF_TRUNC  | 0x02  | Entry name was truncated to fit return buffer |
+| File Flag | Value | Description                                    |
+| --------- | ----- | ---------------------------------------------  |
+| FF_DIR    | 0x01  | Entry is a directory                           |
+| FF_TRUNC  | 0x02  | Entry name was truncated to fit requested size |
 
 | File Type  | Value | Description                       |
 | ---------- | ----- | --------------------------------- |
