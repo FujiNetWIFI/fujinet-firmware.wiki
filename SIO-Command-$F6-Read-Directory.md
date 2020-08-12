@@ -26,7 +26,7 @@ AUX2 indicates whether to return additional file details along with the entry te
 
 NULL terminated string with directory entry.  
 
-First byte contains 0x7F when the end of the directory has been reached.  
+First and second bytes are both set to 0x7F (0x7F7F) when the end of the directory has been reached.  
 
 If AUX2 bit 7 (0x80) is set on the request, the following data will be returned before the directory entry text:
 
