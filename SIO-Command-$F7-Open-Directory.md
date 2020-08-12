@@ -25,9 +25,10 @@ DAUX2 specifies directory options.
 | DAUX2  | DIROPT options (see below) | 
 
 
-| DIROPT         | Bit  | Description |
-| ------         | ---  | ----------- |
-| DIROPT_DESCEND | 0x01 | Results are sorted in descending order |
+| DIROPT           | Bit  | Description |
+| ------           | ---  | ----------- |
+| DIROPT_DESCEND   | 0x01 | Results are sorted in descending order |
+| DIROPT_TIME      | 0x02 | Results are sorted by time, not name   |
 
 
 ## Examples
