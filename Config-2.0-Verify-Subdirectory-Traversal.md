@@ -20,4 +20,4 @@
 
 ## Expected Result
 
-* CONFIG should allow for atari-apps.irata.online and/or homesoft.irata.online to be added as host slots, using 'E'dit.
+* CONFIG should allow user to navigate between directory folders.
