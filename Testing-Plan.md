@@ -32,3 +32,14 @@ For people testing #FujiNet:
 
 ## Other Tests
 * [[S.A.M. Emulation on P4:]]
+
+## CONFIG 2.0
+* [[Config 2.0 Verify Version]]
+* [[Config 2.0 Verify Joystick Control]]
+* [[Config 2.0 Verify Slot Quick Keys]]
+* [[Config 2.0 Verify Host Slot Editing]]
+* [[Config 2.0 Verify Subdirectory Traversal]]
+* [[Config 2.0 Verify ATR Disk Booting]]
+* [[Config 2.0 Verify XEX Disk Booting]]
+* [[Config 2.0 Verify Pagination Controls]]
+* [[Config 2.0 Verify Filter]]
