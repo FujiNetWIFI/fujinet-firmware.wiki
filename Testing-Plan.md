@@ -34,6 +34,9 @@ For people testing #FujiNet:
 * [[S.A.M. Emulation on P4:]]
 
 ## CONFIG 2.0
+
+**Note:** The following tests must be run on the latest version of the software, please ensure that you have upgraded to the latest build as of 2020-08-12.
+
 * [[Config 2.0 Verify Version]]
 * [[Config 2.0 Verify Joystick Control]]
 * [[Config 2.0 Verify Slot Quick Keys]]
