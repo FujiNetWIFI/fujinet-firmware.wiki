@@ -1,13 +1,3 @@
-FujiNet 1.0 - FN32ROV-1.0
-===
-* Same as Rev6 with these changes:
- * Fixed SIO UART port bodge
- * Added pullup resistor for Button B
- * Move LED resistors to bottom side
- * Make power switch on/off for *all* power inputs
-
-<a href="https://github.com/FujiNetWIFI/FujiNetWIFI.github.io/blob/master/wiki/FujiNet-1.0-Diagram.jpg" target="_blank"><img src="https://github.com/FujiNetWIFI/FujiNetWIFI.github.io/blob/master/wiki/FujiNet-1.0-Diagram.jpg" width="200px"></a>
-
 Rev6 - ESP32-03.2-20200414
 ====
 * Designed by: @mozzwald
