@@ -1,14 +1,6 @@
 # What is it?
 
-FujiNet is an _under-development_ device for [Atari 8-bit computers](https://en.wikipedia.org/wiki/Atari_8-bit_family) (400, 800, XL and XE series, and XEGS) which connects to the Serial I/O (SIO) peripheral port found on all Atari computers (or connected to another peripheral on the SIO bus, via daisy-chaining), and makes available to the Atari a number of devices.
-
-It consists of an [Arduino](https://www.arduino.cc/) device -- as of Rev4 (December 2019), an [NodeMCU](https://en.wikipedia.org/wiki/NodeMCU) 1.0; as of Rev3, an [ESP32](https://en.wikipedia.org/wiki/ESP32) -- attached to an interface board which electrically connects the NodeMCU to the SIO bus and provides the needed SIO connectors. ([This video gives](https://www.youtube.com/watch?v=nL34zDTPkcs) a nice overview of Arduino.)
-
-They can be powered by the Atari's SIO port (+5V), or over USB.
-
-Recent revisions (Rev3 and Rev4) include an SIO pass-through port, allowing FujiNet to connect directly to your Atari, and other devices (e.g., real disk drives, printers, etc.) to daisy-chain off of the FujiNet.
-
-The most recent revision (Rev4) includes a slot for micro-SD ([Secure Digital](https://en.wikipedia.org/wiki/SD_card)) non-volatile memory cards.
+FujiNet is an _under-development_ device for [Atari 8-bit computers](https://en.wikipedia.org/wiki/Atari_8-bit_family) (400, 800, XL and XE series, and XEGS). It started as a network adapter that attaches to the SIO (Peripheral) port of an Atari 8-bit computer system but has become an all encompassing SIO peripheral emulator. The [hardware](Official-Hardware-Versions) is a design based on the ESP32-WROVER module and contains a custom 3D printed SIO Plug and Receptacle.
 
 # What does it do?
 
@@ -18,18 +10,15 @@ Utilizing the device's Wi-Fi networking capabilities, it's possible to connect t
 
 ## What devices does it provide?
 
-Note: This project is under heavy development. This list is current as of December 2019:
+| Device        | Status                | Notes                                                                                                                                                                                         |
+|---------------|-----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| C: (Cassette) | Not Started           |                                                                                                                                                                                               |
+|   D: (Disk)   | Working               | Load floppy disk images from onboard MicroSD or networked TNFS server. Currently supports ATR and XEX. ATX in progress                                                                        |
+|   R: (Modem)  | Working               | 850 Modem emulation, supports Type 1 Poll to load handler. Works with existing communications programs such as Ice-T, BobTerm, AMODEM, PLATOTERM, and BBS servers.                            |
+|  P: (Printer) | Working               | Printer output saved to PDF files downloadable from the device. Available Printers: 820, 822, 825, 1020, 1025, 1027, 1029, Espon 80, Okimate 10, HTML for copy/paste, GRANTIC Screen Printer. |
+|  N: (Network) | Working / In Progress | NEW networking device. FujiNet configuration commands in place and working (WiFi, mounting, etc). TCP/UDP working. Handler in progress.                                                       |
+|     Other     |                       | SIO2BT Bluetooth Connection. Apetime Real Time Clock (NTP). SAM Text To Speech as a printer, voice output from #FujiNet to Atari. MIDIMaze network gaming.                                    |
 
-### Current functionality under development
-* `D:` disk drive
-  * Virtually mount, read, and write ATR disk images over TNFS.
-  * TNFS (Trivial Network File System) is a protocol borrowed from the ZX Spectrum [Spectranet community](https://www.bytedelight.com/?page_id=3515), developed by creator of the Spectranet interface, Dylan Smith ("Alioth").
-  * It was understood that protocols like NFS and SMB were way too heavyweight to implement on 8-bit microcomputers, protocols like FTP and HTTP had way too much overhead, and protocols like TFTP and BOOTP were far too simple. So a nice medium was developed which maps the underlying filesystem in a simple, easy to implement protocol that can be used over UDP or TCP that uses a single connection. ([Dylan's Slashdot journal post about the project, from 2009](https://slashdot.org/~Alioth/journal/231077))
-* `R:` RS232 / modem
-  * Via Type 1 POLL handler, to provide a virtual Wi-Fi modem.
-  * Use with existing Communications programs such as Ice-T, BobTerm, AMODEM, and PLATOTERM.
-* `N:` TCP/UDP networking, and controlling the FujiNet adapter itself (setting configuration, mounting images, etc.)
-  * This will allow whole new programs to be written which can natively handle network traffic (chat clients, games, etc.)
 
 Since devices are handled via the Atari OS's Central I/O (CIO) subsystem, practically any programming language on the Atari will be able to make use of these features network. For example, here's a simple networked program in BASIC:
 ```basic
@@ -38,19 +27,6 @@ Since devices are handled via the Atari OS's Central I/O (CIO) subsystem, practi
 30 INPUT #1,A$:PRINT A$:GOTO 30
 100 CLOSE #1
 ```
-
-### Future possibilities
-* `D:` disk drive, using storage local to the FujiNet device
-  * Allowing the FujiNet to stand in for real floppy disk drives (Atari 810, 1050 and XF551), SIO2PC adapters (available from [AtariMax](https://www.atarimax.com/sio2pc/documentation/index.html) and elsewhere), and stand-alone devices like SIO2SD (available from [Lotharek](https://lotharek.pl/productdetail.php?id=58) and elsewhere), SIO2USB, and others
-  * (This has been demonstrated with FujiNet Rev4 (code name "Ice Cream Sandwich") the [ESP32](https://en.wikipedia.org/wiki/ESP32)-based version))
-* `C:` cassette drive
-  * Interesting possibilities, since an audio track can be utilized ([seen here](https://youtu.be/s_HMJm-jbXk?t=72))
-* `P:` printer
-  * Print from the Atari to modern network ([IPP](https://en.wikipedia.org/wiki/Internet_Printing_Protocol) printers
-  * It might be possible for FujiNet itself to render to PDF, meaning the existing Atari software won't need to learn about modern printers
-* `Z:` realtime clock (a la RTime8 cartridges)
-  * Say, using an [NTP client](https://github.com/esp8266/Arduino/blob/master/libraries/ESP8266WiFi/examples/NTPClient/NTPClient.ino)
-
 On top of TLS and UDP, cryptographic protocols designed to provide communications security over computer networks, [Transport Layer Security (TLS)](https://en.wikipedia.org/wiki/Transport_Layer_Security) and [Datagram Transport Layer Security (DTLS)](https://en.wikipedia.org/wiki/Datagram_Transport_Layer_Security) respectively, are also a possibility, thanks to the computing horsepower of device powering FujiNet.
 
 # More information
