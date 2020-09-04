@@ -16,3 +16,7 @@ UDP communication is currently not implemented via the N: device, and must be us
 * [PUT CHARACTERS](N-Device-Put-Characters)
 * [CLOSE](N-Device-Close)
 * [STATUS](N-Device-Status)
+
+## In progress documentation
+
+* [[N: CIO Error Codes]]
