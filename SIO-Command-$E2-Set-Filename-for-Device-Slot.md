@@ -6,7 +6,7 @@ Sets the filename for a given device slot.
 
 DAUX1 specifies the device slot to perform the open directory function on.
 
-DAUX1 value 0x1A selects the cassette tape slot.
+DAUX1 value `0x1A` selects the cassette tape slot.
 
 ## Parameters
 
