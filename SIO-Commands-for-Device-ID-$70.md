@@ -15,7 +15,7 @@ The following table shows the currently proposed SIO commands for Device $70 - T
 | $E6       | [Unmount Host](SIO-Command-$E6-Umount-Host) |
 | $E7       | [New Disk](SIO-Command-$E7-New-Disk) |
 | $E8       | [Get Adapter Config](SIO-Command-$E8-Get-Adapter-Config) |
-| $E9       | [Unmount Disk Image](SIO-Command-$E9-Unmount-Disk-Image) |
+| $E9       | [Unmount Device Image](SIO-Command-$E9-Unmount-Device-Image) |
 | $F0       | [Enable MidiMaze mode](SIO-Command-$F0-Enable-MidiMaze-Mode) |
 | $F1       | [Write Device Slots](SIO-Command-$F1-Write-Device-Slots) |
 | $F2       | [Read Device Slots](SIO-Command-$F2-Read-Device-Slots) |
