@@ -6,7 +6,7 @@ Read the current FujiNet device slot configuration.
 
 DAUX1 is used to specify a device slot offset as follows:
 
-$00: Slots 0-7  
+$00: Device slots 0-7  
 $10: Tape slot
 
 ## Parameters
