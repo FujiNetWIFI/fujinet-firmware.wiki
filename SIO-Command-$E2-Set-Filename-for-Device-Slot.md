@@ -16,7 +16,7 @@ DAUX1 value `0x1A` selects the cassette tape slot.
 | DUNIT	| $01 |
 | DCOMND | $E2 |
 | DSTATS | $80 |
-| DBUF | Pointer to 256 bytes containing path, NUL terminated. |
+| DBUF | Pointer to 256 bytes containing path, NUL terminated |
 | DTIMLO | $0F |
 | DBYT | 256 |
 | DAUX1 | Slot $00-$07 for disks, $1A for tape |
