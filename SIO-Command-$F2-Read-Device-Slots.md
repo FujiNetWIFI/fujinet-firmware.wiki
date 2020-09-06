@@ -6,8 +6,7 @@ Read the current FujiNet device slot configuration.
 
 DAUX1 is used to specify a device slot offset as follows:
 
-$00: Slots 0-7
-$01: Slots 8-15
+$00: Slots 0-7  
 $10: Tape slot
 
 ## Parameters
@@ -21,7 +20,7 @@ $10: Tape slot
 | DBUF | Pointer to a 296 byte buffer to hold all eight device slots |
 | DTIMLO | $0F |
 | DBYT | 296 |
-| DAUX1 | Slot offset $00, $01, $10 (see above) |
+| DAUX1 | Slot offset $00, $10 (see above) |
 | DAUX2 | Not Used |
 
 ## Examples
