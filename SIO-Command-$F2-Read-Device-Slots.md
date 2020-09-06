@@ -17,7 +17,7 @@ $10: Tape slot
 | DUNIT	| $01 |
 | DCOMND | $F2 |
 | DSTATS | $40 |
-| DBUF | Pointer to a 296 byte buffer to hold all eight device slots |
+| DBUF | Pointer to a 296 byte buffer to hold eight device slots |
 | DTIMLO | $0F |
 | DBYT | 296 |
 | DAUX1 | Slot offset $00, $10 (see above) |
