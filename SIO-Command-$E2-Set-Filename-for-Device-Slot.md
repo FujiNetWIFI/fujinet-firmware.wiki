@@ -19,7 +19,7 @@ DAUX1 value `0x1A` selects the cassette tape slot.
 | DBUF | Pointer to 256 bytes containing path, NUL terminated. |
 | DTIMLO | $0F |
 | DBYT | 256 |
-| DAUX1 | Device slot to perform directory operation on |
+| DAUX1 | Slot $00-$07 for disks, $1A for tape |
 | DAUX2 | 0 | 
 
 ## Examples
