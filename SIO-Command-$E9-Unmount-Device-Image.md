@@ -1,12 +1,13 @@
-# Unmount Disk Image ($E9) 
+# Unmount Device Image ($E9) 
 
 ## Description
 
-Unmount Disk image in slot (1-8, corresponding to D1 to D8) specified by DAUX1. 
+Unmount device image in slot specified.
 
-The ESP internally will issue a unmount command, and store the session ID to use internally when communicating with server, the implementer does not need to deal with this.
+DAUX1 specifies the device slot to perform the open directory function on.
 
-There is no explicit checking for whether a disk image is mounted in a given slot.
+DAUX1 value `0x1A` selects the cassette tape slot.
+
 
 ## Parameters
 
@@ -19,14 +20,14 @@ There is no explicit checking for whether a disk image is mounted in a given slo
 | DBUF | NULL |
 | DTIMLO | $0F | 
 | DBYT | 0 |
-| DAUX1 | slot # (0-7) |
+| DAUX1 | Slot $00-$07 for disks, $1A for tape |
 | DAUX2 | not used |
 
 ## Examples
 
 ### C
    
-    // unMount Disk image
+    // unmount device image
     OS.dcb.ddevic=0x70;
     OS.dcb.dunit=1;
     OS.dcb.dcomnd=0xE9;
