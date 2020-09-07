@@ -8,7 +8,7 @@ DAUX1 specifies the device slot to perform the operation on.
 
 DAUX1 value `0x1A` selects the cassette tape slot.  
 
-DAUX2 specifies the host slot and the mount mode options (READ or WRITE).
+DAUX2 specifies the host slot and the mount mode options (READ or WRITE).  
 Bits 0-3: 0 = READ, 1 = WRITE  
 Bits 4-7: Host slot (0-7)  
 
