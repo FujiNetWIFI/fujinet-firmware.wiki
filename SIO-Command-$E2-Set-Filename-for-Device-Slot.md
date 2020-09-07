@@ -6,7 +6,11 @@ Sets the filename for a given device slot.
 
 DAUX1 specifies the device slot to perform the operation on.
 
-DAUX1 value `0x1A` selects the cassette tape slot.
+DAUX1 value `0x1A` selects the cassette tape slot.  
+
+DAUX2 specifies the host slot and the mount mode options (READ or WRITE).
+Bits 0-3: 0 = READ, 1 = WRITE  
+Bits 4-7: Host slot (0-7)  
 
 ## Parameters
 
@@ -20,7 +24,7 @@ DAUX1 value `0x1A` selects the cassette tape slot.
 | DTIMLO | $0F |
 | DBYT | 256 |
 | DAUX1 | Slot $00-$07 for disks, $1A for tape |
-| DAUX2 | 0 | 
+| DAUX2 | Host slot and mount mode options | 
 
 ## Examples
 
