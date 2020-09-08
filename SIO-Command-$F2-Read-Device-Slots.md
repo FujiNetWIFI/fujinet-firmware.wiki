@@ -4,9 +4,9 @@
 
 Read the current FujiNet device slot configuration. Information for up to 8 device slots is returned at one time, with each device comprising of a 38-byte structure:  
 
-00: Host slot (0-7)
-01: Mount mode (0 = Read, 1 = Read/Write)
-02-37: Display name
+00: Host slot (0-7)  
+01: Mount mode (0 = Read, 1 = Read/Write)  
+02-37: Display name  
 
 The 36-byte Display Name may not be the full name of the file mounted in the slot. Names will automatically be shortened to a length that fits in the buffer.
 
