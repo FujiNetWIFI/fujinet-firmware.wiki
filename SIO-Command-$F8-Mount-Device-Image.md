@@ -2,7 +2,7 @@
 
 ## Description
 
-Mount Disk image in slot specified by DAUX1. Buffer is 256 bytes containing NUL terminated full path to filename.
+Mount device image in slot specified by DAUX1. It as assumed the the host slot, mount (read or read/write), and file name has been previously set for the slot using command [$E2 Set Filename for Device Slot](SIO-Command-%24E2-Set-Filename-for-Device-Slot).
 
 DAUX1 specifies the device slot to perform the operation on.
 
@@ -16,11 +16,11 @@ DAUX1 value `0x1A` selects the cassette tape slot.
 | DUNIT	| $01 |
 | DCOMND | $F8 |
 | DSTATS | $80 |
-| DBUF | Pointer to 256 byte buffer containing full path to image file |
+| DBUF | $00 |
 | DTIMLO | $0F | 
-| DBYT | 256 |
+| DBYT | $00 |
 | DAUX1 | Slot $00-$07 for disks, $1A for tape |
-| DAUX2 | Option bits (0=READ, 1=READ/WRITE) |
+| DAUX2 | $00 |
 
 ## Examples
 
