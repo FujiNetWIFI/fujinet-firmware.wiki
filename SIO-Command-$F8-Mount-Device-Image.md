@@ -26,16 +26,14 @@ DAUX1 value `0x1A` selects the cassette tape slot.
 
 ### C
 
-    unsigned char image[256]="/path/to/disk.atr";
-    
-    // Mount Disk image
+    // Mount device image
     OS.dcb.ddevic=0x70;
     OS.dcb.dunit=1;
     OS.dcb.dcomnd=0xF8;
     OS.dcb.dstats=0x80;
-    OS.dcb.dbuf=&image;
-    OS.dcb.dtimlo=0x0f;
-    OS.dcb.dbyt=256;
+    OS.dcb.dbuf=0;
+    OS.dcb.dtimlo=0x0F;
+    OS.dcb.dbyt=0;
     OS.dcb.daux=0; // Mount to D1:
     siov();
     
