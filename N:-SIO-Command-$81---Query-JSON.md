@@ -1,0 +1,46 @@
+# N: SIO Command Parse JSON ($81)
+
+## Description
+
+Query the JSON parser to return specific pieces of information specified by the query string. The query string is formally defined in the [[JSON Query Format]]. The size of this query string is always 256 bytes, and should be terminated by ATASCII EOL. 
+
+## Parameters
+
+| DCB  	|Value 	|
+|---	|---	|
+| DDEVIC | $71   	|
+| DUNIT	| $01 - $04  	|
+| DCOMND | $81 |
+| DSTATS | $80 |
+| DBUF | Buffer pointing to device string containing query string e.g. "N:queryString" |
+| DTIMLO | $0F |
+| DBYT | 256 |
+| DAUX1 | Use the same value passed to [[N: SIO Command 'O' - Open]] |
+| DAUX2 | Use the same value passed to [[N: SIO Command 'O' - Open]] |
+
+## Examples
+
+### C
+
+```
+/**
+ * sio_json_parse() - Parse JSON pointed to by opened stream
+ */
+void sio_json_parse(char* queryDeviceSpec)
+{
+  OS.dcb.ddevic=0x71;
+  OS.dcb.dunit=1;
+  OS.dcb.dcomnd=0x80;
+  OS.dcb.dstats=0x80;
+  OS.dcb.dbuf=queryDeviceSpec;
+  OS.dcb.dtimlo=0x0f;
+  OS.dcb.dbyt=256;
+  OS.dcb.daux=0;
+  siov();
+}
+```
+
+## See Also
+
+* [[N: SIO Command $80 - Parse JSON]]
+* [[JSON Query Format]]
