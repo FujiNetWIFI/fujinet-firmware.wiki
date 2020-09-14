@@ -15,6 +15,8 @@ The following table shows the currently proposed SIO commands for Device $71 to 
 | $2A       | [[N: SIO Command $2A - Make Directory]] |
 | $2B       | [[N: SIO Command $2B - Remove Directory ]] |
 | $2C       | [[N: SIO Command $2C - Change Directory]] |
+| $80       | [[N: SIO Command $80 - Parse JSON]] |
+| $81       | [[N: SIO Command $81 - Query JSON]] |
 | $FF       | [[N: SIO Command $FF - Query for Special Command DSTATS]] |
 
 Any commands not listed here are considered special, and are sent to the underlying protocol to be queried for support (by determining if a valid DSTATS is returned for the given special command), therefore any handler should issue a $FF command before sending a special command. 
