@@ -1,5 +1,3 @@
-# JSON Query Format
-
 _The query format is still very much in flux as I work through different use cases. Please check back here regularly -Thom._
 
 The Query is specified as part of a device spec sent in a buffer to [[N: SIO Command $81 - Query JSON]]. e.g.
