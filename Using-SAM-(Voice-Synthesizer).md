@@ -140,9 +140,19 @@ The consonants are also divided into two groups: voiced and unvoiced. The voiced
 | AX      | g**a**llon
 | IX      | d**i**git
 
+#### Dipthongs
+| PHONEME | Example
+|---      |---
+| EY      | made
+| AY      | high
+| OY      | boy
+| AW      | how
+| OW      | slow
+| UW      | crew
+
 #### Voiced Consonants
 
-| PHONEME | Example |
+| PHONEME | Example
 |---      |---
 | R       | **r**ed
 | L       | a**ll**ow
@@ -160,3 +170,18 @@ The consonants are also divided into two groups: voiced and unvoiced. The voiced
 | ZH      | plea**s**ure
 | V       | se**v**en
 | DH      | **t**hen
+
+#### Unvoiced Consonants
+
+| PHONEME | Example
+|---      |---
+| S       | **S**am
+| SH      | fi**sh**
+| F       | **f**ish
+| TH      | **th**in
+| P       | **p**oke
+| T       | **t**alk
+| K       | ca**k**e
+| CH      | spee**ch**
+| /H      | a**h**ead 
+
