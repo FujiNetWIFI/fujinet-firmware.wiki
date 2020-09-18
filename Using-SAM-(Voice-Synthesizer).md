@@ -139,3 +139,24 @@ The consonants are also divided into two groups: voiced and unvoiced. The voiced
 | ER      | b**i**rd
 | AX      | g**a**llon
 | IX      | d**i**git
+
+#### Voiced Consonants
+
+| PHONEME | Example |
+|---      |---
+| R       | **r**ed
+| L       | a**ll**ow
+| W       | a**w**ay
+| WH      | **wh**ale
+| Y       | **y**ou
+| M       | Sa**m**
+| N       | ma**n**
+| NX      | so**ng**
+| B       | **b**ad
+| D       | **d**og
+| G       | a**g**ain
+| J       | **j**u**dg**e
+| Z       | **z**oo
+| ZH      | plea**s**ure
+| V       | se**v**en
+| DH      | **t**hen
