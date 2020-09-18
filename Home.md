@@ -7,6 +7,7 @@ User Documentation
 ------------------
 * [[CONFIG Users Guide]]
 * [[Using the N: Device]]
+* [[Using SAM (Voice Synthesizer)]]
 
 Hardware
 ----------
