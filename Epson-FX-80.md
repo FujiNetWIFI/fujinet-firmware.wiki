@@ -11,3 +11,7 @@ The Epson printer provides 9x9 dot-matrix characters with full descenders and is
 Four different printing densities - normal, emphasized, bold, and double-emphasized - are available.
 
 The short-form tear-off bar will aid in the production of computer-generated paychecks and other pre-printed forms. The tear-off bar separates the paper from the printer one-inch from the last printed line.
+
+Two variations of the printer are provided. The PrintShop variant adjusts the starting position directly on the fold-line, where Print Shop expects it.
+
+![Epson PrintShop output.](https://i.imgur.com/akQ7iwt.png)
