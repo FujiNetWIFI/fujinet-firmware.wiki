@@ -6,7 +6,7 @@ The FX-80 offers a software-selectable choice of elite (12 cpi) or pica (10 cpi)
     
 The FX-80 also features a one-to-one graphics ratio - the dot-matrix has the same scale vertically as horizontally; accurate graphics, including true circles, can be drawn with the dot-addressable graphics capability. Also incorporated into the new printer is a 2K-byte buffer, which allows buffered printing on longer productions.   
 
-The new Epson printer provides 9x9 dot-matrix characters with full descenders and is downward compatible with the Epson MX Series of printers. Also featured are proportional spacing, pin- and friction-feeds, and a standard parallel communications interface, with serial or IEEE 488 interfaces also available as options.
+The Epson printer provides 9x9 dot-matrix characters with full descenders and is downward compatible with the Epson MX Series of printers. Also featured are proportional spacing, pin- and friction-feeds, and a standard parallel communications interface, with serial or IEEE 488 interfaces also available as options.
 
 Four different printing densities - normal, emphasized, bold, and double-emphasized - are available.
 
