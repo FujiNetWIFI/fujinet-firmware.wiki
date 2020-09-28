@@ -1,6 +1,6 @@
 The FX-80, a high-performance bi-directional printer with a printing speed of 160 characters per second.
     
-![Epson FX-80](https://lh3.googleusercontent.com/proxy/auJ3lMjTUA7cUXAi7Pv2rKS3n3zw1JV6IrblAPG-egDROBOCQVlwokWHk_d_ArIzO-i1fjTGTvJZfDlCqAYclZE6KYYEgiirkzqQl4s6bA)
+![Epson FX-80](https://d3e54emdgoy1fq.cloudfront.net/uploads/new_category/image/15597/FX-80.jpg)
 
 The FX-80 offers a software-selectable choice of elite (12 cpi) or pica (10 cpi) print spacing. In addition, users can send their own special fonts from their computer system to the printer, downloading the font into the printer's memory. This feature will be of particular help to those using math, engineering, foreign language, or medical applications.
     
