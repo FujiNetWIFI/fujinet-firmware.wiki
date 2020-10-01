@@ -9,6 +9,6 @@ The N: Device can emit the following error codes.
 | 200  | Connection Refused (equivalent to errno ECONNREFUSED)
 | 201  | Network Unreachable (equivalent to errno ENETUNREACH)
 | 202  | Connection Timeout (equivalent to errno ETIMEDOUT)
-| 203  | Network is down (equivemnt to errno ENETDOWN)
+| 203  | Network is down (equivalent to errno ENETDOWN)
 | 204  | Connection was reset during read/write (equivalent to errno ECONNRESET)
 | 255  | Could not allocate either receive or transmit buffers.
