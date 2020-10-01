@@ -3,7 +3,7 @@ The N: Device can emit the following error codes.
 |#     | Description
 |---   |---
 | 133  | No protocol attached.
-| 144  | An error occurred. SIO reports this, get the actual Error code from byte 4 of STATUS.
+| 144  | A critical error occurred. SIO reports this, get the actual Error code from byte 4 of STATUS.
 | 165  | Invalid Devicespec
 | 170  | File not found (emitted by filesystem adaptors)
 | 200  | Connection Refused (equivalent to errno ECONNREFUSED)
