@@ -1,5 +1,5 @@
 # This section is no longer relevant!
-Please see [Board Bring-Up for Platform.IO](https://github.com/FujiNetWIFI/atariwifi/wiki/Board-Bring-up-for-PLATFORM.IO-code) instead.
+Please see [Board Bring-Up for Platform.IO](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/Board-Bring-up-for-PLATFORM.IO-code) instead.
 
 
 
