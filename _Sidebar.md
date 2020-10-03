@@ -1,6 +1,6 @@
 * [[Home]]
 * [[What is FujiNet?]]
-* [[Board Bring Up]]
+* [[Board bring up for FujiNet Platform.IO code]]
 * [[Prototype Board Revisions]]
 * [[Hacker List]]
 * [[SIO Commands for Device ID $70]]
