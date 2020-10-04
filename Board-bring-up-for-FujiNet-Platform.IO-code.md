@@ -1,5 +1,9 @@
 The production version of the #FujiNet firmware is being written in [Platform.IO](http://platformio.org/). If you want to help work on it, you'll need to bring up this version of the code on your hardware.
 
+## Install USB to UART Driver
+
+You may need to install the USB to UART driver for your operating system available from [Silicon Labs](https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers)
+
 ## Install git
 
 If you haven't already done so. Please install git, which is required to check out the code from the source code repository.
