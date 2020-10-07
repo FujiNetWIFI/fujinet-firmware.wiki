@@ -13,7 +13,7 @@ _**If you have an Atari 400 or 800, insert the BASIC cartridge.**_
 
 1. Power on Fujinet
 2. Power on Atari
-3. Wait until the **CONFIG** screen appears
+3. Wait until the **TNFS HOST LIST** and **DRIVE SLOTS** screen appears
 4. Under **TNFS HOST LIST**, highlight **SD** and press _**RETURN**_
 5. Highlight **Atari DOS** and press _**RETURN**_
 6. Highlight **Atari DOS 2.0s.atr** and press _**RETURN**_
