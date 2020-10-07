@@ -28,26 +28,27 @@ Return current network adapter configuration:
 
 ### C
 
-    union
+    // Response to SIO_FUJICMD_GET_ADAPTERCONFIG
+    struct
     {
-      struct
-      {
         char ssid[32];
+        char hostname[64];
         unsigned char localIP[4];
         unsigned char gateway[4];
         unsigned char netmask[4];
+        unsigned char dnsIP[4];
         unsigned char macAddress[6];
-      };
-      byte rawData[50];
-    } adapterConfig;
+        unsigned char bssid[6];
+        char fn_version[15];
+    } cfg;
        
     OS.dcb.ddevic=0x70;
     OS.dcb.dunit=1;
     OS.dcb.dcomnd=0xE8;
     OS.dcb.dstats=0x00;
-    OS.dcb.dbuf=adapterConfig.rawData;
+    OS.dcb.dbuf=cfg;
     OS.dcb.dtimlo=0x0f;
-    OS.dcb.dbyt=44;
+    OS.dcb.dbyt=sizeof(cfg);
     OS.dcb.daux=0; 
     siov();
     
