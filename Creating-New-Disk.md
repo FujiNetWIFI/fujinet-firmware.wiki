@@ -1,6 +1,6 @@
 ## What you need:
 
-* Atari Computer
+* Atari Computer (If you have an Atari 400 or 800, the BASIC cartridge as well.)
 * #FujiNet
 * micro SD card in slot
 * completed [[Testing Local SD Card Storage]]
