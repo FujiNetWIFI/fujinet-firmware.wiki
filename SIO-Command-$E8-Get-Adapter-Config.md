@@ -18,9 +18,9 @@ Return current network adapter configuration:
 | DUNIT	| $01 |
 | DCOMND | $E8 |
 | DSTATS | $40 |
-| DBUF | adapterConfig buffer (50 bytes) |
+| DBUF | adapterConfig buffer (139 bytes) |
 | DTIMLO | $0F | 
-| DBYT | 50 |
+| DBYT | 139 |
 | DAUX1 | 0 |
 | DAUX2 | 0 |
 
