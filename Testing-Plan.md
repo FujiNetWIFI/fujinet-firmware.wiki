@@ -6,24 +6,24 @@ For people testing #FujiNet:
 * [[Before Each Test]]
 * [[Boot the #FujiNet to CONFIG]]
 
-## D: Emulation
+## D: (floppy disk) Emulation
 
 * [[Boot a Game from Fujinet.Online]]
 * [[Testing local SD card storage]]
 * [[Creating New Disk]]
 * [[Copying disk from Internet]]
 
-## P: Emulation
+## P: (printer) Emulation
 * [[Printing Text File to Printer]]
 * [[Printing Epson Graphics Output from Print Shop]]
 
-## R: Emulation
+## R: (RS232 / MODEM) Emulation
 * [[Connecting to a BBS]]
 * [[Baud Rate Test]]
 * [[Translation Test]]
 * [[Listen Test]]
 
-## N: Device
+## N: (network) Device
 * [[Loading PLATOTERM to access IRATA.ONLINE]]
 * [[Loading Binary Files from N: Device]]
 * [[Testing against FTP Server]]
@@ -31,7 +31,7 @@ For people testing #FujiNet:
 * [[Using the N: Tools in DOS 2]]
 
 ## Other Tests
-* [[S.A.M. Emulation on P4:]]
+* [[S.A.M. Emulation on P4:]] (speech synthesis)
 
 ## CONFIG 2.0
 
