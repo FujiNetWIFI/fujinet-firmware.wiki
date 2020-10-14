@@ -28,8 +28,8 @@ D1:
 ```
 11. Get a directory of the FTP server using DIR.
 ```
-DIR N:
-... A list of files in this directory, mostly directories...
+NDIR
+... Press [Return]... A list of files in this directory, mostly directories...
 ```
 12. Move into the "holmes cd" directory using NCD
 ```
