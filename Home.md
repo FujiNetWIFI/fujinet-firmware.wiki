@@ -5,6 +5,7 @@ Welcome to the #FujiNet wiki!
 
 User Documentation
 ------------------
+* [[FujiNet Quickstart Guide]]
 * [[CONFIG Users Guide]]
 * [[Using the N: Device]]
 * [[Using SAM (Voice Synthesizer)]]
