@@ -44,6 +44,8 @@ When you turn on (or reboot) your Atari, it searches for devices connected to th
 
 When a #FujiNet is connected to your Atari and powered on, if _no other device_ responds as "disk drive #1" after a moment, the #FujiNet will respond, and either boot into whatever disk image is mounted into its drive slot #1, or into the CONFIG program that you saw in the steps above.
 
+If you hold the `[Select]` key on the Atari as it starts booting, #FujiNet won't automatically connect to your WiFi, and allow you to immediately configure a network (as seen in the steps of "Boot up and connect to WiFi", above).
+
 # Navigating CONFIG
 
 After you have set things up -- and when you boot your Atari into the #FujiNet CONFIG tool in the future -- your #FujiNet will attempt to automatically connect to your WiFi.
