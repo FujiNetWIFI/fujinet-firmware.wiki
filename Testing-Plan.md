@@ -32,6 +32,7 @@ For people testing #FujiNet:
 
 ## Other Tests
 * [[S.A.M. Emulation on P4:]] (speech synthesis)
+* [[Configuration Test]]
 
 ## CONFIG 2.0
 
