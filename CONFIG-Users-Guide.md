@@ -11,14 +11,14 @@ Upon cold start of #FujiNet, either by power-on or pressing the RESET button, CO
 Navigation
 ----------
 
-The following keys work consistenly throughout the program:
+The following keys work consistently throughout the program:
 
-* - (UP ARROW) - move the selection bar up.
-* = (DOWN ARROW) - move the selection bar down.
-* RETURN - Select an item.
-* 1-8 - Quickly select a drive slot.
-* SHIFT 1-8 - Quickly select a host slot.
-* OPTION to boot, see "Booting" below.
+* `-` (UP ARROW) - move the selection bar up.
+* `=` (DOWN ARROW) - move the selection bar down.
+* `RETURN` - Select an item.
+* `1`-`8` - Quickly select a drive slot.
+* `SHIFT` `1-8` - Quickly select a host slot.
+* `OPTION` to boot, see "Booting" below.
 
 Setting up Network
 ==================
