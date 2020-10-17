@@ -15,6 +15,8 @@ With the SIO plug (which connects to your Atari) facing you, you will see:
 
 ## On the right
 * Micro-SD card slot (local disk image and configuration storage)
+  * tension-mounted (as opposed to spring-loaded)
+  * insert with metal contacts facing you / facing the Atari
 
 ## On the front
 * SIO plug (connects to your Atari)
