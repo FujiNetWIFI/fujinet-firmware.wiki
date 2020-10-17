@@ -69,6 +69,8 @@ Press the `[E]` key to edit a slot, entering either the hostname of a TNFS serve
 
 While the TNFS host list is in focus, press `[Return]` or joystick `Fire` to access the files and directories available on the chosen host. See the "Disk Images" section, below.
 
+Check out a [small list of example TNFS hosts](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/Example-TNFS-Hosts) to try out.
+
 ## Drive Slots
 ```
 2 1R /games/Jumpman.atr
