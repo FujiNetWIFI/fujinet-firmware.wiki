@@ -129,21 +129,15 @@ Each time you reboot, the same disk images should be mounted on the #FujiNet.
 
 If you wish to return to the CONFIG program the next time you reboot, press the "`Reset`" button (the rightmost button) on the #FujiNet.
 
-## Mixing drives
+# #FujiNet physical interface
 
-It is not necessary to have all (or even any) disk images mounted on the #FujiNet.  If you have one or more real floppy drives (Atari 810, 1050, etc.) or virtual disk drives ("SIO2PC", "SDriveMax", etc.), you can use them with your #FujiNet, just as you can use them with each other.
-
-For example, if you have a commercial game on floppy disk, you can boot it off of your real floppy disk drive #1, and mount a saved-game disk onto drive #2 of your #FujiNet. That save-game disk could be local (SD card) or remote (on a TNFS server)!
-
-## #FujiNet physical interface
-
-### Lights
+## Lights
 Left-to-right, the lights visible on a #FujiNet are:
 - White: WiFi enabled
 - Blue: BlueTooth enabled
 - Orange: SIO activity
 
-### Buttons
+## Buttons
 Left-to-right, the buttons are:
 - Button A
   - Tap: Disk swap
@@ -155,8 +149,15 @@ Left-to-right, the buttons are:
 - Reset
   - Upon rebooting Atari, with #FujiNet responding as "drive #1", return to #FujiNet CONFIG (rather than disk mounted in drive slot #1)
 
-## So CAN I use it with other devices?
-The #FujiNet has a pass-through SIO receptacle on the back, so you can of course plug other devices into your SIO bus. Let's go through a few example cases:
+# So CAN I use it with other devices?
+
+The #FujiNet has a pass-through SIO receptacle on the back, so you can of course plug other devices into your SIO bus.
+
+It is not necessary to have all (or even any) disk images mounted on the #FujiNet.  If you have one or more real floppy drives (Atari 810, 1050, etc.) or virtual disk drives ("SIO2PC", "SDriveMax", etc.), you can use them with your #FujiNet, just as you can use them with each other.
+
+For example, if you have a commercial game on floppy disk, you can boot it off of your real floppy disk drive #1, and mount a saved-game disk onto drive #2 of your #FujiNet. That save-game disk could be on local (SD card) or remote (on a TNFS server) storage!
+
+Let's go through a few example cases:
 
 - I want to boot my floppy disk drive / SIO2SD / SDriveMax / etc., and NOT boot or use the #FujiNet
   - If your device responds as disk drive #1 (`D1:`), it should "just work"
@@ -176,17 +177,17 @@ The #FujiNet has a pass-through SIO receptacle on the back, so you can of course
   - If a disk is mounted on the #FujiNet's `D1:` slot, it will be booted
   - You can press the `Reset` button on the top right of the #FujiNet, and restart the Atari (power off & back on, or soft reboot) to boot back into #FujiNet's CONFIG program
 
-## Web config
+# Web config
 Your #FujiNet makes available a simple web-based configuration interface when you visit your device's IP address while it's powered on.
 
 To find its IP address, use the `[C]` "Config" option, available in the main screen of the CONFIG program.  You can also find the #FujiNet in your router's list of connected devices, by its hostname (default: "`FujiNet`").
 
 For example, if your #FujiNet's IP address on your local network is "192.168.0.42", you would visit "`http://192.168.0.42/`" in a browser connected to that same network.
 
-## Wait! I need a new #FujiNet firmware
+# Wait! I need a new #FujiNet firmware
 You can learn more, and download the "FujiNet-Flasher" (for Windows, macOS, or Linux), from [https://fujinet.online/download/](https://fujinet.online/download/)
 
-## Further reading
+# Further reading
 
 For complete documentation on using the CONFIG tool, see the [CONFIG Users Guide](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/CONFIG-Users-Guide)
 
