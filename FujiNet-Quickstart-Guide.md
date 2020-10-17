@@ -181,6 +181,9 @@ To find its IP address, use the `[C]` "Config" option, available in the main scr
 
 For example, if your #FujiNet's IP address on your local network is "192.168.0.42", you would visit "`http://192.168.0.42/`" in a browser connected to that same network.
 
+## Wait! I need a new #FujiNet firmware
+You can learn more, and download the "FujiNet-Flasher" (for Windows, macOS, or Linux), from [https://fujinet.online/download/](https://fujinet.online/download/)
+
 ## Further reading
 
 For complete documentation on using the CONFIG tool, see the [CONFIG Users Guide](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/CONFIG-Users-Guide)
