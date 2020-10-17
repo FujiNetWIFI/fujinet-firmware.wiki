@@ -99,6 +99,7 @@ Press `[Option]` to reboot your Atari.  If your Atari has built-in BASIC, you ma
 You may also press `[C]` to show your #FujiNet's current configuration (WiFi details & more), and access options to reconnect to (`[C]`), or change (`[S]`: change SSID), WiFi networks.
 
 ## Disk Images
+
 Here is where you'll select disk(s) to mount in the various drive slots so your Atari can access them.
 
 As in the main screen, the arrow keys or joystick are used to select a file or directory.  Press `[Return]` or joystick `Fire` to choose a disk image (see "Mount to Drive Slot", below), or enter a subdirectory.
@@ -186,6 +187,8 @@ For example, if your #FujiNet's IP address on your local network is "192.168.0.4
 
 # Wait! I need a new #FujiNet firmware
 You can learn more, and download the "FujiNet-Flasher" (for Windows, macOS, or Linux), from [https://fujinet.online/download/](https://fujinet.online/download/)
+
+The web config (described above), and (as of mid-October 2020) the CONFIG tool, will show you which firmware version you have.
 
 # Further reading
 
