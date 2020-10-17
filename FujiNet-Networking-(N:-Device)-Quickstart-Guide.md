@@ -12,7 +12,7 @@ The tools are available...
   - insert a bootable DOS disk image into drive slot #1 (`D1:`)
 - within disk images containing a variety of popular Atari DOSes (_Atari DOS_, _BW-DOS_, _DOS XL_, _MyDOS_, _SpartaDOS_, etc.), found within the _DOS_ subdirectory
 
-Consult the [fujinet-sd-card README](https://github.com/FujiNetWIFI/fujinet-sd-card/blob/main/README.md) for information on each command.
+Consult the [fujinet-config-tools README](https://github.com/FujiNetWIFI/fujinet-config-tools/blob/master/README.md) for information on each command.
 
 # Programming with the `N:` device
 
