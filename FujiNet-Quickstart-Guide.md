@@ -153,6 +153,22 @@ Left-to-right, the buttons are:
 - Reset
   - Upon rebooting Atari, with #FujiNet responding as "drive #1", return to #FujiNet CONFIG (rather than disk mounted in drive slot #1)
 
+## So CAN I use it with other devices?
+The #FujiNet has a pass-through SIO receptacle on the back, so you can of course plug other devices into your SIO bus. Let's go through a few example cases:
+
+- I want to boot my floppy disk drive / SIO2SD / SDriveMax / etc., and NOT boot or use the #FujiNet
+  - If your device responds as disk drive #1 (`D1:`), it should "just work"
+  - You can also use the power switch on the left side to deactivate the #Fujinet altogether
+- I want to boot my floppy disk drive / SIO2SD / SDriveMax / etc., and DO want to use the #FujiNet's features
+  - As above, if your device responds as drive #1 (`D1:`), it should just work
+  - You can access any virtual disks made available by the #FujiNet (on its local SD storage, or on TNFS servers) in the other disk slots (e.g., `D2:`, etc.)
+  - You can manipulate the #FujiNet's configuration manually, from the Atari OS
+- The same goes for mixing other devices the #FujiNet makes available with their real counterparts, like printers (`P:`) and RS232 devices (`R:`)
+- I want to boot my #FujiNet and still access my floppy disk drive / SIO2SD / SDriveMax / etc.
+  - As long as nothing else on your SIO bus responds to disk drive #1 (`D1:`), and your #FujiNet is on, it will respond when the Atari boots
+  - If a disk is mounted on the #FujiNet's `D1:` slot, it will be booted
+  - You can press the `Reset` button on the top right of the #FujiNet, and restart the Atari (power off & back on, or soft reboot) to boot back into #FujiNet's CONFIG program
+
 ## Web config
 Your #FujiNet makes available a simple web-based configuration interface when you visit your device's IP address while it's powered on.
 
