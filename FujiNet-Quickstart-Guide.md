@@ -165,7 +165,12 @@ The #FujiNet has a pass-through SIO receptacle on the back, so you can of course
   - You can manipulate the #FujiNet's configuration manually, from the Atari OS
 - The same goes for mixing other devices the #FujiNet makes available with their real counterparts, like printers (`P:`) and RS232 devices (`R:`)
 - I want to boot my #FujiNet and still access my floppy disk drive / SIO2SD / SDriveMax / etc.
-  - As long as nothing else on your SIO bus responds to disk drive #1 (`D1:`), and your #FujiNet is on, it will respond when the Atari boots
+  - As long as nothing else on your SIO bus responds to disk drive #1 (`D1:`), and your #FujiNet is on, it will respond when the Atari boots. Below are a few examples of disabling drives; consult your specific device's document for more details.
+    - SIO2SD, via hardware keys and LCD screen:
+      - Press `[K1]` repeatedly, until the `D1:` slot is displayed on the LCD. Press `[Shift]`+`[Enter]` until "`- OFF -`" is displayed
+    - SIO2SD, via `CFG_S2S v35` running on the Atari:
+      - Press `[Shift]`+`[1]`, which unmounts the disk image on `D1:` and switches it to "`- OFF -`"
+    - SDriveMax: **FIXME: TBD**
   - If a disk is mounted on the #FujiNet's `D1:` slot, it will be booted
   - You can press the `Reset` button on the top right of the #FujiNet, and restart the Atari (power off & back on, or soft reboot) to boot back into #FujiNet's CONFIG program
 
