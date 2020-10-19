@@ -207,8 +207,18 @@ To find its IP address, use the `[C]` "Config" option, available in the main scr
 
 For example, if your #FujiNet's IP address on your local network is "192.168.0.42", you would visit "`http://192.168.0.42/`" in a browser connected to that same network.
 
+<img src="https://i.imgur.com/PTl6DCk.png" alt="Config Boot" width="400px">
+
+* FujiNet Config HTTP page
+
+
 # Wait! I need a new #FujiNet firmware
 You can learn more, and download the "FujiNet-Flasher" (for Windows, macOS, or Linux), from [https://fujinet.online/download/](https://fujinet.online/download/)
+
+<img src="https://i.imgur.com/43VUNcH.png" alt="Config Boot" width="400px">
+
+* The FujiNet Flasher app. Make sure you launch it as Administrator in Windows
+
 
 The web config (described above), and (as of mid-October 2020) the CONFIG tool, will show you which firmware version you have.
 
