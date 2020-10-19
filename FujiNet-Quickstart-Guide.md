@@ -38,8 +38,22 @@ With the SIO plug (which connects to your Atari) facing you, you will see:
 
 * Turn on your Atari computer
 * The #FujiNet CONFIG program will appear
+ <img src="https://i.imgur.com/iPAzXc9.png" alt="Config Boot" width="400px">
+
 * Choose your WiFi network from the list, or select `<Enter a specific SSID>` to enter it manually. (Press `Esc` to scan for WiFi networks again.)
+ <img src="https://i.imgur.com/YOZfhdC.png" alt="Network Listing" width="400px">
+
 * Enter your WiFi network's password, if necessary
+<img src="https://i.imgur.com/l2kQPnE.png" alt="Config Boot" width="400px">
+
+* If the password is correct you will see the "Connected to Network" screen
+<img src="https://i.imgur.com/bh2Hsfg.png" alt="Connected to Network" width="400px">
+
+* Once the FujiNet has connected to your network you will see the Host and Slot screen:
+<img src="https://i.imgur.com/YeiZQhv.png" alt="Host and Slot" width="400px">
+
+* Now you can add hosts and then map some disk images to virtual drive slots.
+
 
 # A bit about booting
 
@@ -57,6 +71,11 @@ If it succeeds, you will be presented with its main screen, which displays a "TN
 Each section has 8 entries.  Use the arrow keys (`[-]` and `[=]`, with or without the `[Control]` key held), `Up` and `Down` on a joystick, or the `[1]` through `[8]` keys to move between the entries.  Press `[Tab]` to switch between the TNFS host list and the drive slots.
 
 ## TNFS Host List
+
+<img src="https://i.imgur.com/g3QTtev.png" alt="Config Boot" width="400px">
+
+* Sample screen, with SD card inserted
+
 ```
 1  SD
 2  fujinet.online
