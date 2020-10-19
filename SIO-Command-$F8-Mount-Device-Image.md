@@ -37,6 +37,32 @@ DAUX1 value `0x1A` selects the cassette tape slot.
     OS.dcb.daux=0; // Mount to D1:
     siov();
     
+### ASM
+
+```
+        LDA #$70
+        STA $0300
+        STA #$01
+        STA $0301
+        STA #$F8
+        STA $0302
+        STA #$80
+        STA $0303
+        LDA #$00
+        STA $0304
+        STA $0305
+        LDA #$0F
+        STA $0306
+        LDA #$00
+        STA $0308
+        STA $0309
+        LDA DISKSLOT
+        STA $030A
+        LDA #$00
+        STA $030B
+        JSR SIOV
+```
+
 ## See Also
 
 * Unmount Device Image
