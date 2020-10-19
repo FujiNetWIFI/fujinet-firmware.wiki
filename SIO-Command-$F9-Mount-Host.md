@@ -19,14 +19,12 @@ A slot number is given in DAUX1.
 | DBUF | Not used. |
 | DTIMLO | $0F |
 | DBYT | 0 |
-| DAUX1 | The Host Slot # | 
+| DAUX1 | The Host Slot # (0-7)| 
 | DAUX2 | 0 |
 
 ## Examples
 
 ### CC65
-
-unsigned char hostname[256];
 
     // Mount host
     OS.dcb.ddevic=0x70;
@@ -38,6 +36,32 @@ unsigned char hostname[256];
     OS.dcb.dbyt=0;
     OS.dcb.daux=SLOT;
     siov();
+
+### ASM
+
+```
+        LDA #$70
+        STA $0300
+        STA #$01
+        STA $0301
+        STA #$F9
+        STA $0302
+        STA #$00
+        STA $0303
+        LDA #$00
+        STA $0304
+        STA $0305
+        LDA #$0F
+        STA $0306
+        LDA #$00
+        STA $0308
+        STA $0309
+        LDA HOSTSLOT
+        STA $030A
+        LDA #$00
+        STA $030B
+        JSR SIOV
+```
 
 ## See Also
 
