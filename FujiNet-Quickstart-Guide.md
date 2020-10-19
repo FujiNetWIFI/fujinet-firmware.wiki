@@ -11,6 +11,7 @@ With the SIO plug (which connects to your Atari) facing you, you will see:
 
 ## On the left
 * Micro USB connector (power and serial connection for debugging)
+  * micro USB connectors are basically shaped like an isoceles trapedoiz; the insert with the narrow side facing you / facing the Atari
 * Power switch (down=off, up=on)
 
 ## On the right
