@@ -15,7 +15,7 @@ DAUX1 value `0x1A` selects the cassette tape slot.
 | DDEVIC | $70 |
 | DUNIT	| $01 |
 | DCOMND | $F8 |
-| DSTATS | $80 |
+| DSTATS | $00 |
 | DBUF | $00 |
 | DTIMLO | $0F | 
 | DBYT | $00 |
@@ -30,7 +30,7 @@ DAUX1 value `0x1A` selects the cassette tape slot.
     OS.dcb.ddevic=0x70;
     OS.dcb.dunit=1;
     OS.dcb.dcomnd=0xF8;
-    OS.dcb.dstats=0x80;
+    OS.dcb.dstats=0x00;
     OS.dcb.dbuf=0;
     OS.dcb.dtimlo=0x0F;
     OS.dcb.dbyt=0;
@@ -46,7 +46,7 @@ DAUX1 value `0x1A` selects the cassette tape slot.
         STA $0301
         STA #$F8
         STA $0302
-        STA #$80
+        STA #$00
         STA $0303
         LDA #$00
         STA $0304
