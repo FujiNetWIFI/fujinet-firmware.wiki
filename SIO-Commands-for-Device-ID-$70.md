@@ -8,6 +8,9 @@ The following table shows the currently proposed SIO commands for Device $70 - T
 | $B3       | [[DIAGNOSTIC: Alter SIO Timing for T3]] |
 | $B4       | [[DIAGNOSTIC: Alter SIO Timing for T4]] |
 | $B5       | [[DIAGNOSTIC: Alter SIO Timing for T5]] |
+| $DF       | [Set External SIO Clock](SIO-Command-$DF-Set-External-SIO-Clock) |
+| $E0       | [Get Host Prefix](SIO-Command-$E0-Get-Host-Prefix) |
+| $E1       | [Set Host Prefix](SIO-Command-$E1-Set-Host-Prefix) |
 | $E2       | [Set Filename for Device Slot](SIO-Command-$E2-Set-Filename-for-Device-Slot) | 
 | $E3       | [Set HSIO Index](SIO-Command-$E3-Set-HSIO-Index) |
 | $E4       | [Set Directory Position](SIO-Command-$E4-Set-Directory-Position) |
