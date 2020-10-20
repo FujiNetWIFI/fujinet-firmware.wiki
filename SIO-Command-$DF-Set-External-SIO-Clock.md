@@ -2,7 +2,7 @@
 
 ## Description
 
-Tells #FujiNet to turn on an external clock using the aux1/aux2 bytes, the rate given is in kHz/2. This can be used to initiate synchronous serial transfer with such routines as UHSIO.
+Tells #FujiNet to turn on an external clock using the aux1/aux2 bytes, the rate given is in kHz. This can be used to initiate synchronous serial transfer with such routines as UHSIO.
 
 ## Parameters
 
@@ -15,7 +15,7 @@ Tells #FujiNet to turn on an external clock using the aux1/aux2 bytes, the rate 
 | DBUF | NULL |
 | DTIMLO | $0F |
 | DBYT | 0 |
-| DAUX | 16-bit value, LSB, rate in kHz/2. |
+| DAUX | 16-bit value, LSB, rate in kHz. |
 
 ## Examples
 
@@ -34,7 +34,7 @@ void fuji_sio_set_sio_external_clock(unsigned short rate)
   OS.dcb.dbuf=NULL;
   OS.dcb.dtimlo=0x0F;
   OS.dcb.dbyt=0;
-  OS.dcb.daux=rate/2;
+  OS.dcb.daux=rate;
   siov();
 }
 ```
