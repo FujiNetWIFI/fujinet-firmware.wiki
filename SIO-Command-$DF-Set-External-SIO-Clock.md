@@ -23,9 +23,9 @@ Tells #FujiNet to turn on an external clock using the aux1/aux2 bytes, the rate 
 
 ```
 /**
- * Set filename for device slot
+ * Set CLOCKIN clock rate to rate.
  */
-void fuji_sio_set_filename_for_device_slot(unsigned char slot, const char* filename)
+void fuji_sio_set_sio_external_clock(unsigned short rate)
 {
   OS.dcb.ddevic=0x70;
   OS.dcb.dunit=1;
