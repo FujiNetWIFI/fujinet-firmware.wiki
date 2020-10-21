@@ -7,7 +7,7 @@ You can read more about the Spectrum TNFS Project here:
 
 The Fujinet project adopted the TNFS server with some customizations.
 
-Using a cheap, new “Desktop Mini PC Fanless Computer Windows 10 Pro” from Amazon.
+Using a cheap, new “Desktop Mini PC Fanless Computer Windows 10 Pro” from Amazon ...
 
 Give your Windows 10 PC a machine name, static IP address, and other values appropriate for your network. For example, my Windows 10 PC’s name is “tungsten” with an IP address of “192.168.1.74”, (74 being the Atomic number of the element). Typically a private home network will be in the “192.168.x.x” range, but there are other private ranges as well.  
 
