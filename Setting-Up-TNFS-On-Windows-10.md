@@ -1,6 +1,6 @@
 # Setting Up TNFS On Windows 10 
 
-Originally, the TNFS server was created to allow Spectrum users to easily share files between a PC and a Spectrum. It's a very small standalone program. By default, it uses UDP port 16384.   It is a small standalone program, with versions for Windows, Mac, Linux, and Raspberry Pi.
+Originally, the TNFS server was created to allow Spectrum users to easily share files between a PC and a Spectrum. By default, it uses UDP port 16384.   It is a small standalone program, with versions for Windows, Mac, Linux, and Raspberry Pi.
 
 You can read more about the Spectrum TNFS Project here:
 [http://spectrum.alioth.net/doc/index.php/TNFS_server](http://spectrum.alioth.net/doc/index.php/TNFS_server)
