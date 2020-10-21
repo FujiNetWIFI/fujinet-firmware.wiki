@@ -57,3 +57,5 @@ Recent builds may also be found on the [FujiNet Online Firmware Page](https://fu
 FujiNet has been tested accessing a TNFS server both on a local network and across the internet.
 
 [[Setting up TNFS on a Raspberry Pi]]
+
+[Setting Up TNFS On Windows 10](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/Setting-Up-TNFS-On-Windows-10)
