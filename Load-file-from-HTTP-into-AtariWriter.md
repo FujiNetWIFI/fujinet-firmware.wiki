@@ -17,9 +17,9 @@ The n-handler-dosxl.atr disk contains a copy of AtariWriter in file form, AW.COM
 6. Select n-handler-dosxl.atr, select D1:, mount as R/O
 7. Once HOSTS/DEVICES appears, press OPTION to boot. Keep holding OPTION to disable BASIC.
 8. Wait for DOS XL banner.
-9. Use NCD to set the directory to HTTP://ATARI-APPS.IRATA.ONLINE/
+9. Use NCD to set the directory to HTTP://FUJINET-TESTING.IRATA.ONLINE/
 ```
-D1:NCD N:HTTP://ATARI-APPS.IRATA.ONLINE/
+D1:NCD N:HTTP://FUJINET-TESTING.IRATA.ONLINE/
 ```
 10. Verify the directory with NPWD.
 ```
