@@ -12,7 +12,7 @@ Utilizing the device's Wi-Fi networking capabilities, it's possible to connect t
 
 | Device        | Status                | Notes                                                                                                                                                                                         |
 |---------------|-----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| C: (Cassette) | Not Started           |                                                                                                                                                                                               |
+| C: (Cassette) | Prototype Working     |                                                                                                                                                                                                |
 |   D: (Disk)   | Working               | Load floppy disk images from onboard MicroSD or networked TNFS server. Currently supports ATR and XEX. ATX in progress                                                                        |
 |   R: (Modem)  | Working               | 850 Modem emulation, supports Type 1 Poll to load handler. Works with existing communications programs such as Ice-T, BobTerm, AMODEM, PLATOTERM, and BBS servers.                            |
 |  P: (Printer) | Working               | Printer output saved to PDF files downloadable from the device. Available Printers: 820, 822, 825, 1020, 1025, 1027, 1029, Espon 80, Okimate 10, HTML for copy/paste, GRANTIC Screen Printer. |
