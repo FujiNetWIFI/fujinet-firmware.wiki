@@ -10,6 +10,7 @@ User Documentation
 * [[Using the N: Device]]
 * [[Using SAM (Voice Synthesizer)]]
 * [[About Each Printer]]
+* [[Known TNFS Hosts]]
 
 Hardware
 ----------
