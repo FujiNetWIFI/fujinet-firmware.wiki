@@ -33,6 +33,14 @@ It shows:
 * How to use SIO directly to talk to FujiNet https://github.com/FujiNetWIFI/fujinet-apps/blob/master/netcat/src/nio.c
 * How to set the interrupt so that polls only occur when needed. https://github.com/FujiNetWIFI/fujinet-apps/blob/master/netcat/src/main.c#L66
 
+## Example devicespecs:
+
+```
+N:TCP://BBS.FOZZTEXX.NET/ (trans 3, local echo N)
+N:TCP://CAVEMUSH.COM:6116/ (trans 3 local echo Y)
+N:TCP://SOUTHERNAMIS.COM/ (trans 0, local echo N)
+```
+
 ## Any not here?
 
 Do you have an equivalent in other languages to put here, add it!
