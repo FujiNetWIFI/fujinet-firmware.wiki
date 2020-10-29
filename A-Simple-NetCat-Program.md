@@ -33,6 +33,12 @@ It shows:
 * How to use SIO directly to talk to FujiNet https://github.com/FujiNetWIFI/fujinet-apps/blob/master/netcat/src/nio.c
 * How to set the interrupt so that polls only occur when needed. https://github.com/FujiNetWIFI/fujinet-apps/blob/master/netcat/src/main.c#L66
 
+## ACTION!
+
+An action version is being done, here (along with bindings for network functions):
+https://github.com/FujiNetWIFI/fujinet-apps/tree/master/netcat-action
+(this version needs some help being debugged, if you can pitch in.)
+
 ## Example devicespecs:
 
 ```
