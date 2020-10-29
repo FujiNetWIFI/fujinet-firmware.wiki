@@ -28,3 +28,5 @@ Right click Start, then click Computer Management. Click Task Scheduler. Click C
 At this point, the TNFS server should be set up for your internal network. You should be able to enter the IP address of the TNFS, e.g. “192.168.1.74” from my example, into the Fujinet and be able to browse and load files from the “C:\tnfsroot” folder on the Windows 10 PC.
 
 To make your TNFS server available on the public internet, on your router, configure “Port Forwarding” for UDP 16384 to the IP address of the Windows 10 box. If you have a domain name and it is configured to point to your external IP address, you should be good. If you do not have a domain name registered and configured, use https://whatismyipaddress.com/ to get your external IP address. To test from an external Fujinet device, enter either your domain name or external IP address into an external Fujinet and try to browse/load files from your TNFS server.
+
+Once you have your TNFS server working, lock it down. Create a new user that has read only access to the tnfsroot folder, then make that new user the user account that runs the task created above and uncheck "Run with highest privileges". 
