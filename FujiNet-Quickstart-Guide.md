@@ -198,6 +198,21 @@ Let's go through a few example cases:
   - If a disk is mounted on the #FujiNet's `D1:` slot, it will be booted
   - You can press the `Reset` button on the top right of the #FujiNet, and restart the Atari (power off & back on, or soft reboot) to boot back into #FujiNet's CONFIG program
 
+# So CAN I use it with cartridge-based software?
+Yes! To your Atari, the #FujiNet can appear as a cassette drive, and as one or more floppy disk drives, printers, and/or other peripherals. This means software that wants to access such devices can do so.
+
+Not all carts will work correctly if you're booting your #FujiNet into the CONFIG interface, however. Atari's _Logo_ programming language and the original, cartridge-based _AtariWriter_ are examples. They are configured as "non-disk-boot" carts in their headers, and instead do their own initialization _first_, and then call the "DOSVEC" vector routine to begin booting a DOS off of disk drive 1 (`D1:`). When their program memory addresses overlap #FujiNet CONFIG's, your Atari will crash or otherwise misbehave.
+
+To get around this:
+* provide external power to your #FujiNet via the USB connection
+* turn on your Atari _without_ the cartridge; the #FujiNet CONFIG tool will appear
+* configure the disk drive(s), if any, that you want mounted
+* turn your Atari back off (you're providing external power to the #FujiNet, so it should remain on)
+* insert the cartridge
+* power your Atari on
+
+Note that even software that does _not_ support (or at least not require) disk drives can work with #FujiNet.  For example, the _Delta Drawing_ educational turtle graphics cartridge (which does not support disk access), you should be able to save to and load from cassette using #FujiNet, and print program listings.
+
 # Web config
 Your #FujiNet makes available a simple web-based configuration interface when you visit your device's IP address while it's powered on.
 
