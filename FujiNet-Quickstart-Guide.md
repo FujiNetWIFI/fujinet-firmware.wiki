@@ -33,10 +33,15 @@ With the SIO plug (which connects to your Atari) facing you, you will see:
 * Plug the #FujiNet firmly into your Atari's SIO peripheral port
 * For now, do not plug anything into the #FujiNet's SIO receptacle
 * Optionally, provide power to the #FujiNet via a micro USB power cable
+  * **Note:** Atari 800 systems (or XLs & XEs running the 800 OS) currently need to supply power to the #FujiNet. This is because the #FujiNet doesn't come online fast enough.
+* Make sure the #FujiNet's power switch is in the "On" position (up).
+
+When the #FujiNet is powered on and ready, the leftmost (white) status light will be solid and brightly lit.
 
 # Boot up and connect to WiFi
 
 * Turn on your Atari computer
+* It will begin booting off of the #FujiNet; the rightmost (orange) light will blink, and you should hear beeping (SIO activity) from your TV or monitor's speaker
 * The #FujiNet CONFIG program will appear  
     <img src="https://i.imgur.com/iPAzXc9.png" alt="Config Boot" width="400px">
 * Choose your WiFi network from the list, or select `<Enter a specific SSID>` to enter it manually. (Press `Esc` to scan for WiFi networks again.)  
