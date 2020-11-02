@@ -13,11 +13,11 @@
 * cd spectranet
 * cd tnfs/tnfsd
 * make OS=LINUX DEBUG=Y
-* sudo cp tnfsd /usr/local/sbin
+* sudo cp bin/tnfsd /usr/local/sbin
 * useradd -m tnfs
 * mkdir -p /tnfs
 * chown tnfs:tnfs /tnfs
-* create /etc/systemd/system/tnfsd.service:
+* create file /etc/systemd/system/tnfsd.service and add into it:
 ```
 [Unit]
 Description=TNFS Server
