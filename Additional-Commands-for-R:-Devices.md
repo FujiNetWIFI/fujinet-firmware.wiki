@@ -1,5 +1,21 @@
 In addition to the Atari 850 command set for R:, there are a few additional commands that have been added to the R: (0x50-0x53) devices.
 
+$44 - Turn on/off Modem Sniffer
+===============================
+When enabled, both incoming and outgoing MODEM traffic are logged to a file called /modem_sniffer.txt on the SD card.
+
+| Value | Description
+|---    |---
+|DDEVIC | $50
+|DUNIT  | $01  (Typically $01 for R1:)
+|DCOMND | $44 'D' 
+|DSTATS | $00 (no payload)
+|DBUF   | NULL (no buffer, because no payload)
+|DTIMLO | $0F
+|DBYT   | $00 (no bytes, because no payload)
+|DAUX1  | $XX (1=on, 0=off)
+|DAUX2  | $00
+
 $4C - Listen
 ============
 Listen for TCP connections on the desired TCP port specified by aux1/aux2 (1-65535), If a port is already bound, it will be closed, and the new port specified will be bound for listening.
