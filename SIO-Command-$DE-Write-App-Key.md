@@ -2,11 +2,11 @@
 
 ## Description
 
-After performing an Open App Key command with `mode` set to `write`, this command writes up to 64 bytes to the key file. 
+After performing an [Open App Key](SIO-Command-$DC-Open-App-Key) command with `mode` set to `write`, this command writes up to 64 bytes to the key file. 
 
 Although the MAX_APPKEY_LEN (64) bytes are always transferred during this operation, the actual number of bytes stored in the key file are specified in DAUX1 and DAUX2 (16-bit unsigned value).
 
-Currently, there's no allowance for writing more than MAX_APPKEY_LEN bytes in a key. The key file is closed immediately after the write operation is completed, so there's no need to call Close App Key (that function is saved for possible future use). Any other operations on the app key will require another Open App Key command.
+Currently, there's no allowance for writing more than MAX_APPKEY_LEN bytes in a key. The key file is closed immediately after the write operation is completed, so there's no need to call [Open App Key](SIO-Command-$DC-Open-App-Key) (that function is saved for possible future use). Any other operations on the app key will require another [Open App Key](SIO-Command-$DC-Open-App-Key) command.
 
 ## Parameters
 
@@ -28,6 +28,6 @@ See [appkey-sample in the fujinet-apps](https://github.com/FujiNetWIFI/fujinet-a
 
 ## See Also
 
-* Open App Key
-* Read App Key
+* [Open App Key](SIO-Command-$DC-Open-App-Key)
+* [Read App Key](SIO-Command-$DD-Read-App-Key)
 
