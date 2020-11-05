@@ -14,6 +14,8 @@ A six-byte buffer is sent from the Atari to FujiNet with the following informati
 | 1 byte | open mode | 0 = read, 1 = write |
 | 1 byte | reserved | 0 - currently unused |
 
+App keys are stored as files in the `/FujiNet` directory on the SD card. **Note that only SD storage is currently supported for app key storage, and app key reads/writes will fail if no SD card is installed.**  The file name is constructed using the hexadecimal values for creator, app, and key.  e.g. `/FujiNet/B0C1010A.key`
+
 ### Creator IDs
 
 This is an unsigned 16-bit value, which should allow for more than enough creators. Values from 0-255 (0x00-0xFF) are reserved for internal use by FujiNet - please don't use any value in this range.
