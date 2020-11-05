@@ -8,6 +8,10 @@ The following table shows the currently proposed SIO commands for Device $70 - T
 | $B3       | [[DIAGNOSTIC: Alter SIO Timing for T3]] |
 | $B4       | [[DIAGNOSTIC: Alter SIO Timing for T4]] |
 | $B5       | [[DIAGNOSTIC: Alter SIO Timing for T5]] |
+| $DB       | [Close App Key](SIO-Command-$DB-Close-App-Key) |
+| $DC       | [Open App Key](SIO-Command-$DC-Open-App-Key) |
+| $DD       | [Read App Key](SIO-Command-$DD-Read-App-Key) |
+| $DE       | [Write App Key](SIO-Command-$DE-Write-App-Key) |
 | $DF       | [Set External SIO Clock](SIO-Command-$DF-Set-External-SIO-Clock) |
 | $E0       | [Get Host Prefix](SIO-Command-$E0-Get-Host-Prefix) |
 | $E1       | [Set Host Prefix](SIO-Command-$E1-Set-Host-Prefix) |
