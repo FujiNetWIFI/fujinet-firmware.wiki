@@ -6,7 +6,7 @@ After performing an [Open App Key](SIO-Command-$DC-Open-App-Key) command with `m
 
 Although the MAX_APPKEY_LEN (64) bytes are always transferred during this operation, the actual number of bytes stored in the key file are specified in DAUX1 and DAUX2 (16-bit unsigned value).
 
-Currently, there's no allowance for writing more than MAX_APPKEY_LEN bytes in a key. The key file is closed immediately after the write operation is completed, so there's no need to call [Open App Key](SIO-Command-$DC-Open-App-Key) (that function is saved for possible future use). Any other operations on the app key will require another [Open App Key](SIO-Command-$DC-Open-App-Key) command.
+Currently, there's no allowance for writing more than MAX_APPKEY_LEN bytes in a key. The key file is closed immediately after the write operation is completed, so there's no need to call [Close App Key](SIO-Command-$DB-Close-App-Key) (that function is saved for possible future use). Any other operations on the app key will require another [Open App Key](SIO-Command-$DC-Open-App-Key) command.
 
 ## Parameters
 
