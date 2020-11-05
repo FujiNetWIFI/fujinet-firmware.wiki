@@ -1,0 +1,50 @@
+# Open App Key ($DC)
+
+## Description
+
+This command is required prior to performing a [Write App Key](SIO-Command-$DE-Write-App-Key) or [Read App Key](SIO-Command-$DD-Read-App-Key) command, as it sets the details needed for the key.
+
+A six-byte buffer is sent from the Atari to FujiNet with the following information:
+
+| Size | Value | Notes |
+| ---  | ---   | ---   |
+| 2 bytes | creator ID | see below |
+| 1 byte | app ID | Creator-specified value (0-255) |
+| 1 byte | key ID | Creator-specified value (0-255) |
+| 1 byte | open mode | 0 = read, 1 = write |
+| 1 byte | reserved | 0 - currently unused |
+
+### Creator IDs
+
+This is an unsigned 16-bit value, which should allow for more than enough creators. Values from 0-255 (0x00-0xFF) are reserved for internal use by FujiNet - please don't use any value in this range.
+
+Although there's currently no official registry for FujiNet Creator ID's, we will document them here as we're informed they're in use.
+
+#### Known Creator IDs
+
+* 0x00-0xFF **Reserved** for FujiNet use
+* 0xB0C1 - @bocianu
+
+
+## Parameters
+
+| DCB    |Value |
+|---     |---   |
+| DDEVIC | $70  |
+| DUNIT	 | $01 	|
+| DCOMND | $DC  |
+| DSTATS | $80  |
+| DBUF   | Pointer 6-byte buffer with structure specified above |
+| DTIMLO | 15   | 
+| DBYT   | 6 |
+| DAUX  | Not used |
+
+
+## Examples
+
+See [appkey-sample in the fujinet-apps](https://github.com/FujiNetWIFI/fujinet-apps/tree/master/appkey-sample) repository.
+
+## See Also
+
+* [Read App Key](SIO-Command-$DD-Read-App-Key)
+* [Write App Key](SIO-Command-$DE-Write-App-Key)
