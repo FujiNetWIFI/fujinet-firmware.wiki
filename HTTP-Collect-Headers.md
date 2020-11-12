@@ -21,7 +21,7 @@ Causes the input channel for a network device to accept line lists of wanted HTT
 ```
   OS.dcb.ddevic=0x71;
   OS.dcb.dunit=1;
-  OS.dcb.dcomnd='C';
+  OS.dcb.dcomnd='G';
   OS.dcb.dstats=0x00;
   OS.dcb.dbuf=NULL;
   OS.dcb.dtimlo=0x0f;
