@@ -14,7 +14,7 @@ When an N: device is opened with the HTTP protocol, with AUX1=13, this causes an
 | DTIMLO | $0F |
 | DBYT | 0 |
 | DAUX1 | 0 |
-| DAUX2 | 0 |
+| DAUX2 | 1=enable, 0=disable |
 
 ## Examples
 
