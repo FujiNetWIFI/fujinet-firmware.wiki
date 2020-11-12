@@ -38,7 +38,7 @@ When GET is specified, the URL is specified entirely in the devicespec, and subs
 Since GET maps directly to CIO AUX1 mode 4, it can be used as a drop-in for reading any file from a web server, e.g.
 
 ```
-RUN"N:HTTP://ATARI-TESTING.IRATA.ONLINE/BLACKJACK.BAS"
+RUN"N:HTTP://FUJINET-TESTING.IRATA.ONLINE/BLACKJACK.BAS"
 ```
 
 ### GET CIO Example
@@ -85,7 +85,7 @@ If AUX1=8, then an HTTP PUT request is performed. Any writes to the network devi
 
 ### PUT Example
 ```
-10 OPEN #1,8,0,"N:HTTPS://ATARI-TESTING.IRATA.ONLINE/TEST.DOC"
+10 OPEN #1,8,0,"N:HTTPS://FUJINET-TESTING.IRATA.ONLINE/TEST.DOC"
 11 TRAP 60
 20 PRINT #1;"THIS WILL BE WRITTEN TO THE WEB SERVER"
 30 PRINT #1;"WHEN THE FILE IS CLOSED."
@@ -99,12 +99,55 @@ If AUX1=8, then an HTTP PUT request is performed. Any writes to the network devi
 
 There are other calls which are important for HTTP use:
 
-### Collect Headers
+### Retrieving Headers
 
-This is used to specify the headers that you want returned in any HTTP request. When in this mode (with AUX2=1), individual lines written to the network device will specify the desired headers. Each header should be specified on its own line, terminated by an end of line character (EOL). Once done writing headers, you should issue the Collect Headers command again, with AUX2=0, to finish the process. A Headers command can be subsequently issued, with reads, to get the desired headers, which will be returned in the exact order specified in the preceding collect headers call.
+This is used to specify the headers that you want returned in any HTTP request. When in this mode (with AUX2=1), individual lines written to the network device will specify the desired headers. Each header should be specified on its own line, terminated by an end of line character (EOL). Once done writing headers, you should issue the [[HTTP Collect Headers]] command again, with AUX2=0, to finish the process. A [[HTTP Headers]] command can be subsequently issued, with reads, to get the desired headers, which will be returned in the exact order specified in the preceding collect headers call.
 
-#### Collect Headers Example
+#### Retrieving Example
 
 ```
 10 DIM A$(128)
-20 OPEN #1,8,0,""
+20 OPEN #1,4,3,"N:HTTPS://FUJINET-TESTING.IRATA.ONLINE/"
+30 XIO 67,#1,4,1,"N:":REM COLLECT HEADERS BEGIN
+40 PRINT #1;"Server"
+50 PRINT #1;"Date"
+60 PRINT #1;"Content-Type"
+70 PRINT #1;"Content-Length"
+80 PRINT #1;"Last-Modified"
+90 PRINT #1;"Connection"
+100 PRINT #1;"Vary"
+110 PRINT #1;"ETag"
+120 PRINT #1;"Accept-Ranges"
+130 XIO 67,#1,4,0,"N:":REM COLLECT HEADERS DONE
+140 XIO 72,#1,4,1,"N:":REM HEADERS BEGIN
+150 INPUT #1,A$:? "Server: ";A$
+160 INPUT #1,A$:? "Date: ";A$
+170 INPUT #1,A$:? "Content-Type: ";A$
+180 INPUT #1,A$:? "Last-Modified: ";A$
+190 INPUT #1,A$:? "Connection: ";A$
+200 INPUT #1,A$:? "Vary: ";A$
+210 INPUT #1,A$:? "Etag: ";A$
+220 XIO 72,#1,4,0,"N:":REM HEADERS DONE
+230 REM RETURN BODY
+240 TRAP 300
+250 INPUT #1,A$:? A$:GOTO 250
+300 CLOSE #1:END
+```
+
+### Setting Headers
+
+Conversely, the [[HTTP Headers]] command can also be used to WRITE specific headers to the HTTP server. Any written lines while [[HTTP Headers]] is active, with AUX1=1 will be queued to the HTTP server when the [[HTTP Headers]] command is finished, request is actually started, such as when the response body is read. 
+
+#### Setting Headers Example
+
+```
+10 DIM A$(99)
+20 OPEN #1,4,3,"N:HTTP://ATARI-TESTING.IRATA.ONLINE/"
+21 TRAP 80
+30 XIO 72,#1,4,1,"N:":REM HEADERS BEGIN
+40 PRINT #1;"Crazy Header: Some Value"
+50 PRINT #1;"Another Crazy Header: Some other Value"
+60 XIO 72,#1,4,0,"N:":REM HEADERS DONE
+70 INPUT #1,A$:? A$:GOTO 70
+80 CLOSE #1:END
+```
