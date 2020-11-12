@@ -6,7 +6,7 @@ Causes the input channel for a network device to accept line lists of wanted HTT
 |---	|---	|
 | DDEVIC | $71   	|
 | DUNIT	| $01 - $04  	|
-| DCOMND | $43 'C' |
+| DCOMND | $47 'G' |
 | DSTATS | $00 |
 | DBUF | NULL |
 | DTIMLO | $0F |
@@ -26,7 +26,8 @@ Causes the input channel for a network device to accept line lists of wanted HTT
   OS.dcb.dbuf=NULL;
   OS.dcb.dtimlo=0x0f;
   OS.dcb.dbyt=0;
-  OS.dcb.daux=1; // enable
+  OS.dcb.daux1=0;
+  OS.dcb.daux2=1; // enable
   siov();
 ```
 
