@@ -32,7 +32,12 @@ Any commands not listed here are considered special, and are sent to the underly
 | Command | Description |
 |---      |---          
 | 'D'     | [[N: SIO Command 'D' - Set UDP Destination]]
- 
+
+## HTTP Protocol SIO Commands
+
+| Command | Description
+|---      |---
+| 'P'     | [[HTTP POST]] 
 
 This list is very much in progress and is subject to change.
 
