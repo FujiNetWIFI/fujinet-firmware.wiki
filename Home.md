@@ -26,6 +26,7 @@ The current device ID for #FujiNet is $70. These commands affect operation of th
 * [CIO Commands for N: Device](CIO-Commands-for-N-Device)
 * [[Additional Commands for R: Devices]]
 * [[A Simple NetCat Program]]
+* [[HTTP Protocol]]
 
 Development Info
 ----------------
