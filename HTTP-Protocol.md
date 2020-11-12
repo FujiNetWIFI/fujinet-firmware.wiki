@@ -56,6 +56,10 @@ Here is an example which retrieves a copy of the GPL 3.0 license from GNU.ORG ov
 70 END
 ```
 
+## PROPFIND
+
+If AUX1=6, then a HTTP PROPFIND request is issued to the target web server. For WebDAV enabled web servers, this should return a directory of files at the given path. AUX2 specifies any additional formatting. If AUX2=128, then a long format is returned showing the entire filename, otherwise, the filename is crunched into 8.3 form. If a web server does not have DAV enabled, this command will fail with an error.
+
 ## POST
 
 To POST to an HTTP server, you must first open with AUX1 mode 13. Upon opening, you then write your post data in the format the server expects. By default, this is MIME type _application/x-www-form-urlencoded_. Once you are finished writing, you must issue the [[HTTP POST]] to send the data to the server. You can then read back the resulting data.
@@ -75,3 +79,32 @@ To POST to an HTTP server, you must first open with AUX1 mode 13. Upon opening, 
 100 CLOSE #1:END
 ```
 
+## PUT
+
+If AUX1=8, then an HTTP PUT request is performed. Any writes to the network device are buffered until the device is closed, upon which, the request is performed. Any failure will be returned as an error upon closing, it is recommended that you should immediately check for an error upon closing and not assume success.
+
+### PUT Example
+```
+10 OPEN #1,8,0,"N:HTTPS://ATARI-TESTING.IRATA.ONLINE/TEST.DOC"
+11 TRAP 60
+20 PRINT #1;"THIS WILL BE WRITTEN TO THE WEB SERVER"
+30 PRINT #1;"WHEN THE FILE IS CLOSED."
+40 CLOSE #1
+50 END
+60 PRINT "ERROR WHILE WRITING- ";PEEK(195)
+70 END
+```
+
+## Additional Features
+
+There are other calls which are important for HTTP use:
+
+### Collect Headers
+
+This is used to specify the headers that you want returned in any HTTP request. When in this mode (with AUX2=1), individual lines written to the network device will specify the desired headers. Each header should be specified on its own line, terminated by an end of line character (EOL). Once done writing headers, you should issue the Collect Headers command again, with AUX2=0, to finish the process. A Headers command can be subsequently issued, with reads, to get the desired headers, which will be returned in the exact order specified in the preceding collect headers call.
+
+#### Collect Headers Example
+
+```
+10 DIM A$(128)
+20 OPEN #1,8,0,""
