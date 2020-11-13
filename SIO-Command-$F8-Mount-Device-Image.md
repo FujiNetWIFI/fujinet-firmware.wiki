@@ -20,7 +20,7 @@ DAUX1 value `0x1A` selects the cassette tape slot.
 | DTIMLO | $0F | 
 | DBYT | $00 |
 | DAUX1 | Slot $00-$07 for disks, $1A for tape |
-| DAUX2 | $00 |
+| DAUX2 | Mode $01=Read, $02=write |
 
 ## Examples
 
@@ -34,7 +34,8 @@ DAUX1 value `0x1A` selects the cassette tape slot.
     OS.dcb.dbuf=0;
     OS.dcb.dtimlo=0x0F;
     OS.dcb.dbyt=0;
-    OS.dcb.daux=0; // Mount to D1:
+    OS.dcb.daux1=0; // Mount to D1:
+    OS.dcb.daux2=1; // Mount as R/O
     siov();
     
 ### ASM
