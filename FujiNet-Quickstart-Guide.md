@@ -224,7 +224,7 @@ FujiNet Config HTTP page:
 <img src="https://i.imgur.com/PTl6DCk.png" alt="Config Boot" width="400px">
 
 # Wait! I need a new #FujiNet firmware
-You can learn more, and download the "FujiNet-Flasher" (for Windows, macOS, or Linux), from [https://fujinet.online/download/](https://fujinet.online/download/)
+You can learn more, and download the "FujiNet-Flasher" (for Windows, macOS, or Linux), from [https://fujinet.online/download/](https://fujinet.online/download/). (For more, see [FujiNet-Firmware-Flash-Tips](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/FujiNet-Firmware-Flash-Tips).)
 
 The FujiNet Flasher app. (Make sure you launch it as Administrator in Windows, or run as root / via `sudo` on Linux)  
 <img src="https://i.imgur.com/43VUNcH.png" alt="Config Boot" width="400px">
