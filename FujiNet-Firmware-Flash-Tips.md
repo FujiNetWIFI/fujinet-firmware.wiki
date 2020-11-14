@@ -57,5 +57,7 @@ First, download the appropriate firmware files. The latest (where FujiNet Flashe
 
 Sorry, the remaining details are missing. Feel free to edit this wiki!
 
+See also https://github.com/FujiNetWIFI/fujinet-platformio/wiki/Board-bring-up-for-FujiNet-Platform.IO-code
+
 # Tips
 Some people (Bill Kendrick and DrFalken) have found that they could not flash their #FujiNet without holding the "`A button`" (which is the ESP's 'flash' button) while powering up their #FujiNet. See [this "espressif/esptool" bug report comment](https://github.com/espressif/esptool/issues/293#issuecomment-581114110).
