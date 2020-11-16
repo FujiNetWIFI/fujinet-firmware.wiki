@@ -59,5 +59,20 @@ Sorry, the remaining details are missing. Feel free to edit this wiki!
 
 See also https://github.com/FujiNetWIFI/fujinet-platformio/wiki/Board-bring-up-for-FujiNet-Platform.IO-code
 
+# Serial debugging from the command-line (without FujiNet Flasher)
+
+Debugging info going by too quickly to see or capture what you need? Font too small? Access the serial output directly!
+
+## Windows
+(Details needed.)
+
+## macOS
+(Details needed.)
+
+## Linux
+You can simply `cat` the device, e.g., `cat /dev/ttyUSB0` to watch the output in a terminal, or `cat /dev/ttyUSB0 > some-log-file.txt` to capture to a file.
+
+Need timestamps? You can use `awk` to add them to each line, like so: `cat < /dev/ttyUSB0 | awk '{ print strftime("%Y-%m-%d %H:%M:%S"), $0; }'`
+
 # Tips
 Some people (Bill Kendrick and DrFalken) have found that they could not flash their #FujiNet without holding the "`A button`" (which is the ESP's 'flash' button) while powering up their #FujiNet. See [this "espressif/esptool" bug report comment](https://github.com/espressif/esptool/issues/293#issuecomment-581114110).
