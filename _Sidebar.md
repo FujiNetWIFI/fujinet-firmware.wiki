@@ -6,4 +6,5 @@
 * [[Prototype Board Revisions]]
 * [[SIO Commands for Device ID $70]]
 * [[CIO Commands for N Device]]
+* [[XIO Commands]]
 * [[Useful External Documentation]]
