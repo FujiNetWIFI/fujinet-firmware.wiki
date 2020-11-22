@@ -26,6 +26,7 @@ Any commands not listed here are considered special, and are sent to the underly
 | Command | Description |
 |---      |---          |
 | 'A'     | [[N: SIO Command 'A' - Accept]] |
+| 'c'     | [[N: SIO Command 'c' - Close Client Connection]]
 
 ## UDP Protocol SIO Commands
 
