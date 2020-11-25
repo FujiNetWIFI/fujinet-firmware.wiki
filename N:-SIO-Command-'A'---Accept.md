@@ -34,8 +34,8 @@ Accepts a pending client connection to a TCP server, and assigns it to the IOCB 
   siov();
 ```
 
-DERROR   = $90   ; (144) DEVICE ERROR (OPERATION INCOMPLETE) - no connection
-SUCCES   = $01	 ; SUCCESSFUL OPERATION
+| DERROR   | $90  | (144) DEVICE ERROR (OPERATION INCOMPLETE) - no connection |
+| SUCCES   | $01  | SUCCESSFUL OPERATION |
  
 ## See Also
 
