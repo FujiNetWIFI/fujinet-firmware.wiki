@@ -16,7 +16,7 @@ Close the N: device pointed to by DUNIT. This immediately closes the protocol in
 | DSTATS | $00 |
 | DBUF | NULL |
 | DTIMLO | $0F |
-| DBYT | 256 |
+| DBYT | 0 |
 | DAUX1 | 0 |
 | DAUX2 | 0 |
 
