@@ -1,4 +1,4 @@
-# N: SIO Command OPEN ($43) ['C'] 
+# N: SIO Command CLOSE ($43) ['C'] 
 
 ## Description
 
