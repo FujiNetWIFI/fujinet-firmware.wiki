@@ -1,5 +1,7 @@
 # N: SIO Command POINT
 
+**Command not implemented yet, see this ticket for more details: **
+
 ## Description
 
 Set position within file.
