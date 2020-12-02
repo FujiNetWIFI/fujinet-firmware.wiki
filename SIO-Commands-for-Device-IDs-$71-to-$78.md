@@ -12,6 +12,8 @@ The following table shows the currently proposed SIO commands for Device $71 to 
 | 'T'       | [[N: SIO Command 'T' - Set Translation]] |
 | $20       | [[N: SIO Command $20 - Rename File]] |
 | $21       | [[N: SIO Command $21 - Delete File]] |
+| $25       | [[N: SIO Command $25 - Point in File]] |
+| $26       | [[N: SIO Command $26 - Note in File]] |
 | $2A       | [[N: SIO Command $2A - Make Directory]] |
 | $2B       | [[N: SIO Command $2B - Remove Directory ]] |
 | $2C       | [[N: SIO Command $2C - Change Directory]] |
