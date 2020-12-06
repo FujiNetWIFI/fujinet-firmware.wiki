@@ -2,8 +2,7 @@ FujiNet v1.2
 ====
 Changes from v1.2:
 * Power switch now turns on/off 3.3V regulator with it's ENABLE pin
-* Use two 74LS07 line buffers to separate SIO bus from ESP32
- * Chips disabled by transistors when power switch is off
+* Use two 74LS07 line buffers to separate SIO bus from ESP32, disabled by transistors when power switch is off
 * Add pulldown on MOTOR CONTROL for Cassette emulation
 * Some mistakes made in schematic/layout which need bodges to fix
 
