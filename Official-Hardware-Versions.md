@@ -20,10 +20,3 @@ On the left side there is an ON/OFF slide switch (Up is on, Down is off). The Mi
 The entire hardware design is open source and available in our [github repo](https://github.com/FujiNetWIFI/fujinet-hardware).
 
 <a href="https://github.com/FujiNetWIFI/FujiNetWIFI.github.io/blob/master/wiki/FujiNet-1.0-Diagram.jpg" target="_blank"><img src="https://github.com/FujiNetWIFI/FujiNetWIFI.github.io/blob/master/wiki/FujiNet-1.0-Diagram.jpg" width="200px"></a>
-
-FujiNet 1.1
-===
-Changes from 1.0:
-* Add line buffer to SIO DATAIN and DATAOUT so FujiNet works on 1088XEL machines with builtin SIO2PC
-* Hard reset button moved to snap dome on front (optional)
-* 3rd button added to another GPIO for safe reset
