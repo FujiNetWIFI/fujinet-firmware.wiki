@@ -1,3 +1,19 @@
+FujiNet v1.2
+====
+Changes from v1.2:
+* Power switch now turns on/off 3.3V regulator with it's ENABLE pin
+* Use two 74LS07 line buffers to separate SIO bus from ESP32
+ * Chips disabled by transistors when power switch is off
+* Add pulldown on MOTOR CONTROL for Cassette emulation
+* Some mistakes made in schematic/layout which need bodges to fix
+
+FujiNet v1.1
+====
+Changes from v1.0:
+* Add line buffer to SIO DATAIN and DATAOUT so FujiNet works on 1088XEL machines with builtin SIO2PC
+* Hard reset button moved to snap dome on front (optional)
+* 3rd button added to another GPIO for safe reset
+
 Rev6 - ESP32-03.2-20200414
 ====
 * Designed by: @mozzwald
