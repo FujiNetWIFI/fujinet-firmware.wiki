@@ -5,8 +5,9 @@ FujiNet is designed with a custom SIO plug which is intended to connect directly
   * Short press: disk swap
   * Long press: enable/disable SIO2BT mode
 * Button B (Middle left)
-  * Short press: print debug info to serial console
+  * Short press: Turn on cassette emulation
   * Long press: Safe reset (unmounts SD card before reboot)
+  * Double Tap: Print debug information to serial console
   * Hold during power up to reset FujiNet config
 * Hard Reset Button (Right)
 
