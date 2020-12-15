@@ -233,6 +233,8 @@ The web config (described above), and (as of mid-October 2020) the CONFIG tool, 
 
 # Further reading
 
-For complete documentation on using the CONFIG tool, see the [CONFIG Users Guide](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/CONFIG-Users-Guide)
+The [User FAQ](https://fujinet.online/user-faq/) at fujinet.online.
 
-More about the hardware interface can be found on the [Official Hardware Versions](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/Official-Hardware-Versions) page.
+For complete documentation on using the CONFIG tool, see the [CONFIG Users Guide](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/CONFIG-Users-Guide) on this wiki.
+
+More about the hardware interface can be found on the [Official Hardware Versions](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/Official-Hardware-Versions) page on this wiki.
