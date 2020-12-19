@@ -27,6 +27,7 @@ The current device ID for #FujiNet is $70. These commands affect operation of th
 * [[Additional Commands for R: Devices]]
 * [[A Simple NetCat Program]]
 * [[HTTP Protocol]]
+* [[N: Game Developer Cheat Sheet]]
 
 Development Info
 ----------------
