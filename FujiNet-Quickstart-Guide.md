@@ -36,6 +36,8 @@ With the SIO plug (which connects to your Atari) facing you, you will see:
   * **Note:** Atari 400/800 systems (or XLs & XEs running the 800 OS) currently need to supply power to the #FujiNet. This is because the #FujiNet doesn't come online fast enough.
 * Make sure the #FujiNet's power switch is in the "On" position (up).
 
+'''NOTE:''' If you connect external power to your #FujiNet, it will keep settings active, such as the disks you've mounted. If you need to keep disks mounted between boots, you should power the #FujiNet externally.
+
 When the #FujiNet is powered on and ready, the leftmost (white) status light will be solid and brightly lit.
 
 # Boot up and connect to WiFi
