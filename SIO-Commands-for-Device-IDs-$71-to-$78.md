@@ -40,9 +40,7 @@ Any commands not listed here are considered special, and are sent to the underly
 
 | Command | Description
 |---      |---
-| 'C'     | [[HTTP Collect Headers]]
-| 'H'     | [[HTTP Headers]]
-| 'P'     | [[HTTP POST]] 
+| 'M'     | [[HTTP Set Channel Mode]]
 
 This list is very much in progress and is subject to change.
 
