@@ -32,9 +32,21 @@ GET has two AUX1 values, because we not only need compatibility to read HTTP doc
 
 Currently AUX2 is used to specify the translation mode for CR/LF to EOL. [[N: AUX2 Values]]
 
-## Relationship to [[N: Set Channel Mode]]
+## Relationship to [[HTTP Set Channel Mode]]
 
-Blah blah bla.
+Sending XIO 77 commands can be used to set the channel mode for an HTTP transaction, so that other forms of data can be communicated, such as getting/setting headers and/or setting POST data.
+
+**Note:** Because channel modes change the behavior of READ, WRITE, and STATUS on channels opened as read/write, XIO 77 is only meaningful for AUX1 = 12, or 13.
+
+Some examples:
+
+```
+XIO #77,#1,12,0,"N:":REM HTTP BODY, DOES TRANSACTION
+XIO #77,#1,12,1,"N:":REM HTTP COLLECT HEADERS
+XIO #77,#1,12,2,"N:":REM HTTP GET HEADERS, DOES TRANSACTION
+XIO #77,#1,12,3,"N:":REM HTTP SET HEADERS
+XIO #77,#1,13,4,"N:":REM HTTP SET POST DATA
+```
 
 ## GET
 
@@ -97,11 +109,11 @@ To POST to an HTTP server, open the HTTP end point with AUX1=13. This sets up CI
 ```
 10 DIM A$(99)
 20 OPEN #1,13,3,"N:HTTPS://postb.in/1605156266970-8865795242600"
-30 PRINT #1;"foo1=bar1"
-40 PRINT #1;"foo2=bar2"
-50 XIO 80,#1,13,3,"N:":REM 80 is 'P' for POST
+21 XIO 77,#1,13,3,"N:"
+30 PRINT #1;"foo1=bar1&foo2=bar2&foo3=bar3"
+50 XIO 77,#1,13,0,"N:":REM GET BODY
 60 TRAP 100
-70 INPUT #1,A$
+70 INPUT #1,A$:REM THIS CAUSES HTTP TRANSACTION
 80 ? A$
 90 GOTO 70
 100 CLOSE #1:END
