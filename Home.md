@@ -12,6 +12,7 @@ User Documentation
 * [[About Each Printer]]
 * [[Known TNFS Hosts]]
 * [[Using the MODEM Sniffer]]
+* [[N: Error Codes]]
 
 Hardware
 ----------
