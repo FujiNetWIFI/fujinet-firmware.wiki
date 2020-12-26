@@ -21,9 +21,12 @@ The aux1 value specifies the HTTP mode to use:
 | 4    | GET
 | 6    | PROPFIND
 | 8    | PUT
+| 12   | GET (with headers)
 | 13   | POST
 
-These specific aux1 values were chosen because they map to existing Atari conventions. Because of this, you can load and save files to and from HTTP servers transparently. PROPFIND is of course a WEBDAV call allowing for WEBDAV capable servers to return a disk directory. The odd man out, is 13, which is for HTTP POST. 
+These specific aux1 values were chosen because they map to existing Atari conventions. Because of this, you can load and save files to and from HTTP servers transparently. PROPFIND is of course a WEBDAV call allowing for WEBDAV capable servers to return a disk directory. The odd man out, is 13, which is for HTTP POST.
+
+GET has two AUX1 values, because we not only need compatibility to read HTTP documents directly as files on the Atari (with filename resolving), we need to be able to have a mode that can send custom headers (because we need to write those headers to the I/O channel.)  
 
 ### AUX2 values for Open
 
@@ -41,7 +44,7 @@ Since GET maps directly to CIO AUX1 mode 4, it can be used as a drop-in for read
 RUN"N:HTTP://FUJINET-TESTING.IRATA.ONLINE/BLACKJACK.BAS"
 ```
 
-### GET CIO Example
+### GET CIO Example #1 (simple retrieve of file)
 
 Here is an example which retrieves a copy of the GPL 3.0 license from GNU.ORG over HTTPS, and displays it. Closing the result once EOF is reached.
 
@@ -54,6 +57,26 @@ Here is an example which retrieves a copy of the GPL 3.0 license from GNU.ORG ov
 50 GOTO 40
 60 CLOSE #1
 70 END
+```
+
+### GET CIO Example #2, with custom Headers
+
+This sets a custom header in the query, and collects/gets two headers in the response.
+
+```
+10 DIM A$(128)
+20 OPEN #1,12,3,"N:HTTPS://FUJINET-TESTING.IRATA.ONLINE/"
+30 XIO 77,#1,12,3,"N:":REM SET HEADERS
+40 PRINT #1;"Custom-Header: Foo"
+50 XIO 77,#1,12,1,"N:":REM COLLECT HEADERS
+60 PRINT #1;"Date":PRINT #1;"ETag"
+70 XIO 77,#1,12,2,"N:":REM GET HEADERS
+80 INPUT #1,A$:? "Date: ";A$
+90 INPUT #1,A$:? "ETag: ";A$
+100 XIO 77,#1,12,0,"N:":REM GET BODY
+101 TRAP 120
+110 INPUT #1,A$:PRINT A$:GOTO 110
+120 CLOSE #1:END
 ```
 
 ## PROPFIND
