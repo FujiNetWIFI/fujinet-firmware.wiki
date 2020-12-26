@@ -14,11 +14,11 @@ There are four modes which can be selected, depending on the value of AUX2:
 
 ### AUX2 = BODY
 
-Use this mode to retrieve the BODY of an HTTP document.
+Use this mode to retrieve the BODY of an HTTP document in READ. **This causes the HTTP transaction to occur.**
 
 With this mode:
 * STATUS returns the number of bytes still to be read in the HTTP BODY.
-* READ will return the specified number of bytes from the HTTP BODY.
+* READ will return the specified number of bytes from the HTTP BODY. **This causes the HTTTP transaction to occur.**
 * WRITE will write the specified number of bytes to the BODY (PUT mode only)
 
 ### AUX2 = COLLECT HEADERS
@@ -36,7 +36,7 @@ Causes the #FujiNet to retrieve the HTTP headers, and send each one, one line at
 
 With this mode:
 * STATUS returns the number of bytes for the next header value, including the ATASCII EOL.
-* READ returns the number of bytes requested of the next header value. _It is expected that this match the value from STATUS._
+* READ returns the number of bytes requested of the next header value. **This causes the HTTP transaction to occur.** _It is expected that this match the value from STATUS._
 * WRITE will return a READ ONLY ERROR, as this is a read-only mode.
 
 ### AUX2 = SET HEADERS
@@ -62,8 +62,17 @@ Authorization: Basic YWxhZGRpbjpvcGVuc2VzYW1l
 
 With this mode:
 * STATUS does not return meaningful data, as it is a write-only mode.
-* READ returns a WRITE ONLY error, as tihs is a write-only mode.
+* READ returns a WRITE ONLY error, as this is a write-only mode.
 * WRITE will write the specified # of bytes as a header. The header must be in the format above. With one space after the Key: 
+
+### Set POST Data
+
+This mode, when used with POST, will cause any WRITE to the channel to be collected as data to be sent when the HTTP transaction is performed. Doing a READ in GET Header or BODY will cause the HTTP transaction to occur, and any POST data to be sent.
+
+With this mode:
+* STATUS does not return meaningful data, as it is a write-only mode.
+* READ returns a WRITE ONLY error, as this is a write-only mode.
+* WRITE will write the specified # of bytes as post data.
 
 ## Parameters
 
@@ -71,37 +80,35 @@ With this mode:
 |---	|---	|
 | DDEVIC | $71   	|
 | DUNIT	| $01 - $04  	|
-| DCOMND | $4F 'O' |
-| DSTATS | $80 |
-| DBUF | a 256 byte buffer containing [[N: devicespec]] |
+| DCOMND | $4D 'M' |
+| DSTATS | $00 |
+| DBUF | NULL |
 | DTIMLO | $0F |
-| DBYT | 256 |
+| DBYT | 0 |
 | DAUX1 | [[N: AUX1 Values]] |
-| DAUX2 | [[N: AUX2 Values]] |
+| DAUX2 | New Channel mode |
 
 ## Examples
 
 ### CC65
 
 ```
-static unsigned char hostname[256]="N:TCP://irata.online:8005/";
-
 /**
- * io_init() - Set-up the I/O
+ * Set HTTP Channel mode.
  */
-void io_init(void)
+void sio_http_channel_mode(unsigned char new_mode)
 {
   OS.vprced=ih;
   PIA.pactl |= 1;
   // Establish connection
   OS.dcb.ddevic=0x71;
   OS.dcb.dunit=1;
-  OS.dcb.dcomnd='O';
-  OS.dcb.dstats=0x80;
-  OS.dcb.dbuf=&hostname;
+  OS.dcb.dcomnd='M';
+  OS.dcb.dstats=0x00;
+  OS.dcb.dbuf=NULL;
   OS.dcb.dtimlo=0x0f;
-  OS.dcb.dbyt=256;
-  OS.dcb.daux=0;
+  OS.dcb.dbyt=0;
+  OS.dcb.daux2=new_mode;
   siov();
 }
 ```
