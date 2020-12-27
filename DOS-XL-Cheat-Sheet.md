@@ -70,8 +70,10 @@ D1:COPY AUTORUN.SYS D2:
 D1:COPY DO.COM D2:
 
 D1:COPY D3:GAME.BAS D2:
+```
 
 4. Make script to boot disk
+
 ```
 D1:COPY E: D2:STARTUP.EXC
 DO CAR;RUN"D:GAME.BAS"
