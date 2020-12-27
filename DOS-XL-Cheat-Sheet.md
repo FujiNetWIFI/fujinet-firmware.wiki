@@ -19,6 +19,7 @@ In addition, any file named .COM can be loaded directly by typing its name, like
 ## Extrinsic Commands
 
 | CMD   | Description |
+|---    |---
 | COPY  | Copy <src> <dest> 
 | CONFIG | Have DOS XL Scan drives and set density automatically
 | DUPDSK | Duplicate disk
