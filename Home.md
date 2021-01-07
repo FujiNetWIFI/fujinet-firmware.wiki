@@ -13,6 +13,7 @@ User Documentation
 * [[Known TNFS Hosts]]
 * [[Using the MODEM Sniffer]]
 * [[Error Codes for N: Device]]
+* [[SpartaDOS X + Ultimate1MB + FujiNet Utilities]]
 
 Hardware
 ----------
