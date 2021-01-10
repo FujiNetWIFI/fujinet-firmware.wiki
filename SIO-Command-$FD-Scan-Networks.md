@@ -44,6 +44,27 @@ This command returns four bytes, with the first byte being the number of network
       return OS.dcb.dstats;
     }
 
+### MADS
+		LDA #$FD			; Scan network
+		STA DCOMND
+
+		LDA #DREAD			
+		STA DSTATS
+
+		LDA #$00			; no filespec needed
+		STA DBUFLO
+		STA DBUFHI
+
+		LDA #<FUJI_TIMEOUT		; Approximate the number of seconds to wait
+		STA DTIMLO
+		STA DBYTLO
+		STA DBYTHI
+		STA DAUX1
+		STA DAUX2
+
+		JSR SIOV
+
+
 ## See Also
 
 * Scan Result
