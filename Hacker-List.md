@@ -31,3 +31,9 @@ If you have a board, please fill it in, and who it came from.
 ## @dillera / @atariorbit
 * Rev3 board from @a8bit (MARSBAR)
   * NodeMCU (0.9 ESP12 Module) that I had sitting around from hacking last year
+
+## @TechCowboy 
+* Rev 1.0 x 3 from https://www.vintagecomputercenter.com
+   * Using with un-modded Atari 800XL
+   * Using with Atari 400 upgraded to 48K
+   * Using with Atari 600XL upgraded to 64K
