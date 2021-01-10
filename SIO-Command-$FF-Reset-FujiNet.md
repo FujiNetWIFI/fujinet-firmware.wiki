@@ -31,11 +31,11 @@ Causes the ESP to reboot, and thereby also re-mount the CONFIG boot disk.
     {
       OS.dcb.ddevic=0x70;
       OS.dcb.dunit=1;
-      OS.dcb.dcomnd=0xFD; // do scan
+      OS.dcb.dcomnd=0xFF; // reset FujiNet device
       OS.dcb.dstats=0x40; // Peripheral->Computer
-      OS.dcb.dbuf=num_networks;
+      OS.dcb.dbuf=0x00;
       OS.dcb.dtimlo=0x0F; // 15 second timeout
-      OS.dcb.dbyt=0;      // 4 byte response
+      OS.dcb.dbyt=0;      
       OS.dcb.daux=0;
       siov();
 
