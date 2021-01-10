@@ -19,6 +19,8 @@ The following table shows the currently proposed SIO commands for Device $71 to 
 | $2C       | [[N: SIO Command $2C - Change Directory]] |
 | $80       | [[N: SIO Command $80 - Parse JSON]] |
 | $81       | [[N: SIO Command $81 - Query JSON]] |
+| $FD       | [[N: SIO Command $FD - Set Login]] |
+| $FE       | [[N: SIO Command $FE - Set Password]] |
 | $FF       | [[N: SIO Command $FF - Query for Special Command DSTATS]] |
 
 Any commands not listed here are considered special, and are sent to the underlying protocol to be queried for support (by determining if a valid DSTATS is returned for the given special command), therefore any handler should issue a $FF command before sending a special command. 
