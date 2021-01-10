@@ -27,7 +27,7 @@ void nlogin(char* username)
 {
   OS.dcb.ddevic=0x71;
   OS.dcb.dunit=1;
-  OS.dcb.dcomnd=0xFE;
+  OS.dcb.dcomnd=0xFD;
   OS.dcb.dstats=0x80;
   OS.dcb.dbuf=&username;
   OS.dcb.dtimlo=0x1f;
