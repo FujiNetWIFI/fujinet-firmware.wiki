@@ -1,3 +1,8 @@
+## Easy
+Steve Boswell (@a8bit) has produced a pre-made Raspberry Pi image, which automatically sets up a TNFS server. Simply follow the instructions here:
+https://atari8bit.net/projects/raspberry-pi-fujinet-tnfs-server-image/
+
+## Advanced
 * Install raspbian lite
 * Run raspi-config
 * Set your hostname.
