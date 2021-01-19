@@ -55,14 +55,14 @@ You can access CP/M with a suitable terminal program, in one of two ways:
 **Note For Terminal Programmers:** DT-80 starts CP/M by issuing the following SIO command:
 ```
 DDEVIC = $5A ('Z')
-DUNIT = 1
+DUNIT  = 1
 DCOMND = $47 ('G') (for GO)
 DSTATS = $00 (No payload)
-DBUF = $00 (no buffer)
+DBUF   = $00 (no buffer)
 DTIMLO = $0F (default timeout)
-DBYT = $00 (no payload)
-DAUX1 = $00
-DAUX2 = $F0  ($F000 = Z80 address of boot ROM, not used by FujiNet.)
+DBYT   = $00 (no payload)
+DAUX1  = $00
+DAUX2  = $F0  ($F000 = Z80 address of boot ROM, not used by FujiNet.)
 
 Then call SIOV ($E459)
 ```
