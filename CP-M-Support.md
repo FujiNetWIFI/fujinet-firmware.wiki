@@ -87,3 +87,5 @@ The best choices for printer support in CP/M are as follows
 | Atari XMM801 | Epson MX or FX-80 or Centronics 737/739
 | Atari XDM121 | (not sure. It's a Citizen printer)
 | Okimate 10   | Oki Microline 82/84
+
+More to come, if you have information to add here, let us know!
