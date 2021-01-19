@@ -54,7 +54,7 @@ https://drive.google.com/drive/folders/11WIu8rD_7pIDaET7dqTeA73CvX0jkxz2?usp=sha
 You can access CP/M with a suitable terminal program, in one of two ways:
 
 * DT-80, an ADM-3A compatible terminal, which sends an SIO command to start CP/M (can be bought here: [Vintage Computer Center](https://www.vintagecomputercenter.com/product/dt80)
-* An Atari MODEM program working over R:, start CPM with the command **ATCPM**
+* An Atari MODEM program working over R:, start CPM with the command **ATCPM** (Be sure to set the baud rate to 9600 before you type ATCPM.)
 
 ### How does DT-80 start CP/M?
 
