@@ -45,4 +45,24 @@ https://github.com/MockbaTheBorg/RunCPM
 
 ## How to access CP/M?
 
-You can access CP/M with a suitable 
+You can access CP/M with a suitable terminal program, in one of two ways:
+
+* DT-80, which sends an SIO command to start CP/M
+* An Atari MODEM program working over R:, start CPM with the command **ATCPM**
+
+### How does DT-80 start CP/M?
+
+**Note For Terminal Programmers:** DT-80 starts CP/M by issuing the following SIO command:
+```
+DDEVIC = $5A ('Z')
+DUNIT = 1
+DCOMND = $47 ('G') (for GO)
+DSTATS = $00 (No payload)
+DBUF = $00 (no buffer)
+DTIMLO = $0F (default timeout)
+DBYT = $00 (no payload)
+DAUX1 = $00
+DAUX2 = $F0  ($F000 = Z80 address of boot ROM, not used by FujiNet.)
+
+Then call SIOV ($E459)
+```
