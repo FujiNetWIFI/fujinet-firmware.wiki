@@ -66,14 +66,28 @@ https://drive.google.com/drive/folders/11WIu8rD_7pIDaET7dqTeA73CvX0jkxz2?usp=sha
 * USER 2: Borland Turbo MODULA-2 1.0
 * USER 3: Turbo Pascal 3.0
 * USER 4: Borland Turbo MODULA-2 2.0
-* 
-## I:
 
-## J:
+## I: Miscellaneous 1
 
-## K:
+* USER 0: XMODEM
+* USER 1: PMARC
+* USER 2: S-BASIC Structured BASIC
 
-## L
+## J: JANUS ADA
 
-## M:
+* USER 0: JANUS ADA Compiler
+* USER 1: JANUS Linker
+* USER 2: JANUS Example Programs
+
+## K: Super Directory 1.37
+
+* USER 0: SUper Directory 1.37
+
+## L: MicroShell (unix-like-shell)
+
+## M: Spreadsheet Programs
+
+* USER 0: Microsoft Multiplan 1.05
+* USER 1: Sorcim SuperCalc 2.0
+
 
