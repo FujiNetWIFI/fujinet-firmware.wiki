@@ -47,7 +47,7 @@ https://github.com/MockbaTheBorg/RunCPM
 
 You can access CP/M with a suitable terminal program, in one of two ways:
 
-* DT-80, which sends an SIO command to start CP/M
+* DT-80, an ADM-3A compatible terminal, which sends an SIO command to start CP/M (can be bought here: [Vintage Computer Center](https://www.vintagecomputercenter.com/product/dt80)
 * An Atari MODEM program working over R:, start CPM with the command **ATCPM**
 
 ### How does DT-80 start CP/M?
@@ -66,3 +66,24 @@ DAUX2  = $F0  ($F000 = Z80 address of boot ROM, not used by FujiNet.)
 
 Then call SIOV ($E459)
 ```
+
+## Printer Support
+
+The currently selected FujiNet Printer is passed to CP/M's LST: device. This means that any CP/M program configured to print to the standard list device will have the output sent to the FujiNet printer.
+
+### Best choices for printers
+
+The best choices for printer support in CP/M are as follows
+
+| FujiNet Name | CP/M Equivalent
+|---           |---
+| Epson 80     | Epson MX or FX-80 with Graftrax
+| Atari 820    | Standard Printer
+| Atari 822    | Standard Printer
+| Atari 825    | Centronics 737 or 739
+| Atari 1025   | Oki Microline 80
+| Atari 1027   | Mannesmann-Tally Riteman LQ
+| Atari 1029   | (not sure?, it's a Seikosha printer)
+| Atari XMM801 | Epson MX or FX-80 or Centronics 737/739
+| Atari XDM121 | (not sure. It's a Citizen printer)
+| Okimate 10   | Oki Microline 82/84
