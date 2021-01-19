@@ -36,6 +36,12 @@ Remember:
 * CP/M can handle drives A to P.
 * CP/M can handle user areas 0 to 15.
 
+## How large are the disks?
+
+Since RunCPM itself provides an abstracted file oriented interface to the CP/M disks below, it reports a disk size of 8 Megabytes for each and every disk on the CP/M system. Since modern disk storage is much larger, this figure doesn't change and for all purposes remains static. 
+
+Additionally, because the BDOS and BIOS accesses are abstracted, and the file-system structures are dynamically created on the fly, there isn't a limit on the number of directory entries that can exist in a directory. You should, however, be careful, if a program decides to keep directory entries in memory, to not overflow available CP/M memory by having too many (more than say, 1000 directory entries).
+
 ## Are there any archives of software?
 
 RunCPM's developer, has provided a ZIP File containing 150 megabytes of CP/M programs and utilities, here:
