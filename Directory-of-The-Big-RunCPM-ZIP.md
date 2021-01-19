@@ -26,25 +26,54 @@ https://drive.google.com/drive/folders/11WIu8rD_7pIDaET7dqTeA73CvX0jkxz2?usp=sha
 * USER 7: Z80CCP Source Code
 
 
-## C:
+## C: C COMPILERS
 
-## D:
+* USER 0: HI-TECH C Compiler V3.09
+* USER 1: Mike's Enhanced Small C Compiler v1.21
+* USER 2: MIX C 2.1.0
+* USER 3: Aztec C 
 
-## E:
+## D: WordStar 3.30, dBASE
 
-## F:
+* USER 0: WordStar 3.30
+* USER 1: dBASE II 2.43
+* USER 2: dBASE II tools (encode, decode, dbsource, etc.)
+* USER 3: WordMaster 1.0 (predecessor to WordStar)
 
-## G:
+## E: WordStar 4.0
 
-## H:
+* USER 0: WordStar 4.0
+* USER 1: Example files
 
+## F: ZBASIC Interpiler
+
+* USER 0: ZBasic Interpiler
+* USER 1: Microsoft Fortran-80
+* USER 2: Microsoft BASIC Compiler-80
+
+## G: Microsoft COBOL-80 and more Languages
+
+* USER 0: Microsoft COBOL-80
+* USER 1: MIX C
+* USER 2: ???
+* USER 3: SLR Z80ASM and SLR SLRLNK Linker
+* USER 4: Nevada BASIC, Nevada Fortran, Nevada Assembler
+
+## H: MORE Languages (Modula-2, PL/I, Pascal)
+
+* USER 0: Digital Research PL/I
+* USER 1: Hochstrasser MODULA-2
+* USER 2: Borland Turbo MODULA-2 1.0
+* USER 3: Turbo Pascal 3.0
+* USER 4: Borland Turbo MODULA-2 2.0
+* 
 ## I:
 
 ## J:
 
 ## K:
 
-## L:
+## L
 
 ## M:
 
