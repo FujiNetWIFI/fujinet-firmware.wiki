@@ -22,11 +22,11 @@ So for example, two drives with some user areas would look like:
             * ...
         * 2/
         * ...
-        * 15/
+        * F/ (hex 15)
     * B/
         * 0/
         * ...
-        * 15/
+        * F/ (hex 15)
         * ...
 
 It really is that simple, copy the files you want, into the folder structure, and CP/M will see them in those drives at those user areas.
@@ -34,7 +34,7 @@ It really is that simple, copy the files you want, into the folder structure, an
 Remember:
 
 * CP/M can handle drives A to P.
-* CP/M can handle user areas 0 to 15.
+* CP/M can handle user areas 0 to 15 (numbered in hex from 0 to F).
 
 ## How large are the disks?
 
