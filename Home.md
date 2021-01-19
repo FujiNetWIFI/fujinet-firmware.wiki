@@ -14,6 +14,7 @@ User Documentation
 * [[Using the MODEM Sniffer]]
 * [[Error Codes for N: Device]]
 * [[SpartaDOS X + Ultimate1MB + FujiNet Utilities]]
+* [[CP/M Support]]
 
 Hardware
 ----------
