@@ -10,6 +10,7 @@ The following table shows the currently proposed SIO commands for Device $71 to 
 | 'S'       | [[N: SIO Command 'S' - Status]] |
 | 'W'       | [[N: SIO Command 'W' - Write]] |
 | 'T'       | [[N: SIO Command 'T' - Set Translation]] |
+| 'Z'       | [[N: SIO Command 'Z' - Set PROCEED Timer Rate]] |
 | $20       | [[N: SIO Command $20 - Rename File]] |
 | $21       | [[N: SIO Command $21 - Delete File]] |
 | $25       | [[N: SIO Command $25 - Point in File]] |
