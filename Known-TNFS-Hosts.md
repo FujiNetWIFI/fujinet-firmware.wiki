@@ -8,3 +8,4 @@ Much like BBSs of an earlier time, TNFS Hosts are likely to come online and disa
 * vintagecomputing.com
 * atari8.us
 * vintageisthenewold.com
+* tnfs.fujinet.systems
