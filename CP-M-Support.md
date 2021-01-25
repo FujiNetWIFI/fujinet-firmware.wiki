@@ -73,6 +73,12 @@ DAUX2  = $F0  ($F000 = Z80 address of boot ROM, not used by FujiNet.)
 Then call SIOV ($E459)
 ```
 
+## Where can I find a CP/M Manual?
+A CP/M 2.2 Manual can be found here: 
+http://www.cpm.z80.de/manuals/cpm22-m.pdf
+
+It provides useful information on using the various intrinsic commands (DIR, TYPE, ERASE, etc.) as well as the important extrinsic commands like PIP. The manual is properly OCR'ed, so it can be easily searched.
+
 ## Printer Support
 
 The currently selected FujiNet Printer is passed to CP/M's LST: device. This means that any CP/M program configured to print to the standard list device will have the output sent to the FujiNet printer.
