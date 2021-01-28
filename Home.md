@@ -8,6 +8,7 @@ User Documentation
 * [[FujiNet Quickstart Guide]]
 * [[CONFIG Users Guide]]
 * [[Using the N: Device]]
+* [[Accessing the Real-Time Clock]]
 * [[Using SAM (Voice Synthesizer)]]
 * [[About Each Printer]]
 * [[Known TNFS Hosts]]
