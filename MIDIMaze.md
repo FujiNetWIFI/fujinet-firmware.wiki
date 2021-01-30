@@ -31,7 +31,7 @@ When you boot your Atari with the cartridge, it will attempt to boot off of a fl
 
 So first, flip the #FujiNet's power switch to "OFF". Next, turn your Atari on.  After only a brief moment, you'll see the game's main menu. ("MIDI🙂MAZE", "Kill ~~Put on~~ a Happy Face!")
 
-### Configure your Local Area Network
+### For Internet Gaming -- Configure your Local Area Network
 Your #FujiNet is undoubtedly connected to a WiFi router on your home's Local Area Network (LAN). The #FujiNets need to talk to each other over the Internet (Wide Area Network (WAN)), so you'll need to configure your router to forward traffic it receives on a particular network port to your #FujiNet -- port forwarding.
 
 Set up port-forwarding on your router so that all UDP traffic from the Internet (WAN) to port 5004 goes to your #FujiNet device. (It might helpful if your router's DHCP server is configured to always give your #FujiNet the same IP address on your local network (LAN) every time it comes back on.)
@@ -41,9 +41,13 @@ Flip your #FujiNet's power switch "ON". After a moment, the white "WiFi enabled"
 
 Visit the web interface of your #FujiNet in a web browser.  Under the "MIDI MAZE" section, enter the hostname or IP address of your opponent.  You may need to chat with them (over Discord, Slack, IRC, email, Google Hangout, etc.) to find out where to connect.
 
-You'll need to share your hostname or IP address with them.  If you don't know it, your router should be able to tell you.  Or you can visit a site like [I Can Haz IP](http://icanhazip.com/) or even just [ask Google "what's my IP?"](https://www.google.com/search?q=what%27s+my+ip).
+You'll need to share your hostname or IP address with them.
+* For Internet gaming -- If you don't know it, your router should be able to tell you.  Or you can visit a site like [I Can Haz IP](http://icanhazip.com/) or even just [ask Google "what's my IP?"](https://www.google.com/search?q=what%27s+my+ip).
+* For local network gaming -- Your router should be able to tell you what IP address your #FujiNet got. The #FujiNet's web interface also tells you at the top. Finally, from the main screen of the #FujiNet CONFIG app that your Atari boots into, press the `[C]` key to access an info & configuration screen, which shows similar info to the web interface.
 
-If more than 2 people are playing, player 1 enter's the hostname or IP address of player 2, player 2 enters that of player 3, and so on... and finally player N enters that of player 1.  (It's just like the "MIDI Ring" used with physical cables and daisy chaining on Atari STs or using real MIDI Mate devices!)
+For two players, each of you enter the other's hostname or IP address.
+
+If more than two people are playing, player 1 enter's the hostname or IP address of player 2, player 2 enters that of player 3, and so on... and finally player N enters that of player 1.  (It's just like the "MIDI Ring" used with physical cables and daisy chaining on Atari STs or using real MIDI Mate devices!)
 
 ### Begin the game
 Each player should use their joystick to select the "MIDIMATE" option, and press [Fire] to begin.  One player's Atari will be the "master machine" (ugh; let's call them "primary" or "initiator"), and the others will all be "slave machines" (ugh; let's call them "secondary" or "follower").
