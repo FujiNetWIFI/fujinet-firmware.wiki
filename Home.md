@@ -16,6 +16,7 @@ User Documentation
 * [[Error Codes for N: Device]]
 * [[SpartaDOS X + Ultimate1MB + FujiNet Utilities]]
 * [[CP/M Support]]
+* [[MIDIMaze]] MIDI-Mate support
 
 Hardware
 ----------
