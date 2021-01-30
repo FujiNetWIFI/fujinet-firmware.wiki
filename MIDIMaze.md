@@ -19,7 +19,8 @@ Along with MIDIMate support, the 8-bit version also offers single-player ("Solo"
 ## Playing MIDI Maze on your Atari with #FujiNet
 "MIDI Maze" was to come on a cartridge, so you will either need a cartridge version of it -- [Bits of the Past sells a cartridge PCB with MIDI Maze](https://www.bitsofthepast.com/?product=xe-super-cart-128-midimaze) -- or a cartridge that can be flashed, or has removable (SD or CF) storage, like a AtariMax MaxFlash cart, The Ultimate SD Cart, a SIDE2 or SIDE3, etc.
 
-It requires an Atari with at least 64KB of RAM (so all XL and XE models, including the XEGS, except an unmodified 600XL).
+### Requirements
+It requires an Atari with at least 64KB of RAM (so all XL and XE models, including the XEGS, except an unmodified 600XL). A joystick is required to play the game. The keyboard can be used to chat with other players.
 
 ### Boot into MIDI Maze, with #FujiNet _Off_
 When you boot your Atari with the cartridge, it will attempt to boot off of a floppy disk, if one is available. This is to allow use of a disk containing a suitable `R:` device handler, if you need one.  Since the #FujiNet will respond to `D1:` requests, and boot your Atari into the it's CONFIG tool, you'll actually want to **disable** the #FujiNet while you power on your Atari with the MIDI Maze cartridge installed.
