@@ -28,7 +28,7 @@ N: Device operation can quickly be verified by using it to load a piece of softw
 #FUJINET READY 
 
 READY
-RUN "N:HTTP://ATARI-APPS.IRATA.ONLINE/BLACKJACK.BAS"
+RUN "N:HTTP://FUJINET-TESTING.IRATA.ONLINE/BLACKJACK.BAS"
 ```
 
 If everything is working as it should be, you should see a game of Blackjack running.
