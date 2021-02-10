@@ -1,11 +1,12 @@
 Much like BBSs of an earlier time, TNFS Hosts are likely to come online and disappear without notice. 
 
-* fujinet.online
 * atari-apps.irata.online
-* homesoft.irata.online
-* fujinet.pl
-* langesite.com
-* vintagecomputing.com
 * atari8.us
-* vintageisthenewold.com
+* fujinet.atari8bit.net
+* fujinet.online
+* fujinet.pl
+* homesoft.irata.online
+* langesite.com
 * tnfs.fujinet.systems
+* vintagecomputing.com
+* vintageisthenewold.com
