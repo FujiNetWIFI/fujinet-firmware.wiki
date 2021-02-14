@@ -17,6 +17,7 @@ User Documentation
 * [[SpartaDOS X + Ultimate1MB + FujiNet Utilities]]
 * [[CP/M Support]]
 * [[MIDIMaze]] MIDI-Mate support
+* [[Using HTTP/S from BASIC]]
 
 Hardware
 ----------
