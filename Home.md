@@ -17,7 +17,6 @@ User Documentation
 * [[SpartaDOS X + Ultimate1MB + FujiNet Utilities]]
 * [[CP/M Support]]
 * [[MIDIMaze]] MIDI-Mate support
-* [[Using HTTP/S from BASIC]]
 
 Hardware
 ----------
@@ -35,6 +34,7 @@ The current device ID for #FujiNet is $70. These commands affect operation of th
 * [[HTTP Protocol]]
 * [[N: Game Developer Cheat Sheet]]
 * [[DOS XL Cheat Sheet]]
+* [[Using HTTP/S from BASIC]]
 
 Development Info
 ----------------
