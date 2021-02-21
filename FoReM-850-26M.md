@@ -39,6 +39,7 @@ The FoReM 850 disk is available on atari-apps.irata.online. However, it is read 
 * Pressing SELECT, will log you on locally.
 * You can go back to the menu by RUN"D:START2
 * Do not run RUN"D:START - as it performs tasks that should only be done once per #Fujinet cold start, such as set the listening port, and enable auto answer.
+* **For best results, connect to the board at 1200 baud. Upload works perfectly at this speed.**
 
 ## Changing the listening port
 
@@ -97,5 +98,5 @@ Please print out FOREMDOC and FORM2DOC to the #FujiNet printer, AND READ THEM, D
 
 ## Bugs?
 
-Yes. There are. The biggest one is that File Uploading does not work quite correctly, any help to debug this would be much appreciated.
+Yes. There are. 
 
