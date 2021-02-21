@@ -80,6 +80,21 @@ In Config, this New disk must be specified as a custom disk, that has 256 byte s
 
 * Keep in mind, that MyDOS disks can have a total of 64 files on the disk.
 
+## Validating Users
+
+Users must be validated before they can post. To Validate, press START, and then:
+
+```
+READY
+RUN"D:VALIDATE"
+```
+
+Follow prompts. Scan for new users. When asked to change data, change the security level to something above 0. 
+
+## READ THE DAMNED DOCS!
+
+Please print out FOREMDOC and FORM2DOC to the #FujiNet printer, AND READ THEM, DAMN IT!
+
 ## Bugs?
 
 Yes. There are. The biggest one is that File Uploading does not work quite correctly, any help to debug this would be much appreciated.
