@@ -17,6 +17,7 @@ User Documentation
 * [[SpartaDOS X + Ultimate1MB + FujiNet Utilities]]
 * [[CP/M Support]]
 * [[MIDIMaze]] MIDI-Mate support
+* [[Deploying Your Favorite BBS]]
 
 Hardware
 ----------
