@@ -4,6 +4,8 @@ While the first version of BBS Express! had support for up to 26 separate boards
 
 Keith has long since put this version of the BBS into the public domain. Don't let anyone else tell you otherwise.
 
+![BBS Express 850 1.0 Screenshot](https://i.imgur.com/5uJOMTu.jpg)
+
 ## Deploying this BBS
 
 A pre-made disk image with this BBS has been made available on atari-apps.irata.online in the BBS folder. To use it:
