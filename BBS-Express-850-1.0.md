@@ -19,3 +19,6 @@ A pre-made disk image with this BBS has been made available on atari-apps.irata.
 9. Hold OPTION to boot.
 10. Once at SpartaDOS prompt, type -BBS to start BBS Express!
 
+## Documentation
+
+Yes, Copy and read [[BBS Express 850 1.0 Documentation]].
