@@ -34,6 +34,7 @@ With the SIO plug (which connects to your Atari) facing you, you will see:
 * For now, do not plug anything into the #FujiNet's SIO receptacle
 * Optionally, provide power to the #FujiNet via a micro USB power cable
   * **Note:** Atari 400/800 systems (or XLs & XEs running the 800 OS) currently need to supply power to the #FujiNet. This is because the #FujiNet doesn't come online fast enough.
+    * In feedback to the ANTIC Podcast, Randy Gill suggested simply powering on the 800 while holding `[Start]`, to ask the Atari to attempt to boot off of cassette. Once #FujiNet is fully power up and running, hit `[Reset]` to reboot, and the Atari should boot into #FujiNet's CONFIG tool.
   * **Note:** Also, If you connect external power to your #FujiNet, it will keep settings active, such as the disks you've mounted. If you need to keep disks mounted between boots, you should power the #FujiNet externally.
 
 * Make sure the #FujiNet's power switch is in the "On" position (up).
