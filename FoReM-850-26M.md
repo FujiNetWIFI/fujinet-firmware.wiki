@@ -95,6 +95,7 @@ Follow prompts. Scan for new users. When asked to change data, change the securi
 ## READ THE DAMNED DOCS!
 
 Please print out FOREMDOC and FORM2DOC to the #FujiNet printer, AND READ THEM, DAMN IT!
+I have even put copies of them here [[FOREMDOC]] and [[FORM2DOC]]
 
 ## How did I add FujiNet Clock support to FoRem-26M? 
 
