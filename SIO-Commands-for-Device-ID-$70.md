@@ -8,6 +8,8 @@ The following table shows the currently proposed SIO commands for Device $70 - T
 | $B3       | [[DIAGNOSTIC: Alter SIO Timing for T3]] |
 | $B4       | [[DIAGNOSTIC: Alter SIO Timing for T4]] |
 | $B5       | [[DIAGNOSTIC: Alter SIO Timing for T5]] |
+| $D7       | [Mount All](SIO-Command-$D7-Mount-All) |
+| $D8       | [Copy File](SIO-Command-$D8-Copy-File) |
 | $D9       | [Enable/Disable CONFIG in D1:](SIO-Command-$D9-Enable-Disable-CONFIG-in-D1) |
 | $DA       | [Get Device Slot Filename](SIO-Command-$DA-Get-Device-Slot-Filename) |
 | $DB       | [Close App Key](SIO-Command-$DB-Close-App-Key) |
