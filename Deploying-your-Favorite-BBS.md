@@ -2,3 +2,5 @@ Do you have instructions for deploying your favorite BBS on FujiNet? Get in touc
 
 * [[FoReM 850-26M]]
 * [[BBS Express 850 1.0]]
+* [[Carina BBS 2.7]]
+
