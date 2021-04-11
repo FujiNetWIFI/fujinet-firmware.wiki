@@ -1,3 +1,33 @@
+FujiNet 1.5
+===
+Changes from v1.3:
+ * Flashing Problem Fix
+    * Add resistor divider on CP2102 VBUS
+    * Add CP2102 capacitors
+    * Connect CP2102 VIO to VDD
+    * Change auto-reset pull up resistors from 1k to 10k
+    * Change auto-reset/EN capacitance to 4.7uF
+ * Add ESD (TVS) Protection Diodes for USB input
+ * Change USB port footprint to use slots
+ * Add 4.7k pull up resistor to SIO_DATAIN
+ * Add 10k pull up resistors for uSD Card
+ * Change SIO AUDIO_IN resistor to 10K for softer SAM output
+
+FujiNet 1.3
+===
+This hardware version contains a bug that prevents some computers from being able to upgrade the Fujinet firmware. A [hardware fix](https://github.com/FujiNetWIFI/fujinet-hardware/blob/master/Old-Versions/FN32ROV-1.3-Q24/CP210x_RESET-BUG_FIX_FINAL.jpg) can be applied to these boards.
+
+Changes from 1.0:
+ * SIO lines connected to ESP32 through two 74LS07
+ * P & N Channel transistors turn off 74LS07 when FujiNet is turned off separating the ESP32 from the Atari
+ * Switch to QFN 24 CP20102 USB to UART Bridge
+ * Hard reset button moved to SMD Snap Dome (optional)
+ * Safe Reset button (handled in firmware) replaces Hard Reset button
+ * New Power switch & 3D printed slide cover
+ * Remove always on solder jumper
+ * Add pull down for MOTOR for Cassette emulation
+ * JTAG port removed. Signals available as test points
+
 FujiNet 1.0
 ===
 FujiNet is designed with a custom SIO plug which is intended to connect directly into any Atari 8 Bit computer and also has a custom SIO receptacle on the back for connecting to other “real” Atari peripherals. The heart of FujiNet is an ESP32-WROVER module with 16MB Flash & 8MB PSRAM. There is a MicroSD socket on the right side for storing disk images, printer PDF files and configuration information (wifi credentials, disk drive config, etc). Three buttons are easily accessible on the top and serve the following functions:
