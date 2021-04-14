@@ -119,6 +119,37 @@ $(2),SS$(2)
 1065 REM *****************
 ```
 
+## C code
+
+```
+#include "sio.h"
+...
+char time_buf[6];
+unsigned char y, m, d, h, m, s;
+
+memset(time_buf, 0, 6);
+OS.dcb.ddevic = 0x45; /* APETIME protocol */
+OS.dcb.dunit = 0x01; /* unit 1 */
+OS.dcb.dcomnd = 0x93; /* GETTIME request */
+OS.dcb.dstats = 0x40; /* receive */
+OS.dcb.dbuf = (void *) time_buf;
+OS.dcb.dtimlo = 15; /* timeout (seconds) */
+OS.dcb.dunuse = 0;
+OS.dcb.dbyt = (unsigned int) 6; /* reading 6 characters */
+OS.dcb.daux1 = 0xee;
+OS.dcb.daux2 = 0xa0;
+siov();
+
+if (time_buf[6] != 0) {
+  y = time_buf[2]; /* Year minus 2000 */
+  m = time_buf[1]; /* Month (1-12) */
+  d = time_buf[0]; /* Day (1-31) */
+  h = time_buf[3]; /* Hour (0-23) */
+  m = time_buf[4]; /* Minute (0-59) */
+  s = time_buf[5]; /* Second (0-59) */
+}
+```
+
 ## Other examples
 Wade Ripkowski (of Inverse ATASCII (🕭) podcast) posted examples in BASIC and Action! on his "Unfinished Bitness" blog: https://unfinishedbitness.info/tag/apetime/
 
