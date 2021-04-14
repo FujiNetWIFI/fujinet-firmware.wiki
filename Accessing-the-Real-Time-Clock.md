@@ -119,6 +119,9 @@ $(2),SS$(2)
 1065 REM *****************
 ```
 
+## Other examples
+Wade Ripkowski (of Inverse ATASCII (🕭) podcast) posted examples in BASIC and Action! on his "Unfinished Bitness" blog: https://unfinishedbitness.info/tag/apetime/
+
 ## FIXME
 - Is there a `Z:` handler equivalent that works with #FujiNet?
 - Is there a better way to discuss the non-necessity of `DAUX1`/`DAUX2`, `DUNUSE` (aka `DRESVD`), and `DTIMLO`?
