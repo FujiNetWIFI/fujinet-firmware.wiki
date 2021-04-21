@@ -95,7 +95,7 @@ The best choices for printer support in CP/M are as follows
 | Atari 825    | Centronics 737 or 739
 | Atari 1025   | Oki Microline 80
 | Atari 1027   | Mannesmann-Tally Riteman LQ
-| Atari 1029   | (not sure?, it's a Seikosha printer)
+| Atari 1029   | Seikosha GP500
 | Atari XMM801 | Epson MX or FX-80 or Centronics 737/739
 | Atari XDM121 | (not sure. It's a Citizen printer)
 | Okimate 10   | Oki Microline 82/84
