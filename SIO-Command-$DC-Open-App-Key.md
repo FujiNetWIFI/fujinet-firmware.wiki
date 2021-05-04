@@ -28,6 +28,7 @@ Although there's currently no official registry for FujiNet Creator ID's, we wil
 
 * 0x00-0xFF **Reserved** for FujiNet use
 * 0xB0C1 - @bocianu
+* 0xB177 - @billkendrick
 
 
 ## Parameters
