@@ -57,6 +57,15 @@ When the #FujiNet is powered on and ready, the leftmost (white) status light wil
     <img src="https://i.imgur.com/YeiZQhv.png" alt="Host and Slot" width="400px">
 * Now you can add hosts and then map some disk images to virtual drive slots.
 
+**PLEASE NOTE**: FujiNet is powered by the Expressif "ESP32" chipset, which works on 2.4GHz WiFi networks **ONLY**.  If you are using a "mixed" 2.4GHz/5GHz WiFi network (using both radio bands with the same SSID), you **MAY** have problems connecting your FujiNet device with other devices on the network.  If you have problems doing any of the following with your FujiNet device:
+
+* Testing connectivity to the IP address of your FujiNet device using "ping" (ICMP) from another host on the same network (Check the **[C]onfig** screen for the current IP address of your FujiNet device)
+* Connecting to a TNFS server on your WiFi network
+* Connecting to the webserver built in to the FujiNet device from other computers on your network
+* Connecting to BBSes on the Internet from your Atari via your FujiNet device
+
+Then please verify that you are not using a "mixed" 2.4GHz/5GHz WiFi network.  One way to verify if you have the 2.4GHz/5GHz "mixed" network WiFi problem is by turning off the 5GHz radios in your WiFi access point(s), so that you can verify that FujiNet works and can talk to devices using only 2.4GHz WiFi.  Longer term fixes could include using 2.4GHz only on your WiFi network (not ideal), seeing if your WiFi hardware vendor has a patch or update for your hardware, or setting up a new 2.4GHz-only SSID on your WiFi access point(s) for exclusive use by devices (such as FujiNet) that only "speak" 2.4GHz WiFi.
+
 # A bit about booting
 
 When you turn on (or reboot) your Atari, it searches for devices connected to the SIO bus. Among them is any device that responds back as "disk drive #1" (generally known as "`D1:`"). If you have a real Atari floppy disk drive configured as disk drive #1, and turned on, the Atari will attempt to boot off of the floppy disk inserted into that drive. Or, if you have a virtual drive like an "SIO2SD" or "SDriveMax", with a disk image insert into it's "drive #1" slot, it will respond and the Atari will attempt to boot off of the disk image.
