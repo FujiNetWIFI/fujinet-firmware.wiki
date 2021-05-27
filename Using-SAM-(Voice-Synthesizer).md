@@ -557,7 +557,7 @@ In summary, the procedures outlined above may seem complex, but this is because 
 | evil | IY4VUL
 | exciting | EHKSAY4TIHNX
 | explain | EHKSPLEY4N
-| expression EHKSPREH4SHUN
+| expression | EHKSPREH4SHUN
 | extra | EH4KSTRAH
 
 
@@ -1718,8 +1718,8 @@ In summary, the procedures outlined above may seem complex, but this is because 
 
 
 ### - X -
-|--- |---
 | Word | Phoneme
+|--- |---
 | xerox | ZIH4RAAKS
 | X-ray | EH4KSREY
 | xylophone | ZAY4LAXFOWN
@@ -1864,15 +1864,13 @@ In summary, the procedures outlined above may seem complex, but this is because 
 | Word | Phoneme
 |--- |---
 | Alberta | AELBER4TAH
-| British Columbia 
-|   BRIH4TIXSH KAHLAH4MBIYAH
+| British Columbia | BRIH4TIXSH KAHLAH4MBIYAH
 | Manitoba | MAE5NIXTOW4BAH
 | New Brunswich | NUWBRAH4NZWIXK
 | Newfoundland | NUW4FIXNLIXND
 | Nova Scotia | NOH4VAX5KOW4SHAH
 | Ontario | AANTEH4RIYOW
-| Prince Edward Island 
-|   PRIH5NS EH4DWERD AY4LUND
+| Prince Edward Island | PRIH5NS EH4DWERD AY4LUND
 | Quebec | KUHBEH4K
 | Saskatchewan | SAESKAE4CHAXWAAN
 
