@@ -1,3 +1,32 @@
+# Table of Contents #
+
+* [Introduction](#introduction)
+* [Getting to know your #FujiNet](#getting-to-know-your-fujinet)
+  * [On top](#on-top)
+  * [On the left](#on-the-left)
+  * [On the right](#on-the-right)
+  * [On the front](#on-the-front)
+  * [On the back](#on-the-back)
+* [Connecting your #FujiNet](#connecting-your-fujinet)
+* [Boot up and connect to WiFi](#boot-up-and-connect-to-wifi)
+* [A bit about booting](#a-bit-about-booting)
+* [Navigating CONFIG](#navigating-config)
+  * [TNFS Host List](#tnfs-host-list)
+  * [Drive Slots](#drive-slots)
+  * [General Controls](#general-controls)
+  * [Disk Images](#disk-images)
+  * [Mount to Drive Slot](#mount-to-drive-slot)
+  * [Booting up](#booting-up)
+* [#FujiNet physical interface](#fujinet-physical-interface)
+  * [Lights](#lights)
+  * [Buttons](#buttons)
+* [So CAN I use it with other devices?](#so-can-i-use-it-with-other-devices)
+* [So CAN I use it with cartridge-based software?](#so-can-i-use-it-with-cartridge-based-software)
+* [Web config](#web-config)
+* [Wait! I need a new #FujiNet firmware](#wait-i-need-a-new-fujinet-firmware)
+* [Further reading](#further-reading)
+
+# Introduction #
 Congratulations on getting a #FujiNet!  This page will briefly get you started using it.  However, it focuses mostly on initial configuration and mounting disk images.  Your #FujiNet can do so much more!  So check out other parts of this wiki to learn all about it.
 
 # Getting to know your #FujiNet
@@ -45,15 +74,15 @@ When the #FujiNet is powered on and ready, the leftmost (white) status light wil
 
 * Turn on your Atari computer
 * It will begin booting off of the #FujiNet; the rightmost (orange) light will blink, and you should hear beeping (SIO activity) from your TV or monitor's speaker
-* The #FujiNet CONFIG program will appear  
+* The #FujiNet CONFIG program will appear
     <img src="https://i.imgur.com/iPAzXc9.png" alt="Config Boot" width="400px">
-* Choose your WiFi network from the list, or select `<Enter a specific SSID>` to enter it manually. (Press `Esc` to scan for WiFi networks again.)  
+* Choose your WiFi network from the list, or select `<Enter a specific SSID>` to enter it manually. (Press `Esc` to scan for WiFi networks again.)
     <img src="https://i.imgur.com/YOZfhdC.png" alt="Network Listing" width="400px">
-* Enter your WiFi network's password, if necessary  
+* Enter your WiFi network's password, if necessary
     <img src="https://i.imgur.com/l2kQPnE.png" alt="Config Boot" width="400px">
-* If the password is correct you will see the "Connected to Network" screen  
+* If the password is correct you will see the "Connected to Network" screen
     <img src="https://i.imgur.com/bh2Hsfg.png" alt="Connected to Network" width="400px">
-* Once the FujiNet has connected to your network you will see the Host and Slot screen:  
+* Once the FujiNet has connected to your network you will see the Host and Slot screen:
     <img src="https://i.imgur.com/YeiZQhv.png" alt="Host and Slot" width="400px">
 * Now you can add hosts and then map some disk images to virtual drive slots.
 
@@ -83,8 +112,8 @@ Each section has 8 entries.  Use the arrow keys (`[-]` and `[=]`, with or withou
 
 ## TNFS Host List
 
-Sample screen, with SD card inserted:  
-<img src="https://i.imgur.com/g3QTtev.png" alt="Config Boot" width="400px">  
+Sample screen, with SD card inserted:
+<img src="https://i.imgur.com/g3QTtev.png" alt="Config Boot" width="400px">
 
 ```
 1  SD
@@ -232,13 +261,13 @@ To find its IP address, use the `[C]` "Config" option, available in the main scr
 
 For example, if your #FujiNet's IP address on your local network is "192.168.0.42", you would visit "`http://192.168.0.42/`" in a browser connected to that same network.
 
-FujiNet Config HTTP page:  
+FujiNet Config HTTP page:
 <img src="https://i.imgur.com/PTl6DCk.png" alt="Config Boot" width="400px">
 
 # Wait! I need a new #FujiNet firmware
 You can learn more, and download the "FujiNet-Flasher" (for Windows, macOS, or Linux), from [https://fujinet.online/download/](https://fujinet.online/download/). (For more, see [FujiNet-Firmware-Flash-Tips](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/FujiNet-Firmware-Flash-Tips).)
 
-The FujiNet Flasher app. (Make sure you launch it as Administrator in Windows, or run as root / via `sudo` on Linux)  
+The FujiNet Flasher app. (Make sure you launch it as Administrator in Windows, or run as root / via `sudo` on Linux)
 <img src="https://i.imgur.com/43VUNcH.png" alt="Config Boot" width="400px">
 
 The web config (described above), and (as of mid-October 2020) the CONFIG tool, will show you which firmware version you have.
