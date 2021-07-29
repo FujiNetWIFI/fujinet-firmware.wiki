@@ -30,9 +30,7 @@ Rev6 - ESP32-03.2-20200414
 <a href="https://github.com/FujiNetWIFI/FujiNetWIFI.github.io/blob/master/wiki/FujiNet-rev6-on-800xl.jpg" target="_blank"><img src="https://github.com/FujiNetWIFI/FujiNetWIFI.github.io/blob/master/wiki/FujiNet-rev6-on-800xl.jpg" width="200px"></a>
 <a href="https://github.com/FujiNetWIFI/FujiNetWIFI.github.io/blob/master/wiki/FujiNet-rev6-pcb-bodge.jpg" target="_blank"><img src="https://github.com/FujiNetWIFI/FujiNetWIFI.github.io/blob/master/wiki/FujiNet-rev6-pcb-bodge.jpg" width="200px"></a>
 
-Schematic (with fixes):
-
-<a href="https://github.com/FujiNetWIFI/fujinet-hardware/blob/master/Schematics/fujinet-schematic-esp32-wrover_03.3_20200414.jpg" target="_blank"><img src="https://github.com/FujiNetWIFI/fujinet-hardware/blob/master/Schematics/fujinet-schematic-esp32-wrover_03.3_20200414.jpg" width="200px"></a>
+<a href="https://raw.githubusercontent.com/FujiNetWIFI/fujinet-hardware/f102f5c359a2924a1fff8bad49ade88b7acf460e/Schematics/fujinet-schematic-esp32-wrover_03.3_20200414.jpg" target="_blank">Schematic (with fixes)</a>
 
 ----
 
