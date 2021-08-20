@@ -33,5 +33,4 @@ On top of TLS and UDP, cryptographic protocols designed to provide communication
 The information from [the "#FujiNet - a WIP SIO Network Adapter for the Atari 8-bit" thread on the AtariAge forums](https://atariage.com/forums/topic/298720-fujinet-a-wip-sio-network-adapter-for-the-atari-8-bit/) should all be covered here in the wiki, and/or on the FujiNet website.  For now, visit that thread for more info.
 
 ## What revisions have there been?
-See the [Prototype-Board-Revisions page](Prototype-Board-Revisions)
-
+See the and [Official-Hardware-Versions](Official Hardware Versions) and [Prototype-Board-Revisions page](Prototype-Board-Revisions) pages.
