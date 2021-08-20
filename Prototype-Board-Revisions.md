@@ -1,3 +1,5 @@
+For the official versions (1.3 and up), see the [Official-Hardware-Versions page](Official-Hardware-Versions).
+
 FujiNet v1.2
 ====
 Changes from v1.2:
