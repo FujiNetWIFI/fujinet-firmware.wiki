@@ -51,3 +51,7 @@ On the left side there is an ON/OFF slide switch (Up is on, Down is off). The Mi
 The entire hardware design is open source and available in our [github repo](https://github.com/FujiNetWIFI/fujinet-hardware).
 
 <a href="https://github.com/FujiNetWIFI/FujiNetWIFI.github.io/blob/master/wiki/FujiNet-1.0-Diagram.jpg" target="_blank"><img src="https://github.com/FujiNetWIFI/FujiNetWIFI.github.io/blob/master/wiki/FujiNet-1.0-Diagram.jpg" width="200px"></a>
+
+Prototype versions
+===
+See the [Prototype-Board-Revisions page](Prototype-Board-Revisions).
