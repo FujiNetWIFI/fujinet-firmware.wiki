@@ -38,6 +38,7 @@ The current device ID for #FujiNet is $70. These commands affect operation of th
 * [[Using HTTP/S from BASIC]]
 * [[Using FujiNet from fig-FORTH]]
 * [[CONFIG HTTP API]]
+* [[Code Re-Org - Handling Different Systems]]
 
 Development Info
 ----------------
