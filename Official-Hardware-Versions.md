@@ -1,3 +1,17 @@
+FujiNet 1.6
+===
+Changes from v1.5:
+ * Increased hole size for new SIO Receptacle pins
+ * Modified 3D Printed Receptacle for new pins
+ * Add SD Card Detect pin on GPIO 15
+ * Run Motor Control signal through buffer
+   * 10K pullup on ESP side Motor Control
+   * 2K pulldown on Atari Side Motor Control
+ * Case Changes
+   * New external antenna case designs (requires U.FL connector and correct resistor placement on ESP32 WROVER module)
+   * Increase screw hole size
+   * Remove notch/cutout from receptacle case hole
+
 FujiNet 1.5
 ===
 Changes from v1.3:
