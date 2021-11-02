@@ -173,10 +173,10 @@ monitor_speed = 921600
 
 NOTE:  In Ubuntu you need to make add your device to the dialout group and reboot
 
----
+```
 sudo adduser $USER dialout
 sudo reboot
----
+```
 
 If you'd like to change build settings, you should change them in the `[env:]` section specific to your board. The main setting that is of interest here is the `build_flags` which makes certain changes when building the firmware code. Build flags of interest are:
 
