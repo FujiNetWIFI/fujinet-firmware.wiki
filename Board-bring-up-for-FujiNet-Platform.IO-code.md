@@ -171,7 +171,7 @@ monitor_speed = 921600
 
 ```
 
-NOTE:  In Ubuntu you need to make add your device to the dialout group and reboot
+NOTE:  In Ubuntu you need to make add yourself to the dialout group and reboot
 
 ```
 sudo adduser $USER dialout
