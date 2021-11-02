@@ -24,6 +24,14 @@ apt-get install build-essential
 
 Which also adds a bunch of useful things.
 
+## For Ubuntu users
+NOTE:  You need to add yourself to the dialout group and reboot
+
+```
+sudo adduser $USER dialout
+sudo reboot
+```
+
 ### Windows
 
 Under Windows, git can simply be installed from here:
@@ -188,13 +196,6 @@ build_flags =
    ; -D JTAG
    -D BLUETOOTH_SUPPORT
    -D DEBUG_SPEED=921600
-```
-## For Ubuntu users
-NOTE:  You need to add yourself to the dialout group and reboot
-
-```
-sudo adduser $USER dialout
-sudo reboot
 ```
 
 ## Attempt to compile
