@@ -68,6 +68,24 @@ Once Platform.IO is installed, a new tab should appear with PIO Home, with icons
 
 And press its install button.
 
+As of November 2021, there are several bugs in the Espressif 32 IDF that need manual fixing until PlatformIO pulls in a newer version of ESP-IDF. These bugs affect the Espressif 32 PlatformIO version 3.3.2.
+
+ * Edit .platformio/packages/framework-espidf/components/mbedtls/esp_crt_bundle/cacrt_all.pem 
+   1. remove the EC-ACC certificate
+ * Edit .platformio/packages/framework-espidf/components/newlib/platform_include/sys/dirent.h
+   * Add after the #includes:
+```
+#ifdef __cplusplus
+extern "C" {
+#endif
+```
+   * and at the very bottom:
+```
+#ifdef __cplusplus
+}
+#endif
+```
+
 ## Clone the FujiNet repository
 
 You should then press CTRL-` (the backtick), to open a terminal and move to where you want your repository to be. If you haven't created a space for projects, you should make one. e.g.
