@@ -171,13 +171,6 @@ monitor_speed = 921600
 
 ```
 
-NOTE:  In Ubuntu you need to make add yourself to the dialout group and reboot
-
-```
-sudo adduser $USER dialout
-sudo reboot
-```
-
 If you'd like to change build settings, you should change them in the `[env:]` section specific to your board. The main setting that is of interest here is the `build_flags` which makes certain changes when building the firmware code. Build flags of interest are:
 
 * JTAG: Enables support for JTAG debugging.
@@ -195,6 +188,13 @@ build_flags =
    ; -D JTAG
    -D BLUETOOTH_SUPPORT
    -D DEBUG_SPEED=921600
+```
+## For Ubuntu users
+NOTE:  You need to add yourself to the dialout group and reboot
+
+```
+sudo adduser $USER dialout
+sudo reboot
 ```
 
 ## Attempt to compile
