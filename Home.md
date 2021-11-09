@@ -6,6 +6,7 @@ Welcome to the #FujiNet wiki!
 User Documentation
 ------------------
 * [[FujiNet Quickstart Guide]]
+* [[Things to do with FujiNet]]
 * [[CONFIG Users Guide]]
 * [[Using the N: Device]]
 * [[Accessing the Real-Time Clock]] (APETIME / RTime-8)
