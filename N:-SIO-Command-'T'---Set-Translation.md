@@ -54,6 +54,12 @@ OS.dcb.daux2=3; // Set to CR/LF.
 siov();
 ```
 
+### Atari BASIC
+
+```
+XIO ASC('T'),#1,0,3,"N:":REM SET TRANSLATION CR/LF to SPACE/EOL, EOL to CR/LF
+``` 
+
 ## See Also
 
 Put other related command links here.
