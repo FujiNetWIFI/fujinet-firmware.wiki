@@ -153,11 +153,21 @@ You should now see "FUJINET-PLATFORMIO" in the Explorer menu bar (click on the t
 
 Select the Explorer tab (upper-left-most icon) and open the `platformio.ini` file.  
 
-In the top `[platformio]` section, change the `default_envs` setting to one appropriate for your FujiNet board:
+In the top `[fujinet]` section, uncomment the `build_platform` variable that targets the system you are building for.
 
-* fujinet-v1: This includes the officially-produced FujiNet board. This should work for any other boards based on the ESP32 WROVER module with 8MB of PSRAM and 16MB of flash storage.
-* fujinet-wroom: For older boards built with the ESP32 WROOM module. This module lacks PSRAM and only has 4MB of flash storage. Note that this module is deprecated. We do not know how much longer the firmware will continue to work with this module. All further testing is done on ESP32 WROVER based boards.
-* fujinet-v1-4mb: Like the fujinet-v1, this is also an ESP32 WROVER configuration with 8MB of PSRAM, but the module only has 4MB of flash storage. This configuration is provided for developers who built boards based on this module, but we cannot guarantee that FujiNet firmware will continue to work with only 4MB of flash storage.
+Example:
+
+```
+[fujinet]
+build_platform = BUILD_ATARI
+```
+
+In the second `[platformio]` section, change the `default_envs` setting to one appropriate for your FujiNet board:
+
+* fujinet-v1: This includes the officially-produced FujiNet board. This should work for any other boards based on the ESP32 WROVER module with 8MB of PSRAM and 16MB of flash storage
+* fujinet-v1-8mb: This is for custom ESP32 WROVER boards with 8MB PSRAM and 8MB of flash storage
+* fujinet-v1-4mb: This is for custom ESP32 WROVER boards with 8MB PSRAM and 4MB of flash storage
+* Note: we officially only support ESP32 WROVER with 8MB PSRAM and 16MB of flash storage
 
 Example:
 
@@ -179,19 +189,21 @@ monitor_speed = 921600
 
 ```
 
-If you'd like to change build settings, you should change them in the `[env:]` section specific to your board. The main setting that is of interest here is the `build_flags` which makes certain changes when building the firmware code. Build flags of interest are:
+If you'd like to change build settings, you should change them in the `[env:]` section. The main setting that is of interest here is the `build_flags` which makes certain changes when building the firmware code. Build flags of interest are:
 
 * JTAG: Enables support for JTAG debugging.
 * DEBUG_SPEED: Set's the FujiNet's debug output log speed. This should match the `monitor_speed` setting in the `[env]` section.
 * BLUETOOTH_SUPPORT: Enables FujiNet's Bluetooth support. As the Bluetooth library is relatively large, disabling this can reduce required system resources.
-* FN_HISPEED_INDEX : This is the "POKEY divisor" value FujiNet uses when communicating over the SIO bus. The value is '6' by default, which is compatible with SpartDOS's high-speed mode. You can set this to '0' if you have an Atari OS that supports it.
+* FN_HISPEED_INDEX: This is the "POKEY divisor" value FujiNet uses when communicating over the Atari SIO bus. The value is '6' by default, which is compatible with SpartDOS's high-speed mode. You can set this to '0' if you have an Atari OS that supports it.
+* NO_BUTTONS: disables button activity within the code for custom boards that do not have them
+* VERBOSE_xxx: Several VERBOSE flags that give more debugging information from FujiNet
 
 Note that a semicolon before a value makes it disabled or use the default value.  
 
 This example has JTAG disabled but Bluetooth enabled and debug monitor speed set to 921,600 baud:
 
 ```
-[env:fujinet-v1]
+[env]
 build_flags =
    ; -D JTAG
    -D BLUETOOTH_SUPPORT
