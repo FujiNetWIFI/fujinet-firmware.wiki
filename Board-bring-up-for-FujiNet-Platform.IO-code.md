@@ -78,6 +78,7 @@ And press its install button.
 
 _*******************************************************************************************************************************************_
 _*******************************************************************************************************************************************_
+
 _**As of November 2021, there are several bugs in the Espressif 32 IDF that need manual fixing until PlatformIO pulls in a newer version of ESP-IDF. These bugs affect the Espressif 32 PlatformIO version 3.4.0**_
 
  * Edit .platformio/packages/framework-espidf/components/mbedtls/esp_crt_bundle/cacrt_all.pem 
