@@ -153,6 +153,9 @@ cp platformio-sample.ini platformio.ini
 
 Now open the project in Visual Studio Code by using the **Open Folder** option in the **File** menu and navigating to open the fujinet-platformio folder you cloned.  
 
+[[/images/fn_pio_OpenProject.png]]
+
+
 You should now see "FUJINET-PLATFORMIO" in the Explorer menu bar (click on the top-left icon that looks like a couple of stacked pages) with various folders including `data`, `lib`, and `src`.
 
 ## Modify platformio.ini for your hardware configuration
@@ -195,6 +198,10 @@ monitor_speed = 921600
 
 ```
 
+You can see what your local USB device is named by clicking on the Devices tab, all connected USB serial devices should be listed. If not ensure your USB cable is plugged in and then click the Refresh button.
+
+[[/images/fn_pio_DeviceName.png]]
+
 If you'd like to change build settings, you should change them in the `[env:]` section. The main setting that is of interest here is the `build_flags` which makes certain changes when building the firmware code. Build flags of interest are:
 
 * JTAG: Enables support for JTAG debugging.
@@ -219,6 +226,8 @@ build_flags =
 ## Attempt to compile
 
 Select the Platform.IO tab (it has an "alien head" icon), and choose `Build`.
+
+[[/images/fn_pio_Build.png]]
 
 ## Upload the firmware to your ESP32 board
 
