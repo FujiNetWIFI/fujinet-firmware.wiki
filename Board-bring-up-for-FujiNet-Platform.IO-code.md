@@ -220,6 +220,8 @@ build_flags =
 
 Select the Platform.IO tab (it has an "alien head" icon), and choose `Build`.
 
+[/images/fn_pio_Build.png|Build Menu]]
+
 ## Upload the firmware to your ESP32 board
 
 There are two blocks of data to upload to your board: the file system image and the firmware. The file system image consists of files that the firmware makes use of while operating (e.g. printer emulation fonts). These are stored in the project's `data` directory and don't change very often.  The firmware is the actual code the board runs, and this changes with every new build.  
