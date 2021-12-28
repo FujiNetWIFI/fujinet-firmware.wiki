@@ -40,6 +40,15 @@ https://git-scm.com/download/win
 ### macOS
 
 Installing XCode from the App Store will give you 'git'.
+Install XCode via the command line with:
+```
+xcode-select --install
+```
+#### Brew
+If you have brew installed you can install Visual Studio Code via brew:
+```
+brew install visual-studio-code
+```
 
 ## Install Visual Studio Code
 
