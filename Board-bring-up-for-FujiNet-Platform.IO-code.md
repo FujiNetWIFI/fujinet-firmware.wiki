@@ -49,6 +49,10 @@ If you have brew installed you can install Visual Studio Code via brew:
 ```
 brew install visual-studio-code
 ```
+Brew also contains a better version of git for MacOS:
+```
+brew install git
+```
 
 ## Install Visual Studio Code
 
