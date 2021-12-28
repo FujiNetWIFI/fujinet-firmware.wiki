@@ -220,7 +220,7 @@ build_flags =
 
 Select the Platform.IO tab (it has an "alien head" icon), and choose `Build`.
 
-[/images/fn_pio_Build.png|Build Menu]]
+[[/images/fn_pio_Build.png]]
 
 ## Upload the firmware to your ESP32 board
 
