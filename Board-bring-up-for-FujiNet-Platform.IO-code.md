@@ -77,7 +77,7 @@ Once Platform.IO is installed, a new tab should appear with PIO Home, with icons
 And press its install button.
 
 [[/images/fn_pio_important.png]]
-** Carefully Read this part
+### Carefully Read this part
 
 _**As of November 2021, there are several bugs in the Espressif 32 IDF that need manual fixing until PlatformIO pulls in a newer version of ESP-IDF. These bugs affect the Espressif 32 PlatformIO version 3.4.0**_
 
