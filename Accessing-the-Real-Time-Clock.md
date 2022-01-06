@@ -120,7 +120,7 @@ $(2),SS$(2)
 ```
 
 ## C code
-
+The OS struct used here is defined in cc65's _atarios.h, and the siov() function should contain code similar to sio.h and sio.c found here: https://github.com/FujiNetWIFI/fujinet-nhandler/tree/master/test-programs/sio/nopen/src
 ```
 #include "sio.h"
 ...
