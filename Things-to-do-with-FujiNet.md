@@ -1,4 +1,9 @@
-# Things to do with FujiNet
+# Table of Contents
+
+* [Introduction](#introduction)
+* [Common FujiNet Actions](#common-fujinet-actions)
+
+# Introduction
 
 Once you have your FujiNet plugged in to your computer and you turn your computer on, you will probably ask yourself “Well, what now?”
 
