@@ -225,8 +225,9 @@ Expand the project environment (e.g. "fujinet-v1" to reveal the project tasks). 
 
 _**As of November 2021, there are several bugs in the Espressif 32 IDF that need manual fixing until PlatformIO pulls in a newer version of ESP-IDF. These bugs affect the Espressif 32 PlatformIO version 3.4.0**_
 
- * Edit .platformio/packages/framework-espidf/components/mbedtls/esp_crt_bundle/cacrt_all.pem 
-   1. remove the EC-ACC certificate
+ * ~Edit .platformio/packages/framework-espidf/components/mbedtls/esp_crt_bundle/cacrt_all.pem~ \
+   ~1. remove the EC-ACC certificate~ \
+   [2022-01-22](https://discord.com/channels/655893677146636301/655893902380761091/934653523864465478) — The certificate appears to be fixed... "deprecating" this instruction until we're comfortable it's not an issue.
  * Edit .platformio/packages/framework-espidf/components/newlib/platform_include/sys/dirent.h
    * Add after the #includes:
 ```
