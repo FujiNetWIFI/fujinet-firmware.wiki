@@ -89,27 +89,6 @@ Once Platform.IO is installed, a new tab should appear with PIO Home, with icons
 
 And press its install button.
 
-[[/images/fn_pio_important.png]]
-### Carefully Read this part
-
-_**As of November 2021, there are several bugs in the Espressif 32 IDF that need manual fixing until PlatformIO pulls in a newer version of ESP-IDF. These bugs affect the Espressif 32 PlatformIO version 3.4.0**_
-
- * Edit .platformio/packages/framework-espidf/components/mbedtls/esp_crt_bundle/cacrt_all.pem 
-   1. remove the EC-ACC certificate
- * Edit .platformio/packages/framework-espidf/components/newlib/platform_include/sys/dirent.h
-   * Add after the #includes:
-```
-#ifdef __cplusplus
-extern "C" {
-#endif
-```
-   * and at the very bottom:
-```
-#ifdef __cplusplus
-}
-#endif
-```
-*******************************************************************************************************************************************
 *******************************************************************************************************************************************
 
 ## Clone the FujiNet repository
@@ -237,7 +216,33 @@ build_flags =
 
 ## Attempt to compile
 
-Select the Platform.IO tab (it has an "alien head" icon), and choose `Build`.
+Select the Platform.IO tab (it has an "alien head" icon).
+
+Expand the project environment (e.g. "fujinet-v1" to reveal the project tasks). This will on-demand load required libraries/frameworks (this can take some time, the first time you do this).
+
+[[/images/fn_pio_important.png]]
+### Carefully Read this part
+
+_**As of November 2021, there are several bugs in the Espressif 32 IDF that need manual fixing until PlatformIO pulls in a newer version of ESP-IDF. These bugs affect the Espressif 32 PlatformIO version 3.4.0**_
+
+ * Edit .platformio/packages/framework-espidf/components/mbedtls/esp_crt_bundle/cacrt_all.pem 
+   1. remove the EC-ACC certificate
+ * Edit .platformio/packages/framework-espidf/components/newlib/platform_include/sys/dirent.h
+   * Add after the #includes:
+```
+#ifdef __cplusplus
+extern "C" {
+#endif
+```
+   * and at the very bottom:
+```
+#ifdef __cplusplus
+}
+#endif
+```
+*******************************************************************************************************************************************
+
+Return to the Platform.IO tab, and choose `Build`.
 
 [[/images/fn_pio_Build.png]]
 
