@@ -51,7 +51,7 @@ Must Purchase:
 * [ESP32-DevKitC](https://www.mouser.com/ProductDetail/Espressif-Systems/ESP32-DevKitC-VE?qs=vmHwEFxEFR%252BnPxzX%2FBK62A%3D%3D)
 
 Should purchase: (no affiliate links, Amazon is just an example)
-* [Breadboard Jumpers] (https://www.amazon.com/Makeronics-Breadboard-Prototyping-Electronics-Experiment/dp/B07Z4W6V6R/)
+* [Breadboard Jumpers](https://www.amazon.com/Makeronics-Breadboard-Prototyping-Electronics-Experiment/dp/B07Z4W6V6R/)
 * [Dupont Wires](https://www.amazon.com/Elegoo-EL-CP-004-Multicolored-Breadboard-arduino/dp/B01EV70C78/)
 * [Solderless BreadBoards](https://www.amazon.com/Breadboards-Solderless-Breadboard-Distribution-Connecting/dp/B07DL13RZH/)
 
