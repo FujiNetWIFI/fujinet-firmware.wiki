@@ -1,6 +1,8 @@
 * [[Home]]
 * [[What is FujiNet?]]
 * [[Board bring up for FujiNet Platform.IO code]]
+** [[Board Bring Up Hardware]]
+** [[Board Bring Up Software]]
 * [[Testing Plan]]
 * [[Official Hardware Versions]]
 * [[Prototype Board Revisions]]
