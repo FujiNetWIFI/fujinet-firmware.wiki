@@ -1,4 +1,4 @@
-Welcome. It's 2022 and the production version of the #FujiNet firmware is being written in [Platform.IO](http://platformio.org/). FujiNet is available on a few platforms now: Atari 8bit and ADAM. Apple II and Commodore 64 is close behind. Other platforms are spinning up. If you want to help work on it, you'll need to build or purchase some hardware to bridge to your system, and then bring up this version of the code on your hardware. We will try to cover all the things you need to do in the following documents.
+Welcome. It's 2022 and the production version of the #FujiNet firmware is being written in [Platform.IO](http://platformio.org/). FujiNet is available on two platforms now: Atari 8bit and ADAM. Apple II and Commodore 64 work is close behind, other platforms are spinning up quickly. If you want to help work on it you'll need to build or purchase some hardware to bridge to your system and then bring up this version of the code on your hardware. We will try to cover all the things you need to do in the following documents.
 
 
 This section is now broken up into two documents:
