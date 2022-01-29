@@ -7,3 +7,4 @@ The following people have been credited for working on #FujiNet. If I have misse
 * Marcin Sochacki (@Montezuma) - Added SIO2BT support, effectively giving us a use case for the Bluetooth transceiver on every #FujiNet
 * Steve Boswell (@a8bit) - Designed and Built the dozen or so Mars Bar prototypes when the project was still on ESP8266. Gave us the wonderful logo. Runs tnfs.atari8bit.net, one of the reasons FujiNet is being embedded into upcoming Atari 8-bit systems.
 * Bocianu Boczansky - Made extensions to TNFS for statistics reporting. Writer of ChessNet, Shoutbox, and more upcoming #FujiNet software. Helps work on the Atari side of the software.
+* Andrew Diller (@atariorbit) - helped hacking on the Smartport, general testing and questioning, doc writer and video maker. fujinet.diller.org is my tnfs server.
