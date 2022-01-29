@@ -12,7 +12,7 @@ If you are reading this, and not on the Discord you should stop by: https://disc
 * FujiNet - a hardware peripheral that uses the ESP32 and various IO connectors to attach to different platforms.
 * ESP32 - the heart of the FN, the SOC that runs the firmware and does the work to connect the platforms to the Internet
 * BOB - the break-out-box, an add-on device that connects to an Atari FujiNet and provides pins to connect to other devices
-* 
+* PlatformIO - the development environment that is used to program the firmware for the ESP32. It is available as command line programs or as module for Visual Studio Code.
 
 
 # The ESP32
@@ -31,7 +31,7 @@ Please note that the FujiNet software always uses the `WROVER` versions - they h
 These platforms have retail FujiNets that are available to buy fully assembled and are plug-in-play.
 
 ## Atari 8 bit
-The Atari 8bit platform is fully supported and you can purchase a retail FujiNet and use it. It has fully tested hardware, CONFIG and WEB that supports all FujiNet functions.
+The Atari 8bit platform is fully supported and you can purchase a retail FujiNet and use it today. It has fully tested hardware, a CONFIG app for Atari to configure the FN parameters and WEB interface that supports all FujiNet functions.
 
 * [BrewingAcademy](https://thebrewingacademy.com/collections/fujinet)
 * [Vintage Computer Center](https://www.vintagecomputercenter.com/product/fujinet-1-5)
@@ -39,7 +39,7 @@ The Atari 8bit platform is fully supported and you can purchase a retail FujiNet
 
 
 # Platforms in Development
-These platforms require a development kit and custom wiring to interface to the FujiNet
+These platforms require a development kit and custom wiring to interface to the FujiNet.
 
 ## DevKit
 Used for any platform that does not already have a specific retail FujiNet device created for it.
@@ -51,7 +51,7 @@ Must Purchase:
 * [ESP32-DevKitC](https://www.mouser.com/ProductDetail/Espressif-Systems/ESP32-DevKitC-VE?qs=vmHwEFxEFR%252BnPxzX%2FBK62A%3D%3D)
 
 Should purchase: (no affiliate links, Amazon is just an example)
-* [Breadboard Jumpers (https://www.amazon.com/Makeronics-Breadboard-Prototyping-Electronics-Experiment/dp/B07Z4W6V6R/)
+* [Breadboard Jumpers] (https://www.amazon.com/Makeronics-Breadboard-Prototyping-Electronics-Experiment/dp/B07Z4W6V6R/)
 * [Dupont Wires](https://www.amazon.com/Elegoo-EL-CP-004-Multicolored-Breadboard-arduino/dp/B01EV70C78/)
 * [Solderless BreadBoards](https://www.amazon.com/Breadboards-Solderless-Breadboard-Distribution-Connecting/dp/B07DL13RZH/)
 
