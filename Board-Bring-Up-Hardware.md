@@ -60,7 +60,7 @@ Should purchase: (no affiliate links, Amazon is just an example)
 The very first revision of the FujiNet Atari device, a 1.0 board, can be used as a 'devKit' with the addition of a Break-out-Box (BOB) which is available from FujiNet Online Store.
 
 * [BOB](https://fujinet.online/shop/hardware/sio-pass-through-breakout-board-v2-2/)
-[/images/fn_hbu_bob_1.png]]
+[[/images/fn_hbu_bob_1.png]]
 
 Using the BOB with a 1.0 board (repeat: only the 1.0 boards work) is just like using a DevKit on breadboard.
 
@@ -81,18 +81,18 @@ For IIc, IIc+, GS;
 
 Once you have your Devkit and your DB19 plug (or the BMOW IDC20-DB19) you can now connect up the DevKit to the Apple. Below are some diagrams to help.
 
-[/images/fn_hbu_bmow-gpio_diagram.png]]
+[[/images/fn_hbu_bmow-gpio_diagram.png]]
 Wire up the ribbon header to the GPIO pins on the ESP32.
 
 
-[/images/fn_hbu_apple_sp_to_gpio_code-comments.png]]
+[[/images/fn_hbu_apple_sp_to_gpio_code-comments.png]]
 Comments in the code show the mapping between Apple SP, GPIO and Atari SIO.
 
 
 #### FN 1.0 and BOB
 You can use a FN 1.0 and BOB board to connect to Apple.
 
-[/images/fn_hbu_bob-to-bmow20.png]]
+[[/images/fn_hbu_bob-to-bmow20.png]]
 Wire up the ribbon header to the BOB.
 
 
