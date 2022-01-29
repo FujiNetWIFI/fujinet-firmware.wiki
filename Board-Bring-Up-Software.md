@@ -265,12 +265,11 @@ If everything works, the FujiNet board should automatically reboot and start run
 
 ### To recap:
 
-* be in the correct git branch for the work you doing
-* update code as you need, save when necessary
-* Build - will recomplie what is necessary given the changed files
-* Upload File System Image - only if you have changed items in the `data` directory - like web or a CONFIG app for the platform. It's not necessary to do this step if you have just made changed to the firmware code.
-* Upload and Monitor - will upload the Firmware, reset the ESP32 and show debug output of the system in the VSC terminal area
-
+* Be in the correct git branch for the work you doing
+* Update code as required, saving when necessary
+* `Build` - will recomplie what is necessary given the changed files
+* `Upload File System Image` - use only if you have changed items in the `data` directory - like web or a CONFIG app for the platform. _It's not necessary to do this step if you have just made changed to the firmware code._
+* `Upload and Monitor` - will upload the Firmware, reset the ESP32 and show debug output of the system in the VSC terminal area
 
 
 Example debug output:
@@ -319,3 +318,11 @@ Example debug output:
 12:55:00.396 > Demo TNFS file open complete - remember to remove this codeAvailable heap: 4166023
 12:55:05.386 > Setup complete @ 8154 (8149ms)
 ```
+
+### What is going where?
+Loading builds into the ESP32. This diagram shows what parts are pushed into the ESP32
+
+[[/images/fn_hbu_esp32_v1a.png]]
+
+
+_EOD_
