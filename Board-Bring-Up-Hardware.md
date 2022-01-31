@@ -33,6 +33,7 @@ These platforms have retail FujiNets that are available to buy fully assembled a
 ## Atari 8 bit
 The Atari 8bit platform is fully supported and you can purchase a retail FujiNet and use it today. It has fully tested hardware, a CONFIG app for Atari to configure the FN parameters and WEB interface that supports all FujiNet functions.
 
+* [FujiNet.online](https://fujinet.online/shop)
 * [BrewingAcademy](https://thebrewingacademy.com/collections/fujinet)
 * [Vintage Computer Center](https://www.vintagecomputercenter.com/product/fujinet-1-5)
 
