@@ -2,6 +2,8 @@
 
 * [Introduction](#introduction)
 * [Common FujiNet Actions](#common-fujinet-actions)
+  * [Get the IP address of your FujiNet](#get-the-ip-address-of-your-fujinet)
+* [Things you can do with FujiNet on your local network](#things-you-can-do-with-fujinet-on-your-local-network)
 
 # Introduction
 
