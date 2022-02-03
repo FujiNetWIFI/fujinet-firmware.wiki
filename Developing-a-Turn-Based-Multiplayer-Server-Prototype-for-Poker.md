@@ -70,6 +70,8 @@ This is the most basic element. A message can be:
 
 ## Example session
 
+First, the client establishes a connection to TCP port 6502, and is greeted by the server banner. 
+
 server
 ```
 Connected to Game Server IRATA.ONLINE
@@ -86,10 +88,21 @@ server
 PLAYER ThomasCherryhomes logged in.
 ```
 
+Notice that every server reply starts with the same word as the player request. This should be guaranteed, and no other messages should follow a request, except the reply.
+
+To get the player list:
+
 player
 ```
 PLAYERS
 ```
+
+The player list is returned as
+
+* PLAYERS,Number of players on server
+* Player Name,Game Number
+
+If a player is not in a game, their room is 0.
 
 server
 ```
