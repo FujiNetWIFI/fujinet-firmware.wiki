@@ -1,0 +1,135 @@
+## Goal 
+
+To provide a server in which multiple participants can easily connect, to reflect information needed for a turn based game, such as Poker.
+
+## Scope
+
+This is a prototype. Produce just as much as is needed to emit the required data to each connected client, to maintain game state for multiple games.
+
+## Language
+
+For the case of portability, I am specifying the language to be C. It should be possible to do this without any large external libraries, e.g. just libsock.
+
+## Types of Information
+
+These are the types of data that the server needs to support. These are specified as C data structures.
+
+### Player
+
+There will be a max of 255 possible players on this prototype server, and only the amount of information we need to be able to send a message to a given player (the open file descriptor to the player socket), and a displayed name should be kept. 
+
+#### Enumeration
+
+Player numbers are assigned an entry in this array upon connection, and this is used to reference a particular player. An entry in this table is zeroed when the player is disconnected.
+
+```c
+typedef struct _player
+{
+    int sock_fd;             // Socket file descriptor
+    char displayedName[32];  // Displayed Name
+    unsigned char game;      // Current game # or 0 if no game active.
+} Player;
+
+Player player[255]; // 255 maximum players
+```
+
+### Game
+
+Essentially a simple identifier delineating groups of players. Entries in this table last for a single game session, and are marked free when done.
+
+```c
+typedef struct _game
+{
+   char title[32];     // Title for game
+   char maxPlayers;    // Max # of players (2-8)
+   char availPlayers;  // # of player seats available (2-8)
+   bool locked;        // TRUE = no more players can join this game.
+   bool inprogress;    // Is game in progress?
+}
+
+Game game[16]; // 16 maximum games
+```
+
+#### Enumeration
+
+As with Player, games are assigned in first come, first serve, and last as long as there are participants. Once the last participant leaves, the game field is zeroed and is available for use.
+
+
+### Message
+
+This is the most basic element. A message can be:
+
+* a **PLAYER** message registering a player with the system.
+* a **GAMES** message listing the available games.
+* a **PLAYERS** message listing the available players.
+* a **JOIN** message to attach a player to a game.
+* a **CHAT** message between a specific user or all users in a game.
+* a **YOURTURN** message from the server indicating when it is a player's turn.
+* a **MYTURN** message from the player indicating the desired change to game state.
+* a **RESULT** message from the server indicating the result of processing server game logic
+
+## Example session
+
+server
+```
+Connected to Game Server FOO
+Please register with PLAYER <playername>
+```
+
+player
+```
+PLAYER ThomasCherryhomes
+```
+
+server
+```
+PLAYER ThomasCherryhomes logged in.
+```
+
+player
+```
+PLAYERS
+```
+
+server
+```
+6
+BobBarker,1
+JoeyLawrence,1
+Bubba,1
+Oogy,2
+Feargal,2
+Noobi,2
+```
+
+player
+```
+GAMES
+```
+
+server
+```
+Weekly ABBUC Poker Game,8,0,0,1
+Texas Hold'em Speedrun,8,2,0,0 
+```
+
+player
+```
+JOIN,1
+```
+
+server
+```
+JOIN,GAMELOCKED
+```
+
+player
+```
+JOIN,2
+```
+
+server
+```
+JOIN,SUCCESS
+```
+
