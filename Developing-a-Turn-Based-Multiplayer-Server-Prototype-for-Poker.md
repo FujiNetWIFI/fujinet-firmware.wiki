@@ -100,20 +100,26 @@ PLAYERS
 The player list is returned as
 
 * PLAYERS,Number of players on server
-* Player Name,Game Number
+* Player #, Player Name,Game Number
 
 If a player is not in a game, their room is 0.
 
 server
 ```
 PLAYERS,6
-BobBarker,1
-JoeyLawrence,1
-Bubba,1
-Oogy,2
-Feargal,2
-Noobi,2
+1,BobBarker,1
+2,JoeyLawrence,1
+3,Bubba,1
+4,Oogy,2
+5,Feargal,2
+6,Noobi,2
 ```
+
+Similarly, a player can get a list of games with the GAMES command.
+
+The values returned:
+* GAMES,number of active games
+* Game Number,Game Name,Max Players, Available Players,Locked?
 
 player
 ```
@@ -123,14 +129,18 @@ GAMES
 server
 ```
 GAMES,2
-Weekly ABBUC Poker Game,8,0,0,1
-Texas Hold'em Speedrun,8,2,0,0 
+1,Weekly ABBUC Poker Game,8,0,0,1
+2,Texas Hold'em Speedrun,8,2,0,0 
 ```
+
+To join a game, specify its number.
 
 player
 ```
 JOIN,1
 ```
+
+If a game is locked, the JOIN reply will indicate GAMELOCKED. If a game is full, the join reply will indicate GAMEFULL. GAMELOCKED takes precedence over GAMEFULL.
 
 server
 ```
@@ -141,6 +151,8 @@ player
 ```
 JOIN,2
 ```
+
+Otherwise, the JOIN will indicate SUCCESS, and you will start to receive messages from the game room.
 
 server
 ```
