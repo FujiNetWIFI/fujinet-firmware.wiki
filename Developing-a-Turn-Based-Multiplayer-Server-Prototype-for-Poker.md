@@ -72,7 +72,7 @@ This is the most basic element. A message can be:
 
 server
 ```
-Connected to Game Server FOO
+Connected to Game Server IRATA.ONLINE
 Please register with PLAYER <playername>
 ```
 
@@ -93,7 +93,7 @@ PLAYERS
 
 server
 ```
-6
+PLAYERS,6
 BobBarker,1
 JoeyLawrence,1
 Bubba,1
@@ -109,6 +109,7 @@ GAMES
 
 server
 ```
+GAMES,2
 Weekly ABBUC Poker Game,8,0,0,1
 Texas Hold'em Speedrun,8,2,0,0 
 ```
