@@ -1839,6 +1839,650 @@ N:TCP://CAVEMUSH.COM:6116/ (trans 3 local echo Y)
 N:TCP://SOUTHERNAMIS.COM/ (trans 0, local echo N)
 ```
 
+## Coleco ADAM CP/M (Z80 Assembler)
+
+This example is split into two files, the FujiNet I/O functions, which are based on routines in the EOS ROM, and the Netcat program itself.
+
+### FUJINET.Z80
+```asm
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;
+;;; Global Variables
+;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	
+DEVICE_ID:	DS	1
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;
+;;;  IS DEVICE DONE WITH 
+;;;  PREVIOUS COMMAND?
+;;; 
+;;;  ENTRY:
+;;;  IY = DCB ADDRESS
+;;;
+;;;  EXIT:
+;;;  ZF: SET IF DEVICE DONE
+;;;   A: 3 IF NOT DONE
+;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+_DEVICE_DONE:
+	LD	A,(IY+0)	; Read Status Byte
+	OR	A		; Is it 0?
+	JR	NZ,_DDON_DONE	; No, so all done.
+	LD	A,3		; Yes, A=3 NOT DONE
+	OR	A		; Clear ZF
+	RET
+	
+_DDON_DONE:
+	XOR	A		; A=0; ZF Set
+	RET			; Bye...
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;
+;;;  IS DEVICE READY FOR 
+;;;  ANOTHER COMMAND?
+;;; 
+;;;  ENTRY:
+;;;  A  = ADAMNET ID
+;;;  IY = DCB ADDRESS
+;;;
+;;;  EXIT:
+;;;  ZF: SET IF DEVICE READY
+;;;   A: 2 IF NOT READY
+;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+_DEVICE_READY:
+	PUSH	BC
+	LD	C,A		; Save Dev in C
+	LD	A,(IY+0)	; Get status byte
+	CP	0		; Is it zero?
+	JR	Z,_DRDY_SUCCESS	; Yes, Exit OK
+	BIT	7,(IY+0)	; Is bit 7 set?
+	JR	Z,_DRDY_NOT	; No, exit not ready.
+
+_DRDY_SUCCESS:
+	XOR	A		; Zero out A
+	LD	A,C		; Restore Dev #
+	JR	Z,_DRDY_DONE	; ...and done.
+
+_DRDY_NOT:
+	INC	A		; Clear ZF
+	LD	A,2		; A=2 Device not ready
+	
+_DRDY_DONE:
+	POP	BC		; Restore BC
+	RET			; Bye...
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;
+;;;  FIND DCB
+;;; 
+;;;  ENTRY:
+;;;  A = ADAMNET ID
+;;;
+;;;  EXIT:
+;;;  ZF: SET IF DEVICE EXISTS
+;;;  IY: DCB ADDRESS
+;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+CURRENT_PCB	EQU	0FEC0H	; Address of Processor Control Block (PCB)
+DCB_LENGTH	EQU	21	; DCBs are 21 bytes long
+	
+_FIND_DCB:
+	PUSH	BC		; Preserve regs
+	PUSH	DE
+	LD	C,A		; Save Dev # in C
+	LD	IY,CURRENT_PCB
+	LD	B,(IY+3)	; B=# of valid DCBs
+	XOR	A		; Zero out A
+	CP	B		; Any valid DCBs?
+	JR	z,_FDCB_DONE	; Nope, we're done.
+	LD	DE,4		; Yep, Skip over PCB...
+	ADD	IY,DE		; Point to first DCB
+	LD	DE,DCB_LENGTH	; Length of each DCB
+	LD	A,C		; Put back dev #
+	AND	0FH		; We don't care about upper nibble
+	
+_FDCB_LOOP:
+	CP	(IY+16)		; Does this match A?
+	JR	Z,_FDCB_SUCCESS	; Yup, exit and set ZF
+	ADD	IY,DE		; No, go to next one.
+	DJNZ	_FDCB_LOOP	; Keep looking until done
+	JR	_FDCB_ERR	; Couldn't find, so error.
+	
+_FDCB_SUCCESS:
+	LD	A,C		; Restore A
+	JR	_FDCB_DONE	; And we're done
+	
+_FDCB_ERR:
+	LD	C,9
+	LD	DE,FDCBMSG
+	CALL	0005H
+	LD	A,1		; 1=error
+	OR	A		; Clear ZF
+	
+_FDCB_DONE:
+	POP	DE		; Put regs back
+	POP	BC
+	RET			; Bye...
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;
+;;;  REQUEST DEVICE STATUS
+;;; 
+;;;  ENTRY:
+;;;  A = ADAMNET ID
+;;;
+;;;  EXIT:
+;;;  ZF: SET IF DEVICE ACKS
+;;;   A: RESULT OF REQUEST
+;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+CMD_STATUS	EQU	1
+	
+_REQUEST_STATUS:
+	CALL	_FIND_DCB	; Get DCB address in IY
+	JR	NZ,_REQS_DONE	; bail if doesn't exist
+
+	LD	(IY+0),CMD_STATUS ; Ask device for status
+	
+_REQS_WAIT:
+	BIT 	7,(IY+0)	; Bit 7 = Completed
+	JR	Z,_REQS_WAIT	; Nope? wait some more.
+	LD	A,(IY+0)	; Yes, return result
+	CP	80H		; Is it OK? Set ZF if yes.
+	
+_REQS_DONE:
+	RET
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;
+;;;  GET DEVICE STATUS BYTE
+;;;  (BYTE 20 of DCB)
+;;;
+;;;  THIS IS INTENDED TO BE
+;;;  CALLED AFTER
+;;;  REQUEST STATUS HAS
+;;;  COMPLETED.
+;;; 
+;;;  ENTRY:
+;;;  A = ADAMNET ID
+;;;
+;;;  EXIT:
+;;;  ZF: SET IF DEVICE EXISTS
+;;;   A: DEVICE STATUS BYTE
+;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	
+_GET_STATUS:
+	PUSH	IY
+	CALL	_FIND_DCB	; Get DCB address in IY
+	JR	NZ,_GETS_DONE	; bail if doesn't exist
+
+	XOR	A		; Device exists, so set ZF
+	LD	A,(IY+20) 	; Get Device status byte in A
+	
+_GETS_DONE:
+	POP	IY
+	RET			; Bye
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;
+;;;  START WRITE CHAR DEVICE
+;;; 
+;;;  ENTRY:
+;;;  A  = ADAMNET ID
+;;;  HL = BUFFER ADDRESS
+;;;  BC = BUFFER LENGTH
+;;;
+;;;  EXIT:
+;;;  ZF: SET IF START OK
+;;;   A: ERROR CODE IF ZF=0
+;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+CMD_WRITE	EQU	3
+	
+_START_WRITE_CHAR_DEV:
+	PUSH	IY
+	CALL	_FIND_DCB	; Find DCB in IY
+	JR	NZ,_SWCHD_DONE	; Not found, bye.
+
+	CALL	_DEVICE_READY	; Is device ready?
+	JR	NZ,_SWCHD_DONE	; Nope, bye.
+
+	LD	(IY+3),C	; Set up DCB
+	LD	(IY+4),B
+	LD	(IY+1),L
+	LD	(IY+2),H
+	LD	(IY+0),CMD_WRITE ; Command is last!
+
+_SWCHD_DONE:
+	POP	IY
+	RET
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;
+;;;  END WRITE CHAR DEVICE
+;;; 
+;;;  ENTRY:
+;;;  A  = ADAMNET ID
+;;;
+;;;  EXIT:
+;;;  CF: SET IF I/O DONE
+;;;  ZF: SET IF END OK
+;;;   A: ERROR CODE IF ZF=0
+;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+_END_WRITE_CHAR_DEV:
+	PUSH	IY
+	CALL	_FIND_DCB	; Find DCB in IY
+	SCF			; Set CF
+	JR	NZ,_EWCHD_DONE	; Done if Dev not exist
+	CALL	_DEVICE_DONE	; Check if device done
+	JR	NZ,_EWCHD_DONE	; Device not done, exit.
+	OR	A		; Clear CF
+	BIT	7,(IY+0)	; Bit 7 set?
+	JR	Z,_EWCHD_DONE	; No, so exit.
+	LD	A,(IY+0)	; Get Status Byte
+	CP	80H		; Successful?
+	SCF			; Set CF
+
+_EWCHD_DONE:
+	POP	IY
+	RET
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;
+;;;  WRITE CHAR DEVICE
+;;; 
+;;;  ENTRY:
+;;;  A  = ADAMNET ID
+;;;  HL = BUFFER ADDRESS
+;;;  BC = BUFFER LENGTH
+;;;
+;;;  EXIT:
+;;;  ZF: SET IF  OK
+;;;   A: ERROR CODE IF ZF=0
+;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+_WRITE_CHAR_DEV:
+	LD	(DEVICE_ID),A
+	CALL	_START_WRITE_CHAR_DEV
+	RET	NZ
+
+_WCHDEV_WAIT:
+	LD	A,(DEVICE_ID)
+	CALL	_END_WRITE_CHAR_DEV
+	JR	NC,_WCHDEV_WAIT
+
+	RET
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;
+;;;  START READ CHAR DEVICE
+;;; 
+;;;  ENTRY:
+;;;  A  = ADAMNET ID
+;;;  DE = BUFFER ADDRESS
+;;;  BC = BUFFER LENGTH
+;;;
+;;;  EXIT:
+;;;  ZF: SET IF START OK
+;;;   A: ERROR CODE IF ZF=0
+;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+CMD_READ	EQU	4
+	
+_START_READ_CHAR_DEV:
+	PUSH	IY
+	CALL	_FIND_DCB	; Find DCB in IY
+	JR	NZ,_SRCHD_DONE	; Not found, bye.
+
+	CALL	_DEVICE_READY	; Is device ready?
+	JR	NZ,_SRCHD_DONE	; Nope, bye.
+
+	LD	(IY+3),C	; Set up DCB
+	LD	(IY+4),B
+	LD	(IY+1),E
+	LD	(IY+2),D
+	LD	(IY+0),CMD_READ ; Command is last!
+
+_SRCHD_DONE:
+	POP	IY
+	RET
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;
+;;;  END READ CHAR DEVICE
+;;; 
+;;;  ENTRY:
+;;;  A  = ADAMNET ID
+;;;
+;;;  EXIT:
+;;;  CF: SET IF I/O DONE
+;;;  ZF: SET IF END OK
+;;;   A: ERROR CODE IF ZF=0
+;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+_END_READ_CHAR_DEV:
+	PUSH	IY
+	CALL	_FIND_DCB	; Find DCB in IY
+	SCF			; Set CF
+	JR	NZ,_ERCHD_DONE	; Done if Dev not exist
+	CALL	_DEVICE_DONE	; Check if device done
+	JR	NZ,_ERCHD_DONE	; Device not done, exit.
+	OR	A		; Clear CF
+	BIT	7,(IY+0)	; Bit 7 set?
+	JR	Z,_ERCHD_DONE	; No, so exit.
+	LD	A,(IY+0)	; Get Status Byte
+	CP	80H		; Successful?
+	SCF			; Set CF
+
+_ERCHD_DONE:
+	POP	IY
+	RET
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;
+;;;  READ CHAR DEVICE
+;;; 
+;;;  ENTRY:
+;;;  A  = ADAMNET ID
+;;;  HL = BUFFER ADDRESS
+;;;  BC = BUFFER LENGTH
+;;;
+;;;  EXIT:
+;;;  ZF: SET IF  OK
+;;;   A: ERROR CODE IF ZF=0
+;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+_READ_CHAR_DEV:
+	LD	(DEVICE_ID),A
+	CALL	_START_READ_CHAR_DEV
+	RET	NZ
+
+_RCHDEV_WAIT:
+	LD	A,(DEVICE_ID)
+	CALL	_END_READ_CHAR_DEV
+	JR	NC,_RCHDEV_WAIT
+
+	RET
+
+;;
+;; Debug msgs
+;;
+FDCBMSG:	DB	'COULD NOT FIND DCB.',0DH,0AH,24H
+```
+
+### netcat.z80
+```asm
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;
+;;; NETCAT
+;;;
+;;; Simple Terminal
+;;;
+;;; @author Thom Cherryhomes
+;;; @email thom dot cherryhomes at gmail dot com
+;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;;;
+;;; Constants
+;;;
+NETDEV		EQU	9	; Adamnet device ID
+RESP_SIZE	EQU	1024	; 1K resp buff
+
+;;;
+;;; BDOS functions
+;;;
+C_WRITE		EQU	2
+C_RAWIO		EQU	6
+WRITESTR	EQU	9
+READSTR		EQU	10
+C_STAT		EQU	11
+
+;;;
+;;; N: Mode values
+;;;
+READWRITE	EQU	12
+NOTRANS		EQU	0
+
+;;;
+;;; Addresses
+;;;
+WARMST		EQU	0000H
+BDOS		EQU	0005H
+TPA		EQU	0100H
+	
+	ORG	TPA
+
+	JP	START
+
+	INCLUDE	FUJINET.Z80
+
+;;;
+;;; Display banner and URL prompt.
+;;;
+START:
+	LD	C,WRITESTR
+	LD	DE,BANNER
+	CALL	BDOS
+
+;;;
+;;; Input URL from user
+;;;
+GETURL:
+	LD	C,READSTR
+	LD	DE,COPEN+2
+	CALL	BDOS
+	
+;;;
+;;; Attempt connection
+;;; See if this can be done
+;;; in a less awkward manner.
+;;;
+CONNECT:
+	LD	IY,COPEN
+	LD	C,(IY+3)	; Grab len be4 we obliterate
+	LD	B,0		; not more than 256b
+	INC	BC
+	INC	BC
+	INC	BC
+	LD	(IY+1),'O'	; Move open command up.
+	LD	(IY+2),0CH
+	LD	(IY+3),00H
+	LD	HL,COPEN+1	; Finally, set buffer to open cmd
+	LD	A,NETDEV	; Network device
+	CALL	_WRITE_CHAR_DEV ; Do it.
+
+;;;
+;;; Wait for connection,
+;;; first request status.
+;;; 
+CONNECT_WAIT:
+	LD	A,NETDEV
+	CALL	_REQUEST_STATUS
+	JR	Z,CWCHECK
+	CP	09BH		; Timeout?
+	JR	Z,CONNECT_WAIT
+
+;;;
+;;; Then see if node status has
+;;; bit 2 set.
+CWCHECK:
+	LD	A,NETDEV
+	CALL	_GET_STATUS
+	BIT	1,A
+	JR	NZ,CONNECTED
+
+;;;
+;;; Connected bit not set yet,
+;;; So print a dot and go back.
+;;;
+DODOT:	LD	C,9
+	LD	DE,DOT
+	CALL	BDOS
+	JP	CONNECT_WAIT
+
+;;;
+;;; Print connected msg!
+;;;
+CONNECTED:
+	LD	C,9
+	LD	DE,CNMSG
+	CALL	BDOS
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;
+;;; Netcat main loop BEG
+;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+MAIN:	LD	A,8
+	LD	HL,SCTR		; Reset status counter.
+	LD	(HL),A
+	
+STAT:	LD	A,(SCTR)        ; Check status counter.
+	CP	0
+	JR	NZ,SEND		; Go to send if not time.
+	
+STATRC:	LD	A,8
+	LD	HL,SCTR		; otherwise reset counter
+	LD	(HL),A		;
+
+STATR:	LD	A,NETDEV	; set net device. 
+	CALL	_REQUEST_STATUS ; send status request
+	CP	80H		; Status OK?
+	JR	NZ,STATR	; try again.
+
+	LD	A,NETDEV	; Otherwise...
+	CALL	_GET_STATUS	; Get the network status byte
+	BIT	1,A		; Get connected bit status
+	JR	Z,DISCONNECTED	; Disconnected?
+	
+SEND:	LD	C,6		; No. Set up console input
+	LD	E,0FFH          ; Get char without echo.
+	CALL	BDOS            ; and do it...
+	CP	0		; No char waiting?
+	JR	Z,RECV		; Correct, go to recv.
+	LD	(CWRITC),A	; otherwise put char in cmd
+	LD	A,NETDEV	; To Net device
+	LD	HL,CWRIT	; Buffer in CWRIT
+	LD	BC,2		; 'W' + One char
+	CALL	_WRITE_CHAR_DEV ; Do it, ignore errs
+	
+RECV:	LD	A,NETDEV	; From net device
+	LD	DE,RESP		; Point to resp buff
+	LD	BC,RESP_SIZE	; buff len
+	CALL	_READ_CHAR_DEV  ; Do it.
+
+RECV_OK:
+	LD	A,NETDEV
+	CALL	_FIND_DCB	; Get DCB in IY
+	LD	A,(IY+0)	; Check status
+	CP	128		; is it ACK?
+	JR	NZ,STAT		; Nope, go back.
+
+RECV_LEN:
+	LD	E,(IY+3)	; Load pointers from DCB
+	LD	D,(IY+4)
+	LD	L,(IY+1)	
+	LD	H,(IY+2)
+	
+RECV_PRINT:
+	PUSH	DE
+	PUSH	HL
+	LD	C,C_WRITE	; Console write
+	LD	E,(HL)		; Next char in buf
+	CALL	BDOS		; Do it.
+	POP	HL
+	POP	DE
+	INC	HL		; Increment buff ptr.
+	DEC	DE		; Decrement len
+	ld	a,d
+	or	e
+	JR	NZ,RECV_PRINT	; Not done yet.
+
+UPDATE_SCTR:
+	LD	HL,SCTR		; Decrement status counter
+	LD	A,(HL)
+	DEC	A
+	LD	(HL),A
+	JP	STAT		; Back to stat.
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;
+;;; Netcat main loop END
+;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;;;
+;;; Host disconnected.
+;;; Print msg, close connection.
+;;; and head back to CPM.
+DISCONNECTED:
+	LD	C,WRITESTR	; We disconnected.
+	LD	DE,DISCMSG	; Show the disconnected string
+	CALL	BDOS		; Do it.
+	LD	A,NETDEV	; To Net device
+	LD	HL,CCLOS	; Buffer ptr to CLOSE command
+	LD	BC,1		; only one char.
+	CALL	_WRITE_CHAR_DEV ; Do it
+				; ... fall thru to BYE.
+				
+;;;
+;;; Exit to CP/M
+;;;
+BYE:	RST	0
+
+;;;
+;;; Fujinet Commands
+;;;
+COPEN:	DB	'O'		; FujiNet N: OPEN
+	DB	0CH		; reused as str len. changed to 0C
+	DB	50H		; 80 chars
+	DS	80
+
+CWRIT:	DB	'W'		; FujiNet N: WRITE
+CWRITC:	DS	1		; Char to send
+
+CCLOS:	DB	'C'		; Fujinet N: CLOSE
+
+;;;
+;;; WRITESTR strings.
+;;;
+BANNER:
+	DB	'NETCAT!',0DH,0AH,0D,0AH
+	DB	'ENTER URL:',0DH,0AH,24H
+
+TOMSG:
+	DB	'TIMEOUT WAITING FOR STATUS.',0DH,0AH,24H
+
+DOT:
+	DB	'.',24H
+
+CNMSG:	DB	0DH,0AH,'CONNECTED!',0DH,0AH,24H
+
+DISCMSG:
+	DB	0DH,0AH,'DISCONNECTED.',0DH,0AH,24H
+
+;;;
+;;; 1024 BYTE RESPONSE BUFFER
+;;; ALL FUJINET PROGS NEED THIS
+;;; AND RECEIVE SIZE IS ALWAYS
+;;; 1024 BYTES.
+;;;
+RESP:	DS	1024
+
+;;; A STATUS COUNTER, COMPARED AND
+;;; CHECKED EVERY TIME ZF IS SET
+SCTR:   DS      1
+```
+
 ## Any not here?
 
 Do you have an equivalent in other languages to put here, add it!
