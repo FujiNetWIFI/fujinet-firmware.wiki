@@ -1,6 +1,7 @@
 # Table of Contents
 
 * [Introduction](#introduction)
+* [Keyboard Keypress Notation](#keyboard-kepress-notation)
 * [Common FujiNet Actions](#common-fujinet-actions)
   * [Get the IP address of your FujiNet](#get-the-ip-address-of-your-fujinet)
 * [Things you can do with FujiNet on your local network](#things-you-can-do-with-fujinet-on-your-local-network)
@@ -32,6 +33,17 @@ Once you have your FujiNet plugged in to your computer and you turn your compute
 Here’s a (small) list of suggestions for your shiny new FujiNet device.
 
 If you find a new program or game that runs on FujiNet that is not listed here, submit an issue (or better, a Pull Request) in order to get it added to this list.
+
+# Keyboard Keypress Notation
+The FujiNet CONFIG tool highlights the characters on the screen that can be pressed in order to carry out actions.
+
+This documentation represents these CONFIG options with square brackets around the letter that you can press on the keyboard to select this option.
+
+Some examples: [N]ew (press “N”), [F]ilter (press “F”) [C]opy (press “C”), etc.
+
+Dedicated keyboard keys that should be pressed will be shown with <angle brackets>.
+
+Some examples: <Return>, <Tab>, <Delete>, etc.
 
 # Common FujiNet Actions
 
