@@ -42,9 +42,9 @@ The FujiNet CONFIG tool highlights characters that can be pressed on the keyboar
 CONFIG actions are highlighted in the sections below using square brackets around the letter that you can press on the keyboard to select this option.
 
 Some examples:
-- [N]ew (press “N” on the keyboard) 
-- [F]ilter (press “F” on the keyboard)
-- [C]opy (press “C” on the keyboard)
+- `[N]ew` (press “N” on the keyboard) 
+- `[F]ilter` (press “F” on the keyboard)
+- `[C]opy` (press “C” on the keyboard)
 
 Dedicated keyboard keys will be shown with <angle brackets>
 
