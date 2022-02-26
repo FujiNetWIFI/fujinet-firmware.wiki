@@ -46,7 +46,7 @@ Some examples:
 - `[F]ilter` (press “F” on the keyboard)
 - `[C]opy` (press “C” on the keyboard)
 
-Dedicated keyboard keys will be shown with <angle brackets>
+Dedicated keyboard keys will be shown with `<angle brackets>`
 
 Some examples:
 - `<Return>`
