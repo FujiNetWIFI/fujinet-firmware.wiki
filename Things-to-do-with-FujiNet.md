@@ -35,15 +35,24 @@ Here’s a (small) list of suggestions for your shiny new FujiNet device.
 If you find a new program or game that runs on FujiNet that is not listed here, submit an issue (or better, a Pull Request) in order to get it added to this list.
 
 # Keyboard Keypress Notation
-The FujiNet CONFIG tool highlights the characters on the screen that can be pressed in order to carry out actions.
+The FujiNet CONFIG tool highlights the characters on the screen that can be pressed in order to carry out actions in the CONFIG tool.
 
-This documentation represents these CONFIG options with square brackets around the letter that you can press on the keyboard to select this option.
+The FujiNet CONFIG tool highlights characters that can be pressed on the keyboard in order to make the CONFIG tool perform a given action.  The actions that can be performed in the CONFIG tool will change depending on where you are in the CONFIG tool.
 
-Some examples: [N]ew (press “N”), [F]ilter (press “F”) [C]opy (press “C”), etc.
+CONFIG actions are highlighted in the sections below using square brackets around the letter that you can press on the keyboard to select this option.
 
-Dedicated keyboard keys that should be pressed will be shown with <angle brackets>.
+Some examples:
+- [N]ew (press “N” on the keyboard) 
+- [F]ilter (press “F” on the keyboard)
+- [C]opy (press “C” on the keyboard)
 
-Some examples: <Return>, <Tab>, <Delete>, etc.
+Dedicated keyboard keys will be shown with <angle brackets>
+
+Some examples:
+- `<Return>`
+- `<Tab>`
+- `<Delete>`
+- `<Control>`
 
 # Common FujiNet Actions
 
