@@ -1,9 +1,10 @@
 # Table of Contents
-* Overview
-* How to find out when a new version is available?
-* Installing Firmware with FujiNet Flasher
-* Capturing Serial Debug Output
-* Tips for flashing problems
+* [Overview](#overview)
+* [How to find out when a new version is available?](#how-to-find-out-when-a-new-version-is-available?)
+* [Install the USB Driver](#install-the-usb-driver)
+* [Installing Firmware with FujiNet Flasher](#installing-firmware-with-fujinet-flasher)
+* [Capturing Serial Debug Output](#capturing-serial-debug-output)
+* [Tips for flashing problems](#tips-for-flashing-problems)
 
 # Overview
 Occasionally, new versions of the #FujiNet firmware (the software that runs _on_ the #FujiNet device itself) are released.  The main #FujiNet website has a page dedicated to the "FujiNet Flasher" tool, located here: https://fujinet.online/download/
@@ -29,21 +30,22 @@ On that page, you can:
   * [Thomas Cherryhomes (@tschak)](https://twitter.com/tschak)
   * [@mozzwald](https://twitter.com/mozzwald)
 
+# Install the USB Driver
+Some computers may not detect the FujiNet when it is plugged in. You may need to install the USB to UART driver from [Silicon Labs][https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers] (manufacturer of the chip used in Fujinet). Download and install the appropriate driver for your system.
+
 # Installing Firmware with FujiNet Flasher
 The FujiNet Flasher tool will download the latest firmware, and upload it to your #FujiNet device.
 
 Note: The flash tool only supports #FujiNet hardware with 8MB PSRAM and 16MB flash.
 
 ## Windows
-Run with administrator privileges. (Details needed.)
+Run with administrator privileges
 
 ## macOS
 (Details needed.)
 
 ## Linux
-Run as root, e.g. `sudo ./FujiNet-Flasher`.
-
-Alternatively, add your 'regular' user to the appropriate 'group' on your system. For example, if your #FujiNet, via micro-USB cable, appears on your system as the device `/dev/ttyUSB0`, check which group the device is part of.
+Run as root, e.g. `sudo ./FujiNet-Flasher`. Alternatively, add your 'regular' user to the appropriate 'group' on your system. For example, if your #FujiNet, via micro-USB cable, appears on your system as the device `/dev/ttyUSB0`, check which group the device is part of.
 
 ```
 ls -l /dev/ttyUSB0
@@ -72,17 +74,6 @@ Debugging info from FujiNet can be captured using Fujinet-Flasher. This info may
 * Paste the debug output to the developer requesting this information
   * If using AtariAge forum, paste the information into a Spoiler box so the debug output does not fill up the thread
   * Optionally, use a paste site such as [Pastebin](https://pastebin.com)
-
-## Windows
-(Details needed.)
-
-## macOS
-(Details needed.)
-
-## Linux
-You can simply `cat` the device, e.g., `cat /dev/ttyUSB0` to watch the output in a terminal, or `cat /dev/ttyUSB0 > some-log-file.txt` to capture to a file.
-
-Need timestamps? You can use `awk` to add them to each line, like so: `cat < /dev/ttyUSB0 | awk '{ print strftime("%Y-%m-%d %H:%M:%S"), $0; }'`
 
 # Tips for flashing problems
 Some people (Bill Kendrick and DrFalken) have found that they could not flash their #FujiNet without holding the "`A button`" (which is the ESP's 'flash' button) while powering up their #FujiNet. See [this "espressif/esptool" bug report comment](https://github.com/espressif/esptool/issues/293#issuecomment-581114110).
