@@ -1,3 +1,10 @@
+# Table of Contents
+* Overview
+* How to find out when a new version is available?
+* Installing Firmware with FujiNet Flasher
+* Capturing Serial Debug Output
+* Tips for flashing problems
+
 # Overview
 Occasionally, new versions of the #FujiNet firmware (the software that runs _on_ the #FujiNet device itself) are released.  The main #FujiNet website has a page dedicated to the "FujiNet Flasher" tool, located here: https://fujinet.online/download/
 
@@ -22,7 +29,7 @@ On that page, you can:
   * [Thomas Cherryhomes (@tschak)](https://twitter.com/tschak)
   * [@mozzwald](https://twitter.com/mozzwald)
 
-# Using FujiNet Flasher
+# Installing Firmware with FujiNet Flasher
 The FujiNet Flasher tool will download the latest firmware, and upload it to your #FujiNet device.
 
 Note: The flash tool only supports #FujiNet hardware with 8MB PSRAM and 16MB flash.
@@ -52,16 +59,19 @@ To access it immediately (no need to log out and back in) just run, e.g., `newgr
 
 Now, you should be able to run `./FujiNet-Flasher` without switching to `root` user, or running it under `sudo`.
 
-# Flashing from the command-line (without FujiNet Flasher)
-First, download the appropriate firmware files. The latest (where FujiNet Flasher fetches them from) are located at https://fujinet.online/firmware-dl/. (Older releases are not archived at this time; if you are so inclined, you can just checkout the commit you want to build from the ["fujinet-platformio" repository](https://github.com/FujiNetWIFI/fujinet-platformio) and build it manually.)
+# Capturing Serial Debug Output
 
-Sorry, the remaining details are missing. Feel free to edit this wiki!
+Debugging info from FujiNet can be captured using Fujinet-Flasher. This info may be requested by developers to aid in fixing bugs or troubleshooting hardware problems. These are the steps to capture this information:
 
-See also https://github.com/FujiNetWIFI/fujinet-platformio/wiki/Board-bring-up-for-FujiNet-Platform.IO-code
-
-# Serial debugging from the command-line (without FujiNet Flasher)
-
-Debugging info going by too quickly to see or capture what you need? Font too small? Access the serial output directly!
+* Connect FujiNet to a computer with a MicroUSB cable
+* Run Fujinet-Flasher and select the the correct port used by Fujinet (ie, *COM3* on Windows, */dev/ttyUSB0* on linux)
+* Click the Serial Debug Output button in Fujinet-Flasher
+* Press the RESET button on the FujiNet device (Button C, far right)
+* Debug information will appear in the Fujinet-Flasher window
+* Reproduce your problem with FujiNet then select all (CTRL-A) text in the box and copy it (CTRL-C)
+* Paste the debug output to the developer requesting this information
+  * If using AtariAge forum, paste the information into a Spoiler box so the debug output does not fill up the thread
+  * Optionally, use a paste site such as [Pastebin](https://pastebin.com)
 
 ## Windows
 (Details needed.)
@@ -74,5 +84,5 @@ You can simply `cat` the device, e.g., `cat /dev/ttyUSB0` to watch the output in
 
 Need timestamps? You can use `awk` to add them to each line, like so: `cat < /dev/ttyUSB0 | awk '{ print strftime("%Y-%m-%d %H:%M:%S"), $0; }'`
 
-# Tips
+# Tips for flashing problems
 Some people (Bill Kendrick and DrFalken) have found that they could not flash their #FujiNet without holding the "`A button`" (which is the ESP's 'flash' button) while powering up their #FujiNet. See [this "espressif/esptool" bug report comment](https://github.com/espressif/esptool/issues/293#issuecomment-581114110).
