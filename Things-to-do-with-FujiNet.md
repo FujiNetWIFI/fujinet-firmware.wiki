@@ -4,6 +4,7 @@
 * [Keyboard Keypress Notation](#keyboard-keypress-notation)
 * [Common FujiNet Actions](#common-fujinet-actions)
   * [Get the IP address of your FujiNet](#get-the-ip-address-of-your-fujinet)
+  * [Navigate in the FujiNet CONFIG tool](#navigate-in-the-fujinet-config-tool)
 * [Things you can do with FujiNet on your local network](#things-you-can-do-with-fujinet-on-your-local-network)
   * [Connect to your FujiNet with a web browser](#connect-to-your-fujinet-with-a-web-browser)
   * [“Print” from your Atari](#print-from-your-atari)
@@ -55,6 +56,36 @@ Some examples:
 - `<Control>`
 
 # Common FujiNet Actions
+
+### Navigate in the FujiNet CONFIG tool
+_Skill Level: Easy_
+_Time Required: 1-10 minutes, depending on the tasks you are trying to accomplish_
+
+Once the FujiNet CONFIG tool starts, you can use the up/down arrows (with or without pressing the `<Control>` key) on your Atari to move the highlight bar up or down.
+
+The location of the highlight bar will change the list of actions you can perform in the CONFIG tool.
+
+You use your `<Tab>` key to move the highlight bar between the “TNFS HOST LIST” and “DRIVE SLOTS”.
+
+Once you have moved the highlight bar to an item in the “TNFS HOST LIST”, press the `<Return>` key to select that item.
+* If you selected an SD card, you will be able to navigate the SD card
+* If you selected a TNFS server, the CONFIG tool will try to connect to the TNFS server, and if the server can be reached, allow you to navigate directories on the server
+
+You can use the following keyboard keys to navigate directories and files on both SD cards and remote TNFS servers.
+
+* 1️⃣ - 8️⃣ (keyboard number keys) - Quickly select a drive slot or host in the Host List
+* ➡️ (Right Arrow/Ctrl-Right Arrow) or `<Return>` - Enter into a directory/confirm an action
+* ⬅️ (Left Arrow/Ctrl-Left Arrow) or `<Delete>` - Exit from a directory
+* ⬆️ (Up Arrow) - Navigate up in a list of items
+* ⬇️ (Down Arrow) - Navigate down in a list of items
+* `<Esc>` - Abort the current operation
+    * For example, hitting the `<Esc>` key will return you to the main FujiNet screen when browsing a remote server
+* `OPTION` - Boot the computer with the currently mounted drives
+
+Links
+
+* https://github.com/FujiNetWIFI/fujinet-config
+
 
 ### Get the IP address of your FujiNet
 * *Skill Level: Easy*
