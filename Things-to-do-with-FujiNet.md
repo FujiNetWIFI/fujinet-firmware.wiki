@@ -6,6 +6,7 @@
   * [Get the IP address of your FujiNet](#get-the-ip-address-of-your-fujinet)
   * [Navigate in the FujiNet CONFIG tool](#navigate-in-the-fujinet-config-tool)
   * [Boot from a cartridge with FujiNet plugged in](#boot-from-a-cartridge-with-fujinet-plugged-in)
+  * [Boot SpartaDOS X 4.4x from a flash cartridge]
 * [Things you can do with FujiNet on your local network](#things-you-can-do-with-fujinet-on-your-local-network)
   * [Connect to your FujiNet with a web browser](#connect-to-your-fujinet-with-a-web-browser)
   * [“Print” from your Atari](#print-from-your-atari)
@@ -129,6 +130,20 @@ You can also unmount drives from the SD card or TNFS server(s) via the FujiNet w
 Links
 
 * https://github.com/FujiNetWIFI/fujinet-config-tools
+
+### Boot SpartaDOS X 4.4x from a flash cartridge
+
+* _Skill Level: Easy_
+* _Time Required: approximately 2 minutes_
+
+The instructions for booting FujiNet with a cartridge [above](#boot-from-a-cartridge-with-fujinet-plugged-in) also apply to booting a SpartaDOS X cartridge image burned to a flash cartridge (like an AtariMax cart).
+
+One thing to watch out for is that the serial drivers that come with a given version of the SpartaDOS X cartridge image that you burn to your flash cartridge may not speak Atari “HSIO” (Atari High-speed I/O).  If your cartridge does not understand the HSIO protocol, there is a setting in the FujiNet web interface where you can set the “HSIO” multiplier that FujiNet uses when it talks on the SIO bus.
+
+This setting needs to be set to a number between 6 and 9 in the HSIO dropdown in the FujiNet web interface for SpartaDOS X cartridge images that DO NOT have the HSIO patches applied.
+
+More info: https://atariage.com/forums/topic/315282-fujinet-with-sdx-on-cartridge/
+
 
 
 # Things you can do with FujiNet on your local network
