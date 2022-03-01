@@ -5,6 +5,7 @@
 * [Common FujiNet Actions](#common-fujinet-actions)
   * [Get the IP address of your FujiNet](#get-the-ip-address-of-your-fujinet)
   * [Navigate in the FujiNet CONFIG tool](#navigate-in-the-fujinet-config-tool)
+  * [Boot from a cartridge with FujiNet plugged in](#boot-from-a-cartridge-with-fujinet-plugged-in)
 * [Things you can do with FujiNet on your local network](#things-you-can-do-with-fujinet-on-your-local-network)
   * [Connect to your FujiNet with a web browser](#connect-to-your-fujinet-with-a-web-browser)
   * [“Print” from your Atari](#print-from-your-atari)
@@ -95,7 +96,44 @@ Use the [C]onfig menu option in FujiNet on your Atari to view the current IP add
 
 It might be handy to write down the current IP address of your FujiNet, since some of the activities below will ask you to connect to the FujiNet using the IP address.
 
+
+### Boot from a cartridge with FujiNet plugged in
+
+* Skill Level: Easy
+* Time Required: approximately 5 minutes
+
+1. Make sure your Atari computer is powered off, remove any inserted cartridges, and unplug the FujiNet from any USB cables (if connected)
+2. Plug in a USB power or data cable to the Micro USB jack on your FujiNet
+3. Power on your Atari without a cartridge plugged in
+4. The FujiNet CONFIG screen will appear
+    1. Mount disk drives from the SD card or TNFS servers as desired
+5. Power off your Atari computer
+6. Insert the cartridge that you want to use with FujiNet into the cartridge slot on your Atari
+7. Power your Atari computer back on
+8. You can insert a different cartridge by…
+    1. Saving any open files
+    2. Powering off your Atari (while leaving the Micro USB cable plugged in to your FujiNet)
+    3. Swapping cartridges
+    4. Powering your Atari back on
+
+More information
+
+When FujiNet is first powered on, it will automatically enter the CONFIG screen, even if you have a cartridge inserted into your Atari computer’s cartridge slot.  Since the FujiNet device “takes over” the boot process, it prevents any cartridges from running (if one is inserted; some exceptions include the AtariWriter and Atari Logo carts).
+
+By running the FujiNet CONFIG then hooking up USB power, FujiNet will “remember” the current settings, allowing you to power cycle your Atari computer in order to insert/remove cartridges.  Since the FujiNet device is already configured, the CONFIG screen will not be shown when the Atari is powered on again.
+
+You can remove power from both your Atari computer and FujiNet device in order to enter the CONFIG screen again at at later time.
+
+You can also unmount drives from the SD card or TNFS server(s) via the FujiNet web interface or the FujiNet Command Line Interface (CLI) tools.
+
+Links
+
+* https://github.com/FujiNetWIFI/fujinet-config-tools
+
+
 # Things you can do with FujiNet on your local network
+
+
 
 ### Connect to your FujiNet with a web browser
 * *Skill Level: Easy*
