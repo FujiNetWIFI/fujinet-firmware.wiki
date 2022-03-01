@@ -58,8 +58,8 @@ Some examples:
 # Common FujiNet Actions
 
 ### Navigate in the FujiNet CONFIG tool
-_Skill Level: Easy_
-_Time Required: 1-10 minutes, depending on the tasks you are trying to accomplish_
+* _Skill Level: Easy_
+* _Time Required: 1-10 minutes, depending on the tasks you are trying to accomplish_
 
 Once the FujiNet CONFIG tool starts, you can use the up/down arrows (with or without pressing the `<Control>` key) on your Atari to move the highlight bar up or down.
 
