@@ -99,8 +99,8 @@ It might be handy to write down the current IP address of your FujiNet, since so
 
 ### Boot from a cartridge with FujiNet plugged in
 
-* Skill Level: Easy
-* Time Required: approximately 5 minutes
+* _Skill Level: Easy_
+* _Time Required: approximately 5 minutes_
 
 1. Make sure your Atari computer is powered off, remove any inserted cartridges, and unplug the FujiNet from any USB cables (if connected)
 2. Plug in a USB power or data cable to the Micro USB jack on your FujiNet
