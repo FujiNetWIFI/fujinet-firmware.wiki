@@ -80,7 +80,7 @@ You can use the following keyboard keys to navigate directories and files on bot
 * ⬇️ (Down Arrow) - Navigate down in a list of items
 * `<Esc>` - Abort the current operation
     * For example, hitting the `<Esc>` key will return you to the main FujiNet screen when browsing a remote server
-* `OPTION` - Boot the computer with the currently mounted drives
+* `<OPTION>` - Boot the computer with the currently mounted drives
 
 Links
 
