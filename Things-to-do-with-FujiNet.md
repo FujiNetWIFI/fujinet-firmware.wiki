@@ -6,7 +6,7 @@
   * [Get the IP address of your FujiNet](#get-the-ip-address-of-your-fujinet)
   * [Navigate in the FujiNet CONFIG tool](#navigate-in-the-fujinet-config-tool)
   * [Boot from a cartridge with FujiNet plugged in](#boot-from-a-cartridge-with-fujinet-plugged-in)
-  * [Boot SpartaDOS X 4.4x from a flash cartridge]
+  * [Boot SpartaDOS X 4.4x from a flash cartridge](#boot-spartados-x-44x-from-a-flash-cartridge)
 * [Things you can do with FujiNet on your local network](#things-you-can-do-with-fujinet-on-your-local-network)
   * [Connect to your FujiNet with a web browser](#connect-to-your-fujinet-with-a-web-browser)
   * [“Print” from your Atari](#print-from-your-atari)
