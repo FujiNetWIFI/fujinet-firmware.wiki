@@ -120,14 +120,14 @@ $(2),SS$(2)
 ```
 
 ## C code
-The OS struct used here is defined in cc65's _atarios.h, and the siov() function should contain code similar to sio.h and sio.c found here: https://github.com/FujiNetWIFI/fujinet-nhandler/tree/master/test-programs/sio/nopen/src
+The `OS` struct used here is defined in cc65's `_atarios.h`, and the `siov()` function should contain code similar to `sio.h` and `sio.c` found here: https://github.com/FujiNetWIFI/fujinet-nhandler/tree/master/test-programs/sio/nopen/src
 ```
 #include "sio.h"
 ...
-char time_buf[6];
+char time_buf[7];
 unsigned char y, m, d, h, m, s;
 
-memset(time_buf, 0, 6);
+memset(time_buf, 0, 7);
 OS.dcb.ddevic = 0x45; /* APETIME protocol */
 OS.dcb.dunit = 0x01; /* unit 1 */
 OS.dcb.dcomnd = 0x93; /* GETTIME request */
