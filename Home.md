@@ -5,7 +5,8 @@ Welcome to the #FujiNet wiki!
 
 User Documentation
 ------------------
-* [[FujiNet Quickstart Guide]]
+* [[Atari FujiNet Quickstart Guide]]
+* [[ADAM FujiNet Quickstart Guide]]
 * [[Things to do with FujiNet]]
 * [[CONFIG Users Guide]]
 * [[Using the N: Device]]
