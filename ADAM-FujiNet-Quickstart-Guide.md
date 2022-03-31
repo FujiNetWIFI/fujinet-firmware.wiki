@@ -1,11 +1,11 @@
 # ADAM FujiNet Quickstart Guide
-# Table of Contents
+## Table of Contents
 * [Getting to Know Your FujiNet](#getting-to-know-your-Fujinet)
 * [Hooking Up FujiNet](#Hooking-Up-Fujinet)
 * [Bootup Notes and First Boot](#Bootup-Notes-and-First-Boot)
 * [Navigating CONFIG](#Navigating-CONFIG)
 
-# Getting to Know Your FujiNet
+## Getting to Know Your FujiNet
 * On the left side of the ADAM FujiNet is the power switch; pull it forward for ON and back for OFF.
 * The right side has a push/push MicroSD socket.
 * There are 3 status LEDs on top; LEFT is WiFi connection, MIDDLE is BlueTooth connection (BlueTooth is currently inactive in the firmware), RIGHT is ADAMNet activity status.
