@@ -9,22 +9,9 @@
 # Overview
 Occasionally, new versions of the #FujiNet firmware (the software that runs _on_ the #FujiNet device itself) are released.  The main #FujiNet website has a page dedicated to the "FujiNet Flasher" tool, located here: https://fujinet.online/download/
 
-On that page, you can:
-* see what the latest version is, which you can compare to the version your #FujiNet device is currently running,
-  * shown on your #FujiNet's web interface ("FujiNet Version", at the top of the "Network" section), or
-  * shown when you press the `[C]` key in the CONFIG tool running on your Atari
-  * (e.g., `0.5.ce7a9391` was the version released on `2020-11-14`)
-* view all of the Git software repository commits (new changes, bug fixes, etc.) that were added in the most recent version
-* download the flasher software (a Python-based graphical (GUI) application; source available here: https://github.com/FujiNetWIFI/fujinet-flasher), for (as of Nov. 2020)
-  * for Windows x86 & x64
-  * MacOS Catalina 10.15
-  * Linux x64
-* if you need to, manually download the latest firmware releases (from https://fujinet.online/firmware-dl/)
-* and more!
-
 # How to find out when a new version is available?
-* Consult the "FujiNet Version", "Version Date/Time", and "Build Date/Time" under the "Latest Firmware Version Info" section of https://fujinet.online/download/
-* mozzwald's ["#FujiNet Firmware Update Information" thread at AtariAge](https://atariage.com/forums/topic/313303-fujinet-firmware-update-information/)
+* Run the FujiNet-Flasher, select your Platform, select the version at the top of the list and compare the version information displayed to what you have installed on your FujiNet device
+* mozzwald's ["#FujiNet Firmware Update Information" thread at AtariAge](https://atariage.com/forums/topic/313303-fujinet-firmware-update-information/) for ATARI
 * Maybe also the ["FujiNet User's Group" on Facebook](https://www.facebook.com/groups/fujinetusers/about/)
 * Follow some key FujiNet developers on Twitter
   * [Thomas Cherryhomes (@tschak)](https://twitter.com/tschak)
@@ -36,7 +23,7 @@ Some computers may not detect the FujiNet when it is plugged in. You may need to
 # Installing Firmware with FujiNet Flasher
 The FujiNet Flasher tool will download the latest firmware, and upload it to your #FujiNet device.
 
-Note: The flash tool only supports #FujiNet hardware with 8MB PSRAM and 16MB flash.
+Note: The flash tool only supports #FujiNet hardware with 8MB PSRAM and 16MB flash for ATARI. Coleco ADAM FujiNet has support for 8MB and 16MB flash.
 
 ## Windows
 Run with administrator privileges
