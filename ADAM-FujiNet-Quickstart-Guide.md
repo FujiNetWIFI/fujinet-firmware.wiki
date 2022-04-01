@@ -3,6 +3,8 @@
 * [Hooking Up FujiNet](#Hooking-Up-Fujinet)
 * [Bootup Notes and First Boot](#Bootup-Notes-and-First-Boot)
 * [Navigating CONFIG](#Navigating-CONFIG)
+* [Web User Interface](#Web-User-Interface)
+* [Updating Firmware](#Updating-Firmware)
 
 # Getting to Know Your FujiNet
 * On the left side of the ADAM FujiNet is the power switch; pull it forward for ON and back for OFF.
@@ -23,4 +25,16 @@ Select your access point and enter it's passphrase.
 PLEASE NOTE: FujiNet is powered by the Espressif "ESP32" chipset, which works on 2.4GHz WiFi networks ONLY. If you are using a "mixed" 2.4GHz/5GHz WiFi network (using both radio bands with the same SSID), you MAY have problems connecting your FujiNet device with other devices on the network.
 
 # Navigating CONFIG
-On the main CONFIG screen you will see Host slots on top and disk slots on bottom. You can jump between the host slots and disk slots with `[TAB]`. Host slots can be an IP address or hostname of a TNFS server (eg, adam-apps.irata.online). Any host slot can also be named `SD` which points to the onboard SD card socket
+CONFIG was designed to be intuitive and reminiscent of ADAM programs like Smartwriter. On the main CONFIG screen you will see host slots on top and disk slots on bottom. You can jump between the host slots and disk slots with `[TAB]`. Selecting a host slot (`[RETURN]`) will begin the process of selecting and mounting a disk image from the host to a disk slot.
+
+Host slots can be an IP address or hostname of a TNFS server (eg, adam-apps.irata.online). Any host slot can also be named `SD` which points to the onboard SD card socket. With a host slot selected, press `[V]` to edit it.
+
+# Web User Interface
+Your #FujiNet makes available a simple web-based configuration interface when you visit your device's IP address while it's powered on.
+
+To find its IP address, use the `[IV]` "Show Config" option, available in the main screen of the CONFIG program.  You can also find the #FujiNet in your router's list of connected devices, by its hostname (default: "`FujiNet`").
+
+For example, if your #FujiNet's IP address on your local network is "192.168.0.123", you would visit "`http://192.168.0.123/`" in a browser connected to that same network.
+
+# Updating Firmware
+You can download the FujiNet-Flasher (for Windows, macOS, or Linux), from [https://fujinet.online/download/](https://fujinet.online/download/). (For more information, see [FujiNet-Flasher](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/FujiNet-Flasher).)
