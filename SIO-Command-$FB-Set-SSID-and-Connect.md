@@ -2,7 +2,7 @@
 
 ## Description
 
-Given a network SSID string (32 characters), and a password (64 characters), connect to the requested network.
+Given a network SSID string (32 characters + NULL), and a password (64 characters), connect to the requested network.
 
 Both string values are NUL terminated.
 
@@ -14,9 +14,9 @@ Both string values are NUL terminated.
 | DUNIT	| $01  	|
 | DCOMND | $FB |
 | DSTATS | $80 |
-| DBUF | Pointer to a 96 byte buffer containing SSID and password, example struct below |
+| DBUF | Pointer to a 97 byte buffer containing SSID and password, example struct below |
 | DTIMLO | $0F | 
-| DBYT | 96 |
+| DBYT | 97 |
 | DAUX1 | 1 = Ask FujiNet to store SSID and password in its configuration immediately; 0 = Information is used, but not saved until a save operation occurs |
 | DAUX2 | 0 |
 
@@ -31,10 +31,10 @@ Both string values are NUL terminated.
     {
       struct
       {
-        char ssid[32];
+        char ssid[33];
         char password[64];
       };
-      unsigned char rawData[96];
+      unsigned char rawData[97];
     } netConfig;
     
     /**
