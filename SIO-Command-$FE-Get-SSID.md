@@ -2,7 +2,7 @@
 
 ## Description
 
-FujiNet will return the SSID (32 characters) and passphrase (64 characters) currently stored in its configuration.
+FujiNet will return the SSID (33 characters + NULL) and passphrase (64 characters) currently stored in its configuration.
 
 Both string values are NUL terminated.
 
@@ -14,9 +14,9 @@ Both string values are NUL terminated.
 | DUNIT	| $01  	|
 | DCOMND | $FE |
 | DSTATS | $40 |
-| DBUF | Pointer to a 96 byte buffer to store returned SSID and password, example struct below |
+| DBUF | Pointer to a 97 byte buffer to store returned SSID and password, example struct below |
 | DTIMLO | $0F | 
-| DBYT | 96 |
+| DBYT | 97 |
 | DAUX1 | 0 |
 | DAUX2 | 0 |
 
@@ -31,10 +31,10 @@ Both string values are NUL terminated.
     {
       struct
       {
-        char ssid[32];
+        char ssid[33];
         char password[64];
       };
-      unsigned char rawData[96];
+      unsigned char rawData[97];
     } netConfig;
     
     /**
