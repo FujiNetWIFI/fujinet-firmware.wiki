@@ -6,7 +6,7 @@ After running Command $FD to scan networks, this command returns the result spec
 
 | Size 	| Parameter 	| Description 	|
 |------	|-----------	|-------------	|
-| 32     	| SSID Name          	| Name of the detected network, NUL ($00) terminated.            	|
+| 33     	| SSID Name          	| Name of the detected network, NUL ($00) terminated.            	|
 | 1     	| RSSI          	| Signal Strength expressed in a single byte as dBm, e.g. -90 = -90dBm       	|
 
 ## Parameters
@@ -31,10 +31,10 @@ After running Command $FD to scan networks, this command returns the result spec
     {
       struct
       {
-        char ssid[32];
+        char ssid[33];
         signed char rssi;
       };
-      unsigned char rawData[33];
+      unsigned char rawData[34];
     } ssidInfo;
 
     /**
