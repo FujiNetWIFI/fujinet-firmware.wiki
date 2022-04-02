@@ -14,9 +14,10 @@
 * The back side has two RJ12 jacks for ADAMNet *IN* and *OUT* (labeled on top) and a MicroUSB port for updating firmware.
 
 # Hooking Up FujiNet
-Connect an ADAMNet cable (RJ12 6P6C crossover) from the FujiNet *IN* port to an ADAMNet port on the Coleco ADAM system. You can optionally connect another ADMNet device (eg, Keyboard) to the *OUT* port on FujiNet with another ADAMNet cable. 
+Connect an ADAMNet cable (RJ12 6P6C crossover) from the FujiNet *IN* port to an ADAMNet port on the Coleco ADAM system. You can optionally connect another ADMNet device (eg, keyboard) to the *OUT* port on FujiNet with another ADAMNet cable. 
 
-You can optionally power the FujiNet from the MicroUSB port on the back. If external power is applied, the power switch
+You can optionally power the FujiNet from the MicroUSB port on the back. If external power is applied, the power switch will not function to turn ON or OFF the FujiNet since power is being supplied directly to the ESP32-DEVKITC module.
+
 # Bootup Notes and First Boot
 When you turn on the ADAM with FujiNet connected it will first boot to Smartwriter (or another disk/drive if available). The FujiNet is not fast enough to completely boot and be ready before the ADAM boots. You can hold the ADAM reset button for a few seconds while turning it on to give FujiNet time to startup, then release reset. You can alternatively power the FujiNet from it's MicroUSB port.
 
