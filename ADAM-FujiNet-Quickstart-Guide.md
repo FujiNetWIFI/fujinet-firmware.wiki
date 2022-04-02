@@ -7,15 +7,16 @@
 * [Updating Firmware](#Updating-Firmware)
 
 # Getting to Know Your FujiNet
-* On the left side of the ADAM FujiNet is the power switch; pull it forward for ON and back for OFF.
+* On the left side of the ADAM FujiNet is the power switch; pull it forward for ON and back for OFF (see also [Hooking Up FujiNet](#Hooking-Up-Fujinet))
 * The right side has a push/push MicroSD socket.
 * There are 3 status LEDs on top; LEFT is WiFi connection, MIDDLE is BlueTooth connection (BlueTooth is currently inactive in the firmware), RIGHT is ADAMNet activity status.
 * There are 3 buttons on top; LEFT to be determined, MIDDLE to be determined, RIGHT is FujiNet RESET
-* The back side has ADAMNet *IN* and *OUT* RJ12 jacks (labeled on top) and a MicroUSB port for updating firmware.
+* The back side has two RJ12 jacks for ADAMNet *IN* and *OUT* (labeled on top) and a MicroUSB port for updating firmware.
 
 # Hooking Up FujiNet
-Connect an ADAMNet cable (RJ12 6P6C crossover) from the FujiNet *IN* port to an ADAMNet port on the Coleco ADAM system. You can optionally connect another ADMNet device (eg, Keyboard) to the *OUT* port on FujiNet with another ADAMNet cable.
+Connect an ADAMNet cable (RJ12 6P6C crossover) from the FujiNet *IN* port to an ADAMNet port on the Coleco ADAM system. You can optionally connect another ADMNet device (eg, Keyboard) to the *OUT* port on FujiNet with another ADAMNet cable. 
 
+You can optionally power the FujiNet from the MicroUSB port on the back. If external power is applied, the power switch
 # Bootup Notes and First Boot
 When you turn on the ADAM with FujiNet connected it will first boot to Smartwriter (or another disk/drive if available). The FujiNet is not fast enough to completely boot and be ready before the ADAM boots. You can hold the ADAM reset button for a few seconds while turning it on to give FujiNet time to startup, then release reset. You can alternatively power the FujiNet from it's MicroUSB port.
 
