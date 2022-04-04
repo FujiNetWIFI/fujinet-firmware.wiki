@@ -254,7 +254,7 @@ This command will open the ifdef at the top of the dirent.h file:
 gawk -i inplace '1;/#include\ <stdint.h>/{print "\n\n#ifdef __cplusplus\nextern \"C\" {\n#endif\n\n"}' ~/.platformio/packages/framework-espidf/components/newlib/platform_include/sys/dirent.h
 ```
 
-This command will clode the ifdef in the dirent.h file:
+This command will close the ifdef in the dirent.h file:
 ```
 printf "\n\n\n#ifdef __cplusplus\n}\n#endif\n\n" >> ~/.platformio/packages/framework-espidf/components/newlib/platform_include/sys/dirent.h
 ```
