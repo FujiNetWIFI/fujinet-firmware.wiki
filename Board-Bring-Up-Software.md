@@ -246,6 +246,29 @@ _**As of November 2021, there are several bugs in the Espressif 32 IDF that need
         }
         #endif
         ```
+
+If you are comfortable with a terminal, there are some UNIX commands that can make these changes for you. They are listed below for you to use.
+
+This command will open the ifdef at the top of the dirent.h file:
+```
+gawk -i inplace '1;/#include\ <stdint.h>/{print "\n\n#ifdef __cplusplus\nextern \"C\" {\n#endif\n\n"}' ~/.platformio/packages/framework-espidf/components/newlib/platform_include/sys/dirent.h
+```
+
+This command will clode the ifdef in the dirent.h file:
+```
+printf "\n\n\n#ifdef __cplusplus\n}\n#endif\n\n" >> ~/.platformio/packages/framework-espidf/components/newlib/platform_include/sys/dirent.h
+```
+
+You can verify the changes have been made to the file:
+
+```
+tail -n 10 ~/.platformio/packages/framework-espidf/components/newlib/platform_include/sys/dirent.h
+
+head -n 30 ~/.platformio/packages/framework-espidf/components/newlib/platform_include/sys/dirent.h
+```
+
+Of course you can always just open up the file ~/.platformio/packages/framework-espidf/components/newlib/platform_include/sys/dirent.h in your favorite text editor and make the appropriate changes.
+
 *******************************************************************************************************************************************
 
 Return to the Platform.IO tab, and choose `Build`.
