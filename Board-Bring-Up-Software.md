@@ -252,6 +252,33 @@ Return to the Platform.IO tab, and choose `Build`.
 
 [[/images/fn_pio_Build.png]]
 
+
+The TERMINAL section of Visual Studio Code will show the progress of the build. You know it's done right when you get the output:
+
+```
+[... bunch of text ...]
+
+Retrieving maximum program size .pio/build/fujinet-v1/firmware.elf
+Checking size .pio/build/fujinet-v1/firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [          ]   1.1% (used 50036 bytes from 4521984 bytes)
+Flash: [=         ]  14.4% (used 1363069 bytes from 9437184 bytes)
+Building .pio/build/fujinet-v1/firmware.bin
+esptool.py v3.1
+Merged 2 ELF sections
+================================================================= [SUCCESS] Took 104.31 seconds 
+
+Environment    Status    Duration
+-------------  --------  ------------
+fujinet-v1     SUCCESS   00:01:44.307
+================================================================== 1 succeeded in 00:01:44.307 
+
+Terminal will be reused by tasks, press any key to close it.
+```
+
+If you see output that indicates error conditions you won't have a firmware.bin file to upload. Make the corrections to ensure that the build completes and you have a firmware.bin create. This will be used in the next steps to flash the fujinet with the new functionality.
+
+
 ## Upload the firmware to your ESP32 board
 
 There are two blocks of data to upload to your board: the file system image and the firmware. The file system image consists of files that the firmware makes use of while operating (e.g. printer emulation fonts). These are stored in the project's `data` directory and don't change very often.  The firmware is the actual code the board runs, and this changes with every new build.  
