@@ -1,21 +1,23 @@
 # Table of Contents
-* [Status of the AppleII FujiNet]
+* [Status of the AppleII FujiNet](#Getting-to-Know-Your-FujiNet)
 * [Getting to Know Your FujiNet](#Getting-to-Know-Your-FujiNet)
 * [Hooking Up FujiNet](#Hooking-Up-Fujinet)
 * [Bootup Notes and First Boot](#Bootup-Notes-and-First-Boot)
 * [Navigating CONFIG](#Navigating-CONFIG)
 * [Web User Interface](#Web-User-Interface)
 * [Updating Firmware](#Updating-Firmware)
+* [Finding and Loading Software](Finding-and-Loading-Software)
+* [Apple Disk Image Formats](#Apple-Disk-Image-Formats)
 
 
-# Status of AppleII FujiNet
+# Status of the AppleII FujiNet
 April 2022
 
 Currently there is no "Apple2 FN" - you can use boards based on the devkit or you can use an Atari Fujinet 1.0. It must be a 1.0 version (the very first one) due to hardware put into the later boards that while helping the FN work on the Atari, inhibit it working correctly now on the Apple2.
 
 
-
 # Getting to Know Your FujiNet
+(this is future, when an Apple2 FN is released)
 * On the left side of the FujiNet is the power switch; pull it forward for ON and back for OFF (see also [Hooking Up FujiNet](#Hooking-Up-Fujinet))
 * The right side has a push/push MicroSD socket.
 * There are 3 status LEDs on top; LEFT is WiFi connection, MIDDLE is BlueTooth connection (BlueTooth is currently inactive in the firmware), RIGHT is network activity status.
@@ -101,7 +103,7 @@ For example, if your #FujiNet's IP address on your local network is "192.168.0.1
 # Updating Firmware
 You can download the FujiNet-Flasher (for Windows, macOS, or Linux), from [https://fujinet.online/download/](https://fujinet.online/download/). For more information, see [FujiNet-Flasher](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/FujiNet-Flasher)
 
-# Loading some Software
+# Finding and Loading Software
 There are some Apple2 disk images at fujinet.diller.org for you to test with.
 
 Currently the Apple2 implementation only works with HDV and PO images, so ensure you have those. More disk image formats for the apple will be added later.
