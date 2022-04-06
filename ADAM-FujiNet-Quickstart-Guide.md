@@ -13,6 +13,16 @@
 * There are 3 buttons on top; LEFT to be determined, MIDDLE to be determined, RIGHT is FujiNet RESET
 * The back side has two RJ12 jacks for ADAMNet *IN* and *OUT* (labeled on top) and a MicroUSB port for updating firmware.
 
+# FujiNet Devices
+There are a number of ADAM FujiNet devices becoming available. Check the discord for the most recent list of people producing them.
+
+FujiNet for ADAM with built-in BOB:
+[[/images/fn_adam_mozz_bob_1.jpg]]
+
+The Mini FN looking tiny:
+[[/images/fn_adam_mini_1.jpg]]
+
+
 # Hooking Up FujiNet
 FujiNet is powered directly from the ADAMNet bus and no external power is required. You can, however, optionally power the FujiNet from the MicroUSB port on the back. If external power is applied, the power switch will not function to turn ON or OFF the FujiNet since power is being supplied directly to the ESP32-DEVKITC module. The MicroUSB port is also used to [upgrade firmware](#Updating-Firmware) and provides debug output messages to a serial monitor on a computer.
 
