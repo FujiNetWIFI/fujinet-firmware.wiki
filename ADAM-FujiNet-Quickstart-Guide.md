@@ -14,9 +14,9 @@
 * The back side has two RJ12 jacks for ADAMNet *IN* and *OUT* (labeled on top) and a MicroUSB port for updating firmware.
 
 # FujiNet Devices
-There are a number of ADAM FujiNet devices becoming available. Check the discord for the most recent list of people producing them.
+There are a number of ADAM FujiNet devices becoming available. Check the [discord](https://discord.gg/7MfFTvD) for the most recent list of people producing them.
 
-FujiNet for ADAM with built-in BOB:
+FujiNet for ADAM v1.0 with ADAMNet Debug Header:
 [[/images/fn_adam_mozz_bob_1.jpg]]
 
 The Mini FN looking tiny:
