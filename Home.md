@@ -7,6 +7,7 @@ User Documentation
 ------------------
 * [[Atari FujiNet Quickstart Guide]]
 * [[ADAM FujiNet Quickstart Guide]]
+* [[AppleII FujiNet Quickstart Guide]]
 * [[Things to do with FujiNet]]
 * [[CONFIG Users Guide]]
 * [[Using the N: Device]]
