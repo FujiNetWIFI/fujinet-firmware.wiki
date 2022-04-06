@@ -16,17 +16,18 @@ Currently there is no "Apple2 FN" - you can use boards based on the devkit or yo
 
 
 # Getting to Know Your FujiNet
-* On the left side of the ADAM FujiNet is the power switch; pull it forward for ON and back for OFF (see also [Hooking Up FujiNet](#Hooking-Up-Fujinet))
+* On the left side of the FujiNet is the power switch; pull it forward for ON and back for OFF (see also [Hooking Up FujiNet](#Hooking-Up-Fujinet))
 * The right side has a push/push MicroSD socket.
-* There are 3 status LEDs on top; LEFT is WiFi connection, MIDDLE is BlueTooth connection (BlueTooth is currently inactive in the firmware), RIGHT is ADAMNet activity status.
+* There are 3 status LEDs on top; LEFT is WiFi connection, MIDDLE is BlueTooth connection (BlueTooth is currently inactive in the firmware), RIGHT is network activity status.
 * There are 3 buttons on top; LEFT to be determined, MIDDLE to be determined, RIGHT is FujiNet RESET
-* The back side has two RJ12 jacks for ADAMNet *IN* and *OUT* (labeled on top) and a MicroUSB port for updating firmware.
+* The back side has two DB19 ports for SmartPort and a MicroUSB port for updating firmware.
 
 # Hooking Up FujiNet
 
-* You will need a BOB - Break out box - for the Atari FN 1.0. This will get the required pins from the FN.
+* You will need a BOB - Break out Box - for the Atari FN 1.0. This will get the required pins from the FN.
+** (Order a BOB Online)[https://fujinet.online/shop/hardware/sio-pass-through-breakout-board-v2-2/]
 * You will also need a DB-19 disk adapter - to get those pins into the SmartPort on the Apple. You can get that from BMOW (Bigmessowires) at the link below:
-[Yellowstone DB-19 Female Disk Adapter](https://shop.bigmessowires.com/products/yellowstone-db19f-adapter?variant=42116125982894)
+** [Yellowstone DB-19 Female Disk Adapter](https://shop.bigmessowires.com/products/yellowstone-db19f-adapter?variant=42116125982894)
 
 
 FujiNet is powered directly from the Apple2 bus and no external power is required. You can, however, optionally power the FujiNet from the MicroUSB port on the back. If external power is applied, the power switch will not function to turn ON or OFF the FujiNet since power is being supplied directly to the ESP32-DEVKITC module. The MicroUSB port is also used to [upgrade firmware](#Updating-Firmware) and provides debug output messages to a serial monitor on a computer.
@@ -39,13 +40,16 @@ The diagram below shows the pins you need to connect:
 [[/images/fn_qs_apple2_pinouts-1.png]]
 
 The image below shows a clean install from the BOB to the DB-19:
-[[fn_qs_fn-bob-bmow-clean-1.png]]
+
+[[/images/fn_qs_fn-bob-bmow-clean-1.png]]
 
 And this shows the use of a bread-board, which is useful as you can also pin out a USB analyser to see what is going on with the port:
-[[fn_qs_fn-bob-apple2-1.png]]
+
+[[/images/fn_qs_fn-bob-apple2-1.png]]
 
 The whole system:
-[[fn_qs_fn-bob-appleIIGS-wide-1.png]]
+
+[[/images/fn_qs_fn-bob-appleIIGS-wide-1.png]]
 
 
 
@@ -123,8 +127,8 @@ APPLE
 # Apple Disk Image Formats
 There is a lot more here to digest than on the Atari and Adam. Some good links to read are below:
 
-* (Apple II Disks and Images)[https://www.lonsteins.com/posts/apple2-disks-and-images/]
-* (What's the difference between DOS-ordered and ProDOS-ordered disk images?)[https://retrocomputing.stackexchange.com/questions/85/whats-the-difference-between-dos-ordered-and-prodos-ordered-disk-images]
-* (How can I programmatically determine whether an Apple II .dsk disk image is a DOS .do image or a ProDOS .po image?)[https://retrocomputing.stackexchange.com/questions/15054/how-can-i-programmatically-determine-whether-an-apple-ii-dsk-disk-image-is-a-do?rq=1]
+* [Apple II Disks and Images](https://www.lonsteins.com/posts/apple2-disks-and-images/)
+* [What's the difference between DOS-ordered and ProDOS-ordered disk images?](https://retrocomputing.stackexchange.com/questions/85/whats-the-difference-between-dos-ordered-and-prodos-ordered-disk-images)
+* [How can I programmatically determine whether an Apple II .dsk disk image is a DOS .do image or a ProDOS .po image?](https://retrocomputing.stackexchange.com/questions/15054/how-can-i-programmatically-determine-whether-an-apple-ii-dsk-disk-image-is-a-do?rq=1)
 
 As work continues on the Apple2 CONFIG implementation (led by JeffP) more formats will be supported!
