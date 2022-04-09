@@ -26,8 +26,8 @@ Currently there is no "Apple2 FN" - you can use boards based on the devkit or yo
 
 # Hooking Up FujiNet
 
-* You will need a BOB - Break out Box - for the Atari FN 1.0. This will get the required pins from the FN.
-** (Order a BOB Online)[https://fujinet.online/shop/hardware/sio-pass-through-breakout-board-v2-2/]
+You will need a BOB - Break out Box - for the Atari FN 1.0. This will get the required pins from the FN.
+* [Order a BOB Online](https://fujinet.online/shop/hardware/sio-pass-through-breakout-board-v2-2/)
 
 You will also need a DB-19 disk adapter - to get those pins into the SmartPort on the Apple. You can get that from the locations below:
 *  BMOW [Yellowstone DB-19 Female Disk Adapter](https://shop.bigmessowires.com/products/yellowstone-db19f-adapter?variant=42116125982894)
