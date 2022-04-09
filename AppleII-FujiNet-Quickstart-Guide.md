@@ -28,8 +28,9 @@ Currently there is no "Apple2 FN" - you can use boards based on the devkit or yo
 
 * You will need a BOB - Break out Box - for the Atari FN 1.0. This will get the required pins from the FN.
 ** (Order a BOB Online)[https://fujinet.online/shop/hardware/sio-pass-through-breakout-board-v2-2/]
-* You will also need a DB-19 disk adapter - to get those pins into the SmartPort on the Apple. You can get that from BMOW (Bigmessowires) at the link below:
-** [Yellowstone DB-19 Female Disk Adapter](https://shop.bigmessowires.com/products/yellowstone-db19f-adapter?variant=42116125982894)
+* You will also need a DB-19 disk adapter - to get those pins into the SmartPort on the Apple. You can get that from the locations below:
+**  BMOW (Bigmessowires) [Yellowstone DB-19 Female Disk Adapter](https://shop.bigmessowires.com/products/yellowstone-db19f-adapter?variant=42116125982894)
+** (A2Heaven Adapter)[http://www.a2heaven.com/webshop/index.php?rt=product/product&product_id=125]
 
 
 FujiNet is powered directly from the Apple2 bus and no external power is required. You can, however, optionally power the FujiNet from the MicroUSB port on the back. If external power is applied, the power switch will not function to turn ON or OFF the FujiNet since power is being supplied directly to the ESP32-DEVKITC module. The MicroUSB port is also used to [upgrade firmware](#Updating-Firmware) and provides debug output messages to a serial monitor on a computer.
