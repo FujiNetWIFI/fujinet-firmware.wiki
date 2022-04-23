@@ -29,7 +29,7 @@
     * Short Press: FujiNet RESET
     * Long Press: TBD
     * Double-Tap: TBD
-* The back side has two RJ12 jacks for ADAMNet *IN* and *OUT* (labeled on top) and a MicroUSB port for updating firmware.
+* The back side has two RJ12 jacks for ADAMNet *IN* and *OUT* (labeled on top) and a MicroUSB port for [Updating Firmware](#Updating-Firmware) and [serial debug output](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/FujiNet-Flasher#capturing-serial-debug-output).
 
 # FujiNet Devices
 There are a number of ADAM FujiNet devices becoming available. Check the [discord](https://discord.gg/7MfFTvD) for the most recent list of people producing them.
