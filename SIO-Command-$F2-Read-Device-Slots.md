@@ -46,7 +46,7 @@ $10: Tape slot (in this case, the buffer is only expected to be 36 bytes long)
     // Query for host slots
     OS.dcb.ddevic=0x70;
     OS.dcb.dunit=1;
-    OS.dcb.dcomnd=0xF3; // Get host slots
+    OS.dcb.dcomnd=0xF2; // Get device slots
     OS.dcb.dstats=0x40;
     OS.dcb.dbuf=&deviceSlots.rawData;
     OS.dcb.dtimlo=0x0f;
