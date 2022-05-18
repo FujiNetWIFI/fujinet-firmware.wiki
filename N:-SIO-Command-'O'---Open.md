@@ -1,4 +1,4 @@
-# N: SIO Command OPEN ($4F) ['O'] 
+# ATARI
 
 ## Description
 
