@@ -1,5 +1,3 @@
-# ATARI
-
 ## Description
 
 Given a devicespec in the returned 256 byte buffer, parse it, and if valid, instantiate the protocol, and prepare the Atari to be able to send/receive an I/O channel for the chosen protocol.
@@ -7,6 +5,27 @@ Given a devicespec in the returned 256 byte buffer, parse it, and if valid, inst
 If a devicespec is invalid, then an ERROR 165 is returned on the subsequent STATUS command (while returning an SIO ERROR 144, indicating that you should check the STATUS).
 
 ## Parameters
+
+## ADAM
+
+### Parameters
+
+* Device 09 to 0C
+* Use AdamNET Write (EOS WRITE CHARACTER DEVICE)
+
+| Offset | Value
+|---     |---    
+| 0      | 'O'   
+| 1      | MODE [[N: AUX1 Values]]
+| 2      | TRANS [[N: AUX2 Values]]
+| 3-n    | The URL to open [[N: devicespec]]
+
+### Return Values
+
+* $80 - ACK. Open successful
+* $8C - NAK - Open not successful, read status byte.
+
+## ATARI
 
 | DCB  	|Value 	|
 |---	|---	|
