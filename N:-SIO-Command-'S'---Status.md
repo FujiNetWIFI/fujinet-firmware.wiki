@@ -1,8 +1,6 @@
-# N: SIO Command READ ($53) ['S'] 
-
 ## Description
 
-Return the status of the currently opened protocol channel, in the following format:
+For Atari, Return the status of the currently opened protocol channel, in the following format:
 
 | Offset | Description
 |---     |---
@@ -27,11 +25,28 @@ It is expected that the buffer point to the DVSTAT location in the OS ($02EA)
 | DAUX1 | [[N: Status DAUX1 Values]] |
 | DAUX2 | [[N: Status DAUX2 Values]] |
 
+## Coleco Adam Implementation
+
+AdamNet has a specific STATUS command (which can be retrieved using the EOS REQUEST STATUS and EOS GET STATUS BYTE commands), this is used to return a bit field
+
+| bit # | Description
+|---    |---
+| 0     | Client has data available
+| 1     | Client is connected
+| 2     | Client has an error
+| 3     | Server connection available (client is waiting)
+| 4     | Server error
+| 5     | NOT USED
+| 6     | NOT USED
+| 7     | NOT USED
+
 ## Examples
 
-### CC65
+### ATARI
 
-```
+#### CC65
+
+```c
   // Get # of bytes waiting
   OS.dcb.ddevic=0x71;
   OS.dcb.dunit=1;
@@ -45,6 +60,25 @@ It is expected that the buffer point to the DVSTAT location in the OS ($02EA)
 
   bw=(status[1]<<8)+status[0];
   connected=status[2];
+```
+
+### ADAM
+
+#### Z88DK C
+
+```c
+/* THIS USES EOSLIB: http://github.com/tschak909/eoslib */
+
+#define NET 0x09
+#define ACK 0x80
+#define CONNECTED 2 /* second bit */
+
+bool connected(void)
+{
+  DCB *dcb;
+  while (eos_request_device_status(NET,dcb) < ACK);
+  return eos_get_device_status(NET) & CONNECTED;
+}
 ```
 
 ## See Also
