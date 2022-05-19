@@ -111,7 +111,7 @@ void read(void)
     DCB *dcb = find_dcb(NET_DEV);
     if (eos_read_character_device(NET_DEV,response,1024) == 0x80)
     {
-        for (int i=0;i < dcb->len)
+        for (int i=0;i < dcb->len; i++)
         {
             putchar(response[i]);
         }
