@@ -1,5 +1,3 @@
-# N: SIO Command CLOSE ($43) ['C'] 
-
 ## Description
 
 Close the N: device pointed to by DUNIT. This immediately closes the protocol instance on the ESP, which does any housekeeping required, such as closing connections and deallocating buffers. 
@@ -7,6 +5,19 @@ Close the N: device pointed to by DUNIT. This immediately closes the protocol in
 **NOTE:** This does not automatically flush any pending write buffers. You must do that yourself, at this level.
 
 ## Parameters
+
+### ADAM
+
+### Parameters
+
+* Device 09 to 0C
+* Use AdamNET Write (EOS WRITE CHARACTER DEVICE)
+
+| Offset | Value
+|---     |---    
+| 0      | 'C'
+
+### ATARI
 
 | DCB  	|Value 	|
 |---	|---	|
@@ -22,9 +33,11 @@ Close the N: device pointed to by DUNIT. This immediately closes the protocol in
 
 ## Examples
 
-### CC65
+### ATARI
 
-```
+#### CC65
+
+```c
 /**
  * io_done() - Called to close I/O
  */
@@ -38,6 +51,20 @@ void io_done(void)
   OS.dcb.dbyt=0;
   OS.dcb.daux=0;
   siov();
+}
+```
+
+### COLECO ADAM
+
+#### Z88DK C
+
+```c
+#define NET_DEV 0x09
+
+void close()
+{
+      /* Close currently open network connection */
+      eos_write_character_device(NET_DEV,"C",1);
 }
 ```
 
