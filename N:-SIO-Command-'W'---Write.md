@@ -1,10 +1,10 @@
-# N: SIO Command READ ($57) ['W'] 
-
 ## Description
 
 Write the requested number of bytes out to the protocol channel.
 
 ## Parameters
+
+### ATARI
 
 | DCB  	|Value 	|
 |---	|---	|
@@ -18,11 +18,18 @@ Write the requested number of bytes out to the protocol channel.
 | DAUX1 | # of bytes to write LO |
 | DAUX2 | # of bytes to write HI |
 
+### ADAM
+
+* Device 09 to 0C
+* Use AdamNET Write (EOS WRITE CHARACTER DEVICE)
+
 ## Examples
 
-### CC65
+### ATARI
 
-```
+#### CC65
+
+```c
   if (xmit_buffer_len>0)
     {
       OS.dcb.ddevic=0x71;
@@ -39,6 +46,24 @@ Write the requested number of bytes out to the protocol channel.
       xmit_buffer_len=0;
       return;
     }
+```
+
+### ADAM
+
+#### Z88DK C
+
+```c
+/* This uses EOSLIB: http://github.com/tschak909/eoslib */
+
+#define NET_DEV 0x09
+
+const char *out="WHELLO WORLD!"; // Note the 'W' command byte.
+
+void write_hello(void)
+{
+    /* ASSUMES CHANNEL ALREADY OPEN */
+    eos_write_character_device(NET_DEV,out,sizeof(out));
+}
 ```
 
 ## See Also
