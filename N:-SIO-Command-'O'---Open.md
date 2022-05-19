@@ -43,6 +43,14 @@ If a devicespec is invalid, then an ERROR 165 is returned on the subsequent STAT
 
 ### ATARI
 
+#### ATARI BASIC (and friends)
+
+```
+1000 REM THIS USES THE N: DEVICE (PROVIDED BY NDEV.COM)
+1010 OPEN #1,12,2,"N:HTTPS://www.gnu.org/licenses/gpl-3.0.txt"
+```
+
+
 #### CC65
 
 ```c
