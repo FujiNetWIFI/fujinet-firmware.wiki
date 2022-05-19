@@ -23,6 +23,11 @@ Write the requested number of bytes out to the protocol channel.
 * Device 09 to 0C
 * Use AdamNET Write (EOS WRITE CHARACTER DEVICE)
 
+| Byte | Description
+|---   |---
+| 0    | 'W' (the command byte)
+| 1-n  | The bytes to write, maximum 1024.
+
 ## Examples
 
 ### ATARI
