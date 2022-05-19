@@ -78,7 +78,7 @@ void io_init(void)
 
 const char *url="N:HTTPS://WWW.GNU.ORG/licenses/gpl-3.0.txt";
 
-void open(void)
+unsigned char open(void)
 {
   struct _OC
   {
@@ -95,7 +95,7 @@ void open(void)
   OC.trans = 3;
   strncpy(OC.url,url,256);
 
-  r = eos_write_character_device(NET,(unsigned char *)OC,sizeof(OC)); // 0x80 means successful
+  return eos_write_character_device(NET,(unsigned char *)OC,sizeof(OC)); // 0x80 means successful
 }
 ```
 
