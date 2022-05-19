@@ -14,23 +14,19 @@
 May 2022
 
 ## Devkit
-Currently there is no "Apple2 FN" - you can use boards based on the devkit or you can use an existing Atari Fujinet 1.0. It must be a 1.0 version (the very first one) due to hardware put into the later boards that while helping the FN work on the Atari, inhibit it working correctly now on the Apple2.
+Currently there is no "Apple2 FN Device" - you can use boards based on the devkit or you can re-use an existing Atari Fujinet 1.0. It must be a 1.0 version (the very first one) due to hardware put into the later boards that while helping the FN work on the Atari, inhibit it working correctly now on the Apple2.
 
-Work is being done to verify and get working devkitc boards with appropriate DB-19 connectors for the AppleIIc and GS due to scarcity of FujiNet Rev. 1.0 boards.
+Work is being done to verify and get working devkitc boards with appropriate DB-19 connectors for the AppleIIc and GS due to scarcity of FujiNet Rev. 1.0 boards. Currently it looks like the devkit boards have slightly different timings for some reasons and so they do not currently work right out of the box (as of May 19). JeffP is tracking down the issues and will squash them.
 
-
-[[/images/fn_devkitc_apple2-board_v1.jpg]]
-
-
-In the rest of this doc, I refer to the device as "FN" but it can be whatever device (devkit, Fujinet) you are using to connect currently.
+In the rest of this doc, I refer to the devices as "FN" but it can be whatever device (devkit, Fujinet) based on the ESP32 you are using to connect.
 
 
 ## AutoBooting
-* The AppleIIGS can autoboot currently, just turn it on and with a properly wired and loaded FN it should load the CONFIG screen.
-* AppleIIc cannot autoboot. To boot it, disable the internal drive (by unplugging the drive connector). Then power on the FN and the AppleIIc. Hit CTRL-Reset to get to the ] prompt. Type PR#5 and the FN should load the CONFIG app. After you select a host and load a virual slot you use ESC to boot. You must again CTRL-Reset and the PR#5 to 'boot' the virtual drive.
+* The AppleIIGS can autoboot currently: just turn it on and with a properly wired and firmware-loaded FN it should load the CONFIG screen.
+* AppleIIc cannot autoboot. To boot it disable the internal drive (by unplugging the drive connector). Then power on the FN and the AppleIIc. Hit CTRL-Reset to get to the ] prompt. Type `PR#5` and the FN should load the CONFIG app. After you select a host and load a virual slot you use ESC to boot. You must again CTRL-Reset and the `PR#5` to 'boot' that virtual drive and the disk should load. Check your logs if it doesn't (keep the USB connected and watch the logging output realtime)
 
 ## Build Notes
-* The current builds should be RELEASE to ensure proper timings. To create a Release and also continue to get debug output via the USB ensure these are set in the project:
+* The current builds should be set to `RELEASE` to ensure proper timings. To create a Release and also continue to get debug output via the USB ensure these are set in the project:
 
 * include/debug.h
 Line 5 should have:
@@ -38,7 +34,8 @@ Line 5 should have:
 #if defined(__PLATFORMIO_BUILD_DEBUG__) || defined(DBUG2)
 ```
 * platformio.ini
-** in your env block ensure you have
+
+*in your env block ensure you have
 ```
 build_type = release
 ```
@@ -48,7 +45,7 @@ and in the build_flags ensure there is a line:
     -D DBUG2
 ```
 
-The resulting firmware image will be created as a Release and have lots of debug info for you over the usb line as things get sorted out in the coming months.
+The resulting firmware image will be created as a `RELEASE` and still have all of the debug info over the usb line.
 
 
 
@@ -61,26 +58,34 @@ The resulting firmware image will be created as a Release and have lots of debug
 * The back side has two DB19 ports for SmartPort and a MicroUSB port for updating firmware.
 
 # Hooking Up FujiNet
-You need a number of things to connect the FN to the AppleII. Most important is the physical disk port adapter. Usually they are IDC-20 ribbons that go into the DB-19 male adpater that connects to the female port on the back of the Apple. 
+You need **two things** to use the FN on the AppleII. Most important is the physical disk port adapter. Usually they are IDC-20 ribbons that go into the DB-19 male adpater that connects to the female port on the back of the Apple. You also need a FN device.
 
-
+### You will one of these ###
 You will need a DB-19 disk adapter - to get those FN pins into the SmartPort on the Apple. You can get adapters from at least the two locations below:
 *  BMOW [DB-19 Male Adapter and Extension Cable](https://shop.bigmessowires.com/products/db-19-adapter-and-extension-cable)
 * [A2Heaven Adapter](http://www.a2heaven.com/webshop/index.php?rt=product/product&product_id=125)
 
-You will need a Devkitc
+### You will need either one of these ###
+
+A ESP32 Devkitc
 * [Mouse Link to proper ESP32](https://www.mouser.com/ProductDetail/Espressif-Systems/ESP32-DevKitC-VE?qs=vmHwEFxEFR%252BnPxzX%2FBK62A%3D%3D)
 * WiFi Development Tools - 802.11 ESP32 General Development Kit, embeds ESP32-WROVER-E, 8MB flash. 
 
-You will need a Atari FujiNet 1.0 and a BOB - Break out Box - for the Atari FN 1.0. This will get the required pins from the FN.
+Atari FujiNet 1.0 and a BOB - Break out Box - for the Atari FN 1.0. This will get the required pins from the FN.
 * [Order a BOB Online](https://fujinet.online/shop/hardware/sio-pass-through-breakout-board-v2-2/)
 
 
-
+## Wiring up your Dev FN ##
 FujiNet is powered directly from the AppleII bus and no external power is required. You can, however, optionally power the FujiNet from the MicroUSB port on the back. If external power is applied, the power switch will not function to turn ON or OFF the FujiNet since power is being supplied directly to the ESP32-DEVKITC module. The MicroUSB port is also used to [upgrade firmware](#Updating-Firmware) and provides debug output messages to a serial monitor on a computer.
 
+### Atari FN 1.0 and a BOB ###
 Now connect an BMOW DB-19 adapter cable from the FujiNet BOB to a SmartPort on the Apple2 system.
 
+#### Warning ####
+* Be careful wiring up the device. You do not want to connect 12v from the Apple into the FN or you will destroy it.
+* It's critical to find PIN 1 on the IDC-20 - use a tone/continutiy device to map PIN1 on the DB-19 to PIN 1 on the IDC-20.
+* What is shown below is just my wiring- some IDC-20 cables are made with the plastic female part flipped 90deg- tone out PIN 1 to be sure.
+* I didn't connect up 5v and just used the USB cable to supply power to my FN
 
 The diagram below shows the pins you need to connect:
 [[/images/fn_qs_apple2_pinouts-1.png]]
@@ -90,8 +95,15 @@ The image below shows a clean install from the BOB to the DB-19:
 
 
 The whole system:
+
 [[/images/fn_qs_fn-bob-appleIIGS-wide-1.png]]
 
+
+### ESP32 ###
+* Pin up the breadboard and the ESP32 pins to the proper pins on the IDC-20.
+* Ensure you tone out PIN 1 and find which exact pin is PIN 1 on the IDC.
+
+[[/images/fn_devkitc_apple2-board_v1.jpg]]
 
 
 # Bootup Notes and First Boot
