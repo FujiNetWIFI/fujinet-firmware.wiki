@@ -41,9 +41,11 @@ If a devicespec is invalid, then an ERROR 165 is returned on the subsequent STAT
 
 ## Examples
 
-### CC65
+### ATARI
 
-```
+#### CC65
+
+```c
 static unsigned char hostname[256]="N:TCP://irata.online:8005/";
 
 /**
@@ -63,6 +65,37 @@ void io_init(void)
   OS.dcb.dbyt=256;
   OS.dcb.daux=0;
   siov();
+}
+```
+### COLECO Adam
+
+#### Z88DK
+
+```c
+/* This uses eoslib: http://github.com/tschak909/eoslib */
+
+#DEFINE NET 0x09
+
+const char *url="N:HTTPS://WWW.GNU.ORG/licenses/gpl-3.0.txt";
+
+void open(void)
+{
+  struct _OC
+  {
+     unsigned char cmd;
+     unsigned char mode;
+     unsigned char trans;
+     char url[256];
+  } OC;
+
+  unsigned char r;
+  
+  OC.cmd = 'O';
+  OC.mode = 12;
+  OC.trans = 3;
+  strncpy(OC.url,url,256);
+
+  r = eos_write_character_device(NET,(unsigned char *)OC,sizeof(OC)); // 0x80 means successful
 }
 ```
 
