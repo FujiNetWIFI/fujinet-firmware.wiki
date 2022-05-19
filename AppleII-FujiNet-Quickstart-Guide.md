@@ -23,7 +23,7 @@ In the rest of this doc, I refer to the devices as "FN" but it can be whatever d
 
 ## AutoBooting
 * The AppleIIGS can autoboot currently: just turn it on and with a properly wired and firmware-loaded FN it should load the CONFIG screen.
-* AppleIIc cannot autoboot. To boot it disable the internal drive (by unplugging the drive connector). Then power on the FN and the AppleIIc. Hit CTRL-Reset to get to the ] prompt. Type `PR#5` and the FN should load the CONFIG app. After you select a host and load a virual slot you use ESC to boot. You must again CTRL-Reset and the `PR#5` to 'boot' that virtual drive and the disk should load. Check your logs if it doesn't (keep the USB connected and watch the logging output realtime)
+* AppleIIc cannot autoboot. To boot it disable the internal drive (by unplugging the drive connector). Then power on the FN and the AppleIIc. Hit CTRL-Reset to get to the ] prompt. Type `PR#5` and the FN should load the CONFIG app. After you select a host and load a virtual slot you use ESC to boot. You must again CTRL-Reset and the `PR#5` to 'boot' that virtual drive and the disk should load. Check your logs if it doesn't (keep the USB connected and watch the logging output realtime)
 
 ## Build Notes
 * The current builds should be set to `RELEASE` to ensure proper timings. To create a Release and also continue to get debug output via the USB ensure these are set in the project:
@@ -73,6 +73,7 @@ A ESP32 Devkitc
 
 Atari FujiNet 1.0 and a BOB - Break out Box - for the Atari FN 1.0. This will get the required pins from the FN.
 * [Order a BOB Online](https://fujinet.online/shop/hardware/sio-pass-through-breakout-board-v2-2/)
+* Atari FujiNet 1.0 - you must already have one of these or get someone that has one to give to you. They are no longer produced.
 
 
 ## Wiring up your Dev FN ##
@@ -83,7 +84,7 @@ Now connect an BMOW DB-19 adapter cable from the FujiNet BOB to a SmartPort on t
 
 #### Warning ####
 * Be careful wiring up the device. You do not want to connect 12v from the Apple into the FN or you will destroy it.
-* It's critical to find PIN 1 on the IDC-20 - use a tone/continutiy device to map PIN1 on the DB-19 to PIN 1 on the IDC-20.
+* It's critical to find PIN 1 on the IDC-20 - use a tone/continuity device to map PIN1 on the DB-19 to PIN 1 on the IDC-20.
 * What is shown below is just my wiring- some IDC-20 cables are made with the plastic female part flipped 90deg- tone out PIN 1 to be sure.
 * I didn't connect up 5v and just used the USB cable to supply power to my FN
 
