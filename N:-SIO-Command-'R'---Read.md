@@ -1,10 +1,15 @@
-# N: SIO Command READ ($52) ['R'] 
-
 ## Description
 
 Fetch the number of bytes requested from the protocol channel opened previously by the OPEN command. an ERROR will result if too many bytes are requested, so a STATUS should be sent beforehand to determine the # of bytes to receive.
 
 ## Parameters
+
+### ADAM
+
+* Use AdamNet Device 0x09 to 0x0C
+* Use EOS READ CHARACTER DEVICE, with a length and buffer of 1024 bytes.
+
+### ATARI
 
 | DCB  	|Value 	|
 |---	|---	|
@@ -20,9 +25,11 @@ Fetch the number of bytes requested from the protocol channel opened previously 
 
 ## Examples
 
-### CC65
+### ATARI
 
-```
+#### CC65
+
+```c
 /**
  * io_main() - The IO main loop
  */
@@ -85,6 +92,30 @@ void io_main(void)
     }
 
   PIA.pactl |= 1;
+}
+```
+
+### ADAM
+
+#### Z88DK C
+
+```c
+/* This uses EOSLIB: http://github.com/tschak909/eoslib */
+
+#define NET_DEV 0x09
+
+unsigned char response[1024]; /* RESPONSE BUFFER */
+
+void read(void)
+{
+    DCB *dcb = find_dcb(NET_DEV);
+    if (eos_read_character_device(NET_DEV,response,1024) == 0x80)
+    {
+        for (int i=0;i < dcb->len)
+        {
+            putchar(response[i]);
+        }
+    }
 }
 ```
 
