@@ -41,4 +41,4 @@ OS.dcb.daux2=0;
 
 ## See Also
 
-* [[N%3A-SIO-Command-%2425---Point-in-File]] (POINT)
+* [[N:-SIO-Command-$25---Point-in-File]] (POINT)
