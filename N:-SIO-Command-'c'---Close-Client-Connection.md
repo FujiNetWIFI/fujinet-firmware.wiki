@@ -1,5 +1,7 @@
 # N: SIO Command Close Client Connection ($63) ['c'] 
 
+This is a command for Devices $71-$78 - The N: Device (see [[SIO-Commands-for-Device-IDs-$71-to-$78]]).
+
 ## Description
 
 Causes the connection accepted by 'A' to be closed, without closing the parent (server) listening socket, allowing for another connection to be accepted.
