@@ -43,5 +43,5 @@ void sio_json_parse(void)
 ```
 
 ## See Also
-
+* [[N:-SIO Command $FC - Set Channel Mode]]
 * [[N: SIO Command $81 - Query JSON]]
