@@ -1,5 +1,7 @@
 # N: SIO Command POINT
 
+This is a command for Devices $71-$78 - The N: Device (see [[SIO-Commands-for-Device-IDs-$71-to-$78]]).
+
 **Command not implemented yet, see this ticket for more details: **
 
 ## Description
@@ -41,4 +43,4 @@ OS.dcb.daux2=0;
 
 ## See Also
 
-Put other related command links here.
+* [[N:-SIO-Command-$26---Note-in-File]] (NOTE)
