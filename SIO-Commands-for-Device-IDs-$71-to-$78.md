@@ -1,6 +1,6 @@
-# SIO Commands for Device IDs $70 to $78
+# SIO Commands for Device IDs $71 to $78
 
-The following table shows the currently proposed SIO commands for Device $71 to $78 - The FujiNet Device itself.
+The following table shows the currently proposed SIO commands for Device $71 to $78 - N: device.
 
 | Command   | Description |
 |---        |---
