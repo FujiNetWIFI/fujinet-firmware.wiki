@@ -1,3 +1,7 @@
+# N: SIO Command HTTP Set Channel Mode ($4D) ['M']
+
+This is a command for Devices $71-$78 - The N: Device (see [[SIO-Commands-for-Device-IDs-$71-to-$78]]).
+
 ## Description
 
 Changes the channel mode on an HTTP connection. This is used so that you can change the behavior of the GET, PUT, and STATUS commands to retrieve and send different types of information required for a complete HTTP transaction, such as headers, and POST data.
@@ -116,4 +120,3 @@ void sio_http_channel_mode(unsigned char new_mode)
 ## See Also
 
 Put other related command links here.
-
