@@ -1,4 +1,6 @@
-# N: SIO Command CHANGE DIRECTORY ($2C)
+# N: SIO Command Change Directory ($2C)
+
+This is a command for Devices $71-$78 - The N: Device (see [[SIO-Commands-for-Device-IDs-$71-to-$78]]).
 
 ## Description
 
