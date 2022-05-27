@@ -1,4 +1,4 @@
-# N: SIO Command Parse JSON ($81)
+# N: SIO Command Query JSON ($81)
 
 ## Description
 
@@ -24,13 +24,13 @@ Query the JSON parser to return specific pieces of information specified by the 
 
 ```
 /**
- * sio_json_parse() - Parse JSON pointed to by opened stream
+ * sio_json_query() - Query parsed JSON pointed to by opened stream
  */
-void sio_json_parse(char* queryDeviceSpec)
+void sio_json_query(char* queryDeviceSpec)
 {
   OS.dcb.ddevic=0x71;
   OS.dcb.dunit=1;
-  OS.dcb.dcomnd=0x80;
+  OS.dcb.dcomnd=0x81;
   OS.dcb.dstats=0x80;
   OS.dcb.dbuf=queryDeviceSpec;
   OS.dcb.dtimlo=0x0f;
