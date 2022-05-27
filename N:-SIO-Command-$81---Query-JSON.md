@@ -44,5 +44,6 @@ void sio_json_query(char* queryDeviceSpec)
 
 ## See Also
 
+* [[N:-SIO Command $FC - Set Channel Mode]]
 * [[N: SIO Command $80 - Parse JSON]]
 * [[JSON Query Format]]
