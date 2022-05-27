@@ -1,5 +1,7 @@
 # N: SIO Command Make Directory ($2A) 
 
+This is a command for Devices $71-$78 - The N: Device (see [[SIO-Commands-for-Device-IDs-$71-to-$78]]).
+
 ## Description
 
 Makes a new directory at the path specified by [[N: Devicespec]], if the command is not supported, an error will be returned.
