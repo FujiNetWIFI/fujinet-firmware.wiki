@@ -1,5 +1,7 @@
 # N: SIO Command SET LOGIN ($FD)
 
+This is a command for Devices $71-$78 - The N: Device (see [[SIO-Commands-for-Device-IDs-$71-to-$78]]).
+
 ## Description
 
 Sets the login (username) to be used for protocols that can specify a specific user for a protocol action.
