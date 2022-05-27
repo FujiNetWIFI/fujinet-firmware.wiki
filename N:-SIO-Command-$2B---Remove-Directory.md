@@ -1,5 +1,7 @@
 # N: SIO Command Remove Directory ($2B) 
  
+This is a command for Devices $71-$78 - The N: Device (see [[SIO-Commands-for-Device-IDs-$71-to-$78]]).
+
 ## Description
 
 Remove the directory pointed to by a valid [[N: Devicespec]] to a new name. If the desired protocol does not support rename, an ERROR 146 will be returned. If the directory can not be removed (such as if it has files within it), an error will be returned.
