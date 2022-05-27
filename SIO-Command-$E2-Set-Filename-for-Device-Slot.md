@@ -1,3 +1,5 @@
+This is a command for Device $70 - The FujiNet Device itself (see [[SIO-Commands-for-Device-ID-$70]]).
+
 # Set Filename for Device Slot ($E2)
 
 ## Description
