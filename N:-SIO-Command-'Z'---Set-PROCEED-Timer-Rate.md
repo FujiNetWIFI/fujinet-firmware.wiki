@@ -1,3 +1,7 @@
+# N: SIO Command 'Z' Set PROCEED Timer Rate
+
+This is a command for Devices $71-$78 - The N: Device (see [[SIO-Commands-for-Device-IDs-$71-to-$78]]).
+
 ## Description
 
 Sets the rate, in milliseconds to wait between asserting the PROCEED (interrupt) line. By default, this value is 100 milliseconds.
