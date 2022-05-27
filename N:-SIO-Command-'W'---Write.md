@@ -1,3 +1,7 @@
+# SIO Command Write ($57) ['W']
+
+This is a command for Devices $71-$78 - The N: Device (see [[SIO-Commands-for-Device-IDs-$71-to-$78]]).
+
 ## Description
 
 Write the requested number of bytes out to the protocol channel.
