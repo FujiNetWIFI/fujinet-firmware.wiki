@@ -1,5 +1,7 @@
 # N: SIO Command Query JSON ($81)
 
+This is a command for Devices $71-$78 - The N: Device (see [[SIO-Commands-for-Device-IDs-$71-to-$78]]).
+
 ## Description
 
 Query the JSON parser to return specific pieces of information specified by the query string. The query string is formally defined in the [[JSON Query Format]]. The size of this query string is always 256 bytes, and should be terminated by ATASCII EOL. 
