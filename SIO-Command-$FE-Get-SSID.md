@@ -1,6 +1,6 @@
 This is a command for Device $70 - The FujiNet Device itself (see [[SIO-Commands-for-Device-ID-$70]]).
 
- Get SSID ($FE)
+# Get SSID ($FE)
 
 ## Description
 
