@@ -1,5 +1,7 @@
 # N: SIO Command Parse JSON ($80)
 
+This is a command for Devices $71-$78 - The N: Device (see [[SIO-Commands-for-Device-IDs-$71-to-$78]]).
+
 ## Description
 
 Parse the JSON data stream opened by the [[N: SIO Command 'O' - Open]] command. The data is loaded entirely into #FujiNet memory, ready to be queried by the [[N: SIO Command $81 - Query JSON]] command. 
