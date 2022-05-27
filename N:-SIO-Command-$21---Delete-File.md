@@ -1,5 +1,7 @@
 # N: SIO Command Delete File($21) 
 
+This is a command for Devices $71-$78 - The N: Device (see [[SIO-Commands-for-Device-IDs-$71-to-$78]]).
+
 ## Description
 
 Delete the file pointed to by a valid [[N: Devicespec]] to a new name. If the desired protocol does not support rename, an ERROR 144 will be returned, with a subsequent extended error code of 146 returned on the next status call.
