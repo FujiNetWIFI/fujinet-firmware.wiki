@@ -1,3 +1,7 @@
+# SIO Command Status ($53) ['S']
+
+This is a command for Devices $71-$78 - The N: Device (see [[SIO-Commands-for-Device-IDs-$71-to-$78]]).
+
 ## Description
 
 For Atari, Return the status of the currently opened protocol channel, in the following format:
