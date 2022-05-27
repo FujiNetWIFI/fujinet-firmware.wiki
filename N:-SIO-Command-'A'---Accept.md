@@ -1,5 +1,7 @@
 # N: SIO Command ACCEPT ($41) ['A'] 
 
+This is a command for Devices $71-$78 - The N: Device (see [[SIO-Commands-for-Device-IDs-$71-to-$78]]).
+
 ## Description
 
 Accepts a pending client connection to a TCP server, and assigns it to the IOCB for input and output.
