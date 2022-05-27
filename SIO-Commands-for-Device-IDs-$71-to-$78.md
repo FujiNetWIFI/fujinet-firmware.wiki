@@ -20,6 +20,7 @@ The following table shows the currently proposed SIO commands for Device $71 to 
 | $2C       | [[N: SIO Command $2C - Change Directory]] |
 | $80       | [[N: SIO Command $80 - Parse JSON]] |
 | $81       | [[N: SIO Command $81 - Query JSON]] |
+| $FC       | [[N: SIO Command $FC - Set Channel Mode]] |
 | $FD       | [[N: SIO Command $FD - Set Login]] |
 | $FE       | [[N: SIO Command $FE - Set Password]] |
 | $FF       | [[N: SIO Command $FF - Query for Special Command DSTATS]] |
