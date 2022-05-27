@@ -1,4 +1,6 @@
-# Close App Key ($DB)
+This is a command for Device $70 - The FujiNet Device itself (see [[SIO-Commands-for-Device-ID-$70]]).
+
+ Close App Key ($DB)
 
 ## Description
 
