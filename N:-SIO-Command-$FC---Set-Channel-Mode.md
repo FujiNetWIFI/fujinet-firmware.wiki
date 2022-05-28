@@ -50,5 +50,5 @@ void sio_channel_mode(unsigned char mode)
 
 ## See Also
 
-* [[N: SIO Command 'P' Parse JSON]]
-* [[N: SIO Command 'Q' Query JSON]]
+* [[N: SIO Command 'P' - Parse JSON]]
+* [[N: SIO Command 'Q' - Query JSON]]
