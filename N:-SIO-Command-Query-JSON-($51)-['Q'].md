@@ -1,4 +1,4 @@
-# N: SIO Command Query JSON ($81)
+# N: SIO Command Query JSON ($51) ['Q']
 
 This is a command for Devices $71-$78 - The N: Device (see [[SIO-Commands-for-Device-IDs-$71-to-$78]]).
 
@@ -12,7 +12,7 @@ Query the JSON parser to return specific pieces of information specified by the 
 |---	|---	|
 | DDEVIC | $71   	|
 | DUNIT	| $01 - $04  	|
-| DCOMND | $81 |
+| DCOMND | $51 'Q' |
 | DSTATS | $80 |
 | DBUF | Buffer pointing to device string containing query string e.g. "N:queryString" |
 | DTIMLO | $0F |
@@ -32,7 +32,7 @@ void sio_json_query(char* queryDeviceSpec)
 {
   OS.dcb.ddevic=0x71;
   OS.dcb.dunit=1;
-  OS.dcb.dcomnd=0x81;
+  OS.dcb.dcomnd='Q';
   OS.dcb.dstats=0x80;
   OS.dcb.dbuf=queryDeviceSpec;
   OS.dcb.dtimlo=0x0f;
@@ -45,5 +45,5 @@ void sio_json_query(char* queryDeviceSpec)
 ## See Also
 
 * [[N:-SIO Command $FC - Set Channel Mode]]
-* [[N: SIO Command $80 - Parse JSON]]
+* [[N: SIO Command Parse JSON ($50) ['P']]]
 * [[JSON Query Format]]
