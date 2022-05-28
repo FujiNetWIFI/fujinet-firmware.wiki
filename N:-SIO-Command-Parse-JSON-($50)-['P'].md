@@ -1,4 +1,4 @@
-# N: SIO Command Parse JSON ($80)
+# N: SIO Command Parse JSON ($50) ['P']
 
 This is a command for Devices $71-$78 - The N: Device (see [[SIO-Commands-for-Device-IDs-$71-to-$78]]).
 
@@ -12,7 +12,7 @@ Parse the JSON data stream opened by the [[N: SIO Command 'O' - Open]] command. 
 |---	|---	|
 | DDEVIC | $71   	|
 | DUNIT	| $01 - $04  	|
-| DCOMND | $80 |
+| DCOMND | $50 'P' |
 | DSTATS | $00 |
 | DBUF | NULL |
 | DTIMLO | $0F |
@@ -32,7 +32,7 @@ void sio_json_parse(void)
 {
   OS.dcb.ddevic=0x71;
   OS.dcb.dunit=1;
-  OS.dcb.dcomnd=0x80;
+  OS.dcb.dcomnd='P';
   OS.dcb.dstats=0x00;
   OS.dcb.dbuf=NULL;
   OS.dcb.dtimlo=0x0f;
