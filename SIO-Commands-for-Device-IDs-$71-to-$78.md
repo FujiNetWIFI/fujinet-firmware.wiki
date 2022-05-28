@@ -6,6 +6,8 @@ The following table shows the currently proposed SIO commands for Device $71 to 
 |---        |---
 | 'O'       | [[N: SIO Command 'O' - Open]] |
 | 'C'       | [[N: SIO Command 'C' - Close]] |
+| 'P'       | [[N: SIO Command 'P' Parse JSON]] |
+| 'Q'       | [[N: SIO Command 'Q' Query JSON]] |
 | 'R'       | [[N: SIO Command 'R' - Read]] |
 | 'S'       | [[N: SIO Command 'S' - Status]] |
 | 'W'       | [[N: SIO Command 'W' - Write]] |
@@ -18,8 +20,6 @@ The following table shows the currently proposed SIO commands for Device $71 to 
 | $2A       | [[N: SIO Command $2A - Make Directory]] |
 | $2B       | [[N: SIO Command $2B - Remove Directory ]] |
 | $2C       | [[N: SIO Command $2C - Change Directory]] |
-| $80       | [[N: SIO Command $80 - Parse JSON]] |
-| $81       | [[N: SIO Command $81 - Query JSON]] |
 | $FC       | [[N: SIO Command $FC - Set Channel Mode]] |
 | $FD       | [[N: SIO Command $FD - Set Login]] |
 | $FE       | [[N: SIO Command $FE - Set Password]] |
