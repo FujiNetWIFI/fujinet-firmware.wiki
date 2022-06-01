@@ -47,7 +47,7 @@ Return current network adapter configuration:
     OS.dcb.ddevic=0x70;
     OS.dcb.dunit=1;
     OS.dcb.dcomnd=0xE8;
-    OS.dcb.dstats=0x00;
+    OS.dcb.dstats=0x40;
     OS.dcb.dbuf=cfg;
     OS.dcb.dtimlo=0x0f;
     OS.dcb.dbyt=sizeof(cfg);
