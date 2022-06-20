@@ -21,7 +21,7 @@ Create a new, blank disk image on the specified host.
 | DUNIT	| $01 |
 | DCOMND | $E7 |
 | DSTATS | $80 |
-| DBUF | newDisk buffer (42 bytes) |
+| DBUF | newDisk buffer (262 bytes) |
 | DTIMLO | $E0 | 
 | DBYT | 42 |
 | DAUX1 | 0 |
@@ -39,16 +39,16 @@ Create a new, blank disk image on the specified host.
         unsigned short sectorSize;
         unsigned char hostSlot;
         unsigned char deviceSlot;
-        char filename[36];
+        char filename[256];
       };
-      unsigned char rawData[42];
+      unsigned char rawData[262];
     } newDisk;
            
         OS.dcb.ddevic=0x70;
         OS.dcb.dunit=1;
         OS.dcb.dcomnd=0xE7;
         OS.dcb.dstats=0x80;
-        OS.dcb.dbuf=newDisk.rawData;
+        OS.dcb.dbuf=&newDisk.rawData;
         OS.dcb.dtimlo=0x0f;
         OS.dcb.dbyt=42;
         OS.dcb.daux=0; 
