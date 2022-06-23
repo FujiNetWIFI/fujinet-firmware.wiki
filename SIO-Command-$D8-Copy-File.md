@@ -17,8 +17,8 @@ Causes the FujiNet to copy a file from the source host slot to the destination h
 | DBUF | NULL |
 | DTIMLO | $FE |
 | DBYT | 256 |
-| DAUX1 | source host slot |
-| DAUX2 | destination host slot |
+| DAUX1 | source host slot (NOTE: $01 through $08) |
+| DAUX2 | destination host slot (NOTE: $01 through $08)|
 
 ## Examples
 
