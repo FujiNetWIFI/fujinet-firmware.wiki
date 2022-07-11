@@ -158,27 +158,17 @@ You should now see "FUJINET-PLATFORMIO" in the Explorer menu bar (click on the t
 
 Select the Explorer tab (upper-left-most icon) and open the `platformio.ini` file.  
 
-In the top `[fujinet]` section, uncomment the `build_platform` variable that targets the system you are building for.
+In the top `[fujinet]` section, uncomment the `build_platform` and `build_bus` variable that targets the system you are building for. Also, uncomment the `build_board` variable that targets the physical hardware you are building for. Multiple `build_board` examples are provided in `platformio-sample.ini` but only one should be uncommented.
 
 Example:
 
 ```
 [fujinet]
 build_platform = BUILD_ATARI
-```
-
-In the second `[platformio]` section, change the `default_envs` setting to one appropriate for your FujiNet board:
-
-* fujinet-v1: This includes the officially-produced FujiNet board. This should work for any other boards based on the ESP32 WROVER module with 8MB of PSRAM and 16MB of flash storage
-* fujinet-v1-8mb: This is for custom ESP32 WROVER boards with 8MB PSRAM and 8MB of flash storage
-* fujinet-v1-4mb: This is for custom ESP32 WROVER boards with 8MB PSRAM and 4MB of flash storage
-* Note: we officially only support ESP32 WROVER with 8MB PSRAM and 16MB of flash storage
-
-Example:
-
-```
-[platformio]
-default_envs = fujinet-v1
+build_bus = SIO
+build_board    = fujinet-atari-v1       ; FujiNet for Atari v1.0 and up
+;build_board    = fujinet-v1-8mb         ; Atari generic/custom with 8mb flash
+;build_board    = fujinet-v1-4mb         ; Atari generic/custom with 4mb flash
 ```
 
 In the `[env]` section, you need to set the communications port your board is connected to. This port is used for both loading the FujiNet firmware on the board and viewing its debugging output. The speeds defined in the sample configuration file should work in most configurations, but you'll very likely need to change the port number.  `upload_port` and `monitor_port` are usually set to the same value, and `upload_speed` and `monitor_speed` are usually set to the same value.  
@@ -217,6 +207,24 @@ build_flags =
    ; -D JTAG
    -D BLUETOOTH_SUPPORT
    -D DEBUG_SPEED=921600
+```
+
+The `build_board` variable chosen above selects a more specific `[env]` targeting specific hardware. There are additional `build_flags` in these sections that relate specifically to the platform selected. You may (un)comment `build_flags` in this section as needed BUT do NOT uncomment the `PINMAP_XXXX` line as this is needed to define which pins are used by the ESP32 (these are defined in `include/pinmap.h`).
+
+Atari Example:
+```
+; FujiNet for Atari v1.0 and up (ESP32 WROVER 16MB Flash, 8MB PSRAM)
+[env:fujinet-atari-v1]
+platform = espressif32@${fujinet.esp32_platform_version}
+board = fujinet-v1
+build_type = debug
+build_flags =
+    ${env.build_flags}
+    -D PINMAP_ATARIV1
+    ;-D DEBUG_UDPSTREAM     ; enable UDP to display IN/OUT packets
+    ;-D VERBOSE_SIO         ; Debug SIO
+    ;-D VERBOSE_ATX         ; Debug ATX files
+    ;-D FN_HISPEED_INDEX=0  ; Set SIO High Speed Index
 ```
 
 ## Attempt to compile
