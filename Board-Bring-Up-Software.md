@@ -231,7 +231,9 @@ build_flags =
 
 Select the Platform.IO tab (it has an "alien head" icon).
 
-Expand the project environment (e.g. "fujinet-v1" to reveal the project tasks). This will on-demand load required libraries/frameworks (this can take some time, the first time you do this).
+Expand the project environment for the `build_board` you have chosen in `platformio.ini`. This will on-demand load required libraries/frameworks (this can take some time, the first time you do this).
+
+![Screenshot from 2022-07-11 18-10-55](https://user-images.githubusercontent.com/1191098/178374187-4ec370f6-a131-4e52-a13b-fa0cfac94bbb.png)
 
 [[/images/fn_pio_important.png]]
 ### Carefully Read this part
@@ -281,8 +283,7 @@ Of course you can always just open up the file ~/.platformio/packages/framework-
 
 Return to the Platform.IO tab, and choose `Build`.
 
-[[/images/fn_pio_Build.png]]
-
+![Screenshot from 2022-07-11 18-11-12](https://user-images.githubusercontent.com/1191098/178374286-f2a9c63e-4f95-454d-89f5-598907f23e13.png)
 
 The TERMINAL section of Visual Studio Code will show the progress of the build. You know it's done right when you get the output:
 
