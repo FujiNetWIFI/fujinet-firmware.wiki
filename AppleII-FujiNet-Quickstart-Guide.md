@@ -19,7 +19,6 @@ The Apple FujiNet is powered from the Apple II SmartPort! You only need USB to f
 
 ### Issues
 * The CONFIG app has issues traversing into sub-directories. Select images on the root of a TNFS server or use the web GUI to select images inside directories for now.
-* 
 
 
 ## AutoBooting
@@ -30,7 +29,7 @@ The Apple FujiNet is powered from the Apple II SmartPort! You only need USB to f
 * The current builds should be set to `RELEASE` to ensure proper timings. To create a Release and also continue to get debug output via the USB ensure these are set in the project:
 
 
-*in your env block ensure you have
+* in your env block ensure you have
 ```
 build_type = release
 ```
@@ -39,18 +38,18 @@ The resulting firmware image will be created as a `RELEASE` and still have all o
 
 * With the Apple II Rev0 boards there is a new set of Pin definitions for all boards. Ensure you are using the latest platformio-sample.ini from git and bring over your local changes (which should only be the USB path for your local build host).
 
-* Ensure you pick the proper PlatformIO Project when flashing your Fujinet.
+* Ensure you pick the proper PlatformIO Project when flashing your FujiNet.
 
 [[/images/fn_platformio-projects.png]]
 
 
-* There is no `BUTTON B` on the Apple FujiNet you can ignore those error messages in the debug output.
+* There is no `BUTTON B` on the Apple FujiNet -- you can ignore those error messages in the debug output.
 
 
 
 # Getting to Know Your FujiNet Proto Rev0 or 00
 * There is no power switch for your FujiNet. It will obtain power from the SmartPort cable and power itself when the Apple it turned on.
-* The right side has a push/push MicroSD socket.
+* The right side has a push/push MicroSD socket; inserting a SD card will force the FujiNet to reboot itself.
 * There are 2 status LEDs; Bottom (white) is WiFi connection, TOP is BUS (SmartPort) activity status.
 * There are 2 buttons; TOP (S2) is reset, BOTTOM (S1) is To Be Determined
 * The left side has one IDC20 port for SmartPort connections (via a DB19)
@@ -135,6 +134,11 @@ Your #FujiNet makes available a simple web-based configuration interface when yo
 To find its IP address, use the `[C]` "Show Config" option, available in the main screen of the CONFIG program.  You can also find the #FujiNet in your router's list of connected devices, by its hostname (default: "`FujiNet`").
 
 For example, if your #FujiNet's IP address on your local network is "192.168.0.123", you would visit `http://192.168.0.123/` in a browser connected to that same network.
+
+[[/images/fn_full-web-ui-1.png]]
+
+Note: not all components of the web ui work with Apple II at this point.
+
 
 # Updating Firmware
 You can download the FujiNet-Flasher (for Windows, macOS, or Linux), from [https://fujinet.online/download/](https://fujinet.online/download/). For more information, see [FujiNet-Flasher](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/FujiNet-Flasher)
