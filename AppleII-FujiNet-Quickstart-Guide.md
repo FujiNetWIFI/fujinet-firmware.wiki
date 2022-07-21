@@ -10,52 +10,50 @@
 * [Apple Disk Image Formats](#Apple-Disk-Image-Formats)
 
 
-# Current Status of the AppleII FujiNet
-May 2022
+# Current Status of the Apple II FujiNet
 
-## Devkit
-Currently there is no "Apple2 FN Device" - you can use boards based on the devkit or you can re-use an existing Atari Fujinet 1.0. It must be a 1.0 version (the very first one) due to hardware put into the later boards that while helping the FN work on the Atari, inhibit it working correctly now on the Apple2.
+## July 2022
+Summer is here and so is the first Apple II FujiNet hardware: the Rev0 proto boards. These boards take a ESP32 Devkit-c and have an IDC-20 male connector which can be used currently with BMOW Floppy-Emu cable. There are plans to build a FujiNet IDC20-DB19 connector and not have to rely on finding the rare DB19 hood. The first prototypes of these adapters are here as well (see photo below).
 
-Work is being done to verify and get working devkitc boards with appropriate DB-19 connectors for the AppleIIc and GS due to scarcity of FujiNet Rev. 1.0 boards. Currently it looks like the devkit boards have slightly different timings for some reasons and so they do not currently work right out of the box (as of May 19). JeffP is tracking down the issues and will squash them.
+The Apple FujiNet is powered from the Apple II SmartPort! You only need USB to flash firmware or capture debug output.
 
-In the rest of this doc, I refer to the devices as "FN" but it can be whatever device (devkit, Fujinet) based on the ESP32 you are using to connect.
+### Issues
+* The CONFIG app has issues traversing into sub-directories. Select images on the root of a TNFS server or use the web GUI to select images inside directories for now.
+* 
 
 
 ## AutoBooting
-* The AppleIIGS can autoboot currently: just turn it on and with a properly wired and firmware-loaded FN it should load the CONFIG screen.
-* AppleIIc cannot autoboot. To boot it disable the internal drive (by unplugging the drive connector). Then power on the FN and the AppleIIc. Hit CTRL-Reset to get to the ] prompt. Type `PR#5` and the FN should load the CONFIG app. After you select a host and load a virtual slot you use ESC to boot. You must again CTRL-Reset and the `PR#5` to 'boot' that virtual drive and the disk should load. Check your logs if it doesn't (keep the USB connected and watch the logging output realtime)
+* The Apple IIGS can autoboot currently: just turn it on and with a properly wired and firmware-loaded FN it should load the CONFIG screen.
+* Apple IIc cannot autoboot. To boot it ensure there is no disk in the internal drive (you can leave the drive connected). Then power on the Apple IIc. Hit CTRL-Reset to get to the ] prompt. Type `PR#5` and the FN should load the CONFIG app. After you select a host and load a virtual slot you use ESC to boot. You must again CTRL-Reset and the `PR#5` to 'boot' that virtual drive and the disk should load. Check your logs if it doesn't (keep the USB connected and watch the logging output realtime)
 
 ## Build Notes
 * The current builds should be set to `RELEASE` to ensure proper timings. To create a Release and also continue to get debug output via the USB ensure these are set in the project:
 
-* include/debug.h
-Line 5 should have:
-```
-#if defined(__PLATFORMIO_BUILD_DEBUG__) || defined(DBUG2)
-```
-* platformio.ini
 
 *in your env block ensure you have
 ```
 build_type = release
 ```
-
-and in the build_flags ensure there is a line:
-```
-    -D DBUG2
-```
-
 The resulting firmware image will be created as a `RELEASE` and still have all of the debug info over the usb line.
 
 
+* With the Apple II Rev0 boards there is a new set of Pin definitions for all boards. Ensure you are using the latest platformio-sample.ini from git and bring over your local changes (which should only be the USB path for your local build host).
 
-# Getting to Know Your FujiNet
-(this is future, when an Apple2 FN is released)
-* On the left side of the FujiNet is the power switch; pull it forward for ON and back for OFF (see also [Hooking Up FujiNet](#Hooking-Up-Fujinet))
+* Ensure you pick the proper PlatformIO Project when flashing your Fujinet.
+
+[[/images/fn_platformio-projects.png]]
+
+
+* There is no `BUTTON B` on the Apple FujiNet you can ignore those error messages in the debug output.
+
+
+
+# Getting to Know Your FujiNet Proto Rev0 or 00
+* There is no power switch for your FujiNet. It will obtain power from the SmartPort cable and power itself when the Apple it turned on.
 * The right side has a push/push MicroSD socket.
-* There are 3 status LEDs on top; LEFT is WiFi connection, MIDDLE is BlueTooth connection (BlueTooth is currently inactive in the firmware), RIGHT is network activity status.
-* There are 3 buttons on top; LEFT to be determined, MIDDLE to be determined, RIGHT is FujiNet RESET
-* The back side has two DB19 ports for SmartPort and a MicroUSB port for updating firmware.
+* There are 2 status LEDs; Bottom (white) is WiFi connection, TOP is BUS (SmartPort) activity status.
+* There are 2 buttons; TOP (S2) is reset, BOTTOM (S1) is To Be Determined
+* The left side has one IDC20 port for SmartPort connections (via a DB19)
 
 # Hooking Up FujiNet
 You need **two things** to use the FN on the AppleII. Most important is the physical disk port adapter. Usually they are IDC-20 ribbons that go into the DB-19 male adpater that connects to the female port on the back of the Apple. You also need a FN device.
@@ -65,50 +63,30 @@ You will need a DB-19 disk adapter - to get those FN pins into the SmartPort on 
 *  BMOW [DB-19 Male Adapter and Extension Cable](https://shop.bigmessowires.com/products/db-19-adapter-and-extension-cable)
 * [A2Heaven Adapter](http://www.a2heaven.com/webshop/index.php?rt=product/product&product_id=125)
 
-### You will need either one of these ###
+* FujiNet (Moz) has a prototype IDC20->DB19. These should be available with the retail FujiNet.
+[[/images/fn_DB19_to_IDC20.jpg]]
 
-A ESP32 Devkitc
-* [Mouse Link to proper ESP32](https://www.mouser.com/ProductDetail/Espressif-Systems/ESP32-DevKitC-VE?qs=vmHwEFxEFR%252BnPxzX%2FBK62A%3D%3D)
-* WiFi Development Tools - 802.11 ESP32 General Development Kit, embeds ESP32-WROVER-E, 8MB flash. 
 
-Atari FujiNet 1.0 and a BOB - Break out Box - for the Atari FN 1.0. This will get the required pins from the FN.
-* [Order a BOB Online](https://fujinet.online/shop/hardware/sio-pass-through-breakout-board-v2-2/)
-* Atari FujiNet 1.0 - you must already have one of these or get someone that has one to give to you. They are no longer produced.
+### You will need one of these ###
+* Apple FujiNet Rev0 or Rev00 Board
+* These are available limited to people actively working on FN
+
+[[/images/fn_rev0_booting.jpg]]
+
+[[/images/fn_prototype-0-3D.png]]
+
 
 
 ## Wiring up your Dev FN ##
 FujiNet is powered directly from the AppleII bus and no external power is required. You can, however, optionally power the FujiNet from the MicroUSB port on the back. If external power is applied, the power switch will not function to turn ON or OFF the FujiNet since power is being supplied directly to the ESP32-DEVKITC module. The MicroUSB port is also used to [upgrade firmware](#Updating-Firmware) and provides debug output messages to a serial monitor on a computer.
 
-### Atari FN 1.0 and a BOB ###
-Now connect an BMOW DB-19 adapter cable from the FujiNet BOB to a SmartPort on the Apple2 system.
-
-#### Warning ####
-* Be careful wiring up the device. You do not want to connect 12v from the Apple into the FN or you will destroy it.
-* It's critical to find PIN 1 on the IDC-20 - use a tone/continuity device to map PIN1 on the DB-19 to PIN 1 on the IDC-20.
-* What is shown below is just my wiring- some IDC-20 cables are made with the plastic female part flipped 90deg- tone out PIN 1 to be sure.
-* I didn't connect up 5v and just used the USB cable to supply power to my FN
-
-The diagram below shows the pins you need to connect:
-[[/images/fn_qs_apple2_pinouts-1.png]]
-
-The image below shows a clean install from the BOB to the DB-19:
-[[/images/fn_fn10-bob-apple2.jpg]]
-
-
-The whole system:
-
-[[/images/fn_qs_fn-bob-appleIIGS-wide-1.png]]
-
-
-### ESP32 ###
-* Pin up the breadboard and the ESP32 pins to the proper pins on the IDC-20.
-* Ensure you tone out PIN 1 and find which exact pin is PIN 1 on the IDC.
-
-[[/images/fn_devkitc_apple2-board_v1.jpg]]
 
 
 # Bootup Notes and First Boot
 When you turn on the Apple2 with FujiNet connected it may ask to attach a drive. This can happen because the FujiNet is not fast enough to completely boot and be ready before the Apple2 boots. You can do a Ctrl-OA-Reset to reset the Apple2. You can alternatively power the FujiNet from it's MicroUSB port (see [Hooking Up FujiNet](#Hooking-Up-Fujinet)) and it will always be ready.
+
+* On Apple IIGS you can set boot device as Port 5 (smartport) by entering into the Control Panel at boot (Ctrl-OA-ESC). Choose Disk and set startup disk to slot 5. Now your Apple IIGS won't miss the FujiNet and ask you to attach a drive.
+
 
 
 
@@ -139,6 +117,11 @@ Ctrl-OA-OPT-N  at sliding Apple    Credits
 When you turn on the Apple2 with FujiNet connected it will load the CONFIGuration disk from FujiNet. If it's the first time you booted the FujiNet or if the saved WifI access point is not available you will be prompted to setup a wireless connection.
 Select your access point and enter it's passphrase.
 
+
+[[/images/fn_apple-config-1.png]]
+The config screen for Apple II
+
+
 PLEASE NOTE: FujiNet is powered by the Espressif ESP32 chipset, which works on 2.4GHz WiFi networks ONLY. If you are using a "mixed" 2.4GHz/5GHz WiFi network (using both radio bands with the same SSID), you MAY have problems connecting your FujiNet device with other devices on the network.
 
 # Navigating CONFIG
@@ -158,8 +141,11 @@ You can download the FujiNet-Flasher (for Windows, macOS, or Linux), from [https
 
 # Finding and Loading Software
 There are some Apple2 disk images available on various tnfs servers:
-* fujinet.diller.org
-* apple-apps.irata.online
+* FUJINET.ONLINE
+* FUJINET.DILLER.ORG
+* atari-apps.irata.online (apple images are on this server)
+
+The Host names can be entered in lower-case on the Apple II, however they will appear in UPPER CASE when the CONFIG app is re-loaded. This is normal.
 
 
 Currently the Apple2 implementation only works with HDV and PO images, so ensure you have those. More disk image formats for the apple will be added later.
