@@ -1,6 +1,7 @@
 # Table of Contents
 * [Status of the AppleII FujiNet](#Current-Status-of-the-AppleII-FujiNet)
-* [Getting to Know Your FujiNet](#Getting-to-Know-Your-FujiNet)
+* [Getting to Know Your FujiNet Proto Rev0 or 00](#Getting-to-Know-Your-FujiNet-Proto-Rev0-or-00)
+* [Which Apples?](#HWhich-Apples?)
 * [Hooking Up FujiNet](#Hooking-Up-Fujinet)
 * [Bootup Notes and First Boot](#Bootup-Notes-and-First-Boot)
 * [Navigating CONFIG](#Navigating-CONFIG)
@@ -52,10 +53,39 @@ The resulting firmware image will be created as a `RELEASE` and still have all o
 * The right side has a push/push MicroSD socket; inserting a SD card will force the FujiNet to reboot itself.
 * There are 2 status LEDs; Bottom (white) is WiFi connection, TOP is BUS (SmartPort) activity status.
 * There are 2 buttons; TOP (S2) is reset, BOTTOM (S1) is To Be Determined
-* The left side has one IDC20 port for SmartPort connections (via a DB19)
+* The left side has one IDC20 port for SmartPort connections (via a DB19 connector to the back of your Apple II)
+
+
+# Which Apples?
+The Apple II FujiNet currently only implements the SmartPort protocol from Apple. It works on a number of Apple II devices.
+
+[[/images/fn_apples.jpg]]
+
+
+### Natively
+* Apple IIGS
+* Apple IIc+
+* Apple IIc
+
+### With SmartPort adpater
+* Apple IIe
+* Apple IIe Enhanced
+* Apple II Plus
+
+### SmartPort adapters Working
+* softSP
+* Apple Liron (AppleIII)
+* Grappler w/ SoftPort ROM
+* SuperSerial w/ SoftPort ROM
+
+### SmartPort adapters Not Working
+* Yellowstone
+
+[[/images/fn_Grappler.jpg]]
+
 
 # Hooking Up FujiNet
-You need **two things** to use the FN on the Apple II. Most important is the physical disk port adapter. Usually they are IDC-20 ribbons that go into the DB-19 male adapter that connects to the female port on the back of the Apple. You also need a FujiNet device!
+You need **two things** to use the FujiNet on the Apple II. First is the physical disk port adapter. Usually they are IDC-20 ribbons that go into the DB-19 male adapter that connects to the female port on the back of the Apple. You also of course need a FujiNet device!
 
 ### You will one of these ###
 You will need a DB-19 disk adapter - to get those FN pins into the SmartPort on the Apple. You can get adapters from the two locations below:
@@ -69,7 +99,7 @@ You will need a DB-19 disk adapter - to get those FN pins into the SmartPort on 
 
 ### You will need one of these ###
 * Apple FujiNet Rev0 or Rev00 Board
-* These are available limited to people actively working on FN
+* These are available in very limited supply currently to people actively working on FN
 
 [[/images/fn_rev0_booting.jpg]]
 
@@ -79,7 +109,6 @@ You will need a DB-19 disk adapter - to get those FN pins into the SmartPort on 
 
 ## Wiring up your Dev FN ##
 FujiNet is powered directly from the Apple II bus and no external power is required. You can, however, optionally power the FujiNet from the MicroUSB port on the back. If external power is applied, the power switch will not function to turn ON or OFF the FujiNet since power is being supplied directly to the ESP32-DEVKITC module. The MicroUSB port is also used to [upgrade firmware](#Updating-Firmware) and provides debug output messages to a serial monitor on a computer.
-
 
 
 # Bootup Notes and First Boot
@@ -114,7 +143,7 @@ Ctrl-OA-OPT-N  at sliding Apple    Credits
 
 
 
-When you turn on the Apple2 with FujiNet connected it will load the CONFIGuration disk from FujiNet. If it's the first time you booted the FujiNet or if the saved WifI access point is not available you will be prompted to setup a wireless connection.
+When you turn on the Apple II with FujiNet connected it will load the CONFIGuration disk from FujiNet. If it's the first time you booted the FujiNet or if the saved WifI access point is not available you will be prompted to setup a wireless connection.
 Select your access point and enter it's passphrase.
 
 
