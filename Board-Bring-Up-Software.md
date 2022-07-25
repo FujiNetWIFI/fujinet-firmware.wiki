@@ -139,6 +139,12 @@ git clone git@github.com:FujiNetWIFI/fujinet-platformio.git
 ```
 This command will download the project to a folder named `fujinet-platformio` in the current directory.
 
+### Don't like SSH?
+If you are not comfortable using SSH keys you can also use Personal Access Tokens to checkout and push code using HTTPS (not ssh).
+* [Using Personal Access Tokens in GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token)
+Again, this is a requirement if you are adding and fixing code and making PR requests to help FujiNet. It is not required to simply pull the latest code, build it and flash your FujiNet.
+
+
 ## Create a platformio.ini file from the sample before opening the project
 
 Before opening the project, copy the file in the project folder you just cloned (`fujinet-platformio`) named `platformio-sample.ini` to `platformio.ini`.  This file both tells the PlatformIO extension in Visual Studio Code that this is a PlatformIO project, and is the place you'll adjust settings for your particular hardware configuration (see below).  For example:
