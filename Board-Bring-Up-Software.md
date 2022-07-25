@@ -139,7 +139,7 @@ git clone git@github.com:FujiNetWIFI/fujinet-platformio.git
 ```
 This command will download the project to a folder named `fujinet-platformio` in the current directory.
 
-### Don't like SSH?
+#### Don't like SSH?
 If you are not comfortable using SSH keys you can also use Personal Access Tokens to checkout and push code using HTTPS (not ssh).
 * [Using Personal Access Tokens in GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token)
 Again, this is a requirement if you are adding and fixing code and making PR requests to help FujiNet. It is not required to simply pull the latest code, build it and flash your FujiNet.
@@ -170,12 +170,43 @@ Example:
 
 ```
 [fujinet]
-build_platform = BUILD_ATARI
-build_bus = SIO
-build_board    = fujinet-atari-v1       ; FujiNet for Atari v1.0 and up
+; Espressif32 PlatformIO Version to use for building
+esp32_platform_version = 3.4.0
+;esp32_platform_version = 3.2.0 ; For Bluetooth support
+
+; Uncomment the platform, bus and board type you are building for below
+;build_platform = BUILD_ATARI
+;build_bus      = SIO
+;build_board    = fujinet-atari-v1       ; FujiNet for Atari v1.0 and up
 ;build_board    = fujinet-v1-8mb         ; Atari generic/custom with 8mb flash
 ;build_board    = fujinet-v1-4mb         ; Atari generic/custom with 4mb flash
+
+;build_platform = BUILD_ADAM
+;build_bus      = ADAMNET
+;build_board    = fujinet-adam-v1       ; FujiNet for Coleco ADAM v1.0
+
+;build_platform = BUILD_APPLE
+;build_bus      = IWM
+;build_board    = fujiapple-rev0         ; FujiApple Rev 0 Prototype
+;build_board    = fujiapple-fujinetv1    ; FujiApple using Atari FujiNet v1.0
+
+;build_platform = BUILD_CBM
+;build_bus      = IEC
+;build_board    = fujinet-cbm            ; Commodore IEC using Atari FujiNet
+
+build_platform = BUILD_LYNX
+build_bus      = comlynx
+;build_board    = fujinet-lynx-prototype ; Lynx Prototype PCB
+build_board    = fujinet-lynx-devkitc   ; Lynx with basic DEVKITC
+
+;build_platform = BUILD_S100
+;build_bus      = s100Bus
+;build_board    = fujinet-v1-8mb         ; ESP32-DEVKITC-VE
+
 ```
+
+In the above example, I've commented out the LYNX platform and the devkitc. Ensure only one platform is ever enabled at build time. Simply uncomment the platform, bus and board you want to build and ensure any others are commented out.
+
 
 In the `[env]` section, you need to set the communications port your board is connected to. This port is used for both loading the FujiNet firmware on the board and viewing its debugging output. The speeds defined in the sample configuration file should work in most configurations, but you'll very likely need to change the port number.  `upload_port` and `monitor_port` are usually set to the same value, and `upload_speed` and `monitor_speed` are usually set to the same value.  
 
