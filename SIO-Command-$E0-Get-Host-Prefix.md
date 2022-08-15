@@ -24,7 +24,7 @@ Causes the FujiNet to return the current directory prefix for the given host slo
 
 ### CC65
 
-```
+```c
 
 unsigned char prefix[256];
 
