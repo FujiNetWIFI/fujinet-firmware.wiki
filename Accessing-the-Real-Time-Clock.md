@@ -1,5 +1,7 @@
 # Accessing the #FujiNet's Real-Time Clock
 
+Note: This page uses Atari BASIC examples.
+
 ## A Brief History of Time
 Back in the 1980s, ICD created the "RTime8" cartridge for the Atari 8-bit line of computers, which was a pass-through cartridge that provided a battery-backed-up real-time clock to the Atari. SpartaDOS took advantage of this, to allow timestamps on files (something not available in, e.g., Atari DOS), and it was popular with Atari users who ran Bulletin Board Systems (BBSes).
 
@@ -11,9 +13,11 @@ Today (the 2020s) a drop-in replacement for ICD's cartridge is available [from T
 
 The #FujiNet also responds to the APETIME protocol used by APE, allowing a stock Atari to access the current time and date without any extra cartridges or upgrades, and without even booting into a DOS!
 
+As an extension to the protocol, #FujiNet also allows you to specify the timezone for which you wish to receive the current time. (For example, if you want to know the time in UTC, you can do so.) See below.
+
 ## Implementation Overview
 
-First, set up the SIO Device Control Block:
+First, set up the SIO Device Control Block (DCB):
 * Set `DDEVIC` ($300) to $45, the APETIME device ID (aka `POKE 768,69`)
 * Set `DUNIT` ($301) to $01 (aka `POKE 769,1`)
 * Set `DCOMND` ($302) to $93, the APETIME "GETTIME" request (aka `POKE 770,147`)
@@ -152,6 +156,20 @@ if (time_buf[6] != 0) {
 
 ## Other examples
 Wade Ripkowski (of Inverse ATASCII (🕭) podcast) posted examples in BASIC and Action! on his "Unfinished Bitness" blog: https://unfinishedbitness.info/tag/apetime/
+
+## Changing timezone
+It's possible to set your #FujiNet's time zone via the device's web interface.
+
+You can also send a "SETTZ" ($99) request, using the following Device Control Block:
+* Set `DDEVIC` ($300) to $45, the APETIME device ID (aka `POKE 768,69`)
+* Set `DUNIT` ($301) to $01 (aka `POKE 769,1`)
+* Set `DCOMND` ($302) to $99, the APETIME "SETTZ" request (aka `POKE 770,153`)
+* Set `DSTATS` ($303) to $80 (bit 7 set), stating that we want to send data (aka `POKE 771,128`)
+* Set `DBUFLO`/`DBUFHI` ($304,$305) to the location of a buffer containing the timezone (e.g. "`EST5EDT`")
+  * See https://github.com/nayarsystems/posix_tz_db/blob/master/zones.csv
+  * e.g. `DIM A$(7):A$="EST5EDT":BHI=INT(ADR(A$))/256:BLO=ADR(A$)-(BHI*256):POKE 772,BLO:POKE 773,BHI`
+* Set `DBYTLO`/`DBYTHI` ($308,$309) to the length of the buffer (e.g., `POKE 776,LEN(A$):POKE 777,0`)
+Then, call "SIOV", as described above.
 
 ## FIXME
 - Is there a `Z:` handler equivalent that works with #FujiNet?
