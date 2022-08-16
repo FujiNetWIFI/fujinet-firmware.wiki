@@ -144,13 +144,15 @@ OS.dcb.daux1 = 0xee;
 OS.dcb.daux2 = 0xa0;
 siov();
 
-if (time_buf[6] != 0) {
+if (OS.dcb.dstats == 1 /* no error */) {
   y = time_buf[2]; /* Year minus 2000 */
   m = time_buf[1]; /* Month (1-12) */
   d = time_buf[0]; /* Day (1-31) */
   h = time_buf[3]; /* Hour (0-23) */
   m = time_buf[4]; /* Minute (0-59) */
   s = time_buf[5]; /* Second (0-59) */
+} else {
+  /* error occurred */
 }
 ```
 
