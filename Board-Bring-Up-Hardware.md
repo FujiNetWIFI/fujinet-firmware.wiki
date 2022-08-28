@@ -97,16 +97,13 @@ You can use a FN 1.0 and BOB board to connect to Apple.
 Wire up the ribbon header to the BOB.
 
 
-## ADAM Computer
-
-* WIP - to be added
-
-
 ## Commodore 64
 
-* WIP - to be added
+The C64 and IEC is working with MeatLoaf'ed Fujinet. See the HOWTO guide for C64 for more info.
 
+There is a IEC connector from Moz that goes right into the Pin outs on the Apple FN Rev 0 & 00 boards that boots the c64!
 
+Video: https://www.youtube.com/watch?v=zNjpFYH9U6k
 
 ## Tandy Model 100
 
@@ -116,3 +113,38 @@ Wire up the ribbon header to the BOB.
 ## PC-88
 
 * WIP - to be added
+
+
+# Logic Analyzers
+There is a very cheap ($13) USB logic analyzer available from Amazon and used by many of the FN people working on the system. This is best tool to snapshot what is going on with the FN and the target platform.
+
+Here is some info about using it with the FujiNet project.
+
+### Purchase
+You can pick one up for $13 at Amazon.
+https://www.amazon.com/gp/product/B077LSG5P2
+HiLetgo USB Logic Analyzer Device With EMI Ferrite Ring USB Cable 24MHz 8CH 24MHz 8 Channel UART IIC SPI Debug 
+
+These are Saleae clones, and they use the Saleae software (Mac, Windows, Linux).
+
+Review at BMOW: https://www.bigmessowires.com/2015/01/07/saleae-pro-8-logic-analyzer-review/ (2015)
+
+### Software
+Download at https://www.saleae.com/downloads/
+
+### Using it
+
+For the FujiNet AppleREV 0 and 00 boards use this mapping:
+
+```
+CH0 - RDDATA
+CH1 - WREQ
+CH2 - WPROT
+CH3 - PHI 0
+CH4 - PHI 1
+CH5 - PHI 2
+CH6 - PHI 3
+```
+
+Other systems will have other standard mappings.
+
