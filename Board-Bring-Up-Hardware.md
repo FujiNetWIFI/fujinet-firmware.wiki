@@ -122,7 +122,9 @@ Here is some info about using it with the FujiNet project.
 
 ### Purchase
 You can pick one up for $13 at Amazon.
+
 https://www.amazon.com/gp/product/B077LSG5P2
+
 HiLetgo USB Logic Analyzer Device With EMI Ferrite Ring USB Cable 24MHz 8CH 24MHz 8 Channel UART IIC SPI Debug 
 
 These are Saleae clones, and they use the Saleae software (Mac, Windows, Linux).
@@ -130,7 +132,13 @@ These are Saleae clones, and they use the Saleae software (Mac, Windows, Linux).
 Review at BMOW: https://www.bigmessowires.com/2015/01/07/saleae-pro-8-logic-analyzer-review/ (2015)
 
 ### Software
-Download at https://www.saleae.com/downloads/
+The open source project Pulseview supports this hardware.
+* https://sigrok.org/wiki/Downloads
+
+You can also download the Saleae software here:
+* https://www.saleae.com/downloads/
+
+
 
 ### Using it
 
