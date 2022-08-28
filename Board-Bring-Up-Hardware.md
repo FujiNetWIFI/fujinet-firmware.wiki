@@ -5,6 +5,13 @@ This document will take you thru most of the steps needed to source, build, and 
 If you are reading this, and not on the Discord you should stop by: https://discord.gg/7MfFTvD
 
 
+# Table of Contents #
+* [Terms](#terms-used-in-this-document)
+* [ESP32](#the-esp32)
+* [Supported Platforms](#Platforms-supported-with-Retail-Hardware)
+* [Testing with Logic Analyzers](#Logic-Analyzers)
+
+
 
 # Terms used in this document
  
@@ -18,7 +25,7 @@ If you are reading this, and not on the Discord you should stop by: https://disc
 # The ESP32
 There is a lot of information available on the Internet about the ESP32, this document will just mention it in passing here because it is the heart of the FujiNet ecosystem. The more you are familiar with the ESP32 and it's functions the more the hardware and software in this project will make sense.
 
-### Function Diagram
+### Functional Diagram
 [[/images/fn_hbu_esp32_v1a.png]]
 
 ### The Various Favors of ESP32
@@ -34,13 +41,20 @@ These platforms have retail FujiNets that are available to buy fully assembled a
 The Atari 8bit platform is fully supported and you can purchase a retail FujiNet and use it today. It has fully tested hardware, a CONFIG app for Atari to configure the FN parameters and WEB interface that supports all FujiNet functions.
 
 * [FujiNet.online](https://fujinet.online/shop)
-* [BrewingAcademy](https://thebrewingacademy.com/collections/fujinet)
-* [Vintage Computer Center](https://www.vintagecomputercenter.com/product/fujinet-1-5)
+* [Vintage Computer Center](https://www.vintagecomputercenter.com/fujinet)
 
+## Coleco ADAM 8 bit
+The ADAM platform is fully supported and you can purchase a retail FujiNet and use it today. It has fully tested hardware, a CONFIG app for ADAM to configure the FN parameters and WEB interface that supports most FujiNet functions.
+
+* [FujiNet.online](https://fujinet.online/shop)
+* [Vintage Computer Center](https://www.vintagecomputercenter.com/product/colecovision-adam-fujinet)
+
+## Apple II 8 bit
+* Coming very soon! (Late 2022)
 
 
 # Platforms in Development
-These platforms require a development kit and custom wiring to interface to the FujiNet.
+All other platforms require a development kit and custom wiring to interface with the FujiNet software ecosystem.
 
 ## DevKit
 Used for any platform that does not already have a specific retail FujiNet device created for it.
@@ -105,14 +119,8 @@ There is a IEC connector from Moz that goes right into the Pin outs on the Apple
 
 Video: https://www.youtube.com/watch?v=zNjpFYH9U6k
 
-## Tandy Model 100
-
-* WIP - to be added
-
-
-## PC-88
-
-* WIP - to be added
+## Other Platforms
+These are waiting for your help! Jump in and help us bring FujiNet to all the platforms.
 
 
 # Logic Analyzers
