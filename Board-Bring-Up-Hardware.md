@@ -1,6 +1,6 @@
-Building the Hardware for FujiNet
+Assembling the Hardware for FujiNet
 
-This document will take you thru most of the steps needed to source, build, and setup the FujiNet hardware to connect and interface with specific platform. The software bring up is covered in the  [[Board Bring Up Software]] document. It has been created with valuable snippets of information that has been posted on the Discord server and by research notes and diagrams from various team members working on FN and communicating via Discord.
+This document will take you thru most of the steps needed to source, assemble, and setup the required hardware in conjunction with the FujiNet software project to connect and interface with a new unsupported platform. The software bring up is covered in the [[Board Bring Up Software]] document. Both of these have been created with valuable snippets of information that was posted on the Discord server and by research notes and diagrams from various team members working on the FujiNet project and communicating via Discord and Facebook. Since the FujiNet is based on the ESP32 most of the 'bring up' for a platform revolves around the ESP32 Devkit-C and attaching it to the target serial or parallel interface.
 
 If you are reading this, and not on the Discord you should stop by: https://discord.gg/7MfFTvD
 
