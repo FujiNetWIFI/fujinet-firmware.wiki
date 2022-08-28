@@ -1,6 +1,17 @@
 # What is it?
 
-FujiNet is an _under-development_ device for [Atari 8-bit computers](https://en.wikipedia.org/wiki/Atari_8-bit_family) (400, 800, XL and XE series, and XEGS). It started as a network adapter that attaches to the SIO (Peripheral) port of an Atari 8-bit computer system but has become an all encompassing SIO peripheral emulator. The [hardware](Official-Hardware-Versions) is a design based on the ESP32-WROVER module and contains a custom 3D printed SIO Plug and Receptacle.
+FujiNet is an hardware device for older computer systems that do not have native solutions for participating on the modern Internet in order to load and manipulate software images and data for native applications. Its simplest use-case-- it can load disk images for the supported platform from remote resources via local WiFi-- it replaces actual floppy drives. It can also replace physical printers and modems. It can offload complex modern Internet protocols from the target platform (like HTTPS and JSON parsing) to allow local apps to treat network resources like native physical devices. It can also be used without networking to load disk images from its microSD card slot.
+
+## What Platforms are supported?
+As of now, in the summer of 2022:
+
+* [Atari 8-bit computers](https://en.wikipedia.org/wiki/Atari_8-bit_family)
+* [Coleco ADAM 8-bit computers](https://en.wikipedia.org/wiki/Coleco_Adam)
+* [Apple 8-bit computers](https://en.wikipedia.org/wiki/Apple_II_series) - the [AppleII GS](https://en.wikipedia.org/wiki/Apple_IIGS), [AppleIIc Plus](https://en.wikipedia.org/wiki/Apple_IIc_Plus), [Apple IIc](https://en.wikipedia.org/wiki/Apple_IIc) and AppleIIe with cards that supply SmartPort ROMs.
+* [Commodore's C64 8-bit computer](https://en.wikipedia.org/wiki/Commodore_64) - via Meatloaf/Fujinet mix (in progress)
+* [Atari Lynx Handheld Gaming System](https://en.wikipedia.org/wiki/Atari_Lynx)
+
+The Fujinet started as a network adapter that attaches to the SIO (Peripheral) port of an Atari 8-bit computer system but has become an all encompassing SIO peripheral emulator for the Atari. The [hardware](Official-Hardware-Versions) is a design based on the ESP32-WROVER module and contains a custom 3D printed SIO Plug and Receptacle.
 
 # What does it do?
 
