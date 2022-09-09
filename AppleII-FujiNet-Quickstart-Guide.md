@@ -14,46 +14,26 @@
 # Current Status of the Apple II FujiNet
 
 ## July 2022
-Summer is here and so is the first Apple II FujiNet hardware: the Rev0 proto boards. These boards take a ESP32 Devkit-c and have an IDC-20 male connector which can be used currently with BMOW Floppy-Emu cable. There are plans to build a FujiNet IDC20-DB19 connector and not have to rely on finding the rare DB19 hood. The first prototypes of these adapters are here as well (see photo below).
+Summer is here and so is the first Apple II FujiNet hardware: the Rev0 proto boards. These boards take a ESP32 Devkit-c and have an IDC-20 male connector which can be used currently with a [DB19 to IDC20 adapter](https://fujinet.online/shop/appleii/db19-to-idc20-adapter-for-apple-ii/).
 
-The Apple FujiNet is powered from the Apple II SmartPort! You only need USB to flash firmware or capture debug output.
+The Apple FujiNet is powered from the Apple II SmartPort or the MicroUSB port! You only need USB to flash firmware or capture debug output.
 
 ### Issues
-* The CONFIG app has issues traversing into sub-directories. Select images on the root of a TNFS server or use the web GUI to select images inside directories for now.
+* Timing issues can cause corruption in SmartPort packets
+* ~~The CONFIG app has issues traversing into sub-directories. Select images on the root of a TNFS server or use the web GUI to select images inside directories for now.~~
 
 
 ## AutoBooting
 * The Apple IIGS can autoboot currently: just turn it on and with a properly wired and firmware-loaded FN it should load the CONFIG screen.
 * Apple IIc cannot autoboot. To boot it ensure there is no disk in the internal drive (you can leave the drive connected). Then power on the Apple IIc. Hit CTRL-Reset to get to the ] prompt. Type `PR#5` and the FN should load the CONFIG app. After you select a host and load a virtual slot you use ESC to boot. You must again CTRL-Reset and the `PR#5` to 'boot' that virtual drive and the disk should load. Check your logs if it doesn't (keep the USB connected and watch the logging output real-time)
 
-## Build Notes
-* The current builds should be set to `RELEASE` to ensure proper timings. To create a Release and also continue to get debug output via the USB ensure these are set in the project:
-
-
-* in your env block ensure you have
-```
-build_type = release
-```
-The resulting firmware image will be created as a `RELEASE` and still have all of the debug info over the usb line.
-
-
-* With the Apple II Rev0 boards there is a new set of Pin definitions for all boards. Ensure you are using the latest platformio-sample.ini from git and bring over your local changes (which should only be the USB path for your local build host).
-
-* Ensure you pick the proper PlatformIO Project when flashing your FujiNet.
-
-[[/images/fn_platformio-projects.png]]
-
-
-* There is no `BUTTON B` on the Apple FujiNet -- you can ignore those error messages in the debug output.
-
-
-
 # Getting to Know Your FujiNet Proto Rev0 or 00
 * There is no power switch for your FujiNet. It will obtain power from the SmartPort cable and power itself when the Apple it turned on.
 * The right side has a push/push MicroSD socket; inserting a SD card will force the FujiNet to reboot itself.
-* There are 2 status LEDs; Bottom (white) is WiFi connection, TOP is BUS (SmartPort) activity status.
-* There are 2 buttons; TOP (S2) is reset, BOTTOM (S1) is To Be Determined
+* There are 2 status LEDs; BOTTOM (white) is WiFi connection, TOP (YELLOW) is BUS (SmartPort) activity status.
+* There are 2 buttons; TOP (S2) is Safe Reset, BOTTOM (S1) is To Be Determined
 * The left side has one IDC20 port for SmartPort connections (via a DB19 connector to the back of your Apple II)
+* In the center is a 0.1" double row header for debugging purposes (eg, logic analyzer)
 
 
 # Which Apples?
@@ -67,16 +47,16 @@ The Apple II FujiNet currently only implements the SmartPort protocol from Apple
 * Apple IIc+
 * Apple IIc
 
-### With SmartPort adpater
+### With SmartPort (E)EPROM Card
 * Apple IIe
 * Apple IIe Enhanced
 * Apple II Plus
 
-### SmartPort adapters Working
+### SmartPort Adapters Working
 * softSP
 * Apple Liron (AppleIII)
 * Grappler w/ SoftPort ROM
-* SuperSerial w/ SoftPort ROM
+* SuperSerial w/ DIY SmartPort (E)EPROM
 
 ### SmartPort adapters Not Working
 * Yellowstone
@@ -88,14 +68,14 @@ The Apple II FujiNet currently only implements the SmartPort protocol from Apple
 You need **two things** to use the FujiNet on the Apple II. First is the physical disk port adapter. Usually they are IDC-20 ribbons that go into the DB-19 male adapter that connects to the female port on the back of the Apple. You also of course need a FujiNet device!
 
 ### You will one of these ###
-You will need a DB-19 disk adapter - to get those FN pins into the SmartPort on the Apple. You can get adapters from the two locations below:
-*  BMOW [DB-19 Male Adapter and Extension Cable](https://shop.bigmessowires.com/products/db-19-adapter-and-extension-cable)
-* [A2Heaven Adapter](http://www.a2heaven.com/webshop/index.php?rt=product/product&product_id=125)
-
-* FujiNet (Moz) has a prototype IDC20->DB19. These should be available with the retail FujiNet.
+You will need a DB-19 disk adapter - to get those FN pins into the SmartPort on the Apple. 
 
 [[/images/fn_DB19_to_IDC20.jpg]]
 
+You can get adapters from the locations below:
+* [FujiNet DB19 to IDC20 adapter](https://fujinet.online/shop/appleii/db19-to-idc20-adapter-for-apple-ii/)
+* BMOW [DB-19 Male Adapter and Extension Cable](https://shop.bigmessowires.com/products/db-19-adapter-and-extension-cable)
+* [A2Heaven Adapter](http://www.a2heaven.com/webshop/index.php?rt=product/product&product_id=125)
 
 ### You will need one of these ###
 * Apple FujiNet Rev0 or Rev00 Board
@@ -209,4 +189,4 @@ There is a lot more here to digest than on the Atari and Adam. Some good links t
 * [What's the difference between DOS-ordered and ProDOS-ordered disk images?](https://retrocomputing.stackexchange.com/questions/85/whats-the-difference-between-dos-ordered-and-prodos-ordered-disk-images)
 * [How can I programmatically determine whether an Apple II .dsk disk image is a DOS .do image or a ProDOS .po image?](https://retrocomputing.stackexchange.com/questions/15054/how-can-i-programmatically-determine-whether-an-apple-ii-dsk-disk-image-is-a-do?rq=1)
 
-As work continues on the Apple2 CONFIG implementation (led by JeffP) more formats will be supported!
+As work continues on the Apple II CONFIG implementation (led by JeffP) more formats will be supported!
