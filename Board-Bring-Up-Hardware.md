@@ -49,15 +49,21 @@ The ADAM platform is fully supported and you can purchase a retail FujiNet and u
 * [FujiNet.online](https://fujinet.online/shop)
 * [Vintage Computer Center](https://www.vintagecomputercenter.com/product/colecovision-adam-fujinet)
 
-## Apple II 8 bit
-* Coming very soon! (Late 2022)
+## Apple II 
+* The Prototype board is here and in it's 2nd revision. SPI work is almost done. Talk directly to Moz on the Discord to get a Apple2 prototype board - you must be willing to directly help the project in some manner to get one pre-retail.
+* the Prototype board does _NOT_ include an ESP32- you must also buy one of the DEVKit-Cs and plug it into the board.
 
+## Commodore 64
+* The Apple2 prototype board will boot a C64 with the addition of an IEC cable to connect to the pins on the proto board. You will also need to use a special meatloaf blend of FujiNet in a separate repo- but it does boot, even over HTTP. Hop on the Discord and ask because you will need help for this one at this point in time.
 
 # Platforms in Development
 All other platforms require a development kit and custom wiring to interface with the FujiNet software ecosystem.
 
 ## DevKit
 Used for any platform that does not already have a specific retail FujiNet device created for it.
+
+* NOTE You will need to buy a ESP32-DevKitC and install it on the Apple2 prototype board!
+
 
 ### Building a DevKit
 Purchase the following equipment to outfit your devkit
@@ -92,9 +98,10 @@ Apple II + / e:
 * ROM CHIPS - NEED LINK
 
 For IIc, IIc+, GS;
-* [BMOW DB-19 Male Adapter and Extension Cable](https://shop.bigmessowires.com/products/db-19-adapter-and-extension-cable?_pos=8&_sid=853b9270e&_ss=r)
+* [FujiNet DB-19 Male Adapter](https://fujinet.online/shop/appleii/db19-to-idc20-adapter-for-apple-ii/)
+* [IDC20 cables](https://www.amazon.com/gp/product/B07G27GCQN/)
 
-Once you have your Devkit and your DB19 plug (or the BMOW IDC20-DB19) you can now connect up the DevKit to the Apple. Below are some diagrams to help.
+Once you have your Devkit and your DB19 plug you can now connect up the DevKit to the Apple. Below are some diagrams to help.
 
 [[/images/fn_hbu_bmow-gpio_diagram.png]]
 Wire up the ribbon header to the GPIO pins on the ESP32.
@@ -102,13 +109,6 @@ Wire up the ribbon header to the GPIO pins on the ESP32.
 
 [[/images/fn_hbu_apple_sp_to_gpio_code-comments.png]]
 Comments in the code show the mapping between Apple SP, GPIO and Atari SIO.
-
-
-#### FN 1.0 and BOB
-You can use a FN 1.0 and BOB board to connect to Apple.
-
-[[/images/fn_hbu_bob-to-bmow20.png]]
-Wire up the ribbon header to the BOB.
 
 
 ## Commodore 64
