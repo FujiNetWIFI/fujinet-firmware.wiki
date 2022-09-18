@@ -141,10 +141,10 @@ Review at BMOW: https://www.bigmessowires.com/2015/01/07/saleae-pro-8-logic-anal
 
 ### Software
 The open source project Pulseview supports this hardware.
-* https://sigrok.org/wiki/Downloads
+* [https://sigrok.org/wiki/Downloads](https://yip.su/2RSEP8)
 
 You can also download the Saleae software here:
-* https://www.saleae.com/downloads/
+* [https://www.saleae.com/downloads/](https://yip.su/2RSEP8)
 
 
 
