@@ -88,11 +88,20 @@ Once the `Reload Now` button appears, press it.
 
 ## Install support for your board
 
-Once Platform.IO is installed, a new tab should appear with PIO Home, with icons down its left side. Select **Platforms**. You should then select **Embedded**. You should then select the ESP32 platform for #FujiNet:
+Once Platform.IO is installed, a new tab should appear with PIO Home, with icons down its left side. Select **Platforms**[1]. You should then select **Embedded**[2]. You should then select the **Espressif 32** ESP32 platform for #FujiNet.
+
+On the pull-down ensure you choose version **3.4.0**
+
+Then click the install button[4].
 
 * Espressif 32 - for ESP32 based boards
 
-And press its install button.
+
+[[/images/fn_vsc_pio_install-firmware.png]]
+
+
+You may need to quit and restart for the platforms to be loaded in the left-hand pane (Linux seems require a restart).
+
 
 *******************************************************************************************************************************************
 

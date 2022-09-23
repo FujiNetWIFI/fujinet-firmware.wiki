@@ -13,6 +13,10 @@
 
 # Current Status of the Apple II FujiNet
 
+## September
+SPI work is nearing completion. Sustained reads and writes are working across most Apple2 systems. Apple2 for SmartPort should be wrapping up prototype stage soon.
+
+
 ## July 2022
 Summer is here and so is the first Apple II FujiNet hardware: the Rev0 proto boards. These boards take a ESP32 Devkit-c and have an IDC-20 male connector which can be used currently with a [DB19 to IDC20 adapter](https://fujinet.online/shop/appleii/db19-to-idc20-adapter-for-apple-ii/).
 
@@ -57,8 +61,6 @@ The Apple II FujiNet currently only implements the SmartPort protocol from Apple
 * Apple Liron (AppleIII)
 * Grappler w/ SoftPort ROM
 * SuperSerial w/ DIY SmartPort (E)EPROM
-
-### SmartPort adapters Not Working
 * Yellowstone
 
 [[/images/fn_Grappler.jpg]]
