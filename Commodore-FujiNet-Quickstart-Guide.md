@@ -43,8 +43,11 @@ Some commands to try:
 Images on Diller.org:
 
 `LOAD"HTTP://FUJINET.DILLER.ORG/C64/CDS-TEST.PRG",8,1`
+
 `LOAD"HTTP://FUJINET.DILLER.ORG/C64/ALIENS.PRG",8,1`
+
 `LOAD"HTTP://FUJINET.DILLER.ORG/C64/DIGDUG.PRG",8,1`
+
 
 If you want to list all of the games that are available for random load with "ML:GAME*" you can LOAD"ML:GAME$",8
 
