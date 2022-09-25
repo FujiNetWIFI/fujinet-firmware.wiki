@@ -33,11 +33,18 @@ In C64 world you use BASIC like a CLI to perform DOS commands- there is no DOS a
 Some commands to try:
 
 `LOAD"$",8`
-`LOAD"ML:GAME*",8,1`
-`LOAD"ML:GAME$",8`
-`LOAD"ML:AMIB",8,1`
-`load"http://fujinet.online/tnfs/CBM/digdug.prg",8,1`
 
+`LOAD"ML:GAME*",8,1`
+
+`LOAD"ML:GAME$",8`
+
+`LOAD"ML:AMIB",8,1`
+
+Images on Diller.org:
+
+`LOAD"HTTP://FUJINET.DILLER.ORG/C64/CDS-TEST.PRG",8,1`
+`LOAD"HTTP://FUJINET.DILLER.ORG/C64/ALIENS.PRG",8,1`
+`LOAD"HTTP://FUJINET.DILLER.ORG/C64/DIGDUG.PRG",8,1`
 
 If you want to list all of the games that are available for random load with "ML:GAME*" you can LOAD"ML:GAME$",8
 
