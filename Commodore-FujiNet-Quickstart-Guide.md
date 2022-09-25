@@ -1,13 +1,19 @@
+Commodore 64 Quickstart Guide
+-----------------------------
 
 ## September 2022 ###
 Meatloaf was on display at VCFMW 17 on the 10th and 11th. Jamie was there showing off ML marinating in FujiNet juices...
 
-
 ## April 2022 ##
-
 A lot happened at VCF East in Wall NJ, with a planned bring up by JeffP. with support from the Meatloaf Team.
 
 The FN proto pretty much ran and loaded at least one game during the sessions.
+
+Currently the FujiNet hardward (Apple2 prototype board) runs a Meatloaf/FujiNet hybird.
+
+Git repo is here:  https://github.com/idolpx/meatloaf-specialty
+
+Pull that down after having installed Visual Studio and the PlatformIO packages. Build meatloaf and load it onto the ESP32. Now you can explore some of the special meat-loaf commands on the C64 itself.
 
 ```
 16:52:25.170 > Fuji cmd: MOUNT HOST
