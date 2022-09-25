@@ -3,13 +3,41 @@ Welcome to the #FujiNet wiki!
 
 [[What-is-FujiNet?]]
 
-User Documentation
-------------------
+Platform Quickstart Guides
+----------------
 * [[Atari FujiNet Quickstart Guide]]
 * [[ADAM FujiNet Quickstart Guide]]
 * [[AppleII FujiNet Quickstart Guide]]
+* [[Commodore FujiNet Quickstart Guide]]
+
+User Documentation
+------------------
 * [[Things to do with FujiNet]]
 * [[CONFIG Users Guide]]
+
+Hardware
+----------
+Hardware information is available on the [[Official Hardware Versions]] page (ports, button functions, etc). Details on previous versions are available on the [[Prototype Board Revisions]] page.
+
+Setting up a TNFS Server
+------------------------
+One of FujiNet's core features is its ability to access Atari disk images and files from a TNFS server.  We use a slightly updated version of the TNFSD server created for the Spectranet project.  Please see our fork of the project to build your own: https://github.com/FujiNetWIFI/spectranet   
+
+The TNFSD code found in the project's `tnfs/tnfsd` directory has been built and tested with current versions of Linux and Windows (using MSYS2). It should also build on macOS and BSD derivatives, although only minimal testing has been done outside Linux and Windows.  
+
+The project has current builds of the 64-bit Linux ("`tnfsd`") and 64-bit Windows ("`tnfsd.exe`") binaries included in the `tnfs/tnfsd/bin` directory.  
+
+Recent builds may also be found on the [FujiNet Online Firmware Page](https://fujinet.online/firmware/).   
+
+FujiNet has been tested accessing a TNFS server both on a local network and across the internet.
+
+[[Setting up TNFS on a Raspberry Pi]]
+
+[Setting Up TNFS On Windows 10](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/Setting-Up-TNFS-On-Windows-10)
+
+
+Atari 8bit System Guides
+------------------------
 * [[Using the N: Device]]
 * [[Accessing the Real-Time Clock]] (APETIME / RTime-8)
 * [[Using SAM (Voice Synthesizer)]]
@@ -22,12 +50,9 @@ User Documentation
 * [[MIDIMaze]] MIDI-Mate support
 * [[Deploying Your Favorite BBS]]
 
-Hardware
-----------
-Hardware information is available on the [[Official Hardware Versions]] page (ports, button functions, etc). Details on previous versions are available on the [[Prototype Board Revisions]] page.
 
-Programming Info
-----------------
+Atari Programming Info
+----------------------
 The current device ID for #FujiNet is $70. These commands affect operation of the network adapter, and are used for various functions ranging from connecting TCP sockets, to altering wireless network parameters.
 
 * [SIO Commands for Device $70 - #FujiNet Control](SIO-Commands-for-Device-ID-$70)
@@ -63,18 +88,3 @@ Info For Testers
 ----------------
 * [[Testing Plan]]
 
-Setting up a TNFS Server
-------------------------
-One of FujiNet's core features is its ability to access Atari disk images and files from a TNFS server.  We use a slightly updated version of the TNFSD server created for the Spectranet project.  Please see our fork of the project to build your own: https://github.com/FujiNetWIFI/spectranet   
-
-The TNFSD code found in the project's `tnfs/tnfsd` directory has been built and tested with current versions of Linux and Windows (using MSYS2). It should also build on macOS and BSD derivatives, although only minimal testing has been done outside Linux and Windows.  
-
-The project has current builds of the 64-bit Linux ("`tnfsd`") and 64-bit Windows ("`tnfsd.exe`") binaries included in the `tnfs/tnfsd/bin` directory.  
-
-Recent builds may also be found on the [FujiNet Online Firmware Page](https://fujinet.online/firmware/).   
-
-FujiNet has been tested accessing a TNFS server both on a local network and across the internet.
-
-[[Setting up TNFS on a Raspberry Pi]]
-
-[Setting Up TNFS On Windows 10](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/Setting-Up-TNFS-On-Windows-10)
