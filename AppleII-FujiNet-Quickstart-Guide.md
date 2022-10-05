@@ -1,7 +1,7 @@
 # Table of Contents
 * [Status of the AppleII FujiNet](#Current-Status-of-the-AppleII-FujiNet)
 * [Getting to Know Your FujiNet Proto Rev0 or 00](#Getting-to-Know-Your-FujiNet-Proto-Rev0-or-00)
-* [Which Apples?](#HWhich-Apples?)
+* [Which Apples?](#Which-Apples?)
 * [Hooking Up FujiNet](#Hooking-Up-Fujinet)
 * [Bootup Notes and First Boot](#Bootup-Notes-and-First-Boot)
 * [Navigating CONFIG](#Navigating-CONFIG)
