@@ -49,7 +49,7 @@ Atari 8bit System Guides
 * [[CP/M Support]]
 * [[MIDIMaze]] MIDI-Mate support
 * [[Deploying Your Favorite BBS]]
-
+* [[High Score storage for Legacy Games]]
 
 Atari Programming Info
 ----------------------
