@@ -21,3 +21,11 @@ As of the current implementation this means that:
 * The game must reside on ATR.
 * The game can only have one range of sectors marked read-write.
 
+### Examples You Can Try
+As of October 2022, the `apps.irata.online` TNFS server, under `Atari 8-bit/Games/High Score Enabled/`, contains some example game ATR images.
+
+**Mount these games as Read-Only**. The FujiNet will automatically 'do the right thing' and mount the disk as Read-Write automatically, for the time it takes to write the high scores back to the disk image.
+
+Thomas Cherryhomes posted a video demonstrating this feature with "B.C.'s Quest for Tires" to YouTube: https://www.youtube.com/watch?v=eOVfPQiFx7c
+
+A website has been created which extracts and displays the current, live high scores from the ATR disk images on web pages. Visit http://scores.irata.online/ to see the #FujiNet High Scores
