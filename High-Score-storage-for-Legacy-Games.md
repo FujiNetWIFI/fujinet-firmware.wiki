@@ -29,3 +29,5 @@ As of October 2022, the `apps.irata.online` TNFS server, under `Atari 8-bit/Game
 Thomas Cherryhomes posted a video demonstrating this feature with "B.C.'s Quest for Tires" to YouTube: https://www.youtube.com/watch?v=eOVfPQiFx7c
 
 A website has been created which extracts and displays the current, live high scores from the ATR disk images on web pages. Visit http://scores.irata.online/ to see the #FujiNet High Scores
+
+Here's how to make a [High Score writeable ATR example in BASIC](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/High-Score-writeable-ATR-example-in-BASIC)
