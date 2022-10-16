@@ -54,7 +54,7 @@ Atari 8bit System Guides
 Atari Programming Info
 ----------------------
 The current device ID for #FujiNet is $70. These commands affect operation of the network adapter, and are used for various functions ranging from connecting TCP sockets, to altering wireless network parameters.
-
+* [Use the new High Score Leaderboard from Atari BASIC](High-Score-writeable-ATR-example-in-BASIC)
 * [SIO Commands for Device $70 - #FujiNet Control](SIO-Commands-for-Device-ID-$70)
 * [SIO Commands for Devices $71 - $78 - N: Network Adapter](SIO-Commands-for-Device-IDs-$71-to-$78)
 * [CIO Commands for N: Device](CIO-Commands-for-N-Device)
