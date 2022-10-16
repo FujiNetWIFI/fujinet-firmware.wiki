@@ -6,10 +6,11 @@ Welcome to the #FujiNet wiki!
 Platform Quickstart Guides
 ----------------
 * [[Atari FujiNet Quickstart Guide]]
+* [[Virtual FujiNet Quickstart Guide]]
 * [[ADAM FujiNet Quickstart Guide]]
 * [[AppleII FujiNet Quickstart Guide]]
 * [[Commodore FujiNet Quickstart Guide]]
-* [[Virtual FujiNet Quickstart Guide]]
+* [[PC-DOS FujiNet Quickstart Guide]]
 
 User Documentation
 ------------------
