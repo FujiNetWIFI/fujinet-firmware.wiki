@@ -9,6 +9,7 @@ Platform Quickstart Guides
 * [[ADAM FujiNet Quickstart Guide]]
 * [[AppleII FujiNet Quickstart Guide]]
 * [[Commodore FujiNet Quickstart Guide]]
+* [[Virtual FujiNet Quickstart Guide]]
 
 User Documentation
 ------------------
