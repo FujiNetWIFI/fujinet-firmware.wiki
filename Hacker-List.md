@@ -28,7 +28,7 @@ If you have a board, please fill it in, and who it came from.
   * Successfully booted, configured WiFi, and mounted things over TNFS, connected directly to 1200XL SIO port
   * Also seems to work connected to an [SIO Splitter](https://lotharek.pl/productdetail.php?id=158)
 
-## @dillera / @atariorbit
+## @dillera / @atariorbit - [atariorbit](https://atariorbit.org)
 * Rev3 board from @a8bit (MARSBAR)
   * NodeMCU (0.9 ESP12 Module) that I had sitting around from hacking last year
 
