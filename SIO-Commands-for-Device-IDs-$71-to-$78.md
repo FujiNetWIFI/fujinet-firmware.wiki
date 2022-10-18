@@ -6,6 +6,7 @@ The following table shows the currently proposed SIO commands for Device $71 to 
 |---        |---
 | 'O'       | [[N: SIO Command 'O' - Open]] |
 | 'C'       | [[N: SIO Command 'C' - Close]] |
+| 'H'       | [[N: SIO Command 'H' - Set Hash Type]] |
 | 'P'       | [[N: SIO Command 'P' - Parse JSON]] |
 | 'Q'       | [[N: SIO Command 'Q' - Query JSON]] |
 | 'R'       | [[N: SIO Command 'R' - Read]] |
