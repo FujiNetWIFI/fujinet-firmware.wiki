@@ -16,6 +16,7 @@ User Documentation
 ------------------
 * [[Things to do with FujiNet]]
 * [[CONFIG Users Guide]]
+* [[Installing a High Score Party Server]]
 
 Hardware
 ----------
