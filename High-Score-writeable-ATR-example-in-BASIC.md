@@ -52,6 +52,8 @@ Shown here, an algorithm that takes the score, as contained in CASH, and compare
 
 Line 3000 starts a sub-program that can create a new scores file.
 
+This code uses the screen codes, as stored in memory, and does the comparisons directly to screen memory, so it's very fast. 
+
 ```basic
 2000 REM HIGH SCORES
 2001 POKE 756,CHSET/256:SETCOLOR 4,6,2:SETCOLOR 0,1,10:SETCOLOR 3,4,12:SETCOLOR 2,3,6
