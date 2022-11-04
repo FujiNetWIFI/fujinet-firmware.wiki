@@ -25,9 +25,9 @@ $10: Tape slot (in this case, the buffer is only expected to be 36 bytes long)
 | DUNIT	| $01 |
 | DCOMND | $F2 |
 | DSTATS | $40 |
-| DBUF | Pointer to a 304 byte buffer to hold eight device slots, or a 38 byte buffer when DAUX1 = $10 |
+| DBUF | Pointer to a 304 byte buffer to hold eight device slots, or a 38 byte buffer when DAUX1 >= $10 |
 | DTIMLO | $0F |
-| DBYT | 296 |
+| DBYT | 304 |
 | DAUX1 | Slot offset $00, $10 (see above) |
 | DAUX2 | Not Used |
 
@@ -40,9 +40,10 @@ $10: Tape slot (in this case, the buffer is only expected to be 36 bytes long)
       struct
       {
       unsigned char hostSlot;
+      unsigned char mode;
       char file[36];
       } slot[8];
-      unsigned char rawData[296];
+      unsigned char rawData[304];
     } deviceSlots;    
         
     // Query for host slots
@@ -52,7 +53,7 @@ $10: Tape slot (in this case, the buffer is only expected to be 36 bytes long)
     OS.dcb.dstats=0x40;
     OS.dcb.dbuf=&deviceSlots.rawData;
     OS.dcb.dtimlo=0x0f;
-    OS.dcb.dbyt=256;
+    OS.dcb.dbyt=304;
     OS.dcb.daux=0;
     siov();
     
