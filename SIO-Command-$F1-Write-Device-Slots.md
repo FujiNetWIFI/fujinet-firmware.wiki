@@ -14,9 +14,9 @@ Read the currently mounted device slots
 | DUNIT	| $01 |
 | DCOMND | $F1 |
 | DSTATS | $80 |
-| DBUF | Pointer to a 296 byte buffer to hold all eight device slots |
+| DBUF | Pointer to a 304 byte buffer to hold all eight device slots |
 | DTIMLO | $0F |
-| DBYT | 296 |
+| DBYT | 304 |
 | DAUX1 | Not Used |
 | DAUX2 | Not Used |
 
@@ -29,9 +29,10 @@ Read the currently mounted device slots
       struct
       {
       unsigned char hostSlot;
+      unsigned char mode;
       char file[36];
       } slot[8];
-      unsigned char rawData[296];
+      unsigned char rawData[304];
     } deviceSlots;    
         
     // Query for host slots
@@ -41,7 +42,7 @@ Read the currently mounted device slots
     OS.dcb.dstats=0x80;
     OS.dcb.dbuf=&deviceSlots.rawData;
     OS.dcb.dtimlo=0x0f;
-    OS.dcb.dbyt=256;
+    OS.dcb.dbyt=304;
     OS.dcb.daux=0;
     siov();
     
