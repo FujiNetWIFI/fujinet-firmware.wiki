@@ -15,7 +15,7 @@ DAUX1 and DAUX2 are used to provide the new 16-bit unsigned position value in lo
 | DDEVIC | $70  |
 | DUNIT	 | $01 	|
 | DCOMND | $E4  |
-| DSTATS | $40  |
+| DSTATS | $00  |
 | DBUF   | 0    |
 | DTIMLO | 15   | 
 | DBYT   | 0    |
