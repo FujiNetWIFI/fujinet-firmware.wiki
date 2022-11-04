@@ -20,9 +20,9 @@ Return current network adapter configuration:
 | DUNIT	| $01 |
 | DCOMND | $E8 |
 | DSTATS | $40 |
-| DBUF | adapterConfig buffer (139 bytes) |
+| DBUF | adapterConfig buffer (140 bytes) |
 | DTIMLO | $0F | 
-| DBYT | 139 |
+| DBYT | 140 |
 | DAUX1 | 0 |
 | DAUX2 | 0 |
 
@@ -33,7 +33,7 @@ Return current network adapter configuration:
     // Response to SIO_FUJICMD_GET_ADAPTERCONFIG
     struct
     {
-        char ssid[32];
+        char ssid[33];
         char hostname[64];
         unsigned char localIP[4];
         unsigned char gateway[4];
