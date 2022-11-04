@@ -15,7 +15,7 @@ DAUX1 provides the new index value while DAUX2 indicates whether or not to save 
 | DDEVIC | $70  |
 | DUNIT	 | $01 	|
 | DCOMND | $E3  |
-| DSTATS | $40  |
+| DSTATS | $00  |
 | DBUF   | 0    |
 | DTIMLO | 15   | 
 | DBYT   | 0    |
