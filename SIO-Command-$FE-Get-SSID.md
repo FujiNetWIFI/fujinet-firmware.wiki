@@ -4,7 +4,7 @@ This is a command for Device $70 - The FujiNet Device itself (see [[SIO-Commands
 
 ## Description
 
-FujiNet will return the SSID (33 characters + NULL) and passphrase (64 characters) currently stored in its configuration.
+FujiNet will return the SSID (33 characters including at least one NULL character, at the end) and passphrase (64 characters) currently stored in its configuration.
 
 Both string values are NUL terminated.
 
