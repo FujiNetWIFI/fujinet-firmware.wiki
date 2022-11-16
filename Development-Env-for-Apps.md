@@ -31,9 +31,11 @@ cl65 -t apple2enh  -o netcat obj/apple2enh/main.o obj/apple2enh/sp.o
 The binary is created as netcat. Now we need to wrap that into a bootable .po image.
 
 ```
-[11:32][dillera@mintyair:~/.../netcat/apple2(master)]$ make dist
+
+$ make dist
 cp dist.apple2/bootable.po dist.apple2/dist.po
 java -jar dist.apple2/ac.jar -as dist.apple2/dist.po netcat.system sys <netcat
+
 ```
 
 Now the .po disk image is created, move it to a location where you can mount it on your FujiNet. I have a folder setup to hold the files till I push them over into my TNFS server...
