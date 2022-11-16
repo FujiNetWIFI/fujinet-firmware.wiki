@@ -3,6 +3,7 @@
 * [[Board bring up for FujiNet Platform.IO code]]
   * [[Board Bring Up Hardware]]
   * [[Board Bring Up Software]]
+  * [[Development Env for Apps]]
 * [[System Quickstarts]]
   * [[Atari FujiNet Quickstart Guide]]
   * [[Virtual FujiNet Quickstart Guide]]
