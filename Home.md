@@ -12,6 +12,14 @@ Platform Quickstart Guides
 * [[Commodore FujiNet Quickstart Guide]]
 * [[PC-DOS FujiNet Quickstart Guide]]
 
+
+Developer Setup Documentation
+------------------------------
+* [[Board Bring Up Hardware]] - how to build a FujiNet board, what platforms are supported
+* [[Board Bring Up Software]] - how to setup and install the software to build FujiNet Firmware bundles
+* [[Development Env for Apps]] - how to setup and build FujiNet apps for various supported platforms
+
+
 User Documentation
 ------------------
 * [[Things to do with FujiNet]]
