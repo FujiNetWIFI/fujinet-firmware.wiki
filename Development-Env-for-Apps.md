@@ -61,6 +61,16 @@ cl65 -t atari -Wa -DDYN_DRV=0 -c --create-dep obj/atari/intr.d  -o obj/atari/int
 cl65 -t atari -Wa -DDYN_DRV=0 -c --create-dep obj/atari/sio.d  -o obj/atari/sio.o src/sio.s
 cl65 -t atari --mapfile netcat.map -o netcat.xex -C src/atari.cfg obj/atari/conio.o obj/atari/err.o obj/atari/main.o obj/atari/nio.o obj/atari/cio.o obj/atari/intr.o obj/atari/sio.o
 
+$ cp netcat.xex ~/scratch/fujinet-app-staging/netcat-ssh.xex
+```
+
+### Push files to a TNFS server
+Your methods will vary. But get these new files onto a TNFS server so you and other can use them...
+
+```
+$ cd ~/scratch/fujinet-app-staging
+$ scp netcat-ssh.po 192.168.3.33:fujinet_tnfsd/server_root/APPLE/
+$ scp netcat-ssh.xex  192.168.3.33:fujinet_tnfsd/server_root/ATARI/
 ```
 
 More apps are available to hack on...
