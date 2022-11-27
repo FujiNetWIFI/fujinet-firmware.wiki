@@ -73,7 +73,7 @@ This makes the structure:
 | 3     | Disk slot (0-3)
 | 4     | Type (0 = PO, 1 = 2MG)
 | 5-8   | # of blocks
-| 9-262 | Path 
+| 9-263 | Path 
 
 ## See Also
 
