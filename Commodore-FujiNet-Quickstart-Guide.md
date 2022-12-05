@@ -48,12 +48,11 @@ Some commands to try:
 
 Images on Diller.org:
 
-`LOAD"HTTP://FUJINET.DILLER.ORG/C64/CDS-TEST.PRG",8,1`
-
-`LOAD"HTTP://FUJINET.DILLER.ORG/C64/ALIENS.PRG",8,1`
-
-`LOAD"HTTP://FUJINET.DILLER.ORG/C64/DIGDUG.PRG",8,1`
-
+```
+LOAD"HTTP://FUJINET.DILLER.ORG/C64/CDS-TEST.PRG",8,1
+LOAD"HTTP://FUJINET.DILLER.ORG/C64/ALIENS.PRG",8,1
+LOAD"HTTP://FUJINET.DILLER.ORG/C64/DIGDUG.PRG",8,1
+```
 
 If you want to list all of the games that are available for random load with "ML:GAME*" you can LOAD"ML:GAME$",8
 
@@ -65,3 +64,8 @@ Try `LOAD"ML:EMPIRE",8,1`
 
 The ,1 just tells basic to load it at the address specified in the file rather than at the beginning of basic memory.
 
+## Load from SD card
+
+```
+LOAD"SD:/C64/DIGDUG.PRG",8
+```
