@@ -6,10 +6,10 @@ Changes from v1.5:
  * Run Motor Control signal through buffer
    * 10K pullup on ESP side Motor Control
    * 2K pulldown on Atari Side Motor Control
- * Increased hole size on PCB for new SIO Receptacle pins
+ * New SIO Receptacle pins for better fit with all SIO cables
  * Case Changes:
    * Increase screw hole size
-   * New plug without holes
+   * New plug without mounting holes
    * Tighter tolerance for SIO plug & added supports
    * Modified 3D Printed Receptacle for new pins
    * New external antenna case designs (requires U.FL/IPEX connector and correct resistor placement on ESP32 WROVER module)
