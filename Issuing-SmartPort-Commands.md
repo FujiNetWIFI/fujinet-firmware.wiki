@@ -44,7 +44,7 @@ spCmdListHigh:
   sp_error = sp_err;
   return sp_err;
 }
-```c
+```
 
 ### Asm implementation
 
