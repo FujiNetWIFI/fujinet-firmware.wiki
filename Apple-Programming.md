@@ -5,6 +5,7 @@ In order to do so, you must first find the smartport card, and its dispatcher ro
 ## Global SmartPort information
 
 * [[Finding The SmartPort Dispatcher]]
+* [[Finding SmartPort Devices]]
 * [[Issuing SmartPort Commands]]
 
 ## The FujiNet Control device (FUJI)
