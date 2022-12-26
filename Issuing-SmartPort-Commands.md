@@ -4,6 +4,7 @@ Once the SmartPort dispatcher is found, commands can be issued. The FujiNet can 
 
 ### C implementation (CC65)
 
+```c
 int8_t sp_status(uint8_t dest, uint8_t statcode)
 {
   sp_error = 0;
@@ -41,6 +42,7 @@ spCmdListHigh:
   sp_error = sp_err;
   return sp_err;
 }
+```c
 
 ### Asm implementation
 
