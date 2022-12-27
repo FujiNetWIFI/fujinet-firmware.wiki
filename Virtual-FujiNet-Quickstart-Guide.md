@@ -11,6 +11,8 @@ A few notes here though to level set:
 
 So, once you have Altirra running you can checkout the fujinet-pc project from GH and then follow the readme. You will have at that point a complete Atari + FujiNet system running in your PC that works and can download Atari apps and use all the functions of the Atari FN port.
 
+Tl;dr - If you are emulating your favorite Atari 8bit emulator on Altirra you can build FujiNet-PC and attach a software-based FujiNet device to your emulated Atari 8bit and enjoy most of all the important FujiNet features without even buying a single thing.
+
 Have fun!
 
 
