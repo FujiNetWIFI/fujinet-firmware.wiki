@@ -1,3 +1,9 @@
+FujiNet 1.7
+===
+Changes from v1.6:
+ * Replace MicroUSB with USB-C port
+ * Add 220uF bulk capacitor to SIO 5V
+
 FujiNet 1.6
 ===
 Changes from v1.5:
