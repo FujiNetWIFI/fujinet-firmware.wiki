@@ -20,12 +20,12 @@ Occasionally, new versions of the #FujiNet firmware (the software that runs _on_
   * [@mozzwald](https://twitter.com/mozzwald)
 
 # Install the USB Driver
-Some computers may not detect the FujiNet when it is plugged in. You may need to install the USB to UART driver from [Silicon Labs][https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers] (manufacturer of the chip used in Fujinet). Download and install the appropriate driver for your system.
+Some computers may not detect the FujiNet when it is plugged in. You may need to install the USB to UART driver from [Silicon Labs](https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers) (manufacturer of the chip used in Fujinet). Download and install the appropriate driver for your system.
 
 # Installing Firmware with FujiNet Flasher
 The FujiNet Flasher tool will download the latest firmware, and upload it to your #FujiNet device.
 
-Note: The flash tool only supports #FujiNet hardware with 8MB PSRAM and 16MB flash for ATARI. Coleco ADAM FujiNet has support for 8MB and 16MB flash.
+Note: The flash tool only supports FujiNet hardware with 8MB PSRAM and 16MB flash for ATARI. Coleco ADAM FujiNet has support for 8MB and 16MB flash.
 
 ## Windows
 Run with administrator privileges
@@ -65,7 +65,9 @@ Debugging info from FujiNet can be captured using Fujinet-Flasher. This info may
   * Optionally, use a paste site such as [Pastebin](https://pastebin.com)
 
 # Tips for flashing problems
-Some people (Bill Kendrick and DrFalken) have found that they could not flash their #FujiNet without holding the "`A button`" (which is the ESP's 'flash' button) while powering up their #FujiNet. See [this "espressif/esptool" bug report comment](https://github.com/espressif/esptool/issues/293#issuecomment-581114110).
+Some people have issues where the flasher just shows `Connecting...---...` or similar when trying to flash the FujiNet. Sometimes this can be caused by a low quality USB cable and can be fixed by trying another. If the problem persists, you can also force the FujiNet into flashing mode by pressing and holding down the `A Button` during the entire flashing process.
+
+More info about the flashing issue in [this "espressif/esptool" bug report comment](https://github.com/espressif/esptool/issues/293#issuecomment-581114110).
 
 # Flashing a custom testing firmware
 Sometimes the FujiNet development team may provide a custom firmware file (ZIP) to an end user for testing. This file can be flashed with FujiNet-Flasher from the command line.
