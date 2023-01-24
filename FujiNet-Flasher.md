@@ -9,12 +9,12 @@
 * [Creating a custom firmware file](#creating-a-custom-firmware-file)
 
 # Overview
-Occasionally, new versions of the #FujiNet firmware (the software that runs _on_ the #FujiNet device itself) are released.  The main #FujiNet website has a page dedicated to the "FujiNet Flasher" tool, located here: https://fujinet.online/download/
+Occasionally, new versions of the FujiNet firmware (the software that runs _on_ the FujiNet device itself) are released.  The main FujiNet website has a page dedicated to the FujiNet Flasher tool, located here: https://fujinet.online/download/
 
 # How to find out when a new firmware version is available?
 * Run the FujiNet-Flasher, select your Platform, select the version at the top of the list and compare the version information displayed to what you have installed on your FujiNet device
-* mozzwald's ["#FujiNet Firmware Update Information" thread at AtariAge](https://atariage.com/forums/topic/313303-fujinet-firmware-update-information/) for ATARI
-* Maybe also the ["FujiNet User's Group" on Facebook](https://www.facebook.com/groups/fujinetusers/about/)
+* mozzwald's [FujiNet Firmware Update Information thread at AtariAge](https://atariage.com/forums/topic/313303-fujinet-firmware-update-information/) for ATARI
+* Maybe also the [FujiNet User's Group on Facebook](https://www.facebook.com/groups/fujinetusers/about/)
 * Follow some key FujiNet developers on Twitter
   * [Thomas Cherryhomes (@tschak)](https://twitter.com/tschak)
   * [@mozzwald](https://twitter.com/mozzwald)
@@ -65,7 +65,7 @@ Debugging info from FujiNet can be captured using Fujinet-Flasher. This info may
   * Optionally, use a paste site such as [Pastebin](https://pastebin.com)
 
 # Tips for flashing problems
-Some people have issues where the flasher just shows `Connecting...---...` or similar when trying to flash the FujiNet. Sometimes this can be caused by a low quality USB cable and can be fixed by trying another. If the problem persists, you can also force the FujiNet into flashing mode by pressing and holding down the `A Button` during the entire flashing process.
+Some people have issues where the flasher just shows `Connecting...---...` or similar when trying to flash the FujiNet. Sometimes this can be caused by a poor quality USB cable and can be fixed by trying another. If the problem persists, you can also force the FujiNet into flashing mode by pressing and holding down the `A Button` during the entire flashing process.
 
 More info about the flashing issue in [this "espressif/esptool" bug report comment](https://github.com/espressif/esptool/issues/293#issuecomment-581114110).
 
