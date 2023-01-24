@@ -1,15 +1,17 @@
 # Table of Contents
 * [Overview](#overview)
-* [How to find out when a new version is available?](#how-to-find-out-when-a-new-version-is-available?)
+* [How to find out when a new firmware version is available?](#how-to-find-out-when-a-new-firmware-version-is-available?)
 * [Install the USB Driver](#install-the-usb-driver)
 * [Installing Firmware with FujiNet Flasher](#installing-firmware-with-fujinet-flasher)
 * [Capturing Serial Debug Output](#capturing-serial-debug-output)
 * [Tips for flashing problems](#tips-for-flashing-problems)
+* [Flashing a custom testing firmware](#flashing-a-custom-testing-firmware)
+* [Creating a custom firmware file](#creating-a-custom-firmware-file)
 
 # Overview
 Occasionally, new versions of the #FujiNet firmware (the software that runs _on_ the #FujiNet device itself) are released.  The main #FujiNet website has a page dedicated to the "FujiNet Flasher" tool, located here: https://fujinet.online/download/
 
-# How to find out when a new version is available?
+# How to find out when a new firmware version is available?
 * Run the FujiNet-Flasher, select your Platform, select the version at the top of the list and compare the version information displayed to what you have installed on your FujiNet device
 * mozzwald's ["#FujiNet Firmware Update Information" thread at AtariAge](https://atariage.com/forums/topic/313303-fujinet-firmware-update-information/) for ATARI
 * Maybe also the ["FujiNet User's Group" on Facebook](https://www.facebook.com/groups/fujinetusers/about/)
@@ -64,3 +66,97 @@ Debugging info from FujiNet can be captured using Fujinet-Flasher. This info may
 
 # Tips for flashing problems
 Some people (Bill Kendrick and DrFalken) have found that they could not flash their #FujiNet without holding the "`A button`" (which is the ESP's 'flash' button) while powering up their #FujiNet. See [this "espressif/esptool" bug report comment](https://github.com/espressif/esptool/issues/293#issuecomment-581114110).
+
+# Flashing a custom testing firmware
+Sometimes the FujiNet development team may provide a custom firmware file (ZIP) to an end user for testing. This file can be flashed with FujiNet-Flasher from the command line.
+
+## Linux
+`FujiNet-Flasher /path/to/firmware.zip`
+
+## Windows
+`FujiNet-Flasher \path\to\firmware.zip`
+
+**There is a know bug using the manual method in Windows where the flasher returns to the command prompt and no output is seen, but the flash tool is indeed running in the background and working. You can watch the LEDs on FujiNet which should flash at the start and end of the flashing process**
+
+## MacOS
+1. Right-click on FujiNet-Flasher and select Show Package Contents (Mac applications are actually folders with special properties to the underlying BSD command line).
+
+2. Double click the Contents and MacOS folders
+
+3. Drag that executable to your Terminal.app program. That's easier than typing the entire path of the executable in Terminal.
+
+4. Drag the zip file to the same Terminal window. The argument (with the path to the ZIP file) will be appended to the command line you started by dragging the FujiNet-flasher executable to Terminal.
+
+5. Now hit Return and the flashing will begin
+
+# Creating a custom firmware file
+Some users may wish to build their own firmware file for distribution (ie, custom hardware builds, special unsupported features, etc).
+
+1. Create a new directory for the firmware files to reside and edit a new text file named `release.json` in that directory.
+
+2. Edit the `release.json` file accordingly for your target board. For an 8MB variant board:
+
+```
+{
+	"version": "NEW VERSION NUMBER",
+	"version_date": "VERSION BUILD DATE/TIME",
+	"build_date": "BUILD DATE/TIME",
+	"description": "NOTES AND DESCRIPTION OF THE CHANGES",
+	"git_commit": "GIT COMMIT HASH",
+	"files":
+	[
+		{
+			"filename": "bootloader.bin",
+			"offset": "0x1000"
+		},
+		{
+			"filename": "partitions.bin",
+			"offset": "0x8000"
+		},
+		{
+			"filename": "firmware.bin",
+			"offset": "0x10000"
+		},
+		{
+			"filename": "spiffs.bin",
+			"offset": "0x600000"
+		}
+	]
+}
+```
+
+For a 16MB variant board:
+```
+{
+	"version": "NEW VERSION NUMBER",
+	"version_date": "VERSION BUILD DATE/TIME",
+	"build_date": "BUILD DATE/TIME",
+	"description": "NOTES AND DESCRIPTION OF THE CHANGES",
+	"git_commit": "GIT COMMIT HASH",
+	"files":
+	[
+		{
+			"filename": "bootloader.bin",
+			"offset": "0x1000"
+		},
+		{
+			"filename": "partitions.bin",
+			"offset": "0x8000"
+		},
+		{
+			"filename": "firmware.bin",
+			"offset": "0x10000"
+		},
+		{
+			"filename": "spiffs.bin",
+			"offset": "0x910000"
+		}
+	]
+}
+```
+
+3. Using [PlatformIO and VSCode](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/Board-Bring-Up-Software), build the Firmware and Filesystem images
+
+4. Copy the firmware files (`bootloader.bin`, `partitions.bin`, `firmware.bin` and `spiffs.bin`) from `fujinet-platformio/.pio/build/(target-platform)/` to the same directory with `release.json`
+
+5. Compress the files into a ZIP file and provide it to the end user
