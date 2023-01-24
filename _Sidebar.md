@@ -11,6 +11,7 @@
   * [[AppleII FujiNet Quickstart Guide]]
   * [[Commodore FujiNet Quickstart Guide]]
   * [[S100 FujiNet Quickstart Guide]]
+* [[FujiNet Flasher]]
 * [[CP-M Support]]
 * [[BBS]]
   * [[Connecting to a BBS]]
