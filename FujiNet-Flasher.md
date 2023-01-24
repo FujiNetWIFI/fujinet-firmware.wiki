@@ -70,15 +70,15 @@ Some people (Bill Kendrick and DrFalken) have found that they could not flash th
 # Flashing a custom testing firmware
 Sometimes the FujiNet development team may provide a custom firmware file (ZIP) to an end user for testing. This file can be flashed with FujiNet-Flasher from the command line.
 
-## Linux
+### Linux
 `FujiNet-Flasher /path/to/firmware.zip`
 
-## Windows
+### Windows
 `FujiNet-Flasher \path\to\firmware.zip`
 
-**There is a know bug using the manual method in Windows where the flasher returns to the command prompt and no output is seen, but the flash tool is indeed running in the background and working. You can watch the LEDs on FujiNet which should flash at the start and end of the flashing process**
+**There is a know bug using the manual method in Windows where the flasher returns to the command prompt and no output is seen, but the flash tool is indeed running in the background and working. You can watch the LEDs on FujiNet which should flash at the start and end of the flashing process.**
 
-## MacOS
+### MacOS
 1. Right-click on FujiNet-Flasher and select Show Package Contents (Mac applications are actually folders with special properties to the underlying BSD command line).
 
 2. Double click the Contents and MacOS folders
@@ -99,7 +99,7 @@ Some users may wish to build their own firmware file for distribution (ie, custo
 ```
 {
 	"version": "NEW VERSION NUMBER",
-	"version_date": "VERSION BUILD DATE/TIME",
+	"version_date": "VERSION DATE/TIME",
 	"build_date": "BUILD DATE/TIME",
 	"description": "NOTES AND DESCRIPTION OF THE CHANGES",
 	"git_commit": "GIT COMMIT HASH",
@@ -129,7 +129,7 @@ For a 16MB variant board:
 ```
 {
 	"version": "NEW VERSION NUMBER",
-	"version_date": "VERSION BUILD DATE/TIME",
+	"version_date": "VERSION DATE/TIME",
 	"build_date": "BUILD DATE/TIME",
 	"description": "NOTES AND DESCRIPTION OF THE CHANGES",
 	"git_commit": "GIT COMMIT HASH",
@@ -159,4 +159,5 @@ For a 16MB variant board:
 
 4. Copy the firmware files (`bootloader.bin`, `partitions.bin`, `firmware.bin` and `spiffs.bin`) from `fujinet-platformio/.pio/build/(target-platform)/` to the same directory with `release.json`
 
-5. Compress the files into a ZIP file and provide it to the end user
+5. Compress the files into the root of a ZIP file (not in a subfolder) and provide it to the end user
+
