@@ -1,0 +1,53 @@
+The following are a set of proposed commands for the Applesoft BASIC extension.
+
+Some considerations for parameters:
+- are separated by commas
+- should be literal values or variable names
+
+*unit* is defined as a number between 0 and 3, corresponding to the four available network devices.
+
+*url* is defined as:
+```
+N:<PROTO>://[HOSTNAME][:PORT]/[PATH]...
+```
+Where:
+* PROTO is the desired protocol (TCP, UDP, HTTP/S, SSH, TNFS, NFS, SMB, etc.)
+* HOSTNAME is the destination host name, can be omitted for listening sockets
+* PORT is the port number. For listening sockets this is mandatory, otherwise it is optional.
+* PATH is an optional path to the desired resource.
+
+## &amp;NOPEN unit,mode,trans,url
+
+*Description* Opens a specified URL for use.
+
+### &amp;NOPEN mode values
+
+| mode | description
+|--    |--
+| 4    | Read Only (e.g. HTTP GET)
+| 6    | Read Directory
+| 8    | Write only (e.g. HTTP PUT)
+| 12   | Read and Write (common with TCP and UDP)
+| 13   | HTTP POST
+
+### &amp;NOPEN trans values
+
+| mode | description
+|--    |--
+| 0    | No translation (usually, you want this one.)
+| 1    | CR to ATASCII (Atari) EOL
+| 2    | LF to ATASCII EOL
+| 3    | CR/LF to ATASCII EOL 
+
+### &amp;NOPEN Examples
+
+- To open the GNU Public License for reading from the Free Software Foundation web server:
+```
+1000 &NOPEN 0, 4, 0, "N:HTTP://www.gnu.org/licenses/gpl-3.0.txt"
+```
+
+- To Open a TCP listening connection on port 6502:
+```
+2000 &NOPEN 0, 12, 0, "N:TCP://:6502/"
+```
+
