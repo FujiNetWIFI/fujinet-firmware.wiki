@@ -86,3 +86,30 @@ Where:
 
 (note: I really want a network analog for INPUT, where we can get e.g. multiple comma seperated values into variables easily, but this may be a bridge way too far -thom)
 
+## &amp;NWRITE unit, var$, len
+
+*Description* Gets *len* number of bytes and puts them into string variable *var$*
+
+### &amp;NWRITE Example
+
+- To write 128 bytes from string variable BUF$ to the destination:
+```
+1000 &NWRITE 0, BUF$, 128
+```
+
+(note: I really want a network analog for PRINT, where we can get e.g. multiple comma seperated values into variables easily, but this may be a bridge way too far -thom)
+
+## &amp;NCTRL unit, command, PAYLOAD$
+
+*Description* Sends a specific control message to the network device to do a special command. The payload for this command is specified as the very last parameter.
+
+### &amp;NCTRL example:
+
+To accept an incoming server connection waiting on previously opened listening socket on unit 0:
+```
+3052 &NXIO 0, ASC('A'), ""
+```
+
+This is the bare minimum. As I have said, would love analogues for PRINT and INPUT, with their expression parsing to make it easier for BASIC programmers to quickly get stuff in and out of variable.
+
+-Thom
