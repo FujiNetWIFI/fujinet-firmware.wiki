@@ -61,3 +61,14 @@ Where:
 ```
 1000 &NCLOSE 0
 ```
+
+## &amp;NSTATUS unit, bw, connected, nerr
+
+*Description* Gets the status of the network connection. Stores the number of bytes waiting into variable named by *bw*. Stores the connected status (1 = connected) into variable named by *connected*. Stores the network error of the last operation into the variable named by *nerr*
+
+### &amp;NSTATUS Example
+
+- To get the status of network unit 0
+```
+1000 &NSTATUS 0, bw, cn, ne
+```
