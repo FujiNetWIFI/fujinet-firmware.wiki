@@ -72,3 +72,17 @@ Where:
 ```
 1000 &NSTATUS 0, bw, cn, ne
 ```
+
+## &amp;NREAD unit, var$, len
+
+*Description* Gets *len* number of bytes and puts them into string variable *var$*
+
+### &amp;NREAD Example
+
+- To read 128 bytes of data into string variable BUF$:
+```
+1000 &NREAD 0, BUF$, 128
+```
+
+(note: I really want a network analog for INPUT, where we can get e.g. multiple comma seperated values into variables easily, but this may be a bridge way too far -thom)
+
