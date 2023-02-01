@@ -51,3 +51,13 @@ Where:
 2000 &NOPEN 0, 12, 0, "N:TCP://:6502/"
 ```
 
+## &amp;NCLOSE unit
+
+*Description* Closes a network connection.
+
+### &amp;NCLOSE Example
+
+- To close unit 0
+```
+1000 &NCLOSE 0
+```
