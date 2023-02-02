@@ -47,6 +47,8 @@ With the SIO plug (which connects to your Atari) facing you, you will see:
 * Micro-SD card slot (local disk image and configuration storage)
   * tension-mounted (as opposed to spring-loaded)
   * insert with metal contacts facing you / facing the Atari
+  * NOTE: The Micro-SD card **MUST** be formatted as FAT32
+    * It is best to use a Micro-SD card that is <= 32GB in size, as there have been problems reported with larger cards. A 2GB card is more than big enough for just about anything you may need
 
 ## On the front
 * SIO plug (connects to your Atari)
