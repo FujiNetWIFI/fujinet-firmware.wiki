@@ -5,7 +5,7 @@
 * [Installing Firmware with FujiNet Flasher](#installing-firmware-with-fujinet-flasher)
 * [Capturing Serial Debug Output](#capturing-serial-debug-output)
 * [Tips for flashing problems](#tips-for-flashing-problems)
-* [Flashing a custom testing firmware](#flashing-a-custom-testing-firmware)
+* [Flashing a custom firmware file](#flashing-a-custom-firmware-file)
 * [Creating a custom firmware file](#creating-a-custom-firmware-file)
 
 # Overview
@@ -69,27 +69,10 @@ Some people have issues where the flasher just shows `Connecting...---...` or si
 
 More info about the flashing issue in [this "espressif/esptool" bug report comment](https://github.com/espressif/esptool/issues/293#issuecomment-581114110).
 
-# Flashing a custom testing firmware
-Sometimes the FujiNet development team may provide a custom firmware file (ZIP) to an end user for testing. This file can be flashed with FujiNet-Flasher from the command line.
+# Flashing a custom firmware file
+Sometimes the FujiNet development team may provide a custom firmware file (ZIP) to an end user for testing. This file can be flashed with FujiNet-Flasher. Previously, one had to run the flasher from the command line (`FujiNet-Flasher /path/to/firmware.zip`) to use a custom firmware file. The latest version has an option in the interface to select a local firmware file to flash.
 
-### Linux
-`FujiNet-Flasher /path/to/firmware.zip`
-
-### Windows
-`FujiNet-Flasher \path\to\firmware.zip`
-
-**There is a know bug using the manual method in Windows where the flasher returns to the command prompt and no output is seen, but the flash tool is indeed running in the background and working. You can watch the LEDs on FujiNet which should flash at the start and end of the flashing process.**
-
-### MacOS
-1. Right-click on FujiNet-Flasher and select Show Package Contents (Mac applications are actually folders with special properties to the underlying BSD command line).
-
-2. Double click the Contents and MacOS folders
-
-3. Drag that executable to your Terminal.app program. That's easier than typing the entire path of the executable in Terminal.
-
-4. Drag the zip file to the same Terminal window. The argument (with the path to the ZIP file) will be appended to the command line you started by dragging the FujiNet-flasher executable to Terminal.
-
-5. Now hit Return and the flashing will begin
+![Screenshot from 2023-02-04 10-51-28](https://user-images.githubusercontent.com/1191098/216779537-bcc2ebd9-e1f4-4893-841d-55f4e5e833bf.png)
 
 # Creating a custom firmware file
 Some users may wish to build their own firmware file for distribution (ie, custom hardware builds, special unsupported features, etc).
@@ -101,8 +84,8 @@ Some users may wish to build their own firmware file for distribution (ie, custo
 ```
 {
 	"version": "NEW VERSION NUMBER",
-	"version_date": "VERSION DATE/TIME",
-	"build_date": "BUILD DATE/TIME",
+	"version_date": "VERSION DATE/TIME, format: 2023-01-01 12:59:59",
+	"build_date": "BUILD DATE/TIME, format: 2023-01-01 12:59:59",
 	"description": "NOTES AND DESCRIPTION OF THE CHANGES",
 	"git_commit": "GIT COMMIT HASH",
 	"files":
@@ -131,8 +114,8 @@ For a 16MB variant board:
 ```
 {
 	"version": "NEW VERSION NUMBER",
-	"version_date": "VERSION DATE/TIME",
-	"build_date": "BUILD DATE/TIME",
+	"version_date": "VERSION DATE/TIME, format: 2023-01-01 12:59:59",
+	"build_date": "BUILD DATE/TIME, format: 2023-01-01 12:59:59",
 	"description": "NOTES AND DESCRIPTION OF THE CHANGES",
 	"git_commit": "GIT COMMIT HASH",
 	"files":
