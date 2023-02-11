@@ -175,6 +175,11 @@ Select the Explorer tab (upper-left-most icon) and open the `platformio.ini` fil
 
 In the top `[fujinet]` section, uncomment the `build_platform` and `build_bus` variable that targets the system you are building for. Also, uncomment the `build_board` variable that targets the physical hardware you are building for. Multiple `build_board` examples are provided in `platformio-sample.ini` but only one should be uncommented.
 
+### Setting USB Speeds
+We were using 921600 for both upload and monitor speeds; however, we ran into a problem with one devit model that couldn't support that high rate, so dropped back to 460800. You can change the speeds back if your devkit works OK. Also have to change DEBUG_SPEED in  build_flags to match the monitor_speed.
+
+Unless you know exactly what you are doing, use 460800 as all speeds.
+
 Example:
 
 ```
