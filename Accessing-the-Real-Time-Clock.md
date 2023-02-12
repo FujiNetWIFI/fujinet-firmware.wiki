@@ -157,7 +157,7 @@ if (OS.dcb.dstats == 1 /* no error */) {
 ```
 
 ## Other examples
-Wade Ripkowski (of Inverse ATASCII (🕭) podcast) posted examples in BASIC and Action! on his "Unfinished Bitness" blog: https://unfinishedbitness.info/tag/apetime/
+Wade Ripkowski (of Inverse ATASCII (🕭) podcast) posted examples in BASIC, Action!, and C (CC65) on his "Unfinished Bitness" blog: https://unfinishedbitness.info/tag/apetime/
 
 ## Changing timezone
 It's possible to set your #FujiNet's time zone via the device's web interface.
