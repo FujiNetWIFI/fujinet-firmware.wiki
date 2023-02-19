@@ -36,6 +36,64 @@ uint8_t sp_find_slot(void)
   return 0;
 }
 ```
+### 6502 Assembly Example
+```asm
+;*****************************************************
+; SMART PORT DETECT
+; Search for the fujinet device
+; By Norman Davie
+;
+; VERSION: 0.01
+;
+
+        .ORG $2000
+
+        .include "APPLEEQU.S"
+
+SRC_ADDR		=	$ED
+SRC_ADDR_LO	        =	$ED
+SRC_ADDR_HI		=	$EE
+
+FIND_SMARTPORT_SLOT:
+
+        LDA     #$C7            ; START AT SLOT 7 ($C700)
+        STA     SRC_ADDR_HI
+        LDA     #$00
+        STA     SRC_ADDR_LO
+
+SCAN:
+        LDY #$00
+        LDX #$00
+
+        LDA (SRC_ADDR),Y        ; COMPARE TO THE MAGIC NUMBERS
+        CMP FIJINET_ID,X
+        BNE NEXT_SLOT           ; NOT THE SAME, SO GO TO NEXT SLOT
+
+        INY                     ; PREPARE TO CHECK THE NEXT NUMBER
+        INY
+        INX                     ; POINTER TO NEXT NUMBER TO CHECK
+        CPX #$04                ; HAVE WE COMPARED ALL 4 NUMBERS?
+        BEQ FOUND               ; YES, WE'VE FOUND IT
+
+NEXT_SLOT:
+        LDX SRC_ADDR_HI         ; MOVE TO THE NEXT LOWER SLOT
+        DEX                     ; $C700 -> $C600
+        STX SRC_ADDR_HI
+        CPX #$C0                ; HAVE WE GONE BELOW SLOT 0?
+        BMI NOT_FOUND           ; WE'RE DONE
+        BPL SCAN                ; CONTINUE SCANNING
+FOUND:
+        LDA SRC_ADDR_HI
+        RTS                     ; WE FOUND IT! A = SLOT ADDRESS
+
+NOT_FOUND:
+        LDA #$FF                ; WE DIDN'T FIND IT
+        RTS
+
+
+
+FIJINET_ID:     .BYTE $20, $00, $03, $00 
+```
 
 ## Finding the dispatch address
 
