@@ -114,6 +114,49 @@ uint16_t sp_dispatch_address(uint8_t slot)
   return a + j + 3;
 }
 ```
+### 6502 Assembly Example
+```
+SP_DISPATCH_ADDRESS:
+        JSR FIND_SMARTPORT_SLOT
+        CMP #$FF
+        BEQ NO_DISPATCHER
+
+        STA DISPATCHER_ADDR_HI
+        LDA #$00
+        STA DISPATCHER_ADDR_LO
+        
+        LDY #$FF
+        LDA (SRC_ADDR),Y        ; j= peek(a+0xFF)
+        CLC
+        ADC DISPATCHER_ADDR_LO
+        STA DISPATCHER_ADDR_LO
+
+        LDA DISPATCHER_ADDR_HI
+        ADC #$00
+        STA DISPATCHER_ADDR_HI
+
+        CLC
+        LDA DISPATCHER_ADDR_LO
+        ADC #$03
+        STA DISPATCHER_ADDR_LO
+        
+        LDA DISPATCHER_ADDR_HI
+        ADC #$00
+        STA DISPATCHER_ADDR_HI
+
+        LDA DISPATCHER_ADDR_HI
+        LDX DISPATCHER_ADDR_LO
+        CLC
+        BCC DONE
+
+NO_DISPATCHER:
+        LDA #$FF
+        LDX #$FF
+DONE:
+        JSR PRTAX   ; PRINT DISPATCHER ADDERSS
+        JSR CROUT
+        RTS
+```
 
 Once this is found, you can start [[Issuing SmartPort Commands]].
 
