@@ -38,35 +38,35 @@ uint8_t sp_find_slot(void)
 ```
 ### 6502 Assembly Example
 ```asm
-;*****************************************************
-; SMART PORT DETECT
-; Search for the fujinet device
-; By Norman Davie
-;
-; VERSION: 0.01
-;
-
-        .ORG $2000
-
-        .include "APPLEEQU.S"
 
 SRC_ADDR		=	$ED
 SRC_ADDR_LO	        =	$ED
 SRC_ADDR_HI		=	$EE
 
+;*******************************
+; FIND_SMARTPORT_SLOT
+; INPUT:
+;   NONE
+;***
+; RETURN
+;   A = $FF - NO SMARTPORT FOUND
+;   A = $CX - WHERE X IS THE SLOT
+;**********************************
+
 FIND_SMARTPORT_SLOT:
 
         LDA     #$C7            ; START AT SLOT 7 ($C700)
-        STA     SRC_ADDR_HI
+        STA     SLOT_ADDR_HI
         LDA     #$00
-        STA     SRC_ADDR_LO
+        STA     SLOT_ADDR_LO
 
 SCAN:
-        LDY #$00
+        LDY #$01                ; LOOK AT BYTES 1,3,5,AND 7
         LDX #$00
 
-        LDA (SRC_ADDR),Y        ; COMPARE TO THE MAGIC NUMBERS
-        CMP FIJINET_ID,X
+NEXT_MATCH:
+        LDA (SLOT_ADDR),Y       ; COMPARE TO THE MAGIC NUMBERS
+        CMP FIJINET_ID,X        ; 
         BNE NEXT_SLOT           ; NOT THE SAME, SO GO TO NEXT SLOT
 
         INY                     ; PREPARE TO CHECK THE NEXT NUMBER
@@ -74,24 +74,23 @@ SCAN:
         INX                     ; POINTER TO NEXT NUMBER TO CHECK
         CPX #$04                ; HAVE WE COMPARED ALL 4 NUMBERS?
         BEQ FOUND               ; YES, WE'VE FOUND IT
+        BNE NEXT_MATCH          ; MORE TO MATCH
 
 NEXT_SLOT:
-        LDX SRC_ADDR_HI         ; MOVE TO THE NEXT LOWER SLOT
+        LDX SLOT_ADDR_HI        ; MOVE TO THE NEXT LOWER SLOT
         DEX                     ; $C700 -> $C600
-        STX SRC_ADDR_HI
-        CPX #$C0                ; HAVE WE GONE BELOW SLOT 0?
-        BMI NOT_FOUND           ; WE'RE DONE
-        BPL SCAN                ; CONTINUE SCANNING
+        STX SLOT_ADDR_HI
+        CPX #$C0                ; HAVE WE GONE BELOW SLOT 1?
+        BEQ NOT_FOUND           ; WE'RE DONE
+        BNE SCAN                ; CONTINUE SCANNING
 FOUND:
-        LDA SRC_ADDR_HI
+        LDA SLOT_ADDR_HI
         RTS                     ; WE FOUND IT! A = SLOT ADDRESS
 
 NOT_FOUND:
         LDA #$FF                ; WE DIDN'T FIND IT
         RTS
-
-
-
+        
 FIJINET_ID:     .BYTE $20, $00, $03, $00 
 ```
 
@@ -116,26 +115,42 @@ uint16_t sp_dispatch_address(uint8_t slot)
 ```
 ### 6502 Assembly Example
 ```
-SP_DISPATCH_ADDRESS:
-        JSR FIND_SMARTPORT_SLOT
-        CMP #$FF
+;*******************************
+; GET_SMARTPORT_DISPATCH_ADDRESS
+; INPUT:
+;   NONE
+;***
+; RETURN
+;   -A DISPATCHER ADDRESS HIGH
+;   -X DISPATCHER ADDRESS LOW
+; OR A AND X WILL BE SET TO $FF
+; IF DISPATCHER NOT FOUND
+;**********************************
+
+DISPATCHER		=	$EB
+DISPATCHER_ADDR_LO      =	$EB
+DISPATCHER_ADDR_HI   	= 	$EC
+
+GET_SMARTPORT_DISPATCH_ADDRESS:
+        JSR FIND_SMARTPORT_SLOT 
+        CMP #$FF                ; IF A == $FF THEN NOT FOUND
         BEQ NO_DISPATCHER
 
-        STA DISPATCHER_ADDR_HI
+        STA DISPATCHER_ADDR_HI  ; A = $CX WHERE X IS THE SLOT
         LDA #$00
-        STA DISPATCHER_ADDR_LO
+        STA DISPATCHER_ADDR_LO  ; COMPLETE ADDRESS IF $CX00
         
         LDY #$FF
-        LDA (SRC_ADDR),Y        ; j= peek(a+0xFF)
+        LDA (SLOT_ADDR),Y        ; j= peek(a+0xFF)
         CLC
-        ADC DISPATCHER_ADDR_LO
+        ADC DISPATCHER_ADDR_LO   ; DISPATCHER_ADDR += J
         STA DISPATCHER_ADDR_LO
 
         LDA DISPATCHER_ADDR_HI
         ADC #$00
         STA DISPATCHER_ADDR_HI
 
-        CLC
+        CLC                     ; DISPATCHER_ADDR += 3
         LDA DISPATCHER_ADDR_LO
         ADC #$03
         STA DISPATCHER_ADDR_LO
@@ -144,17 +159,16 @@ SP_DISPATCH_ADDRESS:
         ADC #$00
         STA DISPATCHER_ADDR_HI
 
-        LDA DISPATCHER_ADDR_HI
+        LDA DISPATCHER_ADDR_HI  ; PUT ADDRESS IN A AND X
         LDX DISPATCHER_ADDR_LO
         CLC
         BCC DONE
 
 NO_DISPATCHER:
-        LDA #$FF
+        LDA #$FF                ; NO ADDRESS FOUND
         LDX #$FF
-DONE:
-        JSR PRTAX   ; PRINT DISPATCHER ADDERSS
-        JSR CROUT
+
+DONE:        
         RTS
 ```
 
