@@ -37,7 +37,7 @@ uint8_t sp_find_slot(void)
 }
 ```
 ### 6502 Assembly Example
-```asm
+```
 
 SRC_ADDR		=	$ED
 SRC_ADDR_LO	        =	$ED
