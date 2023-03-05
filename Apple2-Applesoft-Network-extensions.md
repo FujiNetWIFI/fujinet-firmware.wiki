@@ -110,6 +110,20 @@ To accept an incoming server connection waiting on previously opened listening s
 3052 &NCTRL 0, ASC('A'), ""
 ```
 
+## &amp;NLIST
+## &amp;NLIST str$
+
+*Description* Either displays the smartport devices connected to the system.  If a string is supplied, then a comma separated list is stored in the string
+
+### &amp;NCTRL example:
+
+To accept an incoming server connection waiting on previously opened listening socket on unit 0:
+```
+3052 &NCTRL 0, ASC('A'), ""
+```
+
+
+
 This is the bare minimum. As I have said, would love analogues for PRINT and INPUT, with their expression parsing to make it easier for BASIC programmers to quickly get stuff in and out of variable.
 
 -Thom
