@@ -1,10 +1,6 @@
-The following are a set of proposed commands for the Applesoft BASIC extension.
-
-Some considerations for parameters:
-- are separated by commas
-- should be literal values or variable names
-
 *unit* is defined as a number between 0 and 3, corresponding to the four available network devices.
+  Unit 0 corresponds to smartport device NETWORK or NETWORK_0
+  Unit 1-3 corresponds to smartport device NETWORK_1 through NETWORK_3
 
 *url* is defined as:
 ```
@@ -18,7 +14,8 @@ Where:
 
 ## &amp;NOPEN unit,mode,trans,url
 
-*Description* Opens a specified URL for use.
+*Description* Opens a specified URL for use.  You will need check for success using &NSTATUS.
+
 
 ### &amp;NOPEN mode values
 
@@ -113,7 +110,7 @@ To accept an incoming server connection waiting on previously opened listening s
 ## &amp;NLIST
 ## &amp;NLIST str$
 
-*Description* Either displays the smartport devices connected to the system.  If a string is supplied, then a comma separated list is stored in the string
+*Description* Displays the smartport devices connected to the system.  If a string is supplied, then a comma separated list is stored in the string
 
 ### &amp;NCTRL example:
 
