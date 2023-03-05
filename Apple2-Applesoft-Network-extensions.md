@@ -35,9 +35,9 @@ Where:
 | mode | description
 |--    |--
 | 0    | No translation (usually, you want this one.)
-| 1    | CR to ATASCII (Atari) EOL
-| 2    | LF to ATASCII EOL
-| 3    | CR/LF to ATASCII EOL 
+| 1    | CR to CR -- (not very useful)
+| 2    | LF to CR
+| 3    | CR/LF to CR
 
 ### &amp;NOPEN Examples
 
