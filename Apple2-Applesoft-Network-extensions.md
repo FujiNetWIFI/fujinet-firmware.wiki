@@ -116,7 +116,7 @@ To accept an incoming server connection waiting on previously opened listening s
 
 To accept an incoming server connection waiting on previously opened listening socket on unit 0:
 ```
-3052 &NCTRL 0, ASC('A'), ""
+3052 &NCTRL 0, ASC("A"), ""
 ```
 
 
