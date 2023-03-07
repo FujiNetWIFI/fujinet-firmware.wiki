@@ -1,4 +1,3 @@
-**The N: device is being rewritten, and a preliminary non-relocatable version can be found on atari-apps.irata.online/Games/lightcycles.atr OR reversi.atr**
 
 To facilitate network functionality on #FujiNet, an N: Device has been created. It provides an easy way to access a variety of network protocols, including:
 
