@@ -93,14 +93,14 @@ void main(void)
 
 ## Set SSID
 
-* **Payload:** "SETSSID:<SSID>`<PASSWORD>" (the ` character is 'pi' on Commodore systems)
+* **Payload:** "SETSSID:<SSID>,<PASSWORD>"
 
 (note: SSID is case sensitive, be aware when converting PETSCII to ASCII characters)
 
 ### Example from BASIC
 
 ```
-OPEN 1,15,15,"SETSSID:MyNetwork`mypassword":CLOSE1
+OPEN 1,15,15,"SETSSID:MyNetwork,mypassword":CLOSE1
 ```
 
 ### RAW variant
@@ -133,4 +133,18 @@ The contents of this structure are immediately appended after SETSSID:RAW: and m
 21 CLOSE1
 30 ? "SSID: ";S$
 40 END
+```
+## Scan for networks 
+
+**Payload:** "SCAN"
+**Response:** A single number indicating number of discovered networks.
+
+### Example BASIC program
+
+```
+10 OPEN 1,15,15,"SCAN"
+20 INPUT#1,N
+30 CLOSE1
+40 PRINT "# OF NETWORKS FOUND: ";N
+50 END
 ```
