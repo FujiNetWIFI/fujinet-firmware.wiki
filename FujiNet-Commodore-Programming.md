@@ -134,6 +134,9 @@ The contents of this structure are immediately appended after SETSSID:RAW: and m
 30 ? "SSID: ";S$
 40 END
 ```
+
+***
+
 ## Scan for networks 
 
 **Payload:** "SCAN"
