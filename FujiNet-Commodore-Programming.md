@@ -197,3 +197,15 @@ struct
 60 IF S=6 THEN PRINT "DISCONNECTED"
 70 END
 ```
+
+## Mount Host Slot
+
+Mount the host entered at slot 0-7. Needs to be done before a device slot can use something from a host slot.
+
+**Payload:** "MOUNTHOST:<0-7>"
+
+## Example BASIC program
+
+```
+OPEN 1,15,15,"MOUNTHOST:1":CLOSE1:REM MOUNT SECOND HOST SLOT
+```
