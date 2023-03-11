@@ -209,3 +209,15 @@ Mount the host entered at slot 0-7. Needs to be done before a device slot can us
 ```
 OPEN 1,15,15,"MOUNTHOST:1":CLOSE1:REM MOUNT SECOND HOST SLOT
 ```
+
+## Mount Device Slot
+
+Mount the device configured at device slot 0-4 with given mode (1 = read, 2 = write), these correspond to IEC devices 8 to 11, respectively.
+
+**Payload:** "MOUNTDRIVE:<0-3>:<MODE>"
+
+## Example BASIC program
+
+```
+OPEN 1,15,15,"MOUNTDRIVE:0":CLOSE1:REM MOUNT FIRST CONFIGURED DEVICE SLOT 
+```
