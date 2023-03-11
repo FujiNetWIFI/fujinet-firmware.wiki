@@ -179,3 +179,21 @@ struct
 80 ? "SSID: ";S$;" RSSI: ";R
 ```
 
+***
+
+## Get WIFI status
+
+**Payload:** "WIFISTATUS"
+**Response:** 3 = CONNECTED, 6 = DISCONNECTED
+
+### Example BASIC program
+
+```
+10 OPEN 1,15,15,"WIFISTATUS"
+20 INPUT #1,S
+30 CLOSE 1
+40 PRINT "WIFI STATUS IS ";
+50 IF S=3 THEN PRINT "CONNECTED"
+60 IF S=6 THEN PRINT "DISCONNECTED"
+70 END
+```
