@@ -221,3 +221,14 @@ Mount the device configured at device slot 0-4 with given mode (1 = read, 2 = wr
 ```
 OPEN 1,15,15,"MOUNTDRIVE:0":CLOSE1:REM MOUNT FIRST CONFIGURED DEVICE SLOT 
 ```
+## Open Directory
+
+Opens a directory for a mounted host slot 0-7, so it can be listed, and sets its path and optional filter pattern. The directory entries can be read via the READDIR command
+
+**Payload:** "OPENDIR:<0-7>:</PATH>[~FILTER]"
+
+## Example BASIC program
+
+```
+OPEN1,15,15,"OPENDIR:0:/~*.D64":CLOSE1:REM OPEN DIR FOR HOST SLOT 1, AND RETURN MATCHING *.D64 FILES
+```
