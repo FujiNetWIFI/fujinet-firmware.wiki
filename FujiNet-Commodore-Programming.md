@@ -151,3 +151,31 @@ The contents of this structure are immediately appended after SETSSID:RAW: and m
 40 PRINT "# OF NETWORKS FOUND: ";N
 50 END
 ```
+
+***
+
+## Get Scan result from a SCAN
+
+**Payload:** "SCANRESULT:<num>[:RAW]"
+**Response:** "SSID",RSSI <cr>
+
+* num is the result # of recent scan, must be less than the total # of entries returned.
+* RAW specifies to send back the data using the following data structure:
+
+```c
+struct
+{
+    char ssid[32]; // Null terminated and padded
+    unsigned char rssi;
+} result;
+```
+
+### Example BASIC program
+
+```
+60 OPEN 1,15,15,"SCANRESULT:1"
+70 INPUT#1,S$,R:REM GET SSID and RSSI
+71 CLOSE 1
+80 ? "SSID: ";S$;" RSSI: ";R
+```
+
