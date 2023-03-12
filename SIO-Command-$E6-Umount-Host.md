@@ -17,9 +17,9 @@ Unmount the host slot specified by DAUX1. This terminates any open session with 
 | DBUF   | 0    |
 | DTIMLO | 15   | 
 | DBYT   | 0    |
-| DAUX1  | low byte of new position  | 
-| DAUX2  | Not used                  |
-
+| DAUX1  | Host slot 0-7  | 
+| DAUX2  | Not used                  
+|
 ## Examples
 
 
