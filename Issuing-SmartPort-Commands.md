@@ -279,6 +279,10 @@ spCmdListHigh:
 
 You can see all of these functions as part of the 'netcat' program: https://github.com/FujiNetWIFI/fujinet-apps/tree/master/netcat/apple2
 
+## SmartPort functions In an Assembly context 
+
+You can see all of these functions as part of the 'apple ampersand' program: https://github.com/FujiNetWIFI/fujinet-nhandler/tree/master/apple2
+
 ## What commands?
 
 Now that you've seen how to issue various SmartPort commands, the following sections will show a table reference of commands:
