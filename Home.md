@@ -1,7 +1,15 @@
 Welcome to the #FujiNet wiki!
 =============================
 
-[[What-is-FujiNet?]]
+This is the Starting page for all things FujiNet documentation.
+
+Please start with these two documents:
+
+1. [[What is FujiNet?]]
+1. [[The Definition of Done]]
+
+Once you have read those continue with our documents about setting up a development environment (for any platform you setup the same dev env) and then diving down into the specific platforms that FujiNet supports. There is ongoing work in more platforms than you see here! That work is often discussed in the Discord server. If there is something you see that is missing you can add it.
+
 
 Platform Quickstart Guides
 ----------------
