@@ -94,17 +94,26 @@ Where:
 1000 &NWRITE 0, BUF$, 128
 ```
 
-(note: I really want a network analog for PRINT, where we can get e.g. multiple comma seperated values into variables easily, but this may be a bridge way too far -thom)
-
 ## &amp;NCTRL unit, command, PAYLOAD$
 
 *Description* Sends a specific control message to the network device to do a special command. The payload for this command is specified as the very last parameter.
 
 ### &amp;NCTRL example:
 
-To accept an incoming server connection waiting on previously opened listening socket on unit 0:
+To accept an incoming server connection waiting on previously opened listening socket on unit
 ```
 3052 &NCTRL 0, ASC("A"), ""
+```
+
+## &amp;NACCEPT unit
+
+*Description* Cccept an incoming server connection waiting on previously opened listening socket on unit "unit:
+
+### &amp;NACCEPT example:
+
+To accept an incoming server connection waiting on previously opened listening socket on unit 0:
+```
+3052 &NACCEPT 0
 ```
 
 ## &amp;NLIST
@@ -122,8 +131,3 @@ Get the smartport units and store them into string A$
 ```
 3052 &NLIST A$
 ```
-
-
-This is the bare minimum. As I have said, would love analogues for PRINT and INPUT, with their expression parsing to make it easier for BASIC programmers to quickly get stuff in and out of variable.
-
--Thom
