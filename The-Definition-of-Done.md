@@ -40,6 +40,19 @@ _IEC is a serial implementation of the IEEE-488 standard_
 
 _* info was taken from [PageTable's Bus Overview](https://www.pagetable.com/?p=1018)_
 
+### For the ADAM this is ADAMNet:
+* token based, message passing network
+* one node assumes control of the network and passes tokens
+* 15 possible device types
+* speed of 62.5k
+* six message types
+
+### For the Apple2 there are two protocols:
+1. SmartPort
+1. DISKII
+Of those, only SmartPort is able to emulate more than just a disk device. Not every Apple2 has a SmartPort chip however.
+
+
 
 ## The Fuji Device
 
