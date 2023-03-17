@@ -107,7 +107,7 @@ To accept an incoming server connection waiting on previously opened listening s
 
 ## &amp;NACCEPT unit
 
-*Description* Cccept an incoming server connection waiting on previously opened listening socket on unit "unit:
+*Description* Accept an incoming server connection waiting on previously opened listening socket
 
 ### &amp;NACCEPT example:
 
