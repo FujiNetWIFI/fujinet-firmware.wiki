@@ -20,7 +20,7 @@ That's it. To elaborate further, we can drill into each of these:
 
 The base protocol needs to be determined, and laid out for each bring-up. The purpose here is to map each of the devices mentioned below, and to map the commands they need into something that can be implemented on the target system. The goal here is to implement something that makes sense, and can leverage existing operating system routines.
 
-For the Atari, this is the SIO protocol, which provides:
+### For the Atari, this is the SIO protocol, which provides:
 
 * 255 possible device IDs
 * 255 possible command IDs
@@ -29,15 +29,16 @@ For the Atari, this is the SIO protocol, which provides:
 
 Each of the devices on the Atari are designed with this in mind.
 
-For the Commodore 64, this is the IEC, which is a serial implementation of the IEEE-488 standard and provides:
+### For the Commodore 64 and family, this is IEC:
+_IEC is a serial implementation of the IEEE-488 standard_
 
-* All participants are daisy-chained.
-* One dedicated controller (the computer) does bus arbitration of up to 31 devices.
-* One-to-many: Any participant can send data to any set of participants.
-* A device has multiple channels for different functions.
-* Data transmission is byte stream based.
+* all participants are daisy-chained
+* one dedicated controller (the computer) does bus arbitration of up to 31 devices
+* one-to-many: Any participant can send data to any set of participants
+* a device has multiple channels for different functions
+* data transmission is byte stream based
 
-* info was taken from [PageTable's Bus Overview](https://www.pagetable.com/?p=1018)
+_* info was taken from [PageTable's Bus Overview](https://www.pagetable.com/?p=1018)_
 
 
 ## The Fuji Device
