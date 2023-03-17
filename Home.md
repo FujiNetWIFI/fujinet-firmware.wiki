@@ -18,7 +18,7 @@ Developer Setup Documentation
 * [[Board Bring Up Hardware]] - how to build a FujiNet board, what platforms are supported
 * [[Board Bring Up Software]] - how to setup and install the software to build FujiNet Firmware bundles
 * [[Development Env for Apps]] - how to setup and build FujiNet apps for various supported platforms
-
+* [[The Definition of Done]] - Some advice for people doing new bring-ups. Please read!
 
 User Documentation
 ------------------
