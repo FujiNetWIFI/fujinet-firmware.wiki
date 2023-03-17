@@ -1,5 +1,6 @@
 * [[Home]]
 * [[What is FujiNet?]]
+* [[The Definition of Done]]
 * [[Board bring up for FujiNet Platform.IO code]]
   * [[Board Bring Up Hardware]]
   * [[Board Bring Up Software]]
