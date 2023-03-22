@@ -1,0 +1,1 @@
+A bulletin board system (BBS) is a computerrunning software that allows users to connect to the system using a terminal program. Once logged in, the user can perform functions such as uploading and downloading of software and data, reading news and bulletins, and exchanging messages with other users through public message boards and sometimes via direct chatting.
