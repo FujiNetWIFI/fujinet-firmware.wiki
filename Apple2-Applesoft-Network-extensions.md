@@ -1,8 +1,54 @@
-*unit* is defined as a number between 0 and 3, corresponding to the four available network devices.
+## Fujinet overview
+
+To use the Fujinet Device in Applesoft, ampersand routines must be loaded into memory. This is provided by the FUJIAPPLE handler program on the FUJI.APPLE disk. It is typically loaded into memory by the first lines in BASIC, before any strings are defined.
+  
+Once loaded, and the handler is positioned into memory directly at HIMEM, and HIMEM is altered to protect it during use. 
+
+## Loading the Applesoft Network extensions
+
+The following code example will see if the extensions are already loaded.  If not, they will be installed.
+```
+REM *************************
+REM DETERMINE IF FUJI EXTENSIONS ARE INSTALLED
+REM *************************
+10000 GOSUB 10030: IF R=1 THEN PRINT "EXTENSIONS ALREADY INSTALLED.": RETURN
+10010 PRINT "LOADING EXTENSIONS..."
+10020 PRINT  CHR$ (4);"BRUN /FUJI.APPLE/FUJIAPPLE":RETURN
+
+10030 X = PEEK(1014)+PEEK(1015)*256
+10040 X = X - 1
+10050 C = PEEK(X)
+10060 IF C = 0 OR C > 20 THEN 10140
+10070 X = X - C
+10080 A$=""
+10090 FOR Y = 1 TO C: A$=A$+CHR$(PEEK(X)):X=X+1:NEXT Y
+10100 B$ = "FUJIAMP"
+10130 IF A$=B$ THEN R=1: GOTO 10150
+10140 R=0
+10150 RETURN
+```
+
+### Definitions
+
+# Unit
+
+BASIC unit, which will be shorten to unit in this documention, is defined as a number between 0 and 3, corresponding to the four available network devices.
   Unit 0 corresponds to smartport device NETWORK or NETWORK_0
   Unit 1-3 corresponds to smartport device NETWORK_1 through NETWORK_3
+NOTE: Device units do not correlate to BASIC units
 
-*url* is defined as:
+```
+UNIT #01 NAME: FUJINET_DISK_0
+UNIT #02 NAME: FUJINET_DISK_1
+UNIT #03 NAME: NETWORK
+UNIT #04 NAME: NETWORK_1
+UNIT #05 NAME: NETWORK_2
+```
+In the above example, device unit #03 corresponds to BASIC unit 0
+
+# URL
+
+a Fujinet *url* is defined as:
 ```
 N:<PROTO>://[HOSTNAME][:PORT]/[PATH]...
 ```
