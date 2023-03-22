@@ -131,3 +131,26 @@ Get the smartport units and store them into string A$
 ```
 3052 &NLIST A$
 ```
+## &amp;NPRINT unit, var$[;]
+
+*Description* Transmit the contents of var$.  If a semicolon is absent, then a CR (13 / $0D) character is transmitted at the end
+
+### &amp;NPRINT example:
+
+Send "Hello, World!" to unit 0, following by a carriage return
+```
+3052 &NPRINT "Hello, World!"
+```
+
+## &amp;NINPUT unit, var$
+
+*Description* Accept an incoming characters until either
+1) A carriage return character is received or
+2) 255 characters are received.
+
+### &amp;NINPUT example:
+
+To receive characters from unit 0
+```
+3052 &NINPUT 0, A$
+```
