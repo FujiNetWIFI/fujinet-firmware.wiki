@@ -27,7 +27,7 @@
   * [[Useful External Documentation]]
   * [[Credits]]
 * [[Apple Programming]]
-  * [[Apple2 Applesoft Network extensions]]
+  * [[Applesoft Network extensions]]
   * [[Help me get written!]]
 * [[C64 Programming]]
   * [[Help me get written!]]
