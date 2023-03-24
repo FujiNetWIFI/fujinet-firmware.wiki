@@ -177,9 +177,22 @@ Get the smartport units and store them into string A$
 ```
 3052 &NLIST A$
 ```
+## &amp;NSETEOL
+
+*Description* Sets the end-of-line character to look for when using NINPUT, or the end-of-line character to use when using NPRINT.
+Default setting is 13 ($0D) / ASCII carriage return.
+
+### &amp;NSETEOL example:
+
+Set the end of line character to the Atari equivalent, which is 155 ($9B) 
+```
+3052 &NSETEOL 155
+```
+
+
 ## &amp;NPRINT unit, var$[;]
 
-*Description* Transmit the contents of var$.  If a semicolon is absent, then a CR (13 / $0D) character is transmitted at the end
+*Description* Transmit the contents of var$.  If a semicolon is absent, then the EOL character is transmitted at the end.  (See &amp;NSETEOL)
 
 ### &amp;NPRINT example:
 
@@ -191,12 +204,12 @@ Send "Hello, World!" to unit 0, following by a carriage return
 ## &amp;NINPUT unit, var$
 
 *Description* Accept an incoming characters until either
-1) A carriage return character is received or
+1) The EOL character is received (see &amp;NSETEOL) or
 2) 255 characters are received.
 
 ### &amp;NINPUT example:
 
-To receive characters from unit 0
+To receive a line from unit 0
 ```
 3052 &NINPUT 0, A$
 ```
