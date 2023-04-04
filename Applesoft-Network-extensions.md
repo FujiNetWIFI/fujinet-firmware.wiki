@@ -213,3 +213,32 @@ To receive a line from unit 0
 ```
 3052 &NINPUT 0, A$
 ```
+
+
+## &amp;NJSON unit, onoff
+
+*Description* Switches JSON mode on or off on a particular channel.  1=on, 0=off
+
+### &amp;NJSON example:
+
+Open a website, change the channel for jason parsing, Request a tag, retrieve the value 
+```
+20  D$="N:HTTP://api.open-notify.org/iss-now.json"
+30  Q$="/MESSAGE"
+
+100 &NOPEN 0,12,3,D$
+130 &NJSON 0, 1
+140 PRINT "QUERY ";Q$
+150 &NQUERY 0,Q$,O$
+160 &NINPUT 0,O$
+170 PRINT "VALUE: ";O$
+180 &NCLOSE 0
+```
+
+## &amp;NQUERY unit, query$, value$
+
+*Description* Requests the value of a particular tag out of the json data
+
+### &amp;NQUERY example:
+
+See &amp;NJSON example
