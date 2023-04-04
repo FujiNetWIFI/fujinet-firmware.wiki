@@ -28,7 +28,7 @@
   * [[Credits]]
 * [[Apple Programming]]
   * [[Applesoft Network extensions]]
-     * [[Applesoft-Network-extensions#nopen-unitmodetransurl]]
+     * [NOPEN][Applesoft-Network-extensions#nopen-unitmodetransurl]
 
   * [[Help me get written!]]
 * [[C64 Programming]]
