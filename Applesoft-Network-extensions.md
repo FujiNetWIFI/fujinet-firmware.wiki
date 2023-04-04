@@ -242,3 +242,15 @@ Open a website, change the channel for jason parsing, Request a tag, retrieve th
 ### &amp;NQUERY example:
 
 See &amp;NJSON example
+
+## &amp;NTIME YEAR,MONTH,DAY,HOUR,MINUTE,SECOND
+
+*Description* Gets the current time from the Fujinet device
+
+### &amp;NQUERY example:
+
+```
+20 &NTIME YR,MO,DY,HR,MN,S
+30 PRINT "FUJI DATE:";Y;" ";MO;" ";D;"  ";
+40 PRINT "FUJI TIME:";H;":";M;".";S
+```
