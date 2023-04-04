@@ -13,6 +13,8 @@ For protocols that support file-system operations (such as HTTP, FTP, and TNFS) 
 
 To use the N: Device, it must be loaded into memory. This is provided by the NDEV.COM handler program on the fnc-tools disk. It is typically loaded into memory at boot, renamed to a file like AUTORUN.SYS, on DOS 2.5 or DOS XL, AUTORUN.AR0 on MyDOS, AUTORUN.AU0 on XDOS or LiteDOS, etc.
 
+You can find DOS disks preconfigured with the N: device handler at TNFS server **apps.irata.online/Atari_8-Bit/DOS/**.
+
 Once loaded, a banner is shown, and the handler is positioned into memory directly at MEMLO, altering it to protect it during use. The handler also protects itself so that it is re-initialized at reset. The banner is re-shown at reset to indicate that it is still available.
 
 ```
@@ -33,6 +35,14 @@ RUN "N:HTTP://FUJINET-TESTING.IRATA.ONLINE/BLACKJACK.BAS"
 If everything is working as it should be, you should see a game of Blackjack running.
 
 If you instead see:
+
+```
+ERROR-    130
+```
+
+The N: device handler is not loaded! Read the previous section titled "**Loading the N: Device**" make confirm the `#FUJINET READY` banner displays on boot.
+
+If you see:
 
 ```
 ERROR-    138
