@@ -28,8 +28,20 @@
   * [[Credits]]
 * [[Apple Programming]]
   * [[Applesoft Network extensions]]
-     * [NOPEN][Applesoft-Network-extensions#nopen-unitmodetransurl]
-
+    *  NOPEN
+    *  NCLOSE
+    *  NSTATUS
+    *  NREAD
+    *  NWRITE
+    *  NCTRL
+    *  NACCEPT
+    *  NLIST
+    *  NSETEOL
+    *  NPRINT
+    *  NINPUT
+    *  NJSON
+    *  NQUERY
+    *  NTIME
   * [[Help me get written!]]
 * [[C64 Programming]]
   * [[Help me get written!]]
