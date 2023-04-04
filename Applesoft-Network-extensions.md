@@ -247,7 +247,7 @@ See &amp;NJSON example
 
 *Description* Gets the current time from the Fujinet device
 
-### &amp;NQUERY example:
+### &amp;NTIME example:
 
 ```
 20 &NTIME YR,MO,DY,HR,MN,S
