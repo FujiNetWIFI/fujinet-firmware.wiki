@@ -40,7 +40,7 @@ If you instead see:
 ERROR-    130
 ```
 
-The N: device handler is not loaded! Read the previous section titled "**Loading the N: Device**" make confirm the `#FUJINET READY` banner displays on boot.
+The N: device handler is not loaded! Read the previous section titled "**Loading the N: Device**" and confirm the `#FUJINET READY` banner displays on boot.
 
 If you see:
 
