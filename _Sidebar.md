@@ -13,6 +13,7 @@
   * [[Commodore FujiNet Quickstart Guide]]
   * [[S100 FujiNet Quickstart Guide]]
 * [[FujiNet Flasher]]
+* [[FujiNet Configuration File: fnconfig.ini]]
 * [[CP-M Support]]
 * [[BBS]]
   * [[Connecting to a BBS]]
