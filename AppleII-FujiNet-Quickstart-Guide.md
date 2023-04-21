@@ -1,50 +1,29 @@
 # Table of Contents
-* [Status of the AppleII FujiNet](#Current-Status-of-the-AppleII-FujiNet)
-* [Getting to Know Your FujiNet Proto Rev0 or 00](#Getting-to-Know-Your-FujiNet-Proto-Rev0-or-00)
-* [Which Apples?](#Which-Apples?)
+* [Status of the Apple II FujiNet](#Current-Status-of-the-Apple-II-FujiNet)
+* [Getting to Know Your FujiNet](#Getting-to-Know-Your-FujiNet)
+* [Supported Apple II Systems](#Supported-Apple-II-Systems)
 * [Hooking Up FujiNet](#Hooking-Up-Fujinet)
-* [Bootup Notes and First Boot](#Bootup-Notes-and-First-Boot)
+* [Apple II System Specifics](#Apple-II-System-Specifics)
 * [Navigating CONFIG](#Navigating-CONFIG)
 * [Web User Interface](#Web-User-Interface)
 * [Updating Firmware](#Updating-Firmware)
 * [Finding and Loading Software](Finding-and-Loading-Software)
-* [Apple Disk Image Formats](#Apple-Disk-Image-Formats)
 
 
 # Current Status of the Apple II FujiNet
 
-## September
-SPI work is nearing completion. Sustained reads and writes are working across most Apple2 systems. Apple2 for SmartPort should be wrapping up prototype stage soon.
+The FujiApple is in it's 3rd revision of hardware, Rev000 being the most recent. Rev0 and Rev00 do not support CP/M without a hardware modification to the board but all other functions are supported. A SmartPort enabled Apple II is required. FujiNet emulates the following: SmartPort drives (HDV & PO), Disk II (WOZ & DSK), CP/M (with fixed FujiNet hardware), Modem, Printer (with custom Apple ii ROM).
 
-
-## July 2022
-Summer is here and so is the first Apple II FujiNet hardware: the Rev0 proto boards. These boards take a ESP32 Devkit-c and have an IDC-20 male connector which can be used currently with a [DB19 to IDC20 adapter](https://fujinet.online/shop/appleii/db19-to-idc20-adapter-for-apple-ii/).
-
-The Apple FujiNet is powered from the Apple II SmartPort or the MicroUSB port! You only need USB to flash firmware or capture debug output.
-
-### Issues
-* Timing issues can cause corruption in SmartPort packets
-* ~~The CONFIG app has issues traversing into sub-directories. Select images on the root of a TNFS server or use the web GUI to select images inside directories for now.~~
-
-
-## AutoBooting
-* The Apple IIGS can autoboot currently: just turn it on and with a properly wired and firmware-loaded FN it should load the CONFIG screen.
-* Apple IIc cannot autoboot. To boot it ensure there is no disk in the internal drive (you can leave the drive connected). Then power on the Apple IIc. Hit CTRL-Reset to get to the ] prompt. Type `PR#5` and the FN should load the CONFIG app. After you select a host and load a virtual slot you use ESC to boot. You must again CTRL-Reset and the `PR#5` to 'boot' that virtual drive and the disk should load. Check your logs if it doesn't (keep the USB connected and watch the logging output real-time)
-
-# Getting to Know Your FujiNet Proto Rev0 or 00
-* There is no power switch for your FujiNet. It will obtain power from the SmartPort cable and power itself when the Apple it turned on.
+# Getting to Know Your FujiNet
+* There is no power switch for your FujiNet. It will obtain power from the SmartPort cable and power itself when the Apple is turned on.
 * The right side has a push/push MicroSD socket; inserting a SD card will force the FujiNet to reboot itself.
 * There are 2 status LEDs; BOTTOM (white) is WiFi connection, TOP (YELLOW) is BUS (SmartPort) activity status.
-* There are 2 buttons; TOP (S2) is Safe Reset, BOTTOM (S1) is To Be Determined
-* The left side has one IDC20 port for SmartPort connections (via a DB19 connector to the back of your Apple II)
-* In the center is a 0.1" double row header for debugging purposes (eg, logic analyzer)
+* There are 2 buttons; TOP (S2) is Reset, BOTTOM (S1) is To Be Determined
+* The left side has one IDC20 port for SmartPort/Disk II connections
+* In the center is a 0.1"/2.54mm double row header for debugging purposes (eg, logic analyzer)
 
 
-# Which Apples?
-The Apple II FujiNet currently only implements the SmartPort protocol from Apple. It works on a number of Apple II devices.
-
-[[/images/fn_apples.jpg]]
-
+# Supported Apple II Systems
 
 ### Natively
 * Apple IIGS
@@ -56,52 +35,42 @@ The Apple II FujiNet currently only implements the SmartPort protocol from Apple
 * Apple IIe Enhanced
 * Apple II Plus
 
-### SmartPort Adapters Working
-* softSP
+### SmartPort ROM Cards
+* KBOOHK SPROM Card w/ SoftSP v5
 * Apple Liron (AppleIII)
-* Grappler w/ SoftPort ROM
-* SuperSerial w/ DIY SmartPort (E)EPROM
+* Grappler+ w/ DIY SoftSP v5 (E)EPROM
+* SuperSerial w/ DIY SoftSP v5 (E)EPROM
 * Yellowstone
 
-[[/images/fn_Grappler.jpg]]
-
-
 # Hooking Up FujiNet
-You need **two things** to use the FujiNet on the Apple II. First is the physical disk port adapter. Usually they are IDC-20 ribbons that go into the DB-19 male adapter that connects to the female port on the back of the Apple. You also of course need a FujiNet device!
-
-### You will one of these ###
-You will need a DB-19 disk adapter - to get those FN pins into the SmartPort on the Apple. 
-
-[[/images/fn_DB19_to_IDC20.jpg]]
+For systems with native SmartPort or a DB19 Disk Drive card you will need a DB19 to IDC20 adapter that connects to the FujiNet. The Disk II card can also be used with just an IDC20 cable. If using the Disk II card, be sure the cable is plugged in correctly to the Disk II or you could damage the FujiNet. IDC20 Pin 1 is marked on the FujiApple board with `J1`.
 
 You can get adapters from the locations below:
-* [FujiNet DB19 to IDC20 adapter](https://fujinet.online/shop/appleii/db19-to-idc20-adapter-for-apple-ii/)
+* [FujiNet DB19 to IDC20 adapter](https://mozzwald.com/product/db19-to-idc20-adapter-for-apple-ii/)
 * BMOW [DB-19 Male Adapter and Extension Cable](https://shop.bigmessowires.com/products/db-19-adapter-and-extension-cable)
 * [A2Heaven Adapter](http://www.a2heaven.com/webshop/index.php?rt=product/product&product_id=125)
 
-### You will need one of these ###
-* Apple FujiNet Rev0 or Rev00 Board
-* These are available in very limited supply currently to people actively working on FN
+FujiNet is powered directly from the Apple II bus and no external power is required. You can, however, optionally power the FujiNet from the MicroUSB port on the ESP32-DEVKITC board. The MicroUSB port is also used to [upgrade firmware](#Updating-Firmware) and provides debug output messages to a serial monitor on a computer.
 
-[[/images/fn_rev0_booting.jpg]]
+# Apple II System Specifics
 
-[[/images/fn_prototype-0-3D.png]]
+## Apple II+ / IIe
 
+The first time you power on the Apple II FujiNet will have it's CONFIG disk mounted. Press `CTRL-RESET`, type `PR#X` (X=whichever slot your DIY SoftSP ROM card is in), then press `ENTER`. The CONFIG disk will boot and display a list of the detected SmartPort devices; press `ENTER` to continue into CONFIG. See [Navigating Config](#Navigating-Config) below.
 
+## Apple IIc
 
-## Wiring up your Dev FN ##
-FujiNet is powered directly from the Apple II bus and no external power is required. You can, however, optionally power the FujiNet from the MicroUSB port on the back. If external power is applied, the power switch will not function to turn ON or OFF the FujiNet since power is being supplied directly to the ESP32-DEVKITC module. The MicroUSB port is also used to [upgrade firmware](#Updating-Firmware) and provides debug output messages to a serial monitor on a computer.
+Please help fill in this information
 
+## Apple IIc+
 
-# Bootup Notes and First Boot
-When you turn on the Apple2 with FujiNet connected it may ask to attach a drive. This can happen because the FujiNet is not fast enough to completely boot and be ready before the Apple2 boots. You can do a Ctrl-OA-Reset to reset the Apple2. You can alternatively power the FujiNet from it's MicroUSB port (see [Hooking Up FujiNet](#Hooking-Up-Fujinet)) and it will always be ready.
+Please help fill in this information
+
+## Apple IIGS
 
 * On Apple IIGS you can set boot device as Port 5 (smartport) by entering into the Control Panel at boot (Ctrl-OA-ESC). Choose Disk and set startup disk to slot 5. Now your Apple IIGS won't miss the FujiNet and ask you to attach a drive.
 
-
-
-
-## Apple IIGS Keyboard tricks:
+### Apple IIGS Keyboard tricks:
 ```
 Keys                               function
 -----------------------------------------------------------------
@@ -123,22 +92,23 @@ Ctrl-OA-OPT-N  at sliding Apple    Credits
           (i.e "Check Startup" screen)
 ```
 
-
-
-When you turn on the Apple II with FujiNet connected it will load the CONFIGuration disk from FujiNet. If it's the first time you booted the FujiNet or if the saved WifI access point is not available you will be prompted to setup a wireless connection.
-Select your access point and enter it's passphrase.
-
-
 [[/images/fn_apple-config-1.png]]
+
 The config screen for Apple II
 
+# Navigating CONFIG
+
+The first time you boot FujiNet CONFIG it will prompt you to connect to WiFi. You can select your access point and enter it's passphrase. This information is saved internally and if an SD card is present will be saved there also to [fnconfig.ini](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/FujiNet-Configuration-File%3A-fnconfig.ini)
 
 PLEASE NOTE: FujiNet is powered by the Espressif ESP32 chipset, which works on 2.4GHz WiFi networks ONLY. If you are using a "mixed" 2.4GHz/5GHz WiFi network (using both radio bands with the same SSID), you MAY have problems connecting your FujiNet device with other devices on the network.
 
-# Navigating CONFIG
 CONFIG was designed to be intuitive and reminiscent of Apple2 programs like ProDos. On the main CONFIG screen you will see host slots on top and disk slots on bottom. You can jump between the host slots and disk slots with `[TAB]`. Selecting a host slot (`[RETURN]`) will begin the process of selecting and mounting a disk image from the host to a disk slot.
 
-Host slots can be an IP address or hostname of a TNFS server (eg, adam-apps.irata.online, fujinet.diller.org). Any host slot can also be named `SD` which points to the onboard SD card socket. With a host slot selected, press `[E]` to edit it.
+Host slots can be an IP address or hostname of a TNFS server (eg, apps.irata.online, fujinet.diller.org, fujinet.online). Any host slot can also be named `SD` which points to the onboard SD card socket. With a host slot selected, press `[E]` to edit it.
+
+To boot from a SmartPort disk, select the desired host and subsequently a disk image file. It will prompt you to select a disk slot, choose the first slot. When returned to the main CONFIG screen, press `ESC` to reset the Apple II. For those systems that need it, press CTRL-RESET and PR#X (X=whichever slot your DIY SoftSP ROM card is in).
+
+To boot from a Disk II disk, select the desired host and subsequently a disk image file. It will prompt you to select a disk slot, choose the first slot. When returned to the main CONFIG screen, press `ESC` to reset the Apple II. On Apple II+/IIe, the disk will automatically boot.
 
 # Web User Interface
 Your #FujiNet makes available a simple web-based configuration interface when you visit your device's IP address while it's powered on.
@@ -151,7 +121,6 @@ For example, if your #FujiNet's IP address on your local network is "192.168.0.1
 
 Note: not all components of the web ui work with Apple II at this point.
 
-
 # Updating Firmware
 You can download the FujiNet-Flasher (for Windows, macOS, or Linux), from [https://fujinet.online/download/](https://fujinet.online/download/). For more information, see [FujiNet-Flasher](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/FujiNet-Flasher)
 
@@ -159,36 +128,7 @@ You can download the FujiNet-Flasher (for Windows, macOS, or Linux), from [https
 There are some Apple2 disk images available on various tnfs servers:
 * FUJINET.ONLINE
 * FUJINET.DILLER.ORG
-* atari-apps.irata.online (apple images are on this server)
+* apps.irata.online
 
 The Host names can be entered in lower-case on the Apple II, however they will appear in UPPER CASE when the CONFIG app is re-loaded. This is normal.
 
-
-Currently the Apple2 implementation only works with HDV and PO images, so ensure you have those. More disk image formats for the apple will be added later.
-
-```
-APPLE
-.
-├── A2OSX.PO
-├── APPS
-├── GAMES
-│ ├── beyond_wolfenstein.po
-│ ├── CHOPLIFTER.PO
-│ └── DONKEYKONG.PO
-├── hello.po
-└── IIGS
-    ├── DragonsLair.po
-    ├── lemmings.hdv
-    └── Print_Shop_1987_Broderbund.2mg
-
-```
-
-
-# Apple Disk Image Formats
-There is a lot more here to digest than on the Atari and Adam. Some good links to read are below:
-
-* [Apple II Disks and Images](https://www.lonsteins.com/posts/apple2-disks-and-images/)
-* [What's the difference between DOS-ordered and ProDOS-ordered disk images?](https://retrocomputing.stackexchange.com/questions/85/whats-the-difference-between-dos-ordered-and-prodos-ordered-disk-images)
-* [How can I programmatically determine whether an Apple II .dsk disk image is a DOS .do image or a ProDOS .po image?](https://retrocomputing.stackexchange.com/questions/15054/how-can-i-programmatically-determine-whether-an-apple-ii-dsk-disk-image-is-a-do?rq=1)
-
-As work continues on the Apple II CONFIG implementation (led by JeffP) more formats will be supported!
