@@ -16,7 +16,7 @@ The FujiApple is in it's 3rd revision of hardware, Rev000 being the most recent.
 
 # Getting to Know Your FujiNet
 * There is no power switch for your FujiNet. It will obtain power from the SmartPort cable and power itself when the Apple is turned on.
-* The right side has a push/push MicroSD socket; inserting a SD card will force the FujiNet to reboot itself.
+* The right side has a push/push MicroSD socket
 * There are 2 status LEDs; BOTTOM (white) is WiFi connection, TOP (YELLOW) is BUS (SmartPort) activity status.
 * There are 2 buttons; TOP (S2) is Reset, BOTTOM (S1) is To Be Determined
 * The left side has one IDC20 port for SmartPort/Disk II connections
