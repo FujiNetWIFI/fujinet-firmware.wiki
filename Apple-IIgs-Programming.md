@@ -45,7 +45,7 @@ This part is a little bit more tricky. Issuing SmartPort commands involves makin
 
 Specifically, the Miscellaneous Tool provides the `FWEntry` call which can be used in this context. However, `FWEntry` alone does not allow to pass the arguments required by the SmartPort dispatcher, the way the dispatcher expects them to be passed. The arguments have to be written in memory just after the JSR to the dispatcher. Moreover, the JSR to the dispatcher followed by its arguments, must be found in bank 0. This is also in bank 0 that the SmartPort will return data. One way of doing this from inside a native IIgs application, is to use the Memory Manager to allocate a memory block inside bank 0. The JSR followed by the arguments will be written in that block, and the address where the SmartPort will return data will also be located inside that block. The allocation of that memory block is done with the following function:
 
-```
+```c
 #include <memory.h>
 #include <window.h>
 #include <misctool.h>
@@ -83,7 +83,7 @@ void sp_get_buffer(void)
 
 The following functions issue the various SmartPort calls involved in using the Fuji and Network devices (`sp_dispatch` must have been initialized before, look for [[Finding The SmartPort Dispatcher]]):
 
-```
+```c
 int8_t sp_status(uint8_t dest, uint8_t statcode)
 {
   sp_error = 0;
