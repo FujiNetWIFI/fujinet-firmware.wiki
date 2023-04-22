@@ -39,7 +39,7 @@ With the SIO plug (which connects to your Atari) facing you, you will see:
 * Reset button on the right
 
 ## On the left
-* Micro USB connector (power and serial connection for debugging)
+* Micro USB  or USB-C connector (power and serial connection for debugging)
   * micro USB connectors are basically shaped like an isoceles trapedoiz; the insert with the narrow side facing you / facing the Atari
 * Power switch (down=off, up=on)
 
@@ -63,28 +63,31 @@ With the SIO plug (which connects to your Atari) facing you, you will see:
 * Remove any SIO cable or device currently connected to your Atari's SIO peripheral port
 * Plug the #FujiNet firmly into your Atari's SIO peripheral port
 * For now, do not plug anything into the #FujiNet's SIO receptacle
-* Optionally, provide power to the #FujiNet via a micro USB power cable
+* Optionally, provide power to the #FujiNet via a USB cable
   * **Note:** Atari 400/800 systems (or XLs & XEs running the 800 OS) currently need to supply power to the #FujiNet. This is because the #FujiNet doesn't come online fast enough.
     * In feedback to the ANTIC Podcast, Randy Gill suggested simply powering on the 800 while holding `[Start]`, to ask the Atari to attempt to boot off of cassette. Once #FujiNet is fully power up and running, hit `[Reset]` to reboot, and the Atari should boot into #FujiNet's CONFIG tool.
   * **Note:** Also, If you connect external power to your #FujiNet, it will keep settings active, such as the disks you've mounted. If you need to keep disks mounted between boots, you should power the #FujiNet externally.
 
 * Make sure the #FujiNet's power switch is in the "On" position (up).
 
-When the #FujiNet is powered on and ready, the leftmost (white) status light will be solid and brightly lit.
-
 # Boot up and connect to WiFi
 
 * Turn on your Atari computer
 * It will begin booting off of the #FujiNet; the rightmost (orange) light will blink, and you should hear beeping (SIO activity) from your TV or monitor's speaker
 * The #FujiNet CONFIG program will appear
+
     <img src="https://i.imgur.com/iPAzXc9.png" alt="Config Boot" width="400px">
 * Choose your WiFi network from the list, or select `<Enter a specific SSID>` to enter it manually. (Press `Esc` to scan for WiFi networks again.)
+
     <img src="https://i.imgur.com/YOZfhdC.png" alt="Network Listing" width="400px">
 * Enter your WiFi network's password, if necessary
+
     <img src="https://i.imgur.com/l2kQPnE.png" alt="Config Boot" width="400px">
 * If the password is correct you will see the "Connected to Network" screen
+
     <img src="https://i.imgur.com/bh2Hsfg.png" alt="Connected to Network" width="400px">
 * Once the FujiNet has connected to your network you will see the Host and Slot screen:
+
     <img src="https://i.imgur.com/YeiZQhv.png" alt="Host and Slot" width="400px">
 * Now you can add hosts and then map some disk images to virtual drive slots.
 
@@ -128,7 +131,7 @@ Sample screen, with SD card inserted:
 8  Empty
 ```
 
-Press the `[E]` key to edit a slot, entering either the hostname of a TNFS server (e.g., `fujinet.online` or `atari-apps.irata.online`), the word "`SD`" to access files on a micro-SD card inserted into the #FujiNet, or blank to leave the host slot empty.
+Press the `[E]` key to edit a slot, entering either the hostname of a TNFS server (e.g., `fujinet.online` or `apps.irata.online`), the word "`SD`" to access files on a micro-SD card inserted into the #FujiNet, or blank to leave the host slot empty.
 
 While the TNFS host list is in focus, press `[Return]` or joystick `Fire` to access the files and directories available on the chosen host. See the "Disk Images" section, below.
 
@@ -205,7 +208,7 @@ Left-to-right, the lights visible on a #FujiNet are:
 Left-to-right, the buttons are:
 - Button A
   - Tap: Disk swap
-  - Hold: Toggle "SIO2BT" mode
+  - Hold: Toggle "SIO2BT" mode (Requires SIO2BT Firmware)
 - Button B
   - Tap: Print debug info to serial console
   - Hold: "Safe reset" (unmounts SD card before reboot)
