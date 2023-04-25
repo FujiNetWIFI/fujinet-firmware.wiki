@@ -20,18 +20,32 @@ Modifying:
 * Change the hostname on line 100.
 * You can set the translation on line 100, 3 = CR/LF, 2 = LF, 1 = CR, 0 = NONE. Also change it on line 110.
 
+## FastBasic
+The latest version of [FastBasic](https://github.com/dmsc/fastbasic) supports FujiNet. Learn about the the N commands in the [FastBasic Manual](https://github.com/dmsc/fastbasic/blob/master/manual.md#fujinet-statements). The code below demonstrates opening a connection, getting and putting data, and closing the connection when done. Press [Escape] to end the program.
+
+```
+DIM result(255) BYTE:POKE 65,0
+NOPEN 1, 12, 3, "N:TCP://BBS.FOZZTEXX.COM:23" 
+REPEAT
+  NSTATUS 1: bw = peek(746) ' Check if data is available
+  IF bw: NGET 1, &result, bw: BPUT #0, &result, bw : ENDIF ' Get and write data to screen
+  IF KEY() : GET k: NPUT 1, &k, 1: ENDIF ' Send keypress
+UNTIL k = 27
+NCLOSE 1:? "DISCONNECTED.":GET k
+```
+
 ## C
 
 The C version can be found here:
-https://github.com/FujiNetWIFI/fujinet-apps/tree/master/netcat/src
+https://github.com/FujiNetWIFI/fujinet-apps/tree/master/netcat/atari/src
 
 It can be compiled with CC65:
 http://cc65.github.io/
 
 It shows:
 
-* How to use SIO directly to talk to FujiNet https://github.com/FujiNetWIFI/fujinet-apps/blob/master/netcat/src/nio.c
-* How to set the interrupt so that polls only occur when needed. https://github.com/FujiNetWIFI/fujinet-apps/blob/master/netcat/src/main.c#L66
+* How to use SIO directly to talk to FujiNet https://github.com/FujiNetWIFI/fujinet-apps/blob/master/netcat/atari/src/nio.c
+* How to set the interrupt so that polls only occur when needed. https://github.com/FujiNetWIFI/fujinet-apps/tree/master/netcat/atari/src/main.c#L129
 
 ## Assembler
 
@@ -2506,4 +2520,3 @@ SCTR:   DS      1
 ## Any not here?
 
 Do you have an equivalent in other languages to put here, add it!
-
