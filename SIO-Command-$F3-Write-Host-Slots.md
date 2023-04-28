@@ -1,6 +1,6 @@
 This is a command for Device $70 - The FujiNet Device itself (see [[SIO-Commands-for-Device-ID-$70]]).
 
-# Read Device Slots ($F3) 
+# Write Host Slots ($F3) 
 
 ## Description
 Called to store the list of 8 stored hosts onto the #FUJINET. All eight hosts are stored verbatim, regardless of whether they were changed or not. It is assumed that the implementor has previously called [Read Host Slots](SIO-Command-%24F4-Read-Host-Slots) to populate the buffer, before any editing has occurred.
