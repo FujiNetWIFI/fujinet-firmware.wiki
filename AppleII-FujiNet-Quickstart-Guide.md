@@ -15,8 +15,8 @@
 The FujiApple is in it's 3rd revision of hardware, Rev000 being the most recent. Rev0 and Rev00 do not support CP/M without a hardware modification to the board but all other functions are supported. A SmartPort enabled Apple II is required. FujiNet emulates the following: SmartPort drives (HDV & PO), Disk II (WOZ & DSK), CP/M (with fixed FujiNet hardware), Modem, Printer (with custom Apple ii ROM).
 
 # Getting to Know Your FujiNet
-* There is no power switch for your FujiNet. It will obtain power from the SmartPort cable and power itself when the Apple is turned on.
-* The right side has a push/push MicroSD socket
+* The FujiNet will obtain power from the SmartPort cable and power itself when the Apple is turned on. There is no power switch for your FujiNet.
+* The right side has a push/push MicroSD socket. An SD card is not needed to use FujiNet.
 * There are 2 status LEDs; BOTTOM (white) is WiFi connection, TOP (YELLOW) is BUS (SmartPort) activity status.
 * There are 2 buttons; TOP (S2) is Reset, BOTTOM (S1) is To Be Determined
 * The left side has one IDC20 port for SmartPort/Disk II connections
@@ -34,6 +34,7 @@ The FujiApple is in it's 3rd revision of hardware, Rev000 being the most recent.
 * Apple IIe
 * Apple IIe Enhanced
 * Apple II Plus
+* Most clones of the above machines
 
 ### SmartPort ROM Cards
 * KBOOHK SPROM Card w/ SoftSP v5
@@ -43,7 +44,12 @@ The FujiApple is in it's 3rd revision of hardware, Rev000 being the most recent.
 * Yellowstone
 
 # Hooking Up FujiNet
-For systems with native SmartPort or a DB19 Disk Drive card you will need a DB19 to IDC20 adapter that connects to the FujiNet. The Disk II card can also be used with just an IDC20 cable. If using the Disk II card, be sure the cable is plugged in correctly to the Disk II or you could damage the FujiNet. IDC20 Pin 1 is marked on the FujiApple board with `J1`.
+For systems with native SmartPort or a DB19 Disk Drive card you will need a DB19 to IDC20 adapter that connects to the FujiNet.
+
+For systems with an ICD20 header (two rows of ten pins), connect the FujiNet with an IDC20 cable. If using the Disk II card, be sure the cable is plugged in correctly to the Disk II or you could damage the FujiNet. IDC20 Pin 1 is marked on the FujiApple board with `J1`. The FujiNet can work as Drive 1 or Drive 2, but start with Drive 1 for testing.
+
+For systems with slots, many combinations may work, but it is known to work with the SmartPort card in slot 5 and the Disk controller card in slot 6. SoftSP should be updated to v5.
+
 
 You can get adapters from the locations below:
 * [FujiNet DB19 to IDC20 adapter](https://mozzwald.com/product/db19-to-idc20-adapter-for-apple-ii/)
@@ -56,7 +62,7 @@ FujiNet is powered directly from the Apple II bus and no external power is requi
 
 ## Apple II+ / IIe
 
-The first time you power on the Apple II FujiNet will have it's CONFIG disk mounted. Press `CTRL-RESET`, type `PR#X` (X=whichever slot your DIY SoftSP ROM card is in), then press `ENTER`. The CONFIG disk will boot and display a list of the detected SmartPort devices; press `ENTER` to continue into CONFIG. See [Navigating Config](#Navigating-Config) below.
+The first time you power on the Apple II FujiNet will have it's CONFIG disk mounted. Press `CTRL-RESET` to get a prompt, then type `PR#X` (X=whichever slot your DIY SoftSP ROM card is in, ex: `PR#5`), then press `ENTER`. The CONFIG disk will boot and display a list of the detected SmartPort devices; press `ENTER` to continue into CONFIG. See [Navigating Config](#Navigating-Config) below.
 
 ## Apple IIc
 
