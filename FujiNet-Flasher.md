@@ -72,6 +72,9 @@ More info about the flashing issue in [this "espressif/esptool" bug report comme
 # Flashing a custom firmware file
 Sometimes the FujiNet development team may provide a custom firmware file (ZIP) to an end user for testing. This file can be flashed with FujiNet-Flasher. Previously, one had to run the flasher from the command line (`FujiNet-Flasher /path/to/firmware.zip`) to use a custom firmware file. The latest version has an option in the interface to select a local firmware file to flash.
 
+Download the latest version at [Fujinet Home](https://fujinet.online/download/)
+
+
 ![Screenshot from 2023-02-04 10-51-28](https://user-images.githubusercontent.com/1191098/216779537-bcc2ebd9-e1f4-4893-841d-55f4e5e833bf.png)
 
 # Creating a custom firmware file
