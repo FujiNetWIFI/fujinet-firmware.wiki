@@ -21,3 +21,18 @@ When configuring the firmware build, use `build_board = fujiapple-iec`.
 # Firmware
 
 You can follow the [Board Bring Up Guide](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/Board-Bring-Up-Software) to install PlatformIO and build firmware for Commodore.
+
+# Use FujiNet as a Modem
+* startup C64 with Fujinet attached to IEC
+
+```
+LOAD"ML:NETCAT",8
+RUN
+```
+
+In the NETCAT Type:
+```
+telnet://bbs.retroacademy.it:6510
+```
+
+Try out the Slideshows in PETSCI!
