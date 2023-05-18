@@ -295,6 +295,7 @@ _**As of November 2021, there are several bugs in the Espressif 32 IDF that need
    ~1. remove the EC-ACC certificate~ \
    [2022-01-22](https://discord.com/channels/655893677146636301/655893902380761091/934653523864465478) — The certificate appears to be fixed... "deprecating" this instruction until we're comfortable it's not an issue.
  1. Edit .platformio/packages/framework-espidf/components/newlib/platform_include/sys/dirent.h
+    * NOTE: Under windows this file be usually be at `%userprofile%\.platformio\packages\framework-espidf\components\newlib\platform_include\sys\dirent.h`
     * Add after the #includes:
         ```
         #ifdef __cplusplus
