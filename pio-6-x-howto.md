@@ -365,7 +365,7 @@ Example debug output:
 ## Upgrading
 Upgrading from 3.x to 6.1 the Easy Way
 
-If you have been using 3.x and want to clealy upgrade to 6.1 it's easy. Make sure you have no local work that isn't already pushed to some branch on the origin server. 
+If you have been using 3.x and want to cleanly upgrade to 6.1 it's easy. Make sure you have no local work that isn't already pushed to some branch on the origin server. 
 
 I'm using OSX and so I'm doing some of the scut work in a terminal. It should be nearly the same for Linux, OSX and WSL on Windows. The concept of a `home directory` should be something you know - as that is where platform io keeps all it's files (and we are going to clean them out!).
 
@@ -390,10 +390,12 @@ rm -rf ~/.platformio
 * Now start up start up Visual Studio Code
 
 * Open the new folder you created from the git clone that has the platformio.ini file:
+
 [[/images/ide-6-1-b.png]]
 
 
-Ensure that the line for the platform_version is 6.1.0:
+Ensure that the line for the platform_version is 6.1.0. If it's still 3.4 change it to 6.1.0
+
 [[/images/ide-6-1-c.png]]
 
 ```
