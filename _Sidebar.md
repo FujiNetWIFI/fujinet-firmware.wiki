@@ -4,7 +4,7 @@
 * [[Board bring up for FujiNet Platform.IO code]]
   * [[Board Bring Up Hardware]]
   * [[Board Bring Up Software]]
-     * [[Board Bring Up Software 3 4]]
+     * [[pio 3 x howto]]
   * [[Development Env for Apps]]
 * [[System Quickstarts]]
   * [[Atari FujiNet Quickstart Guide]]
