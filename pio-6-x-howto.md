@@ -402,28 +402,24 @@ esp32_platform_version = 6.1.0
 
 * Pick a platform, like Atari, uncomment the platform, the bus the board.
 
-* save the .ini
+* Save the .ini
 
 * restart VSC:
+
 [[/images/ide-6-1-e.png]]
-PIO will ask you to restart it.
 
 
 * On restart let VSC load all the PIO goodies...
+
 [[/images/ide-6-1-h.png]]
+
 [[/images/ide-6-1-i.png]]
 
 * If you see this in the Alien section you need to just re-start VSC again:
+
 [[/images/ide-6-1-f.png]]
 
 
-
-[[/images/ide-6-1-c.png]]
-[[/images/ide-6-1-d.png]]
-[[/images/ide-6-1-e.png]]
-
-[[/images/ide-6-1-j.png]]
-
-
+That should be all. Build and upload your new firmware with the new 6.1 PIO libraries.
 
 _EOD_
