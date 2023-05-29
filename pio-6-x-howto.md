@@ -1,6 +1,9 @@
-Bringing Up the Software for FujiNet
+Bringing Up the Software for FujiNet on Version 6.x of PlatformIO
 
-This document will take you thru the steps needed to build, modify and deploy the FujiNet project onto the ESP32 system that is the heart of the FujiNet Hardware Device. Even if you are builing a raw devkit with an ESP32 dev board [[Board Bring Up Hardware]] or if you are using a retail FuijNet purcahsed from one of the many vendors selling them, you will have to build the same project and upload it to your device.
+This document will take you thru the steps needed to build, modify and deploy the FujiNet project onto the ESP32 system that is the heart of the FujiNet Hardware Device.
+
+**May 2023 - Mozzwald announced that we have moved to version 6.1 of PIO!**
+[[/images/ide-6-1-a.png]]
 
 
 The production version of the #FujiNet firmware is being written in [Platform.IO](http://platformio.org/). If you want to help work on it, you'll need to bring up this version of the code on your hardware.
@@ -164,8 +167,7 @@ cp platformio-sample.ini platformio.ini
 
 Now open the project in Visual Studio Code by using the **Open Folder** option in the **File** menu and navigating to open the fujinet-platformio folder you cloned.  
 
-[[/images/fn_pio_OpenProject.png]]
-
+[[/images/ide-6-1-g.png]]
 
 You should now see "FUJINET-PLATFORMIO" in the Explorer menu bar (click on the top-left icon that looks like a couple of stacked pages) with various folders including `data`, `lib`, and `src`.
 
@@ -263,23 +265,31 @@ The TERMINAL section of Visual Studio Code will show the progress of the build. 
 
 ```
 [... bunch of text ...]
-
-Retrieving maximum program size .pio/build/fujinet-v1/firmware.elf
-Checking size .pio/build/fujinet-v1/firmware.elf
+Archiving .pio/build/fujinet-atari-v1/libfe1/libbus.a
+Indexing .pio/build/fujinet-atari-v1/libfe1/libbus.a
+Archiving .pio/build/fujinet-atari-v1/lib905/libFileSystem.a
+Indexing .pio/build/fujinet-atari-v1/lib905/libFileSystem.a
+Archiving .pio/build/fujinet-atari-v1/libbe1/libdevice.a
+Indexing .pio/build/fujinet-atari-v1/libbe1/libdevice.a
+Archiving .pio/build/fujinet-atari-v1/lib343/libhardware.a
+Indexing .pio/build/fujinet-atari-v1/lib343/libhardware.a
+Linking .pio/build/fujinet-atari-v1/firmware.elf
+Retrieving maximum program size .pio/build/fujinet-atari-v1/firmware.elf
+Checking size .pio/build/fujinet-atari-v1/firmware.elf
 Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
-RAM:   [          ]   1.1% (used 50036 bytes from 4521984 bytes)
-Flash: [=         ]  14.4% (used 1363069 bytes from 9437184 bytes)
-Building .pio/build/fujinet-v1/firmware.bin
-esptool.py v3.1
-Merged 2 ELF sections
-================================================================= [SUCCESS] Took 104.31 seconds 
+RAM:   [          ]   1.8% (used 81864 bytes from 4521984 bytes)
+Flash: [==        ]  22.7% (used 2138725 bytes from 9437184 bytes)
+Building .pio/build/fujinet-atari-v1/firmware.bin
+esptool.py v4.5
+Creating esp32 image...
+Merged 25 ELF sections
+Successfully created esp32 image.
+========================================================= [SUCCESS] Took 151.32 seconds =========================================================
 
-Environment    Status    Duration
--------------  --------  ------------
-fujinet-v1     SUCCESS   00:01:44.307
-================================================================== 1 succeeded in 00:01:44.307 
-
-Terminal will be reused by tasks, press any key to close it.
+Environment       Status    Duration
+----------------  --------  ------------
+fujinet-atari-v1  SUCCESS   00:02:31.319
+========================================================== 1 succeeded in 00:02:31.319 ==========================================================
 ```
 
 If you see output that indicates error conditions you won't have a firmware.bin file to upload. Make the corrections to ensure that the build completes and you have a firmware.bin create. This will be used in the next steps to flash the fujinet with the new functionality.
@@ -301,7 +311,7 @@ If everything works, the FujiNet board should automatically reboot and start run
 * Be in the correct git branch for the work you doing
 * Update code as required, saving when necessary
 * `Build` - will recomplie what is necessary given the changed files
-* `Upload File System Image` - use only if you have changed items in the `data` directory - like web or a CONFIG app for the platform. _It's not necessary to do this step if you have just made changed to the firmware code._
+* `Upload File System Image` - use **only** if you have changed items in the `data` directory - like web or a CONFIG app for the platform. _It's not necessary to do this step if you have just made changed to the firmware code._
 * `Upload and Monitor` - will upload the Firmware, reset the ESP32 and show debug output of the system in the VSC terminal area
 
 
@@ -352,14 +362,8 @@ Example debug output:
 12:55:05.386 > Setup complete @ 8154 (8149ms)
 ```
 
-### What is going where?
-Loading builds into the ESP32. This diagram shows what parts are pushed into the ESP32
-
-[[/images/fn_hbu_esp32_v1a.png]]
-
-
-
-## Upgrading from 3.x to 6.1 the Easy Way
+## Upgrading
+Upgrading from 3.x to 6.1 the Easy Way
 
 If you have been using 3.x and want to clealy upgrade to 6.1 it's easy. Make sure you have no local work that isn't already pushed to some branch on the origin server. 
 
@@ -384,9 +388,14 @@ rm -rf ~/.platformio
 ```
 
 * Now start up start up Visual Studio Code
-* Open the platformio.ini
+
+* Open the new folder you created from the git clone that has the platformio.ini file:
+[[/images/ide-6-1-b.png]]
+
 
 Ensure that the line for the platform_version is 6.1.0:
+[[/images/ide-6-1-c.png]]
+
 ```
 esp32_platform_version = 6.1.0
 ```
@@ -395,19 +404,24 @@ esp32_platform_version = 6.1.0
 
 * save the .ini
 
-* restart VSC
+* restart VSC:
+[[/images/ide-6-1-e.png]]
+PIO will ask you to restart it.
 
-* Let VSC load all the PIO goodies...
 
-[[/images/ide-6-1-a.png]]
-[[/images/ide-6-1-b.png]]
+* On restart let VSC load all the PIO goodies...
+[[/images/ide-6-1-h.png]]
+[[/images/ide-6-1-i.png]]
+
+* If you see this in the Alien section you need to just re-start VSC again:
+[[/images/ide-6-1-f.png]]
+
+
+
 [[/images/ide-6-1-c.png]]
 [[/images/ide-6-1-d.png]]
 [[/images/ide-6-1-e.png]]
-[[/images/ide-6-1-f.png]]
-[[/images/ide-6-1-g.png]]
-[[/images/ide-6-1-h.png]]
-[[/images/ide-6-1-i.png]]
+
 [[/images/ide-6-1-j.png]]
 
 
