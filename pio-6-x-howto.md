@@ -90,7 +90,7 @@ Once the `Reload Now` button appears, press it.
 
 Once Platform.IO is installed, a new tab should appear with PIO Home, with icons down its left side. Select **Platforms**[1]. You should then select **Embedded**[2]. You should then select the **Espressif 32** ESP32 platform for #FujiNet.
 
-On the pull-down ensure you choose version **3.4.0**
+On the pull-down ensure you choose version **6.1.0**
 
 Then click the install button[4].
 
@@ -176,8 +176,6 @@ Select the Explorer tab (upper-left-most icon) and open the `platformio.ini` fil
 In the top `[fujinet]` section, uncomment the `build_platform` and `build_bus` variable that targets the system you are building for. Also, uncomment the `build_board` variable that targets the physical hardware you are building for. Multiple `build_board` examples are provided in `platformio-sample.ini` but only one should be uncommented.
 
 ### Setting USB Speeds
-We were using 921600 for both upload and monitor speeds; however, we ran into a problem with one devit model that couldn't support that high rate, so dropped back to 460800. You can change the speeds back if your devkit works OK. Also have to change DEBUG_SPEED in  build_flags to match the monitor_speed.
-
 Unless you know exactly what you are doing, use 460800 as all speeds.
 
 Example:
@@ -185,41 +183,11 @@ Example:
 ```
 [fujinet]
 ; Espressif32 PlatformIO Version to use for building
-esp32_platform_version = 3.4.0
-;esp32_platform_version = 3.2.0 ; For Bluetooth support
-
-; Uncomment the platform, bus and board type you are building for below
-;build_platform = BUILD_ATARI
-;build_bus      = SIO
-;build_board    = fujinet-atari-v1       ; FujiNet for Atari v1.0 and up
-;build_board    = fujinet-v1-8mb         ; Atari generic/custom with 8mb flash
-;build_board    = fujinet-v1-4mb         ; Atari generic/custom with 4mb flash
-
-;build_platform = BUILD_ADAM
-;build_bus      = ADAMNET
-;build_board    = fujinet-adam-v1       ; FujiNet for Coleco ADAM v1.0
-
-;build_platform = BUILD_APPLE
-;build_bus      = IWM
-;build_board    = fujiapple-rev0         ; FujiApple Rev 0 Prototype
-;build_board    = fujiapple-fujinetv1    ; FujiApple using Atari FujiNet v1.0
-
-;build_platform = BUILD_CBM
-;build_bus      = IEC
-;build_board    = fujinet-cbm            ; Commodore IEC using Atari FujiNet
-
-build_platform = BUILD_LYNX
-build_bus      = comlynx
-;build_board    = fujinet-lynx-prototype ; Lynx Prototype PCB
-build_board    = fujinet-lynx-devkitc   ; Lynx with basic DEVKITC
-
-;build_platform = BUILD_S100
-;build_bus      = s100Bus
-;build_board    = fujinet-v1-8mb         ; ESP32-DEVKITC-VE
+esp32_platform_version = 6.1.0
 
 ```
 
-In the above example, I've commented out the LYNX platform and the devkitc. Ensure only one platform is ever enabled at build time. Simply uncomment the platform, bus and board you want to build and ensure any others are commented out.
+Ensure only one platform is ever enabled at build time. Simply uncomment the platform, bus and board you want to build and ensure any others are commented out.
 
 
 In the `[env]` section, you need to set the communications port your board is connected to. This port is used for both loading the FujiNet firmware on the board and viewing its debugging output. The speeds defined in the sample configuration file should work in most configurations, but you'll very likely need to change the port number.  `upload_port` and `monitor_port` are usually set to the same value, and `upload_speed` and `monitor_speed` are usually set to the same value.  
@@ -286,52 +254,6 @@ Expand the project environment for the `build_board` you have chosen in `platfor
 
 ![Screenshot from 2022-07-11 18-10-55](https://user-images.githubusercontent.com/1191098/178374187-4ec370f6-a131-4e52-a13b-fa0cfac94bbb.png)
 
-[[/images/fn_pio_important.png]]
-### Carefully Read this part
-
-_**As of November 2021, there are several bugs in the Espressif 32 IDF that need manual fixing until PlatformIO pulls in a newer version of ESP-IDF. These bugs affect the Espressif 32 PlatformIO version 3.4.0**_
-
- 1. ~Edit .platformio/packages/framework-espidf/components/mbedtls/esp_crt_bundle/cacrt_all.pem~ \
-   ~1. remove the EC-ACC certificate~ \
-   [2022-01-22](https://discord.com/channels/655893677146636301/655893902380761091/934653523864465478) — The certificate appears to be fixed... "deprecating" this instruction until we're comfortable it's not an issue.
- 1. Edit .platformio/packages/framework-espidf/components/newlib/platform_include/sys/dirent.h
-    * NOTE: Under windows this file be usually be at `%userprofile%\.platformio\packages\framework-espidf\components\newlib\platform_include\sys\dirent.h`
-    * Add after the #includes:
-        ```
-        #ifdef __cplusplus
-        extern "C" {
-        #endif
-        ```
-    * and at the very bottom:
-        ```
-        #ifdef __cplusplus
-        }
-        #endif
-        ```
-
-If you are comfortable with a terminal, there are some UNIX commands that can make these changes for you. They are listed below for you to use.
-
-This command will open the ifdef at the top of the dirent.h file:
-```
-gawk -i inplace '1;/#include\ <stdint.h>/{print "\n\n#ifdef __cplusplus\nextern \"C\" {\n#endif\n\n"}' ~/.platformio/packages/framework-espidf/components/newlib/platform_include/sys/dirent.h
-```
-
-This command will close the ifdef in the dirent.h file:
-```
-printf "\n\n\n#ifdef __cplusplus\n}\n#endif\n\n" >> ~/.platformio/packages/framework-espidf/components/newlib/platform_include/sys/dirent.h
-```
-
-You can verify the changes have been made to the file:
-
-```
-tail -n 10 ~/.platformio/packages/framework-espidf/components/newlib/platform_include/sys/dirent.h
-
-head -n 30 ~/.platformio/packages/framework-espidf/components/newlib/platform_include/sys/dirent.h
-```
-
-Of course you can always just open up the file ~/.platformio/packages/framework-espidf/components/newlib/platform_include/sys/dirent.h in your favorite text editor and make the appropriate changes.
-
-*******************************************************************************************************************************************
 
 Return to the Platform.IO tab, and choose `Build`.
 
@@ -434,6 +356,60 @@ Example debug output:
 Loading builds into the ESP32. This diagram shows what parts are pushed into the ESP32
 
 [[/images/fn_hbu_esp32_v1a.png]]
+
+
+
+## Upgrading from 3.x to 6.1 the Easy Way
+
+If you have been using 3.x and want to clealy upgrade to 6.1 it's easy. Make sure you have no local work that isn't already pushed to some branch on the origin server. 
+
+I'm using OSX and so I'm doing some of the scut work in a terminal. It should be nearly the same for Linux, OSX and WSL on Windows. The concept of a `home directory` should be something you know - as that is where platform io keeps all it's files (and we are going to clean them out!).
+
+### Open a terminal window and go to where you keep your local code repos
+
+Move the existing fujinet repo over to a new dir just in case we need it, git clone a fresh copy into a dir called fujinet-platformio_6.1
+```
+cd ~/code
+mv fujinet-platformio fujinet-platformio_3x
+git clone https://github.com/FujiNetWIFI/fujinet-platformio.git fujinet-platformio_6.1
+cd fujinet-platformio_6.1
+cp platformio-sample.ini platformio.ini
+```
+
+### Mean while, open a new terminal and move to your home directory
+
+Lets git rid of all the old 3.x platform io by deleting it. Ensure that you specify the platformio dir only when you do this:
+```
+rm -rf ~/.platformio
+```
+
+* Now start up start up Visual Studio Code
+* Open the platformio.ini
+
+Ensure that the line for the platform_version is 6.1.0:
+```
+esp32_platform_version = 6.1.0
+```
+
+* Pick a platform, like Atari, uncomment the platform, the bus the board.
+
+* save the .ini
+
+* restart VSC
+
+* Let VSC load all the PIO goodies...
+
+[[/images/ide-6-1-a.png]]
+[[/images/ide-6-1-b.png]]
+[[/images/ide-6-1-c.png]]
+[[/images/ide-6-1-d.png]]
+[[/images/ide-6-1-e.png]]
+[[/images/ide-6-1-f.png]]
+[[/images/ide-6-1-g.png]]
+[[/images/ide-6-1-h.png]]
+[[/images/ide-6-1-i.png]]
+[[/images/ide-6-1-j.png]]
+
 
 
 _EOD_
