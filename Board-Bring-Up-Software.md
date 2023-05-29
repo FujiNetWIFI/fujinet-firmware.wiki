@@ -14,3 +14,5 @@ This month, May 2023 we have moved the entire project to work with the 6.1 versi
 * To setup and use with the new 6x PIO - [[pio 6 x howto]]
 * To setup and use with the new 6x PIO - [[pio 3 x howto]]
 
+### If you are upgrading there is a guide
+[Guide for upgrading from 3.4 to 6.1](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/pio-6-x-howto#upgrading)
