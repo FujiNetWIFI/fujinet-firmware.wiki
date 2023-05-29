@@ -1,5 +1,12 @@
 Bringing Up the Software for FujiNet
 
+## Newer Version
+There is a newer version of PIO that the project is using! Please read:
+[[pio 6 x howto]]
+
+This document will remain here on the wiki for legacy purposes only.
+
+
 This document will take you thru the steps needed to build, modify and deploy the FujiNet project onto the ESP32 system that is the heart of the FujiNet Hardware Device. Even if you are builing a raw devkit with an ESP32 dev board [[Board Bring Up Hardware]] or if you are using a retail FuijNet purcahsed from one of the many vendors selling them, you will have to build the same project and upload it to your device.
 
 
