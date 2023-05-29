@@ -12,7 +12,7 @@ The production version of the #FujiNet firmware is being written in [Platform.IO
 This month, May 2023 we have moved the entire project to work with the 6.1 version of PIO. This document now links to the setup versions of each of the two versions for legacy support and to help people convert over to the new version.
 
 * To setup and use with the new 6x PIO - [[pio 6 x howto]]
-* To setup and use with the new 6x PIO - [[pio 3 x howto]]
+* Legacy guide for the 3x PIO - [[pio 3 x howto]]
 
 ### If you are upgrading there is a guide
 [Guide for upgrading from 3.4 to 6.1](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/pio-6-x-howto#upgrading)
