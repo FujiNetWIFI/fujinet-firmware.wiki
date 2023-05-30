@@ -38,7 +38,10 @@ User Documentation
 
 Hardware
 ----------
+### Build
 Hardware information is available on the [[Official Hardware Versions]] page (ports, button functions, etc). Details on previous versions are available on the [[Prototype Board Revisions]] page.
+### Buy
+You can buy a retail FujiNet from the links maintained on the [Fujinet.online Purchase Page](https://fujinet.online/purchase/)
 
 Setting up a TNFS Server
 ------------------------
@@ -58,6 +61,11 @@ FujiNet has been tested accessing a TNFS server both on a local network and acro
 
 ### Fun Note:
 The IEC bus support for Commodore systems also supports loading disk images via HTTP!
+
+
+Info For Testers
+----------------
+* [[Testing Plan]]
 
 
 Atari 8bit System Guides
@@ -93,24 +101,7 @@ The current device ID for #FujiNet is $70. These commands affect operation of th
 * [[Code Re-Org - Handling Different Systems]]
 * [[Using the Hash Channel Mode]]
 
-
-Development Info
-----------------
-
-* [[Active Branches]]
-* [[Printer Emulation]]
-
-### PLATFORM.IO code bring-up
-The PLATFORM.IO version of the code is also ready for a wider group of testers, which combines all of the individual Arduino tests into a single firmware, and this will be the production firmware.
-
-[[Board bring up for FujiNet Platform.IO code]]
-
 ### Useful External Documentation
 Links to external documents/sites that are related to #FujiNet development.
 
 [[Useful External Documentation]]
-
-Info For Testers
-----------------
-* [[Testing Plan]]
-
