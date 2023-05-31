@@ -2,10 +2,6 @@ Bringing Up the Software for FujiNet on Version 6.x of PlatformIO
 
 This document will take you thru the steps needed to build, modify and deploy the FujiNet project onto the ESP32 system that is the heart of the FujiNet Hardware Device.
 
-**May 2023 - Mozzwald announced that we have moved to version 6.1 of PIO!**
-[[/images/ide-6-1-a.png]]
-
-
 The production version of the #FujiNet firmware is being written in [Platform.IO](http://platformio.org/). If you want to help work on it, you'll need to bring up this version of the code on your hardware.
 
 ## Install USB to UART Driver
