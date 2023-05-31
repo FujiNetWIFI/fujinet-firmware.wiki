@@ -180,7 +180,7 @@ In the top `[fujinet]` section, uncomment the `build_platform` and `build_bus` v
 **May 2023** - all devs should be using PIO version 6.1.0. At the bottom of the doc is guide to upgrade cleanly.
 There are three required entries: esp32_platform_version, esp32_platform_packages, esp32s3_platform_version. The correct values are below. You must have two keys (esp32_platform_packages should be empty) with the values set to 6.1.0 for proper build. 
 
-The ESP32's3' is a newer board that is also supported by FujiNet for certian boards.
+The ESP32's3' is a newer ESP SOC that is supported by FujiNet for certian boards (a2retronet).
 
 Example:
 
