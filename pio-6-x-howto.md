@@ -157,7 +157,11 @@ If you are not comfortable using SSH keys you can also use Personal Access Token
 Again, this is a requirement if you are adding and fixing code and making PR requests to help FujiNet. It is not required to simply pull the latest code, build it and flash your FujiNet.
 
 
-## Create a platformio.ini file from the sample before opening the project
+***
+
+## Configuring your PlatformIO.ini file
+
+### Create a platformio.ini file from the sample before opening the project
 
 Before opening the project, copy the file in the project folder you just cloned (`fujinet-platformio`) named `platformio-sample.ini` to `platformio.ini`.  This file both tells the PlatformIO extension in Visual Studio Code that this is a PlatformIO project, and is the place you'll adjust settings for your particular hardware configuration (see below).  For example:
 
@@ -182,7 +186,12 @@ There are three required entries: esp32_platform_version, esp32_platform_package
 
 The ESP32's3' is a newer ESP SOC that is supported by FujiNet for certian boards (a2retronet).
 
-Example:
+
+### Configuring the [fujinet] section
+* set the pio version
+* set the specific board to build (Apple, Atari, etc...)
+
+### Set the PIO Version:
 
 ```
 [fujinet]
@@ -192,9 +201,33 @@ esp32_platform_packages =
 esp32s3_platform_version = 6.1.0
 
 ```
-
 Ensure only one platform (ie. 6.1.0) is ever enabled at build time. Simply uncomment the platform, bus and board you want to build and ensure any others are commented out.
 
+### Set the build_platform:
+You must pick at least one platform to build. Uncomment the platform, bus and board, make sure only one platform is chosen per build!
+
+In this example I've chosent to build for the Atari.
+```
+; Uncomment the platform, bus and board type you are building for below
+build_platform = BUILD_ATARI
+build_bus      = SIO
+build_board    = fujinet-atari-v1       ; FujiNet for Atari v1.0 and up
+;build_board    = fujinet-v1-8mb         ; Atari generic/custom with 8mb flash
+;build_board    = fujinet-v1-4mb         ; Atari generic/custom with 4mb flash
+
+;build_platform = BUILD_ADAM
+;build_bus      = ADAMNET
+;build_board    = fujinet-adam-v1       ; FujiNet for Coleco ADAM v1.0
+
+;build_platform = BUILD_APPLE
+;build_bus      = IWM
+;build_board    = fujiapple-rev0         ; FujiApple Rev 0 Prototype
+;build_board    = fujiapple-fujinetv1   ; FujiApple using Atari FujiNet v1.0
+
+```
+
+### Setup the [env] Section:
+* Setup global attributes that apply to all builds
 
 In the `[env]` section, you need to set the communications port your board is connected to. This port is used for both loading the FujiNet firmware on the board and viewing its debugging output. The speeds defined in the sample configuration file should work in most configurations, but you'll very likely need to change the port number.  `upload_port` and `monitor_port` are usually set to the same value, and `upload_speed` and `monitor_speed` are usually set to the same value.  
 
@@ -215,36 +248,19 @@ You can see what your local USB device is named by clicking on the Devices tab, 
 
 [[/images/fn_pio_DeviceName.png]]
 
-If you'd like to change build settings, you should change them in the `[env:]` section. The main setting that is of interest here is the `build_flags` which makes certain changes when building the firmware code. Build flags of interest are:
+### Setup the [env:BOARD] Section
+If you'd like to change build settings, you should change them in the `[env:[BOARD]` section. The main setting that is of interest here is the `build_flags` which makes certain changes when building the firmware code. Build flags of interest are:
 
 **Atari Example:**
-
-* JTAG: Enables support for JTAG debugging.
-* DEBUG_SPEED: Set's the FujiNet's debug output log speed. This should match the `monitor_speed` setting in the `[env]` section.
-* BLUETOOTH_SUPPORT: Enables FujiNet's Bluetooth support. As the Bluetooth library is relatively large, disabling this can reduce required system resources.
-* FN_HISPEED_INDEX: This is the "POKEY divisor" value FujiNet uses when communicating over the Atari SIO bus. The value is '6' by default, which is compatible with SpartDOS's high-speed mode. You can set this to '0' if you have an Atari OS that supports it.
-* NO_BUTTONS: disables button activity within the code for custom boards that do not have them
-* VERBOSE_xxx: Several VERBOSE flags that give more debugging information from FujiNet
-
 Note that a semicolon before a value makes it disabled or use the default value.  
 
-This example has JTAG disabled but Bluetooth enabled and debug monitor speed set to 921,600 baud:
+* Every board env section must have a PINMAP set (uncommented). The PINMAPS define how the ESP32 pins are used on the various boards and it's possible to configure a certian physical board to use the PINs for different inputs and outputs.
 
-```
-[env]
-build_flags =
-   ; -D JTAG
-   -D BLUETOOTH_SUPPORT
-   -D DEBUG_SPEED=921600
-```
-
-The `build_board` variable chosen above selects a more specific `[env]` targeting specific hardware. There are additional `build_flags` in these sections that relate specifically to the platform selected. You may (un)comment `build_flags` in this section as needed BUT do NOT uncomment the `PINMAP_XXXX` line as this is needed to define which pins are used by the ESP32 (these are defined in `include/pinmap.h`).
-
-**Atari Example:**
 ```
 ; FujiNet for Atari v1.0 and up (ESP32 WROVER 16MB Flash, 8MB PSRAM)
 [env:fujinet-atari-v1]
 platform = espressif32@${fujinet.esp32_platform_version}
+platform_packages = ${fujinet.esp32_platform_packages}
 board = fujinet-v1
 build_type = debug
 build_flags =
@@ -254,6 +270,29 @@ build_flags =
     ;-D VERBOSE_SIO         ; Debug SIO
     ;-D VERBOSE_ATX         ; Debug ATX files
     ;-D FN_HISPEED_INDEX=0  ; Set SIO High Speed Index
+
+```
+
+The `build_board` variable chosen above selects a more specific `[env]` targeting specific hardware. There are additional `build_flags` in these sections that relate specifically to the platform selected. You may (un)comment `build_flags` in this section as needed BUT do NOT uncomment the `PINMAP_XXXX` line as this is needed to define which pins are used by the ESP32 (these are defined in `include/pinmap.h`).
+
+**Apple Example:**
+```
+; FujiApple Rev 0 Prototype (ESP32-DEVKITC-VE 8MB Flash, 8MB PSRAM)
+[env:fujiapple-rev0]
+platform = espressif32@${fujinet.esp32_platform_version}
+platform_packages = ${fujinet.esp32_platform_packages}
+board = fujinet-v1-8mb
+build_type = debug
+build_flags =
+    ${env.build_flags}
+    -D PINMAP_A2_REV0
+    ;-D DBUG2 ; enable monitor messages for a release build
+    ;-D EXTRA ; enable DRIVE2 pin as extra debugging signal for logic analyzer
+    ;-D DISKII_DRIVE1 ; Disk ][ Emulation should trigger on DRIVE1
+    ;-D DISKII_DRIVE2 ; Disk ][ emulation should trigger on DRIVE2
+    ;-D MASTERIES_SPI_FIX ; Hardware mod for Masteries Rev0
+    ;-D NO3STATE ; no external tri-state on FN data out to A2, done internally
+
 ```
 
 ## Attempt to compile
@@ -445,3 +484,5 @@ esp32s3_platform_version = 6.1.0
 That should be all. Build and upload your new firmware with the new 6.1 PIO libraries.
 
 _EOD_
+
+***
