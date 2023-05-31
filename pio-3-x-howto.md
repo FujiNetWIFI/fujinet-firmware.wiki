@@ -14,7 +14,7 @@ The production version of the #FujiNet firmware is being written in [Platform.IO
 
 ## Install USB to UART Driver
 
-You may need to install the USB to UART driver for your operating system available from [Silicon Labs](https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers)
+You may need to install the USB to UART driver for your operating system available from [Silicon Labs](https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers). If you have a custom FujiNet device, some esp32 developer boards may not use the Silicon Labs CP2102 USB UART chip which is on official FujiNet hardware. Check with the board manufacturer and install the appropriate USB UART driver for your devkit board.
 
 ## Install git
 
