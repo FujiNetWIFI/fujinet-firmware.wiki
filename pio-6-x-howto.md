@@ -383,13 +383,13 @@ _from May 2023_
 ## Upgrading
 Upgrading from 3.x to 6.1 the Easy Way
 
-If you have been using 3.x and want to cleanly upgrade to 6.1 it's easy. Make sure you have no local work that isn't already pushed to some branch on the origin server. 
+If you have been using 3.x and want to cleanly upgrade to 6.1 it's easy. Make sure you have no local work that isn't already pushed to some branch on the origin server as we are going to potentially delete some files.
 
-I'm using OSX and so I'm doing some of the scut work in a terminal. It should be nearly the same for Linux, OSX and WSL on Windows. The concept of a `home directory` should be something you know - as that is where platform io keeps all it's files (and we are going to clean them out!).
+I'm using OSX and so I'm doing some of the work in a terminal. It should be nearly the same for Linux, OSX and WSL on Windows. The concept of a `home directory` should be something you know - that is where platformIO keeps all its files (and we are going to clean them out).
 
 ### Open a terminal window and go to where you keep your local code repos
 
-Move the existing fujinet repo over to a new dir just in case we need it, git clone a fresh copy into a dir called fujinet-platformio_6.1
+Move the existing fujinet repo over to a new dir just in case we need it, then git clone a fresh copy into a dir called fujinet-platformio_6.1
 ```
 cd ~/code
 mv fujinet-platformio fujinet-platformio_3x
@@ -398,9 +398,10 @@ cd fujinet-platformio_6.1
 cp platformio-sample.ini platformio.ini
 ```
 
-### Mean while, open a new terminal and move to your home directory
+### Meanwhile, open a new terminal and move to your home directory.
+We are going to delete all the old platformIO files on your system. If you wish to keep them don't do this or rename the folder.
 
-Lets git rid of all the old 3.x platform io by deleting it. Ensure that you specify the platformio dir only when you do this:
+Lets git rid of all the old 3.x platformIO libraries by deleting them. Ensure that you specify the platformio dir only when you do this:
 ```
 rm -rf ~/.platformio
 ```
@@ -412,15 +413,19 @@ rm -rf ~/.platformio
 [[/images/ide-6-1-b.png]]
 
 
-Ensure that the line for the platform_version is 6.1.0. If it's still 3.4 change it to 6.1.0
-
-[[/images/ide-6-1-c.png]]
+In the [fujinet] section (top) ensure that the line for the platform_version is 6.1.0. If it's still 3.4 change it to 6.1.0. Ensure that esp32s3_platform_version also has 6.1.0 as its value. esp32_platform_packages should be empty (but it's required).
 
 ```
+[fujinet]
+; Espressif32 PlatformIO Version to use for building
 esp32_platform_version = 6.1.0
+esp32_platform_packages = 
+esp32s3_platform_version = 6.1.0
 ```
 
-* Pick a platform, like Atari, uncomment the platform, the bus the board.
+* ensure your USB device is set to the proper device in the [env] section
+
+* Pick a platform to build, like Atari; uncomment the platform, the bus the board.
 
 * Save the .ini
 
@@ -428,14 +433,11 @@ esp32_platform_version = 6.1.0
 
 [[/images/ide-6-1-e.png]]
 
-
 * On restart let VSC load all the PIO goodies...
-
-[[/images/ide-6-1-h.png]]
 
 [[/images/ide-6-1-i.png]]
 
-* If you see this in the Alien section you need to just re-start VSC again:
+* If you see this when clicking on the Alien head you need to just re-start VSC again, or you have commented out the esp32s3 key in the [fujinet] section of the platformio.ini file:
 
 [[/images/ide-6-1-f.png]]
 
