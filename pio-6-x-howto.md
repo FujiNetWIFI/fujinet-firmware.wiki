@@ -177,8 +177,10 @@ Select the Explorer tab (upper-left-most icon) and open the `platformio.ini` fil
 
 In the top `[fujinet]` section, uncomment the `build_platform` and `build_bus` variable that targets the system you are building for. Also, uncomment the `build_board` variable that targets the physical hardware you are building for. Multiple `build_board` examples are provided in `platformio-sample.ini` but only one should be uncommented.
 
-### Setting USB Speeds
-Unless you know exactly what you are doing, use 460800 as all speeds.
+**May 2023** - all devs should be using PIO version 6.1.0. At the bottom of the doc is guide to upgrade cleanly.
+There are three required entries: esp32_platform_version, esp32_platform_packages, esp32s3_platform_version. The correct values are below. You must have those three keys (esp32_platform_packages should be empty) with the values set to 6.1.0 for proper build. 
+
+The ESP32's3' is a newer board that is also supported by FujiNet for certian boards.
 
 Example:
 
@@ -186,22 +188,26 @@ Example:
 [fujinet]
 ; Espressif32 PlatformIO Version to use for building
 esp32_platform_version = 6.1.0
+esp32_platform_packages = 
+esp32s3_platform_version = 6.1.0
 
 ```
 
-Ensure only one platform is ever enabled at build time. Simply uncomment the platform, bus and board you want to build and ensure any others are commented out.
+Ensure only one platform (ie. 6.1.0) is ever enabled at build time. Simply uncomment the platform, bus and board you want to build and ensure any others are commented out.
 
 
 In the `[env]` section, you need to set the communications port your board is connected to. This port is used for both loading the FujiNet firmware on the board and viewing its debugging output. The speeds defined in the sample configuration file should work in most configurations, but you'll very likely need to change the port number.  `upload_port` and `monitor_port` are usually set to the same value, and `upload_speed` and `monitor_speed` are usually set to the same value.  
+
+**Note on USB Speeds:** all speeds should be **460800** this is used for maximum compatibility.
 
 Example:
 
 ```
 [env]
 upload_port = /dev/ttyUSB0
-upload_speed = 921600
+upload_speed = 460800
 monitor_port = /dev/ttyUSB0
-monitor_speed = 921600
+monitor_speed = 460800
 
 ```
 
@@ -210,6 +216,8 @@ You can see what your local USB device is named by clicking on the Devices tab, 
 [[/images/fn_pio_DeviceName.png]]
 
 If you'd like to change build settings, you should change them in the `[env:]` section. The main setting that is of interest here is the `build_flags` which makes certain changes when building the firmware code. Build flags of interest are:
+
+**Atari Example:**
 
 * JTAG: Enables support for JTAG debugging.
 * DEBUG_SPEED: Set's the FujiNet's debug output log speed. This should match the `monitor_speed` setting in the `[env]` section.
@@ -232,7 +240,7 @@ build_flags =
 
 The `build_board` variable chosen above selects a more specific `[env]` targeting specific hardware. There are additional `build_flags` in these sections that relate specifically to the platform selected. You may (un)comment `build_flags` in this section as needed BUT do NOT uncomment the `PINMAP_XXXX` line as this is needed to define which pins are used by the ESP32 (these are defined in `include/pinmap.h`).
 
-Atari Example:
+**Atari Example:**
 ```
 ; FujiNet for Atari v1.0 and up (ESP32 WROVER 16MB Flash, 8MB PSRAM)
 [env:fujinet-atari-v1]
@@ -316,50 +324,60 @@ If everything works, the FujiNet board should automatically reboot and start run
 
 
 Example debug output:
-
+_from May 2023_
 ```
-12:54:57.236 > --~--~--~--
-12:54:57.236 > FujiNet 0.5.8d6b340f 2022-01-27 04:16:40 Started @ 5
-12:54:57.237 > Starting heap: 4396479
-12:54:57.272 > Detected Hardware Version: 1.0
-12:54:57.423 > SPIFFS mounted.
-12:54:57.505 > SD mounted.
-12:54:57.505 > fnConfig::load
-12:54:57.505 > Load fnconfig.ini from SD
-12:54:57.505 > fopen = ok
-12:54:57.509 > fnConfig::load read 631 bytes from config file
-12:54:57.569 > SPIFFS Config Storage: Enabled
-12:54:57.571 > fnConfig::load read 631 bytes from SPIFFS config file
-12:54:57.679 > WIFI_EVENT_STA_START
-12:54:57.679 > WiFi connect attempt to SSID "_irisindigo_"
-12:54:57.681 > esp_wifi_connect returned 0
-12:54:57.681 > 
-12:54:57.681 > IWM FujiNet based on SmartportSD v1.15
-12:54:57.683 > 
-12:54:57.683 > IWM GPIO configured
-12:54:57.683 > IWM timer started
-12:54:57.683 > mounting serverResolving hostname "3.211.118.17"
-12:54:57.683 > Resolved to address 3.211.118.17
-12:54:57.683 > TNFS mount 3.211.118.17[3.211.118.17]:16384
-12:54:57.683 > could not send data: 118Failed to send packet - retrying
-12:54:58.425 > WIFI_EVENT_STA_CONNECTED
-12:54:58.677 > could not send data: 118Failed to send packet - retrying
-12:54:59.566 > IP_EVENT_STA_GOT_IP
-12:54:59.566 > Obtained IP address: 10.0.0.151
-12:54:59.566 > SNTP client start
-12:54:59.568 > Starting web server on port 80
-12:54:59.742 > TNFS mount successful. session: 0x18f8, version: 0x0102, min_retry: 1000ms
-12:54:59.743 > vfs_tnfs_register "/tnfs0x3ffc367c" @ 0x3ffc367c = 0 "ESP_OK"
-12:54:59.745 > 
-12:54:59.745 > opening fileTNFS open file: "/APPLE/A2OSX.PO" (0x0001, 0x01b6)
-12:54:59.850 > File opened, handle ID: 0, size: 33553920, pos: 0
-12:54:59.850 > 
-12:54:59.850 > Testing file tnfs_lseek currpos=0, pos=0, typ=1
-12:55:00.383 > SNTP time sync event: Sat Jan 29, 12:55:00 2022 -0500
-12:55:00.394 > 
-12:55:00.394 > file open good
-12:55:00.396 > Demo TNFS file open complete - remember to remove this codeAvailable heap: 4166023
-12:55:05.386 > Setup complete @ 8154 (8149ms)
+11:13:54.958 > --~--~--~--
+11:13:54.958 > FujiNet v1.0 2023-05-07 08:00:00 Started @ 5
+11:13:54.958 > Starting heap: 4334920
+11:13:54.958 > [src/main.cpp:50] main_setup(): Heap: 189551
+11:13:54.958 > 
+11:13:54.958 > Detected Hardware Version: 1.6.1 and up
+11:13:54.958 > Safe Reset button ENABLED on GPIO 14
+11:13:54.958 > SPIFFS mounted.
+11:13:54.958 > SD mounted.
+11:13:54.958 > fnConfig::load
+11:13:54.958 > Load fnconfig.ini from SD
+11:13:54.958 > fopen = /fnconfig.ini : ok
+11:13:54.958 > fnConfig::load read 911 bytes from config file
+11:13:54.958 > Reading wifi section
+11:13:54.958 > SPIFFS Config Storage: Enabled
+11:13:54.958 > fnConfig::load read 911 bytes from SPIFFS config file
+11:13:54.958 > disk UNMOUNT
+11:13:54.958 > disk MOUNT
+11:13:54.958 > ATR MOUNT
+11:13:54.958 > Percom Block Dump
+11:13:54.958 > -----------------
+11:13:54.958 > Num Tracks: 1
+11:13:54.958 > Step Rate: 1
+11:13:54.958 > Sectors per Track: 720
+11:13:54.958 > Num Sides: 0
+11:13:54.958 > Density: 0
+11:13:54.958 > Sector Size: 128
+11:13:54.958 > Drive Present: 255
+11:13:54.958 > Reserved1: 0
+11:13:54.958 > Reserved2: 0
+11:13:54.958 > Reserved3: 0
+11:13:54.958 > mounted ATR: paragraphs=5760, sect_size=128, sect_count=720, disk_size=0
+11:13:54.958 > Creating a default printer using FS_SDFAT storage and type 1
+11:13:54.958 > ModemSniffer::ModemSniffer(FS_SDFAT)
+11:13:54.958 > SIO SETUP
+11:13:54.958 > Set HSIO baud from 0 to 67431 (index 6), alt=68209
+11:13:54.958 > Available heap: 4242396
+11:13:54.958 > Setup complete @ 763 (758ms)
+11:13:54.958 > [src/main.cpp:253] main_setup(): Low Heap: 169187
+11:13:54.959 > 
+11:13:54.959 > WiFiManager::start() complete
+11:13:54.959 > WiFiManager attempting to connect:
+11:13:54.959 > ssid = [YOURSID]
+11:13:54.959 > WiFi connect attempt to SSID "GIANT"
+11:13:54.959 > WIFI_EVENT_STA_STARTesp_wifi_connect returned 0
+11:13:54.959 > 
+11:13:54.959 > WIFI_EVENT_STA_CONNECTED
+11:13:54.959 > IP_EVENT_STA_GOT_IP
+11:13:54.959 > Obtained IP address: 192.168.251.248
+11:13:54.959 > SNTP client start
+11:13:54.959 > Starting web server on port 80
+11:13:54.959 > SNTP time sync event: Wed May 31, 11:13:17 2023 -0400
 ```
 
 ## Upgrading
