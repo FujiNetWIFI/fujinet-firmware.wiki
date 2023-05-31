@@ -178,7 +178,7 @@ Select the Explorer tab (upper-left-most icon) and open the `platformio.ini` fil
 In the top `[fujinet]` section, uncomment the `build_platform` and `build_bus` variable that targets the system you are building for. Also, uncomment the `build_board` variable that targets the physical hardware you are building for. Multiple `build_board` examples are provided in `platformio-sample.ini` but only one should be uncommented.
 
 **May 2023** - all devs should be using PIO version 6.1.0. At the bottom of the doc is guide to upgrade cleanly.
-There are three required entries: esp32_platform_version, esp32_platform_packages, esp32s3_platform_version. The correct values are below. You must have those three keys (esp32_platform_packages should be empty) with the values set to 6.1.0 for proper build. 
+There are three required entries: esp32_platform_version, esp32_platform_packages, esp32s3_platform_version. The correct values are below. You must have two keys (esp32_platform_packages should be empty) with the values set to 6.1.0 for proper build. 
 
 The ESP32's3' is a newer board that is also supported by FujiNet for certian boards.
 
