@@ -357,13 +357,16 @@ If everything works, the FujiNet board should automatically reboot and start run
 
 * Be in the correct git branch for the work you doing
 * Update code as required, saving when necessary
-* `Build` - will recomplie what is necessary given the changed files
+* `Upload and Monitor` - will compile, build and upload the Firmware, reset the ESP32 and show debug output of the system in the VSC terminal area
+* `Build` - will just recompile what is necessary given the changed files
 * `Upload File System Image` - use **only** if you have changed items in the `data` directory - like web or a CONFIG app for the platform. _It's not necessary to do this step if you have just made changed to the firmware code._
-* `Upload and Monitor` - will upload the Firmware, reset the ESP32 and show debug output of the system in the VSC terminal area
+* `Monitor` - show debug output of the system in the VSC terminal area if you need to attach to a working FN
 
 
 Example debug output:
-_from May 2023_
+* from May 2023
+* with -D VERBOSE_TNFS -D VERBOSE_DISK enabled!
+
 ```
 11:13:54.958 > --~--~--~--
 11:13:54.958 > FujiNet v1.0 2023-05-07 08:00:00 Started @ 5
