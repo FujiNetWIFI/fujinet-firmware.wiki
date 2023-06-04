@@ -79,15 +79,34 @@ https://drive.google.com/drive/folders/11WIu8rD_7pIDaET7dqTeA73CvX0jkxz2?usp=sha
 * USER 1: JANUS Linker
 * USER 2: JANUS Example Programs
 
-## K: Super Directory 1.37
+## K: Super Directory
 
-* USER 0: SUper Directory 1.37
+* USER 0: Super Directory 1.37
+* USER 1: Peter Schorn's SPL v1.03.16
+* USER 2: muSIMP-80 v2.14
+* USER 3: muSIMP-80 v2.12
 
 ## L: MicroShell (unix-like-shell)
+
+* USER 0: MicroShell v2.0
+* USER 1: 
+* USER 2: 
+* USER 3: LISP/80 v1.1 and muLISP-80 v2.0
 
 ## M: Spreadsheet Programs
 
 * USER 0: Microsoft Multiplan 1.05
 * USER 1: Sorcim SuperCalc 2.0
+* USER 3: Multitasking Basic Compiler v2.6g
+
+## N: Games
+
+* USER 0: NEMESIS
+* USER 1: C/80 Compiler 3.0
+
+## O: Cobol compiler
+
+* USER 1: C/80 Compiler 3.0
+* USER 0: CIS COBOL V4.5 MICRO FOCUS
 
 
