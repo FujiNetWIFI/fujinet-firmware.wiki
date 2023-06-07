@@ -36,3 +36,18 @@ telnet://bbs.retroacademy.it:6510
 ```
 
 Try out the Slideshows in PETSCI!
+
+# Loading and running Apps
+
+```
+LOAD"TNFS://apps.irata.online/petsciiterm.prg",12
+RUN
+```
+
+or 
+
+```
+LOAD"TNFS://APPS.IRATA.ONLINE/COMMODORE/TESTS/ISS",12
+RUN
+```
+
