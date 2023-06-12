@@ -49,6 +49,8 @@ There are two network disk devices running in the CBM firmware: the standard (fo
 ### TNFS
 Loading via TNFS should be familar if you have used FN on other supported platforms.
 
+Note about CASE: In these and other examples you may see the LOAD command used with URIs that are upper or lower case. Due to the strangeness of PETSCII you should always be typing in UPPER CASE. When the URIs are sent out to the remote servers they will become lower case. So even if you see an example in lowercase here, type it on the Commodore in uppercase.
+
 ```
 LOAD"TNFS://apps.irata.online/petsciiterm.prg",12
 LOAD"TNFS://APPS.IRATA.ONLINE/COMMODORE/TESTS/ISS",12
