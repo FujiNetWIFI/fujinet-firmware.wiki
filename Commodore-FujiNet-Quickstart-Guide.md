@@ -1,5 +1,8 @@
 Commodore 64 Quickstart Guide
 -----------------------------
+Version and Date: June 2023
+The information in this page is relevant for the time around June 2023.
+
 
 # Hardware Options
 
@@ -37,17 +40,44 @@ telnet://bbs.retroacademy.it:6510
 
 Try out the Slideshows in PETSCI!
 
+
 # Loading and running Apps
+
+There are two network disk devices running in the CBM firmware: the standard (for FujiNet) TNFS device (given number 12 for CMB kernel) and the ML (Meatloaf) HTTP device 
+
+
+### TNFS
+Loading via TNFS should be familar if you have used FN on other supported platforms.
 
 ```
 LOAD"TNFS://apps.irata.online/petsciiterm.prg",12
-RUN
-```
-
-or 
-
-```
 LOAD"TNFS://APPS.IRATA.ONLINE/COMMODORE/TESTS/ISS",12
+
+
 RUN
 ```
+
+Some more examples:
+```
+LOAD"TNFS://FUJINET.DILLER.ORG/C64/digdug.prg",12
+LOAD"TNFS://FUJINET.DILLER.ORG/C64/digdug-6dh.prg",12
+LOAD"TNFS://FUJINET.DILLER.ORG/C64/cds-test.prg",12
+
+RUN
+```
+
+
+### MeatLoaf
+Loading via meatloaf is done with the ML: prefix in the LOAD command. Some samples are below.
+All the programs are 
+```
+LOAD"ML:GAME$",8
+
+ LOAD"ML:EMPIRE",8,1
+
+ LOAD"ML:DIGDUG",8,1
+```
+
+More information is available at https://meatloaf.cc
+
 
