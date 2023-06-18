@@ -66,7 +66,7 @@
 30 CLOSE #1
 40 END
 ```
-
+* (continued)
 ** Protocol adapters can add their own commands to deal with specific needs, such as the HTTP adapter adding commands to specify HTTP headers, the TCP adapter can accept waiting listening connections, and the UDP adapter can quickly change the destination address for a packet.
 ** open I/O channels can have special channel modes, such as JSON, to parse incoming JSON, and query it for specific bits of data. (Weather, ISS tracker, etc use this.)
 ** For protocols that expose filesystems (HTTP, FTP, SMB, TNFS, etc.), you can deal with resources on a file by file basis, if needed (bypassing disk images).
