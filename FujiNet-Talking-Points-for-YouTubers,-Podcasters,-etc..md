@@ -28,19 +28,19 @@
 ## P:
 
 * Printers supported on Atari:
-** file printer (get raw printed output)
-** Atari 820 (40 column roll printer)
-** Atari 822 (40 column thermal printer with graphics)
-** Atari 825 (80 column Centronics 737 printer with all sorts of commands)
-** Atari 1020 (a plotter licensed from Alps, four pens)
-** Atari 1025 (80 column dot matrix printer licensed from Oki, the Microline 80)
-** Atari 1027 (80 column letter quality printer) 
-** Atari 1029 (80 column dot matrix printer)
-** Atari XMM801 (80 column dot matrix printer from Citizen)
-** Atari XDM121 (80 column daisy wheel printer)
-** Epson MX/FX-80 (works great in Print Shop!)
-** GRANTIC (a special printer that can be used with PRANTIC to dump screens)
-** HTML printer (great for capturing BASIC listings to web pages!)
+* file printer (get raw printed output)
+* Atari 820 (40 column roll printer)
+* Atari 822 (40 column thermal printer with graphics)
+* Atari 825 (80 column Centronics 737 printer with all sorts of commands)
+* Atari 1020 (a plotter licensed from Alps, four pens)
+* Atari 1025 (80 column dot matrix printer licensed from Oki, the Microline 80)
+* Atari 1027 (80 column letter quality printer) 
+* Atari 1029 (80 column dot matrix printer)
+* Atari XMM801 (80 column dot matrix printer from Citizen)
+* Atari XDM121 (80 column daisy wheel printer)
+* Epson MX/FX-80 (works great in Print Shop!)
+* GRANTIC (a special printer that can be used with PRANTIC to dump screens)
+* HTML printer (great for capturing BASIC listings to web pages!)
 * Once something is printed, use the web admin to grab a PDF to print it on your modern printer!
 
 ## R:
@@ -55,8 +55,8 @@
 
 * A totally new device for doing network operations.
 * Uses protocol adapters to simplify the use of complex protocols and make them into something the Atari can understand and use at its leisure.
-** Available protocol adapters: TCP, UDP, TELNET, HTTP/S, FTP, SSH, SMB, TNFS, and more can and will be added.
-** Can be used from any Atari application and language, from BASIC, to AtariWriter.
+* Available protocol adapters: TCP, UDP, TELNET, HTTP/S, FTP, SSH, SMB, TNFS, and more can and will be added.
+* Can be used from any Atari application and language, from BASIC, to AtariWriter.
 
 ### N: BASIC Example
 
@@ -66,10 +66,9 @@
 30 CLOSE #1
 40 END
 ```
-* (continued)
-** Protocol adapters can add their own commands to deal with specific needs, such as the HTTP adapter adding commands to specify HTTP headers, the TCP adapter can accept waiting listening connections, and the UDP adapter can quickly change the destination address for a packet.
-** open I/O channels can have special channel modes, such as JSON, to parse incoming JSON, and query it for specific bits of data. (Weather, ISS tracker, etc use this.)
-** For protocols that expose filesystems (HTTP, FTP, SMB, TNFS, etc.), you can deal with resources on a file by file basis, if needed (bypassing disk images).
+* Protocol adapters can add their own commands to deal with specific needs, such as the HTTP adapter adding commands to specify HTTP headers, the TCP adapter can accept waiting listening connections, and the UDP adapter can quickly change the destination address for a packet.
+* open I/O channels can have special channel modes, such as JSON, to parse incoming JSON, and query it for specific bits of data. (Weather, ISS tracker, etc use this.)
+* For protocols that expose filesystems (HTTP, FTP, SMB, TNFS, etc.), you can deal with resources on a file by file basis, if needed (bypassing disk images).
 
 ## C:
 
