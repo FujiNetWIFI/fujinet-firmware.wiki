@@ -11,6 +11,7 @@
 * APETIME compatible real-time-clock that synchronizes to NTP.
 * Built-in CP/M 
 * MidiMaze mode
+* FujiNet Game Lobby
 
 ## D: 
 
