@@ -18,6 +18,13 @@ The Fujinet started as a network adapter that attaches to the SIO (Peripheral) p
 
 # What does it do?
 
+## Apple II Devices
+
+## Commodore Devices
+
+## ADAM Devices
+
+## Atari Devices
 In some cases, the devices FujiNet provides are meant to simulate real Atari peripherals, such as floppy disk drives (`D:` devices), RS232 and modem interfaces (`R:` devices), and more.
 
 Utilizing the device's Wi-Fi networking capabilities, it's possible to connect to other devices on a local network or Internet, e.g. [Bulletin Board Systems (BBSes)](https://en.wikipedia.org/wiki/Bulletin_board_system) or other systems over Telnet, or even mounting floppy disk images from the "cloud".
