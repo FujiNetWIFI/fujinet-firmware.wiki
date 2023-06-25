@@ -11,6 +11,7 @@ In order to do so, you must first find the smartport card, and its dispatcher ro
 ## The FujiNet Control device (FUJI)
 
 ## The FujiNet Network Devices
+* [[Applesoft Network extensions]]
 
 ## The FujiNet Virtual Printer
 
