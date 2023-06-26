@@ -177,8 +177,8 @@ Select the Explorer tab (upper-left-most icon) and open the `platformio.ini` fil
 
 In the top `[fujinet]` section, uncomment the `build_platform` and `build_bus` variable that targets the system you are building for. Also, uncomment the `build_board` variable that targets the physical hardware you are building for. Multiple `build_board` examples are provided in `platformio-sample.ini` but only one should be uncommented.
 
-**May 2023** - all devs should be using PIO version 6.1.0. At the bottom of the doc is guide to upgrade cleanly.
-There are three required entries: esp32_platform_version, esp32_platform_packages, esp32s3_platform_version. The correct values are below. You must have two keys (esp32_platform_packages should be empty) with the values set to 6.1.0 for proper build. 
+**June 2023** - all devs should be using PIO version 6.3.2. At the bottom of the doc is guide to upgrade cleanly.
+There are three required entries: esp32_platform_version, esp32_platform_packages, esp32s3_platform_version. The correct values are below. You must have two keys (esp32_platform_packages should be empty) with the values set to 6.3.2 for proper build. 
 
 The ESP32's3' is a newer ESP SOC that is supported by FujiNet for certian boards (a2retronet).
 
@@ -192,12 +192,12 @@ The ESP32's3' is a newer ESP SOC that is supported by FujiNet for certian boards
 ```
 [fujinet]
 ; Espressif32 PlatformIO Version to use for building
-esp32_platform_version = 6.1.0
+esp32_platform_version = 6.3.2
 esp32_platform_packages = 
 esp32s3_platform_version = 6.1.0
 
 ```
-Ensure only one platform (ie. 6.1.0) is ever enabled at build time. Simply uncomment the platform, bus and board you want to build and ensure any others are commented out.
+Ensure only one platform (ie. 6.3.2) is ever enabled at build time. Simply uncomment the platform, bus and board you want to build and ensure any others are commented out.
 
 ### Set the build_platform:
 You must pick at least one platform to build. Uncomment the platform, bus and board, make sure only one platform is chosen per build!
