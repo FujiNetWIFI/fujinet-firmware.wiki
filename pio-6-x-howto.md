@@ -89,7 +89,7 @@ Once the `Reload Now` button appears, press it.
 
 Once Platform.IO is installed, a new tab should appear with PIO Home, with icons down its left side. Select **Platforms**[1]. You should then select **Embedded**[2]. You should then select the **Espressif 32** ESP32 platform for #FujiNet.
 
-On the pull-down ensure you choose version **6.1.0**
+On the pull-down ensure you choose version **6.3.2**
 
 Then click the install button[4].
 
@@ -451,12 +451,12 @@ rm -rf ~/.platformio
 [[/images/ide-6-1-b.png]]
 
 
-In the [fujinet] section (top) ensure that the line for the platform_version is 6.1.0. If it's still 3.4 change it to 6.1.0. Ensure that esp32s3_platform_version also has 6.1.0 as its value. esp32_platform_packages should be empty (but it's required).
+In the [fujinet] section (top) ensure that the line for the platform_version is 6.3.2. If it's still 3.4 change it to 6.3.2. Ensure that esp32s3_platform_version also has 6.3.2 as its value. esp32_platform_packages should be empty (but it's required).
 
 ```
 [fujinet]
 ; Espressif32 PlatformIO Version to use for building
-esp32_platform_version = 6.1.0
+esp32_platform_version = 6.3.2
 esp32_platform_packages = 
 esp32s3_platform_version = 6.1.0
 ```
