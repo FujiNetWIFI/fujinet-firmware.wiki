@@ -36,7 +36,7 @@ Although there's currently no official registry for FujiNet Creator ID's, we wil
 | 0xB177 | @billkendrick | | |
 | 0xDE17 | @delysio |||
 
-* Note: Creator ID range `0x0000`-`0xFFFF` is **Reserved** for FujiNet use
+* Note: Creator ID range `0x0000`-`0x00FF` is **Reserved** for FujiNet use
 
 ## Parameters
 
