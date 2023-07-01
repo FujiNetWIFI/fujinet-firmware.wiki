@@ -16,6 +16,7 @@
   * [[S100 FujiNet Quickstart Guide]]
 * [[FujiNet Flasher]]
 * [[FujiNet Configuration File: fnconfig.ini]]
+* AppKey Registry - [[SIO Command $DC Open App Key]]
 * [[CP-M Support]]
 * [[BBS]]
   * [[Connecting to a BBS]]
