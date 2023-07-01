@@ -21,6 +21,7 @@ The following table shows the currently proposed SIO commands for Device $71 to 
 | $2A       | [[N: SIO Command $2A - Make Directory]] |
 | $2B       | [[N: SIO Command $2B - Remove Directory ]] |
 | $2C       | [[N: SIO Command $2C - Change Directory]] |
+| $30       | [[N: SIO Command $30 - Get Current Directory]] |
 | $FC       | [[N: SIO Command $FC - Set Channel Mode]] |
 | $FD       | [[N: SIO Command $FD - Set Login]] |
 | $FE       | [[N: SIO Command $FE - Set Password]] |
