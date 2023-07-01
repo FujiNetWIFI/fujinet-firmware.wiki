@@ -26,13 +26,17 @@ This is an unsigned 16-bit value, which should allow for more than enough creato
 
 Although there's currently no official registry for FujiNet Creator ID's, we will document them here as we're informed they're in use.
 
-#### Known Creator IDs
+#### Known Creator IDs and AppIDs
 
-* 0x00-0xFF **Reserved** for FujiNet use
-* 0xB0C1 - @bocianu
-* 0xB177 - @billkendrick
-* 0xDE17 - @delysio
+| Creator ID | Creator | AppID | App |
+| - | - | - | - |
+| 0x0001 | FujiNet | 0x01  | Lobby Client |
+| 0x0001 | FujiNet | 0x02  | FujiNet Config |
+| 0xB0C1 | @bocianu | | |
+| 0xB177 | @billkendrick | | |
+| 0xDE17 | @delysio |||
 
+* Note: Creator ID range `0x0000`-`0xFFFF` is **Reserved** for FujiNet use
 
 ## Parameters
 
