@@ -31,9 +31,11 @@ Although there's currently no official registry for FujiNet Creator ID's, we wil
 | Creator ID | Creator | AppID | App |
 | - | - | - | - |
 | 0x0001 | FujiNet | 0x01  | Lobby Client |
+| 0x0001 | FujiNet | 0x01  | 5 Card Stud (Game Client) |
 | 0x0001 | FujiNet | 0x02  | FujiNet Config |
-| 0xB0C1 | @bocianu | | |
-| 0xB177 | @billkendrick | | |
+| 0xB0C1 | @bocianu |0x01  | Weather |
+| 0xB177 | @billkendrick |0x01 | APOD |
+| 0xB177 | @billkendrick |0x02 | ISS Tracker |
 | 0xDE17 | @delysio |||
 
 * Note: Creator ID range `0x0000`-`0x00FF` is **Reserved** for FujiNet use
