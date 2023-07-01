@@ -32,22 +32,7 @@
   * [[Credits]]
 * [[Apple Programming]]
   * [[Applesoft Network extensions]]
-    *  NOPEN
-    *  NCLOSE
-    *  NSTATUS
-    *  NREAD
-    *  NWRITE
-    *  NCTRL
-    *  NACCEPT
-    *  NLIST
-    *  NSETEOL
-    *  NPRINT
-    *  NINPUT
-    *  NJSON
-    *  NQUERY
-    *  NTIME
-  * [[Help me get written!]]
-* [[Apple IIgs Programming]]
+  * [[Apple IIgs Programming]]
 * [[C64 Programming]]
   * [[Help me get written!]]
 * [[ADAM Programming]]
