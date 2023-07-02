@@ -31,7 +31,6 @@ Although there's currently no official registry for FujiNet Creator ID's, we wil
 | Creator ID | Creator | AppID | App |
 | - | - | - | - |
 | 0x0001 | FujiNet | 0x01  | Lobby Client |
-| 0x0001 | FujiNet | 0x01  | 5 Card Stud (Game Client) |
 | 0x0001 | FujiNet | 0x02  | FujiNet Config |
 | 0xB0C1 | @bocianu |0x01  | Weather |
 | 0xB177 | @billkendrick |0x01 | APOD |
@@ -40,6 +39,16 @@ Although there's currently no official registry for FujiNet Creator ID's, we wil
 | 0xE41C | @ericcarrgh |||
 
 * Note: Creator ID range `0x0000`-`0x00FF` is **Reserved** for FujiNet use
+
+### Lobby Client App Key IDs
+While the Lobby Client owns 0x0001:0x01, each participating Game Client may reserve a Key ID under that space. When a server is chosen in the Lobby, it will write out the server endpoint to that app key, which the Game Client may read to know where to connect.
+
+Key ID `0` is reserved for the player's name, and is meant to be used across all game clients.
+
+| Creator ID | Creator | AppID | Key | Registered Use
+| - | - | - | - | - |
+| 0x0001 | FujiNet | 0x01  | 0x0 | Player Name (shared) |
+| 0x0001 | FujiNet | 0x01  | 0x01 | 5 Card Stud / Poker |
 
 ## Parameters
 
