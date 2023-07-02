@@ -37,6 +37,7 @@ Although there's currently no official registry for FujiNet Creator ID's, we wil
 | 0xB177 | @billkendrick |0x01 | APOD |
 | 0xB177 | @billkendrick |0x02 | ISS Tracker |
 | 0xDE17 | @delysio |||
+| 0xE41C | @ericcarrgh |||
 
 * Note: Creator ID range `0x0000`-`0x00FF` is **Reserved** for FujiNet use
 
