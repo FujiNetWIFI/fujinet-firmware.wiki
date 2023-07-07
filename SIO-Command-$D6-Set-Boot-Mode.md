@@ -10,8 +10,11 @@ Temporarily sets the boot mode for CONFIG Boot to one of two values when #FujiNe
 |---   |---
 | 0    | Boot into CONFIG program
 | 1    | Boot into mount-and-boot
+| 2    | Boot into Game Lobby
 
 Mount-and-boot is a simplified program which mounts the available disk slots.
+
+Lobby is the game lobby
 
 ## Parameters
 
