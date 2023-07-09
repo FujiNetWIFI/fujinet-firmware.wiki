@@ -12,10 +12,12 @@ Release builds are triggered by pushing a Tag in the form of `vXX.XX.XX` where X
 
 In addition to the description, a change log is created in the release that can be referenced. This change log contains a bulleted list of the commit messages since the last release. It is important for developers to describe commit changes clearly so that end users and other developers can understand what changes have been made. Non descriptive messages such as `Tweaks` should not be used.
 
-Before initiating a release build, the developer tasked with starting the release build should update and commit `include/version.h` as needed. Pushing a new release Tag can be done with git from the command line like this:
+The following steps are to be followed when creating a release build:
 
-```
-git tag -a v1.0.0 -m "Short and sweet release description"
-git push origin v1.0.0
-```
-
+1. Verify all platforms build with `master` branch (check Github Actions)
+2. Test that all officially released platforms can boot/use firmware built from `master` branch (as of July 2023: ATARI, APPLE2, ADAM)
+3. Modify `include/version.h` in `master` branch with new version and version date/time. Commit the change.
+4. Switch to release branch: `git checkout release`
+5. Merge with master: `git merge master`
+6. Tag new release: `git tag -a v1.0.0 -m "Short and sweet release description"`
+7. Push new tag: `git push origin v1.0.0`
