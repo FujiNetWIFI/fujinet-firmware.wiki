@@ -58,9 +58,25 @@ Brew also contains a better version of git for MacOS:
 brew install git
 ```
 
+#### Mac Silicon Fixes - Apple Silicon Compile Error - Solved!
+
+```
+So after a bunch of googling, and going down a number of rabbit holes, I found this super simple solution on the platformio community forum.. 
+
+$ pwd
+/Users/user/.platformio/penv/.espidf-5.0.0/lib/python3.9/site-packages
+$ cp -r pip/_vendor/chardet .
+
+I should add that when installing VSC I chose the Apple Silicon download
+```
+
+
+
 ## Install Visual Studio Code
 
 Microsoft Visual Studio Code is used as the IDE for [Platform.IO](http://platformio.org/). You can get a copy of it for Windows, Linux, or Mac.
+
+* For Apple Silicon choose Apple Silicon Version
 
 * [Download a copy of Visual Studio Code for Windows, Mac, or Linux](https://code.visualstudio.com/)
 
