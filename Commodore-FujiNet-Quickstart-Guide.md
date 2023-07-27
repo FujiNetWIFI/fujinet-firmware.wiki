@@ -25,6 +25,29 @@ When configuring the firmware build, use `build_board = fujiapple-iec`.
 
 You can follow the [Board Bring Up Guide](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/Board-Bring-Up-Software) to install PlatformIO and build firmware for Commodore.
 
+# Setting Wifi SID and PW
+Since there is currently (summer 2023) no working CONFIG for C64 FujiNet you have two options to configure the FN for your local network.
+
+1. Pop the SD card and copy a working fconfig.ini file with Wifi section
+2. Set the info in BASIC
+
+This will cover option 2 above.
+
+First, go to upper/lower mode ( press the commodore key and shift)
+
+then enter this, substituting in your SID and PW:
+
+```
+ OPEN1,15,15,"SETSSID:SSID,PASS":CLOSE1
+
+```
+
+Reboot the FN and it should connect to your wifi.
+
+
+
+
+
 # Use FujiNet as a Modem
 * startup C64 with Fujinet attached to IEC
 
