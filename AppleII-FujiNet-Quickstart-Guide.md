@@ -23,25 +23,26 @@ The FujiApple is in it's 3rd revision of hardware, Rev000 being the most recent.
 * In the center is a 0.1"/2.54mm double row header for debugging purposes (eg, logic analyzer)
 
 
-# Supported Apple II Systems
+# Supported Apple II/III Systems
 
 ### Natively
 * Apple IIGS
 * Apple IIc+
 * Apple IIc
 
-### With SmartPort (E)EPROM Card
+### With SmartPort Card
 * Apple IIe
 * Apple IIe Enhanced
 * Apple II Plus
 * Most clones of the above machines
+* Apple /// & ///+
 
-### SmartPort ROM Cards
+### SmartPort Cards
 * KBOOHK SPROM Card w/ SoftSP v5
-* Apple Liron (AppleIII)
+* Apple Liron
 * Grappler+ w/ DIY SoftSP v5 (E)EPROM
 * SuperSerial w/ DIY SoftSP v5 (E)EPROM
-* Yellowstone
+* Yellowstone (currently not working for Apple///)
 
 # Hooking Up FujiNet
 For systems with native SmartPort or a DB19 Disk Drive card you will need a DB19 to IDC20 adapter that connects to the FujiNet.
@@ -97,6 +98,12 @@ Control-6, then <key> in BASIC     Set cursor to <key>
 Ctrl-OA-OPT-N  at sliding Apple    Credits
           (i.e "Check Startup" screen)
 ```
+
+## Apple /// & ///+
+Two options available to connect the FujiNet:
+Liron card - allows Smartport drives only. This needs DB19 pin to 20 pin adapter to connect the FujiNet to the Liron card.
+SoftSP card or DIY SoftSP on Grappler+. FujiNet is connected to either the external or internal drive port with a 26pin to 20 adapter cable.
+
 
 [[/images/fn_apple-config-1.png]]
 
