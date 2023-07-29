@@ -105,11 +105,11 @@ Liron card - allows Smartport drives only. This needs DB19 pin to 20 pin adapter
 SoftSP card or DIY SoftSP on Grappler+. FujiNet is connected to either the external or internal drive port with a 26pin to 20 adapter cable.
 
 
+# Navigating CONFIG
+
 [[/images/fn_apple-config-1.png]]
 
 The config screen for Apple II
-
-# Navigating CONFIG
 
 The first time you boot FujiNet CONFIG it will prompt you to connect to WiFi. You can select your access point and enter it's passphrase. This information is saved internally and if an SD card is present will be saved there also to [fnconfig.ini](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/FujiNet-Configuration-File%3A-fnconfig.ini)
 
