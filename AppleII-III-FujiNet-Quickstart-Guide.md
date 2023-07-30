@@ -101,8 +101,8 @@ Ctrl-OA-OPT-N  at sliding Apple    Credits
 
 ## Apple /// & ///+
 Two options available to connect the FujiNet:
-Liron card - allows Smartport drives only. This needs DB19 pin to 20 pin adapter to connect the FujiNet to the Liron card.
-SoftSP card or DIY SoftSP on Grappler+. FujiNet is connected to either the external or internal drive port with a 26pin to 20 adapter cable.
+* Liron card - allows Smartport drives only. This needs DB19 pin to 20 pin adapter to connect the FujiNet to the Liron card.
+* SoftSP card or DIY SoftSP on Grappler+. FujiNet is connected to either the external or internal drive port with a 26pin to 20 adapter cable.
 
 
 # Navigating CONFIG
