@@ -50,3 +50,5 @@ Usage: build.sh [-b|-e ENV|-c|-m|-x|-t TARGET|-h]
    -t TGT   # run target task (default of none means do build, but -b must be specified
    -h       # this help
 ```
+
+Of course these commands assume you have configured your platformio configuration setup for a target and have the proper usb device set for your local system. These will not work with the default sample ini file.
