@@ -52,3 +52,14 @@ Usage: build.sh [-b|-e ENV|-c|-m|-x|-t TARGET|-h]
 ```
 
 Of course these commands assume you have configured your platformio configuration setup for a target and have the proper usb device set for your local system. These will not work with the default sample ini file.
+
+If you just clone the repo and try to build you will see this:
+```
+(master) $ ./build.sh  -b
+NotPlatformIOProjectError: Not a PlatformIO project. `platformio.ini` file has not been found in current working directory (/Volumes/512M2/code/fujinet-platformio). To initialize new project please use `platformio project init` command
+```
+**Do not** run the platformio project init command just copy the sample file:
+```
+(master) $ cp platformio-sample.ini platformio.ini
+```
+Now edit the platformio.ini file as described here in the wiki guides; set a target and set your USB device.
