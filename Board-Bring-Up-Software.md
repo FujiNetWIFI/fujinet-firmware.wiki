@@ -58,7 +58,7 @@ If you just clone the repo and try to build you will see this:
 (master) $ ./build.sh  -b
 NotPlatformIOProjectError: Not a PlatformIO project. `platformio.ini` file has not been found in current working directory (/Volumes/512M2/code/fujinet-platformio). To initialize new project please use `platformio project init` command
 ```
-**Do not** run the platformio project init command just copy the sample file:
+**Do not** run the `platformio project init` command---  just copy the sample file over to a fresh ini:
 ```
 (master) $ cp platformio-sample.ini platformio.ini
 ```
@@ -77,3 +77,20 @@ In my case I use `/dev/tty.usbserial-401310` in my platformio.ini file...
 For more USB info about the plugged in FujiNet device on your USB chain use this command:
 
 ```
+$ system_profiler SPUSBDataType | grep -A9 CP2102N
+2023-07-31 10:53:51.248 system_profiler[28665:24273481] SPUSBDevice: IOCreatePlugInInterfaceForService failed 0xe00002be
+2023-07-31 10:53:51.250 system_profiler[28665:24273481] SPUSBDevice: IOCreatePlugInInterfaceForService failed 0xe00002be
+                CP2102N USB to UART Bridge Controller:
+
+                  Product ID: 0xea60
+                  Vendor ID: 0x10c4  (Silicon Laboratories, Inc.)
+                  Version: 1.00
+                  Serial Number: 34c18b88ce7beb118bf97f4ce21b18bc
+                  Speed: Up to 12 Mb/s
+                  Manufacturer: Silicon Labs
+                  Location ID: 0x40131000 / 6
+                  Current Available (mA): 500
+
+```
+
+The FN is the Silicon Labs device.
