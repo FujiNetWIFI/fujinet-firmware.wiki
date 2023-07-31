@@ -30,10 +30,9 @@ The script was created by Mark J. Fisher back in Dec. 2022. Thanks Mark!
 
 ```
 dillera@trashcan ~/code/fujinet-platformio_6.1 (master) $ export PATH=$PATH:$HOME/.platformio/penv/bin
-dillera@trashcan ~/code/fujinet-platformio_6.1 (master) $ ./build.sh  -b
-dillera@trashcan ~/code/fujinet-platformio_6.1 (master) $ ./build.sh  -fum
-
+dillera@trashcan ~/code/fujinet-platformio_6.1 (master) $ ./build.sh  -um
 ```
+Above is the absolute minimum to build a Firmware image and flash. PIO will detect any file changes and compile/build as required. You can see from the full set of commands below that you can build without flashing as well as flash the UI (filesystem) when required. If you are using these commands it's best to not have VSCode running at the same time as there will be contention with files. The same goes with the FujiNet-Flasher app- don't run it at the same time you are using these commands to monitor the output via USB or there will be device contention.
 
 ## More Details:
 
