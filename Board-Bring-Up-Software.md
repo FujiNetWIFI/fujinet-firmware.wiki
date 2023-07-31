@@ -63,3 +63,17 @@ NotPlatformIOProjectError: Not a PlatformIO project. `platformio.ini` file has n
 (master) $ cp platformio-sample.ini platformio.ini
 ```
 Now edit the platformio.ini file as described here in the wiki guides; set a target and set your USB device.
+
+### Macintosh Terminal Notes
+To find out which /dev/ device OSX is using for the FujiNet ensure you have plugged in the FN to the Mac via USB. Then this command will show you:
+
+```
+dillera@trashcan $ ls /dev/tty* | grep usb
+/dev/tty.usbserial-401310
+```
+In my case I use `/dev/tty.usbserial-401310` in my platformio.ini file...
+
+
+For more USB info about the plugged in FujiNet device on your USB chain use this command:
+
+```
