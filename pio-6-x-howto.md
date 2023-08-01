@@ -307,7 +307,7 @@ build_flags =
 
 ```
 
-## Attempt to compile
+## Compile the Firmware
 
 Select the Platform.IO tab (it has an "alien head" icon).
 
@@ -364,8 +364,17 @@ Select the `Upload` task in the Platform.IO tab to upload the firmware to your b
 
 If everything works, the FujiNet board should automatically reboot and start running the newly uploaded firmware image. You can use the `Monitor` option in the Platform.IO menu to view any debug logs the FujiNet generates as it operates.   
 
+## Upload Filesystem Image
 
-### To recap:
+After uploading the firmware, you may also need to `Upload Filesystem Image`. If your FujiNet has never had firmware installed or there are new changes to the CONFIG program and/or web interface, you *must* do this step. This will overwrite the SPIFFS filesystem data partition on the FujiNet which will wipe any settings (WiFi AP's, Host Slots, mounts, etc). A default set of Host Slots is installed. If you are using an SD card, the settings will be imported from it when the FujiNet boots after flashing.
+
+Select the Platform.IO tab (it has an "alien head" icon).
+
+Expand the project environment for the `build_board` you have chosen in `platformio.ini`. This will on-demand load required libraries/frameworks (this can take some time, the first time you do this).
+
+Select `Upload Filesystem Image` and PlatformIO will build/install the image to FujiNet.
+
+## To re-cap:
 
 * Be in the correct git branch for the work you doing
 * Update code as required, saving when necessary
