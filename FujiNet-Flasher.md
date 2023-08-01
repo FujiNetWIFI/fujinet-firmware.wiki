@@ -65,9 +65,11 @@ Debugging info from FujiNet can be captured using Fujinet-Flasher. This info may
   * Optionally, use a paste site such as [Pastebin](https://pastebin.com)
 
 # Tips for flashing problems
-Some people have issues where the flasher just shows `Connecting...---...` or similar when trying to flash the FujiNet. Sometimes this can be caused by a poor quality USB cable and can be fixed by trying another. If the problem persists, you can also force the FujiNet into flashing mode by pressing and holding down the `A Button` during the entire flashing process.
+Some people have issues where the flasher just shows `Connecting...---...` or similar when trying to flash the FujiNet. Sometimes this can be caused by a poor quality USB cable and can be fixed by trying another. If the problem persists, you can also force the FujiNet into flashing mode by pressing and holding down the `A Button` during the entire flashing process. (More info about the flashing issue in [this "espressif/esptool" bug report comment](https://github.com/espressif/esptool/issues/293#issuecomment-581114110).)
 
-More info about the flashing issue in [this "espressif/esptool" bug report comment](https://github.com/espressif/esptool/issues/293#issuecomment-581114110).
+A user has provided this process for Windows users having issues. The issue appears to be that some other app or program takes control of the serial port if you wait too long:
+
+`run FujiNet-Flasher, select your platform, select firmware version, turn on or plugin the fujinet and quickly hit the Flash Firmware button`
 
 # Flashing a custom firmware file
 Sometimes the FujiNet development team may provide a custom firmware file (ZIP) to an end user for testing. This file can be flashed with FujiNet-Flasher. Previously, one had to run the flasher from the command line (`FujiNet-Flasher /path/to/firmware.zip`) to use a custom firmware file. The latest version has an option in the interface to select a local firmware file to flash.
@@ -78,6 +80,30 @@ Download the latest version at [Fujinet Home](https://fujinet.online/download/)
 ![Screenshot from 2023-02-04 10-51-28](https://user-images.githubusercontent.com/1191098/216779537-bcc2ebd9-e1f4-4893-841d-55f4e5e833bf.png)
 
 # Creating a custom firmware file
+
+## Current Process Starting July 2023
+
+A new script has been added to the fujinet-platformio repo that can be enabled in `platformio.ini` which will build a flashable firmware ZIP file. First, you must uncomment the post build script below (remove the semicolon at the beginning of the line):
+
+```
+extra_scripts =
+    pre:build_packages.py
+    pre:build_version.py
+    pre:build_webui.py
+    ;post:build_firmwarezip.py ; Optional, build firmware ZIP file for flash tool
+```
+
+You can also optionally have the script rename the firmware file. By default the name is based on platform (your chosen hardware platform) and version number (from `include/version.h`). To change the name, uncomment the line below in `platformio.ini` and modify it to your needs:
+
+```
+; Override platform name when creating firmware ZIP file
+; ex: fujinet-CUSTOMNAME-v1.0.zip
+;platform_name = CUSTOMNAME
+```
+
+After saving the settings to `platformio.ini`, you must first `Build Filesystem Image` and then `Build` the firmware. If the build is successful, you will see a new `firmware` dir in the `fujinet-platformio` repo dir that contains the flashable ZIP file.
+
+## Old Way
 Some users may wish to build their own firmware file for distribution (ie, custom hardware builds, special unsupported features, etc).
 
 1. Create a new directory for the firmware files to reside and edit a new text file named `release.json` in that directory.
