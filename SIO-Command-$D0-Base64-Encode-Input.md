@@ -15,7 +15,7 @@ Because DAUX is used to tell the FujiNet how many bytes to expect, both DBUF and
 | DDEVIC | $70	|
 | DUNIT	| $01  	|
 | DCOMND | $D0 |
-| DSTATS | 0x80 |
+| DSTATS | $80 |
 | DBUF | A buffer as big as specified by DBYT/DAUX |
 | DTIMLO | $03 |
 | DBYT | number of bytes to input |
