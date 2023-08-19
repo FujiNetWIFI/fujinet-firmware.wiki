@@ -6,6 +6,8 @@ This is a command for Device $70 - The FujiNet Device itself (see [[SIO-Commands
 
 Puts data in the FujiNet's BASE64 input buffer for decoding by [Base64 Encode Compute](SIO-Command-$CF-Base64-Encode-Compute), which should be the function called after this command has input all the data to encode. This command can be called as many times as needed to input data at up to 65535 bytes at a time.
 
+Because DAUX is used to tell the FujiNet how many bytes to expect, both DBUF and DAUX must be set to the same value.
+
 ## Parameters
 
 | DCB  	|Value 	|
@@ -14,7 +16,7 @@ Puts data in the FujiNet's BASE64 input buffer for decoding by [Base64 Encode Co
 | DUNIT	| $01  	|
 | DCOMND | $D0 |
 | DSTATS | 0x80 |
-| DBUF | NULL |
+| DBUF | A buffer as big as specified by DBYT/DAUX |
 | DTIMLO | $03 |
 | DBYT | number of bytes to input |
 | DAUX1 | number of bytes to input (LO) |
