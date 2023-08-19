@@ -8,6 +8,14 @@ The following table shows the currently proposed SIO commands for Device $70 - T
 | $B3       | [[DIAGNOSTIC: Alter SIO Timing for T3]] |
 | $B4       | [[DIAGNOSTIC: Alter SIO Timing for T4]] |
 | $B5       | [[DIAGNOSTIC: Alter SIO Timing for T5]] |
+| $C9       | [Base64 Decode Output](SIO-Command-$C9-Base64-Decode-Output) |
+| $CA       | [Base64 Decode Length](SIO-Command-$CA-Base64-Decode-Length) |
+| $CB       | [Base64 Decode Compute](SIO-Command-$CB-Base64-Decode-Compute) |
+| $CC       | [Base64 Decode Input](SIO-Command-$CC-Base64-Decode-Input) |
+| $CD       | [Base64 Encode Output](SIO-Command-$CD-Base64-Encode-Output) |
+| $CE       | [Base64 Encode Length](SIO-Command-$CE-Base64-Encode-Length) |
+| $CF       | [Base64 Encode Compute](SIO-Command-$CF-Base64-Encode-Compute) |
+| $D0       | [Base64 Encode Input](SIO-Command-$D0-Base64-Encode-Input) |
 | $D6       | [Set Boot Mode](SIO-Command-$D6-Set-Boot-Mode) |
 | $D7       | [Mount All](SIO-Command-$D7-Mount-All) |
 | $D8       | [Copy File](SIO-Command-$D8-Copy-File) |
