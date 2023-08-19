@@ -13,7 +13,7 @@ Takes the data that was input by [Base64 Encode Input](SIO-Command-$D0-Base64-En
 | DDEVIC | $70	|
 | DUNIT	| $01  	|
 | DCOMND | $CF |
-| DSTATS | 0x00 |
+| DSTATS | $00 |
 | DBUF | NULL |
 | DTIMLO | $03 |
 | DBYT | 0 |
