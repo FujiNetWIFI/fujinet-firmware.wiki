@@ -37,3 +37,9 @@ If you have a board, please fill it in, and who it came from.
    * Using with un-modded Atari 800XL
    * Using with Atari 400 upgraded to 48K
    * Using with Atari 600XL upgraded to 64K
+* Rev 0 from @mozzwald
+   * Using Coleco ADAM with external power supply
+* Rev 0 from @mozzwald
+   * Using Apple //e with Grappler+ modified to provide Smart Port calls
+
+
