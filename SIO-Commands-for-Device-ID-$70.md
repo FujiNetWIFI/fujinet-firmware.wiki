@@ -2,6 +2,9 @@ The following table shows the currently proposed SIO commands for Device $70 - T
 
 | Command   | Description |
 |---        |---
+| $00       | Test |
+| $3F       | Get HSIO Index |
+| $53       | Fujicmd status |
 | $B0       | [[DIAGNOSTIC: Alter SIO Timing for T0]] |
 | $B1       | [[DIAGNOSTIC: Alter SIO Timing for T1]] |
 | $B2       | [[DIAGNOSTIC: Alter SIO Timing for T2]] |
@@ -41,6 +44,7 @@ The following table shows the currently proposed SIO commands for Device $70 - T
 | $E7       | [New Disk](SIO-Command-$E7-New-Disk) |
 | $E8       | [Get Adapter Config](SIO-Command-$E8-Get-Adapter-Config) |
 | $E9       | [Unmount Device Image](SIO-Command-$E9-Unmount-Device-Image) |
+| $EA       | Get WiFi Enabled |
 | $F0       | [Enable UDPStream mode](SIO-Command-$F0-Enable-UDPStream-Mode) |
 | $F1       | [Write Device Slots](SIO-Command-$F1-Write-Device-Slots) |
 | $F2       | [Read Device Slots](SIO-Command-$F2-Read-Device-Slots) |
