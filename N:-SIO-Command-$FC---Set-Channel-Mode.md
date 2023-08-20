@@ -24,7 +24,6 @@ Change the channel mode of the N: device.
 
 * 0 - PROTOCOL
 * 1 - JSON ([[Using the JSON Channel Mode]])
-* 2 - HASH ([[Using the Hash Channel Mode]])
 
 ## Examples
 
