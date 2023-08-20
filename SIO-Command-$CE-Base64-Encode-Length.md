@@ -1,6 +1,6 @@
 This is a command for Device $70 - The FujiNet Device itself (see [[SIO-Commands-for-Device-ID-$70]]).
 
-# Base64 Encode Length ($CF)
+# Base64 Encode Length ($CE)
 
 ## Description
 
