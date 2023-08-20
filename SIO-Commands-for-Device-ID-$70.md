@@ -16,6 +16,11 @@ The following table shows the currently proposed SIO commands for Device $70 - T
 | $CE       | [Base64 Encode Length](SIO-Command-$CE-Base64-Encode-Length) |
 | $CF       | [Base64 Encode Compute](SIO-Command-$CF-Base64-Encode-Compute) |
 | $D0       | [Base64 Encode Input](SIO-Command-$D0-Base64-Encode-Input) |
+| $D1       | Device Enable Status |
+| $D2       | Get Time |
+| $D3       | Random Number |
+| $D4       | Dusable Device |
+| $D5       | Enable Device |
 | $D6       | [Set Boot Mode](SIO-Command-$D6-Set-Boot-Mode) |
 | $D7       | [Mount All](SIO-Command-$D7-Mount-All) |
 | $D8       | [Copy File](SIO-Command-$D8-Copy-File) |
