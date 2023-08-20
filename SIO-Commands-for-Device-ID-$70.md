@@ -19,7 +19,7 @@ The following table shows the currently proposed SIO commands for Device $70 - T
 | $D1       | Device Enable Status |
 | $D2       | Get Time |
 | $D3       | Random Number |
-| $D4       | Dusable Device |
+| $D4       | Disable Device |
 | $D5       | Enable Device |
 | $D6       | [Set Boot Mode](SIO-Command-$D6-Set-Boot-Mode) |
 | $D7       | [Mount All](SIO-Command-$D7-Mount-All) |
