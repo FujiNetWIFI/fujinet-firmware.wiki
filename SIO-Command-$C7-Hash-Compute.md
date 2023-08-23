@@ -37,12 +37,12 @@ Supported hash types:
 ```c
 unsigned char hash_compute(void)                                                                                            
 {                                                                                                                                    
-  OS.dcb.ddevic   = BASE64_DEVICE;                                                                                                   
+  OS.dcb.ddevic   = 0x70;                                                                                                   
   OS.dcb.dunit    = 1;                                                                                                               
   OS.dcb.dcomnd   = 0xC7;                                                                                                            
   OS.dcb.dstats   = 0x00;                                                                                                            
   OS.dcb.dbuf     = NULL;                                                                                                            
-  OS.dcb.dtimlo   = BASE64_TIMEOUT;                                                                                                  
+  OS.dcb.dtimlo   = 0x03;                                                                                                  
   OS.dcb.dbyt     = 0;                                                                                                               
   OS.dcb.daux1    = 1;  // SHA1                                                                                                               
   siov();                                                                                                                            
