@@ -6,6 +6,8 @@ This is a command for Device $70 - The FujiNet Device itself (see [[SIO-Commands
 
 Takes the data that was input by [Base64 Encode Input](SIO-Command-$D0-Base64-Encode-Input), and encodes it with the Base64 algorithm. The result is put in the output buffer, so that [Base64 Encode Length](SIO-Command-$CE-Base64-Encode-Length) can be used to get the output buffer length, and [Base64 Encode Output](SIO-Command-$CD-Base64-Encode-Output) can be used to retrieve the output.
 
+Firmware version required: 1.1 (2023.08.22) +
+
 ## Parameters
 
 | DCB  	|Value 	|
