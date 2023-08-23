@@ -8,6 +8,9 @@ Puts data in the FujiNet's BASE64 input buffer for decoding by [Base64 Encode Co
 
 Because DAUX is used to tell the FujiNet how many bytes to expect, both DBUF and DAUX must be set to the same value.
 
+Firmware version required: 1.1 (2023.08.22) +
+
+
 ## Parameters
 
 | DCB  	|Value 	|
