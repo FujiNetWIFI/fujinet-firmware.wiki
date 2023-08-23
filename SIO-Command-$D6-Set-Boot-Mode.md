@@ -14,7 +14,7 @@ Temporarily sets the boot mode for CONFIG Boot to one of two values when #FujiNe
 
 Mount-and-boot is a simplified program which mounts the available disk slots.
 
-Lobby is the game lobby
+Lobby is the multi-player game lobby.
 
 ## Parameters
 
