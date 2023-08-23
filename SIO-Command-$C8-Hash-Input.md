@@ -31,7 +31,7 @@ unsigned char hash_input(char* buf, unsigned short len)
 {                                                                                                                                    
   OS.dcb.ddevic   = 0x70;                                                                                                   
   OS.dcb.dunit    = 1;                                                                                                               
-  OS.dcb.dcomnd   = 0xD0;                                                                                                            
+  OS.dcb.dcomnd   = 0xC8;                                                                                                            
   OS.dcb.dstats   = 0x80;                                                                                                            
   OS.dcb.dbuf     = buf;                                                                                                             
   OS.dcb.dtimlo   = 0x03;                                                                                                  
