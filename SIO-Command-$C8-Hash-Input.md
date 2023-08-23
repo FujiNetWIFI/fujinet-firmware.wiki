@@ -8,6 +8,8 @@ Puts data in the FujiNet's input buffer for hashing by [Hash Compute](SIO-Comman
 
 Because DAUX is used to tell the FujiNet how many bytes to expect, both DBUF and DAUX must be set to the same value.
 
+Firmware version required: 1.1 (2023.08.22) +
+
 ## Parameters
 
 | DCB  	|Value 	|
