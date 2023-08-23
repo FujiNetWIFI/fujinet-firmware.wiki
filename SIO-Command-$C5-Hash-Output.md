@@ -38,12 +38,12 @@ Note, you must select size based on desired output type and the last call to [Ha
 ```c
 unsigned char hash_output(char *s, unsigned short len)                                                                      
 {                                                                                                                                    
-  OS.dcb.ddevic   = BASE64_DEVICE;                                                                                                   
+  OS.dcb.ddevic   = 0x70;                                                                                                   
   OS.dcb.dunit    = 1;                                                                                                               
   OS.dcb.dcomnd   = 0xC5;                                                                                                            
   OS.dcb.dstats   = 0x40;                                                                                                            
   OS.dcb.dbuf     = s;                                                                                                               
-  OS.dcb.dtimlo   = BASE64_TIMEOUT;                                                                                                  
+  OS.dcb.dtimlo   = 0x03;                                                                                                  
   OS.dcb.dbyt     = len;                                                                                                             
   OS.dcb.daux1    = 1;                                                                                                             
   siov();                                                                                                                            
