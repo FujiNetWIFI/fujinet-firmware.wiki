@@ -25,13 +25,13 @@ Sets the password to be used for protocols that can specify a specific user for 
 ### CC65
 
 ```
-void npassword(char* username)
+void npassword(char* password)
 {
   OS.dcb.ddevic=0x71;
   OS.dcb.dunit=1;
   OS.dcb.dcomnd=0xFE;
   OS.dcb.dstats=0x80;
-  OS.dcb.dbuf=&username;
+  OS.dcb.dbuf=&password;
   OS.dcb.dtimlo=0x1f;
   OS.dcb.dbyt=256;
   OS.dcb.daux1=daux1;
