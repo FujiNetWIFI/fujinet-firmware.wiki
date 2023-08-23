@@ -6,6 +6,9 @@ This is a command for Device $70 - The FujiNet Device itself (see [[SIO-Commands
 
 This function is used to return the total size of the base64 encoded output. The resulting value is 32-bits (4 bytes) wide. Little-endian.
 
+Firmware version required: 1.1 (2023.08.22) +
+
+
 ## Parameters
 
 | DCB  	|Value 	|
