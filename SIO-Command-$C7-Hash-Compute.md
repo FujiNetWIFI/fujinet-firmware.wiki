@@ -6,6 +6,8 @@ This is a command for Device $70 - The FujiNet Device itself (see [[SIO-Commands
 
 Takes the data that was input by [Hash Input](SIO-Command-$C8-Hash-Input), and hashes it with the selected hash algorithm. The result is put in the output buffer, so that [Hash Output](SIO-Command-$C5-Hash-Output) can be used to retrieve the output.
 
+Firmware version required: 1.1 (2023.08.22) +
+
 Supported hash types:
 
 | Type | Value | Notes |
