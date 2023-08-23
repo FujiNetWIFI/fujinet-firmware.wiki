@@ -7,7 +7,9 @@ This is a command for Device $70 - The FujiNet Device itself (see [[SIO-Commands
 This function retrieves the output buffer containing the hash data previously input. You can fetch as many bytes up to the pre-set lengths of the given hash algorithms. Any attempt to get more bytes than are in the buffer will result in an error.
 
 Supported hash output string sizes (bytes):
+
 | Hash | Binary | Hexadecimal |
+|---   |---     |---          |
 | MD5 | 16 | 32 |
 | SHA1 | 20 | 40 |
 | SHA256 | 32 | 64 |
