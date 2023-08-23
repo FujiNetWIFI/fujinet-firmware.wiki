@@ -8,6 +8,9 @@ This function retrieves the output buffer containing the decoded data. You can f
 
 DBYT and DAUX must be set to the same value, so that the FujiNet knows the number of bytes to return.
 
+Firmware version required: 1.1 (2023.08.22) +
+
+
 ## Parameters
 
 | DCB  	|Value 	|
