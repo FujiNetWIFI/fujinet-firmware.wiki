@@ -12,15 +12,22 @@ Once you have read those continue and set up a development environment (for all 
 
 [Join the Discord!](https://discord.gg/7MfFTvD)
 
-Platform Quickstart Guides
+Quickstart Guides
 ----------------
-* [[Atari FujiNet Quickstart Guide]] - SIO on Atari 8bits
-* [[ADAM FujiNet Quickstart Guide]] - AdamNet on ADAM
+* [[Atari FujiNet Quickstart Guide]] - SIO on Atari 8bit
+* [[ADAM FujiNet Quickstart Guide]] - AdamNet on Coleco ADAM
 * [[AppleII FujiNet Quickstart Guide]] - SmartPort and DISKII on Apple 8bit
-* [[Commodore FujiNet Quickstart Guide]] - IEC on CBM 8bits
+* [[Commodore FujiNet Quickstart Guide]] - IEC on Commodore
 * [[PC-DOS FujiNet Quickstart Guide]] - RS/232 on DOS
-* [[Virtual FujiNet Quickstart Guide]] - Emulate the FujiNet on your computer
+* [[Virtual FujiNet Quickstart Guide]] - Emulate the Atari FujiNet on your computer
 
+General User Documentation
+------------------
+* [[Things to do with FujiNet]]
+* [[CONFIG Users Guide]]
+* Upgrading Firmware with [[FujiNet Flasher]]
+* [[Installing a High Score Party Server]]
+* [[Setting up a TNFS Server]]
 
 Developer Setup Documentation
 ------------------------------
@@ -30,38 +37,12 @@ Developer Setup Documentation
 * [[Firmware Versioning]] - Versioning rules and release build process
 * [[The Definition of Done]] - Some advice for people doing new bring-ups. Please read!
 
-User Documentation
-------------------
-* [[Things to do with FujiNet]]
-* [[CONFIG Users Guide]]
-* [[Installing a High Score Party Server]]
-
 Hardware
 ----------
 ### Build
 Hardware information is available on the [[Official Hardware Versions]] page (ports, button functions, etc). Details on previous versions are available on the [[Prototype Board Revisions]] page.
 ### Buy
 You can buy a retail FujiNet from the links maintained on the [Fujinet.online Purchase Page](https://fujinet.online/purchase/)
-
-Setting up a TNFS Server
-------------------------
-One of FujiNet's core features is its ability to access system disk images from a TNFS server.  We use a slightly updated version of the TNFSD server created for the Spectranet project.  Please see our fork of the project to build your own: https://github.com/FujiNetWIFI/spectranet   
-
-The TNFSD code found in the project's `tnfs/tnfsd` directory has been built and tested with current versions of Linux and Windows (using MSYS2). It should also build on macOS and BSD derivatives, although only minimal testing has been done outside Linux and Windows.  
-
-The project has current builds of the 64-bit Linux ("`tnfsd`") and 64-bit Windows ("`tnfsd.exe`") binaries included in the `tnfs/tnfsd/bin` directory.  
-
-Recent builds may also be found on the [FujiNet Online Firmware Page](https://fujinet.online/firmware/).   
-
-FujiNet has been tested accessing a TNFS server both on a local network and across the internet.
-
-[[Setting up TNFS on a Raspberry Pi]]
-
-[Setting Up TNFS On Windows 10](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/Setting-Up-TNFS-On-Windows-10)
-
-### Fun Note:
-The IEC bus support for Commodore systems also supports loading disk images via HTTP!
-
 
 Info For Testers
 ----------------
