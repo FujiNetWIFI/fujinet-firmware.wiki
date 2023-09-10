@@ -1,20 +1,20 @@
-* Overview
-* Setting up TNFS on Raspberry Pi or Linux
-* Setting Up TNFS On Windows 10
-* Setting Up TNFS On MacOS
-* Allow TNFS Access to the World
+* [Overview](#overview)
+* [Setting up TNFS on Raspberry Pi or Linux](#setting-up-tnfs-on-raspberry-pi-or-linux)
+* [Setting Up TNFS On Windows 10](#setting-up-tnfs-on-windows-10)
+* [Setting Up TNFS On MacOS](#setting-up-tnfs-on-macos)
+* [Allow TNFS Access to the World](#allow-tnfs-access-to-the-world)
 
 # Overview
 
-One of FujiNet's core features is its ability to access system disk images from a TNFS server.  We use a slightly updated version of the TNFSD server created for the Spectranet project.  Please see our fork of the project to build your own: https://github.com/FujiNetWIFI/spectranet   
+One of FujiNet's core features is its ability to access system disk images from a TNFS server.  We use a slightly updated version of the TNFSD server created for the Spectranet project. TNFS communicates over UDP Port 16384. Please see our fork of the project to build your own: https://github.com/FujiNetWIFI/spectranet   
 
 The TNFSD code found in the project's `tnfs/tnfsd` directory has been built and tested with current versions of Linux and Windows (using MSYS2). It should also build on macOS and BSD derivatives, although only minimal testing has been done outside Linux and Windows.  
 
 The project has current builds of the 64-bit Linux ("`tnfsd`") and 64-bit Windows ("`tnfsd.exe`") binaries included in the `tnfs/tnfsd/bin` directory.  
 
-Recent builds may also be found on the [FujiNet Online Firmware Page](https://fujinet.online/firmware/).   
+Recent builds for Linux/RasPi/Mac/Windows can also be found on the [FujiNet.online Download Page](https://fujinet.online/download/).   
 
-FujiNet has been tested accessing a TNFS server both on a local network and across the internet.
+FujiNet has been tested accessing a TNFS server both on a local network and [across the internet](#allow-tnfs-access-to-the-world).
 
 # Setting up TNFS on Raspberry Pi or Linux
 
@@ -76,8 +76,6 @@ WantedBy=multi-user.target
 * verify that you can access the share on your tnfs from the desired hostname
 
 # Setting Up TNFS On Windows 10
-
-# Setting Up TNFS On Windows 10 
 
 Give your Windows 10 PC a machine name, static IP address, and other values appropriate for your network. Typically a private home network will be in the “192.168.x.x” range, but there are other private ranges as well.  
 
