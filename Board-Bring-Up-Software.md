@@ -16,6 +16,9 @@ The #FujiNet firmware is being written in [Platform.IO](http://platformio.org/).
 * To setup and use with the new 6x PIO - [[pio 6 x howto]]
 * Legacy guide for the 3x PIO - [[pio 3 x howto]]
 
+### If you want to skip Visual Studio Code and install from the UNIX shell:
+[[The Complete Linux cli-only install and setup guide]]
+
 ### If you are upgrading there is a guide
 [Guide for upgrading from 3.4 to 6.1](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/pio-6-x-howto#upgrading)
 
