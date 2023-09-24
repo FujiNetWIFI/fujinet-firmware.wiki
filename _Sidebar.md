@@ -6,6 +6,7 @@
   * [[Board Bring Up Software]]
      * PIO 3x -> [[pio 3 x howto]]
      * PIO 6x ->  [[pio 6 x howto]]
+     * [[The Complete Linux cli-only install and setup guide]]
   * [[Development Env for Apps]]
 * [[System Quickstarts]]
   * [[Atari FujiNet Quickstart Guide]]
