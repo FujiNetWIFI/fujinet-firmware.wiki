@@ -62,7 +62,7 @@ Debugging info from FujiNet can be captured using Fujinet-Flasher. This info may
 * Reproduce your problem with FujiNet then select all (CTRL-A) text in the box and copy it (CTRL-C)
 * Paste the debug output to the developer requesting this information
   * If using AtariAge forum, paste the information into a Spoiler box so the debug output does not fill up the thread
-  * Optionally, use a paste site such as [Pastebin](https://pastebin.com)
+  * Optionally, use a paste site such as our [FujiNet PrivateBin](https://paste.fujinet.online/) and provide the URL
 
 # Tips for flashing problems
 Some people have issues where the flasher just shows `Connecting...---...` or similar when trying to flash the FujiNet. Sometimes this can be caused by a poor quality USB cable and can be fixed by trying another. If the problem persists, you can also force the FujiNet into flashing mode by pressing and holding down the `A Button` during the entire flashing process. (More info about the flashing issue in [this "espressif/esptool" bug report comment](https://github.com/espressif/esptool/issues/293#issuecomment-581114110).)
