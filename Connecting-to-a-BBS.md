@@ -29,9 +29,9 @@
 1. If the BBS is busy, then try the Basement BBS by typing ATDT basementbbs.ddns.net:9000 **RETURN**
 1. If you are logging into Southern Amis, enter your handle and your password. If you are a new user, then enter NEW for your password.
 1. If you are logging into the Basement BBS, then enter your alias (handle) and your password. If you are a new user, then enter NEW for your alias.
-1. Once logged in, enter ? for a list of BBS commands. 
+1. Once logged in, press ? for a list of BBS commands. 
 1. Try some of these BBS commands.
-1. When you are ready to log out, enter G from the main prompt and following the logout instructions.
+1. When you are ready to log out, press G from the main prompt and following the logout instructions.
 1. Once logged out, #FujiNet should respond with NO CARRIER.
 1. Test done. Power down Atari.
 
