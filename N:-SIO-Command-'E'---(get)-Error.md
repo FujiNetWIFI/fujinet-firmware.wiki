@@ -1,4 +1,4 @@
-# SIO Command Open ($4F) ['O']
+# Network Command Open ($45) ['E']
 
 This is a command for Devices $71-$78 - The N: Device (see [[SIO-Commands-for-Device-IDs-$71-to-$78]]).
 
