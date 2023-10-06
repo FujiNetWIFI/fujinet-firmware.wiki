@@ -61,6 +61,7 @@ Atari 8bit System Guides
 * [[SpartaDOS X + Ultimate1MB + FujiNet Utilities]]
 * [[CP/M Support]]
 * [[MIDIMaze]] MIDI-Mate support
+* [[Connecting-to-a-BBS]] Connecting to a Bulletin Board System (BBS)
 * [[Deploying Your Favorite BBS]]
 * [[High Score storage for Legacy Games]]
 
