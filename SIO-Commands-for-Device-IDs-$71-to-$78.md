@@ -4,6 +4,7 @@ The following table shows the currently proposed SIO commands for Device $71 to 
 
 | Command   | Description |
 |---        |---
+| 'E'       | [[N: SIO Command 'E' - (get) Error]] |
 | 'O'       | [[N: SIO Command 'O' - Open]] |
 | 'C'       | [[N: SIO Command 'C' - Close]] |
 | 'H'       | [[N: SIO Command 'H' - Set Hash Type]] |
