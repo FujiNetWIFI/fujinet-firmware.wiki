@@ -23,6 +23,7 @@ The following table shows the currently proposed SIO commands for Device $71 to 
 | $2B       | [[N: SIO Command $2B - Remove Directory ]] |
 | $2C       | [[N: SIO Command $2C - Change Directory]] |
 | $30       | [[N: SIO Command $30 - Get Current Directory]] |
+| $FB       | [[N: SIO Command $FB - Set JSON Parameters]] |
 | $FC       | [[N: SIO Command $FC - Set Channel Mode]] |
 | $FD       | [[N: SIO Command $FD - Set Login]] |
 | $FE       | [[N: SIO Command $FE - Set Password]] |
