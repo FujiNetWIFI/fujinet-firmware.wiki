@@ -33,7 +33,7 @@ JSON Channel mode must be set first.
 
 ```
 /**
- * sio_channel_mode() - Change channel mode of opened stream
+ * sio_json_line_ending() - Change json line ending
  */
 void sio_json_line_ending(unsigned char line_ending)
 {
