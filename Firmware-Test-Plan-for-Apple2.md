@@ -8,7 +8,7 @@ Please start with a base/simple system
 
 	Apple ][+ = only the 16K language card, SmartPort Card and Drive controller.
 	Apple //e (all) = only the 64K 80 column card, SmartPort Card and Drive controller.
-	Apple IIgs = No cards installed and all system slot assignments set to "Your Card" except for Slot 6 (enables the onboard SmartPort drive controller).
+	Apple IIgs = No cards installed and all system slot assignments set to "Your Card" except for Slot 5 (enables the onboard SmartPort drive controller) and Slot 6 (onboard Disk II controller)
 
 Once you have a fully functional base/simple system, then retest your system with each additional card.  Remember: if you make two changes at once and something doesn't work then you don't know which change caused the issue. We know this is tedious but it is how a robust system is created.
 
