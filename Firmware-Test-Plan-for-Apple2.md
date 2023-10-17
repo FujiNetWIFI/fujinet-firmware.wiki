@@ -78,7 +78,7 @@ The computer should load the ProDOS 2.4.1 image and a `BITSY BYE` menu system sh
 
 If this occurred, your system successfully booted to ProDOS 2.4.1
 
-Now every time you reboot, press `CONTROL + RESET`, type PR#5 and it will boot to ProDOS.  
+Now every time you reboot, press `CONTROL + RESET`, type `PR#5` and it will boot to ProDOS.  
 
 To get back to the `NAVIGATE` screen do the following: 
 
