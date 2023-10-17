@@ -6,15 +6,15 @@ Please connect the USB port on the FujiNet to a computer running Windows, MacOS 
 
 Please start with a base/simple system
 
-	Apple ][+ = only the 16K language card, SmartPort Card and Drive controller.
-	Apple //e (all) = only the 64K 80 column card, SmartPort Card and Drive controller.
-	Apple IIgs = No cards installed and all system slot assignments set to "Your Card" except for Slot 5 (enables the onboard SmartPort drive controller) and Slot 6 (onboard Disk II controller)
+* **Apple ][+** = only the 16K language card, SmartPort Card and Drive controller.
+* **Apple //e (all)** = only the 64K 80 column card, SmartPort Card and Drive controller.
+* **Apple IIgs** = No cards installed and all system slot assignments set to "Your Card" except for Slot 5 (enables the onboard SmartPort drive controller) and Slot 6 (onboard Disk II controller)
 
 Once you have a fully functional base/simple system, then retest your system with each additional card.  Remember: if you make two changes at once and something doesn't work then you don't know which change caused the issue. We know this is tedious but it is how a robust system is created.
 
 ### Apple ][+, //e, //e Enhanced, //e Platinum
 
-Card Installation - 
+#### Card Installation
 
 Slot 0 (Apple ][ only) should have the 16K Language card (if you only have a Saturn 128K card then make note of that with any reported errors).
 
@@ -34,9 +34,9 @@ Slot 6 Disk Drive interface card -
 * Apple Liron card – Liron has built-in SmartPort therefore, a separate card is not needed.
 * Yellowstone card – The Yellowstone card has built-in SmartPort therefore, a separate card is not needed.
 
-Configuration – 
+#### Configuration
 
-First time setup –
+##### First time setup
 1. Power on the Apple II - FujiNet will have its CONFIG disk mounted.
 1. Press `CONTROL + RESET` to get a prompt
 1. Type `PR#X` (`X`=whichever slot your DIY SoftSP ROM card is in, ex: `PR#5`)
