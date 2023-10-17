@@ -37,6 +37,7 @@ Although there's currently no official registry for FujiNet Creator ID's, we wil
 | 0xB177 | @billkendrick |0x01 | [APOD](http://newbreedsoftware.com/fujinet-apod/) |
 | 0xB177 | @billkendrick |0x02 | [ISS Tracker](http://newbreedsoftware.com/fujinet-iss-tracker/) |
 | 0xB177 | @billkendrick |0x03 | [Firefighter](http://www.newbreedsoftware.com/firefighter/) |
+| 0xBEEF | @frachel (Schadret) |||
 | 0xDE17 | @delysio |||
 | 0xE41C | @ericcarrgh |||
 | 0xFE0C | @fe(nr)oc(k) |||
