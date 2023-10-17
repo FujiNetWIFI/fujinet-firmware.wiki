@@ -47,7 +47,7 @@ While the Lobby Client owns 0x0001:0x01, each participating Game Client may rese
 
 Key ID `0` is reserved for the player's name, and is meant to be used across all game clients.
 
-| Creator ID | Creator | AppID | Key | Registered Use
+| Creator ID | Creator | AppID | Key (appkey) | Registered Use
 | - | - | - | - | - |
 | 0x0001 | FujiNet | 0x01  | 0x0 | Player Name (shared) |
 | 0x0001 | FujiNet | 0x01  | 0x01 | 5 Card Stud / Poker |
