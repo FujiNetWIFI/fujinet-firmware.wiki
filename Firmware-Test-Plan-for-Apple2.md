@@ -128,7 +128,7 @@ Once you have a fully working system, please repeat all these steps/tests with t
 
 ### Apple //c or //c+
 
-No cards required, but your //c does need to ROM version `0`, `3`, or `4`.  The original ROM version is `255`, so don’t get confused.  To find out your ROM version, type the following at a `]` prompt:
+No cards required, but your //c does need to be ROM version `0`, `3`, or `4`.  The original ROM version is `255`, so don’t get confused.  To find out your ROM version, type the following at a `]` prompt:
 
 ```
 PRINT PEEK(64447)
@@ -136,7 +136,7 @@ PRINT PEEK(64447)
 
 If it returns `255` then you need to get a ROM upgrade.  This can be done by downloading and burning your own 32K EPROM, or getting a ROMXc+.
 
->**_NOTE_:** ROMXc+ - This will let you load any one of 15 different ROM images.  Very handing for testing things out.
+>**_NOTE_:** ROMXc+ - This will let you load any one of 15 different ROM images.  Very handy for testing things out.
 https://www.reactivemicro.com/product/romxc-for-apple-iic-2/
 
 Apple //c ROM images – 
