@@ -53,7 +53,7 @@ For systems with native SmartPort or a DB19 Disk Drive card you will need a DB19
 
 For systems with an ICD20 header (two rows of ten pins), connect the FujiNet with an IDC20 cable. If using the Disk II card, be sure the cable is plugged in correctly to the Disk II or you could damage the FujiNet. IDC20 Pin 1 is marked on the FujiApple board with `J1`. The FujiNet can work as Drive 1 or Drive 2, but start with Drive 1 for testing.
 
-For systems with slots, many combinations may work, but it is known to work with the SmartPort card in slot 5 and the Disk controller card in slot 6. SoftSP should be updated to v5 or v6.
+For systems with slots, many combinations may work, but it is known to work with the SmartPort card in slot 5 and the 5.25 Disk controller card in slot 6. SoftSP should be updated to v5 or v6.
 
 
 You can get adapters from the locations below:
