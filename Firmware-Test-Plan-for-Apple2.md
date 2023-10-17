@@ -129,7 +129,7 @@ No SmartPort Card needed as it is built into the IIgs ROMs.
 Can your FujiNet connect to WiFi? If no, try the following:
 
 1. Is your Wireless network listed (SSID)?
-1. If you SSID is not listed, do you have a 2.4GHz SSID enabled on your network?
+1. If your SSID is not listed, do you have a 2.4GHz SSID enabled on your network?
 1. If you are not broadcasting your SSID, then you will need to manually configure it (_DOES THIS WORK???_)
 1. When you selected your SSID, did you enter the correct password?
 1. Anything else?
