@@ -12,7 +12,7 @@
 
 # Current Status of the Apple II FujiNet
 
-The FujiApple is in it's 3rd revision of hardware, Rev000 being the most recent. Rev0 and Rev00 do not support CP/M without a hardware modification to the board but all other functions are supported. A SmartPort enabled Apple II is required. FujiNet emulates the following: SmartPort drives (HDV & PO), Disk II (WOZ & DSK), CP/M (with fixed FujiNet hardware), Modem, Printer (with custom Apple ii ROM).
+The FujiApple is in its 3rd revision of hardware, Rev000 being the most recent. Rev0 and Rev00 do not support CP/M without a hardware modification to the board but all other functions are supported. A SmartPort enabled Apple II is required. FujiNet emulates the following: SmartPort drives (HDV, PO, 2MG), Disk II (WOZ & DSK), CP/M (with fixed FujiNet hardware), Clock, Modem, Printer (with custom Apple ii ROM).
 
 # Getting to Know Your FujiNet
 * The FujiNet will obtain power from the SmartPort cable and power itself when the Apple is turned on. There is no power switch for your FujiNet.
@@ -31,25 +31,29 @@ The FujiApple is in it's 3rd revision of hardware, Rev000 being the most recent.
 * Apple IIc
 
 ### With SmartPort Card
+* Apple II Plus
 * Apple IIe
 * Apple IIe Enhanced
-* Apple II Plus
 * Most clones of the above machines
 * Apple /// & ///+
 
 ### SmartPort Cards
-* KBOOHK SPROM Card w/ SoftSP v5
-* Apple Liron
-* Grappler+ w/ DIY SoftSP v5 (E)EPROM
-* SuperSerial w/ DIY SoftSP v5 (E)EPROM
-* Yellowstone (currently not working for Apple///)
+* Apple Liron: SmartPort mode only, no Disk II mode
+* Yellowstone (currently not working for Apple ///)
+* KBOOHK softSP Card v5 or v6 and 5.25" Disk Controller Card
+* Grappler+ w/ DIY softSP (E)EPROM and 5.25" Disk Controller Card
+* SuperSerial w/ DIY softSP (E)EPROM and 5.25" Disk Controller Card
+
+### 5.25" Disk Controller Cards
+* Original Disk II Interface Card with two IDC20 headers
+* Apple 5.25 Drive Controller with DB19 connector
 
 # Hooking Up FujiNet
 For systems with native SmartPort or a DB19 Disk Drive card you will need a DB19 to IDC20 adapter that connects to the FujiNet.
 
 For systems with an ICD20 header (two rows of ten pins), connect the FujiNet with an IDC20 cable. If using the Disk II card, be sure the cable is plugged in correctly to the Disk II or you could damage the FujiNet. IDC20 Pin 1 is marked on the FujiApple board with `J1`. The FujiNet can work as Drive 1 or Drive 2, but start with Drive 1 for testing.
 
-For systems with slots, many combinations may work, but it is known to work with the SmartPort card in slot 5 and the Disk controller card in slot 6. SoftSP should be updated to v5.
+For systems with slots, many combinations may work, but it is known to work with the SmartPort card in slot 5 and the Disk controller card in slot 6. SoftSP should be updated to v5 or v6.
 
 
 You can get adapters from the locations below:
