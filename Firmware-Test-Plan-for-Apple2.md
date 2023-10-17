@@ -92,38 +92,6 @@ The screen should clear.  The boot page should load and clear.  Then the `NAVIGA
 
 If this all worked, this round of testing is finished.  Add your next card to the system and re-test.
 
-#### Trouble Shooting
-
-##### WiFi
-
-Can your FujiNet connect to WiFi? If no, try the following:
-
-1. Is your Wireless network listed (SSID)?
-1. If you SSID is not listed, do you have a 2.4GHz SSID enabled on your network?
-1. If you are not broadcasting your SSID, then you will need to manually configure it (_DOES THIS WORK???_)
-1. When you selected your SSID, did you enter the correct password?
-1. Anything else?
-
-Once Wireless is working, can you get to the FujiNet web page by using a browser to http://fujinet or http://<fujinet_ip_address>? If not, try the following:
-
-1. Make sure you are trying to get to the FujiNet web page from the same subnet or have a route/firewall rule to allow traffic to and from this subnet from your wired subnet.  Some home networks can be quite elaborate.
-1. Anything else?
-	
-##### CP/M
-
-Test that CP/M works if you have a Rev000 or Rev1 FujiNet.
-
-**_NOTE:_** Rev0 and Rev00 do not support CP/M without hardware modification
-
-1. From the `NAVIGATE` screen of CONFIG connect to `apps.irata.online` 
-1. Select `VT100.PO` from within `APPLE_II/NEEDSWORK/` (Don't be alarmed by the `NEEDSWORK` directory - the `VT100.PO` app does work but isn't considered 100% complete yet)
-1. Add the `VT100.PO` app to `SLOT 1` of the SmartPort slots
-1. Press `ESC` to boot the disk image
-1. Press `CONTROL + RESET` & enter `PR#5` to load the disk
-1. When the app loads it will prompt `PRESS "C" FOR CP/M OR "M" FOR MODEM` - press `C`
-1. CP/M should start & display the `A0>` prompt
-1. Type `DIR` & press `RETURN` - a directory listing should appear
-
 Once you have a fully working system, please repeat all these steps/tests with the FujiNet unplugged from the USB port.  The FujiNet is normally powered directly from the Apple II Bus and therefore no external power should be required.  If you find some tests work with USB power but not when only using power from the Bus (or maybe works intermittently) then please report those findings to the FujiNet Discord channel.
 
 ### Apple //c or //c+
@@ -142,6 +110,8 @@ https://www.reactivemicro.com/product/romxc-for-apple-iic-2/
 Apple //c ROM images – 
 https://mirrors.apple2.org.za/Apple%20II%20Documentation%20Project/Computers/Apple%20II/Apple%20IIc/ROM%20Images/
 
+(Work in progress)
+
 ### Apple IIgs (ROM1 or ROM3)
 
 No SmartPort Card needed as it is built into the IIgs ROMs.
@@ -151,3 +121,41 @@ No SmartPort Card needed as it is built into the IIgs ROMs.
 ### Apple /// or ///+
 
 (Work in progress)
+
+## Trouble Shooting
+
+### WiFi
+
+Can your FujiNet connect to WiFi? If no, try the following:
+
+1. Is your Wireless network listed (SSID)?
+1. If you SSID is not listed, do you have a 2.4GHz SSID enabled on your network?
+1. If you are not broadcasting your SSID, then you will need to manually configure it (_DOES THIS WORK???_)
+1. When you selected your SSID, did you enter the correct password?
+1. Anything else?
+
+Once Wireless is working, can you get to the FujiNet web page by using a browser to http://fujinet or http://<fujinet_ip_address>? If not, try the following:
+
+1. Make sure you are trying to get to the FujiNet web page from the same subnet or have a route/firewall rule to allow traffic to and from this subnet from your wired subnet.  Some home networks can be quite elaborate.
+1. Anything else?
+	
+### CP/M
+
+Test that CP/M works if you have a Rev000 or Rev1 FujiNet.
+
+**_NOTE:_** Rev0 and Rev00 do not support CP/M without hardware modification
+
+1. From the `NAVIGATE` screen of CONFIG connect to `apps.irata.online` 
+1. Select `VT100.PO` from within `APPLE_II/NEEDSWORK/` (Don't be alarmed by the `NEEDSWORK` directory - the `VT100.PO` app does work but isn't considered 100% complete yet)
+1. Add the `VT100.PO` app to `SLOT 1` of the SmartPort slots
+1. Press `ESC` to boot the disk image
+1. Press `CONTROL + RESET` & enter `PR#5` to load the disk
+1. When the app loads it will prompt `PRESS "C" FOR CP/M OR "M" FOR MODEM` - press `C`
+1. CP/M should start & display the `A0>` prompt
+1. Type `DIR` & press `RETURN` - a directory listing should appear
+
+### Serial Console Debug
+
+If your are in an active trouble shooting session with the Dev's then they will ask for the output from the serial console.  All you need to do is copy the data from the FujiNet-Flasher window and paste it in the FujiNet #apple-ii Discord Channel along with your Make/Model/cards and what you were doing when the issue occurred.  Alternatively, if you have a GitHub account, you can open a case for the issue there.
+
+Assuming you have a repeatable issue, follow the steps at https://github.com/FujiNetWIFI/fujinet-platformio/wiki/FujiNet-Flasher#capturing-serial-debug-output.  If you have been doing a lot of testing and then an crash or issue occurs, copy the entire log and upload it to https://paste.fujinet.online/ .
