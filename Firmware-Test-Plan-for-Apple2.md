@@ -37,6 +37,7 @@ Slot 6 Disk Drive interface card -
 #### Configuration
 
 ##### First time setup
+
 1. Power on the Apple II - FujiNet will have its CONFIG disk mounted.
 1. Press `CONTROL + RESET` to get a prompt
 1. Type `PR#X` (`X`=whichever slot your DIY SoftSP ROM card is in, ex: `PR#5`)
@@ -47,7 +48,7 @@ Slot 6 Disk Drive interface card -
 
 Power off the Apple II and FujiNet (remove USB from FujiNet as the FujiNet does not have a power switch)
 
-Testing - 
+#### Testing
 
 From here we are assuming you are using a SmartPort card and Disk II controller.  All the steps are the same if you are using a Liron or Yellowstone card, except you should not need to do the `CONTROL + RESET` followed by `PR#5` after each reboot.  (_NEEDS VERIFICATION_)
 
@@ -91,7 +92,9 @@ The screen should clear.  The boot page should load and clear.  Then the `NAVIGA
 
 If this all worked, this round of testing is finished.  Add your next card to the system and re-test.
 
-Trouble Shooting...
+#### Trouble Shooting
+
+##### WiFi
 
 Can your FujiNet connect to WiFi? If no, try the following:
 
@@ -106,6 +109,8 @@ Once Wireless is working, can you get to the FujiNet web page by using a browser
 1. Make sure you are trying to get to the FujiNet web page from the same subnet or have a route/firewall rule to allow traffic to and from this subnet from your wired subnet.  Some home networks can be quite elaborate.
 1. Anything else?
 	
+##### CP/M
+
 Test that CP/M works if you have a Rev000 or Rev1 FujiNet.
 
 **_NOTE:_** Rev0 and Rev00 do not support CP/M without hardware modification)
