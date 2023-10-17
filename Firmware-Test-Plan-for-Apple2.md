@@ -156,6 +156,6 @@ Test that CP/M works if you have a Rev000 or Rev1 FujiNet.
 
 ### Serial Console Debug
 
-If your are in an active trouble shooting session with the Dev's then they will ask for the output from the serial console.  All you need to do is copy the data from the FujiNet-Flasher window and paste it in the FujiNet #apple-ii Discord Channel along with your Make/Model/cards and what you were doing when the issue occurred.  Alternatively, if you have a GitHub account, you can open a case for the issue there.
+If your are in an active trouble shooting session with the Dev's then they will ask for the output from the serial console.  All you need to do is copy the data from the FujiNet-Flasher window and paste it in the FujiNet [#apple-ii](https://discord.com/channels/655893677146636301/764975841028341810) Discord Channel along with your Make/Model/cards and what you were doing when the issue occurred.  Alternatively, if you have a GitHub account, you can open a case for the issue there.
 
 Assuming you have a repeatable issue, follow the steps at https://github.com/FujiNetWIFI/fujinet-platformio/wiki/FujiNet-Flasher#capturing-serial-debug-output.  If you have been doing a lot of testing and then an crash or issue occurs, copy the entire log and upload it to https://paste.fujinet.online/ .
