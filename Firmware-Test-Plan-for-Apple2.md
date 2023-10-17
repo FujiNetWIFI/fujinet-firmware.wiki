@@ -18,7 +18,7 @@ Once you have a fully functional base/simple system, then retest your system wit
 
 Slot 0 (Apple ][ only) should have the 16K Language card (if you only have a Saturn 128K card then make note of that with any reported errors).
 
-AUX (Apple //e only) should have an Extended 80 Column card w/64K of RAM). If you only have a RAMWorks card, then please make note of that when reporting errors).
+AUX (Apple //e only) should have an Extended 80 Column card w/64K of RAM. If you are using an Applied Engineering RAMWORKS (I, II or III), Apple/Video-7 RGB Extended 80 Column card, or Microsoft Premium SoftCard //e then please make note of that when reporting errors).
 
 Slot 5 should have a SmartPort Card -
 
