@@ -5,7 +5,7 @@ SP-over-SLIP is related to the Apple II *Protocol Converter Bus* (CBus). From a 
 SP-over-SLIP strictly consists of request/response packets. Every packet is encapsulated in a [SLIP](https://en.wikipedia.org/wiki/Serial_Line_Internet_Protocol) frame for two reasons:
 
 1. There are variable length packets. SLIP frames serve as delimiter.
-2. USB full speed has a maximum packet size of 64 bytes, so a request/response packets may span several USB packets. SLIP allows to detect a partially received request/response packet. 
+2. USB full speed has a maximum packet size of 64 bytes, so a request/response packet may span several USB packets. SLIP allows to detect a partially received request/response packet. 
 
 Every request/response packet starts with a Request Sequence Number. This allows to make sure that a received response is actually the expected response (and not one left over in one of the numerous TCP or USB related buffers).
 
