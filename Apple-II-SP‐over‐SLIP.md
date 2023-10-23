@@ -1,6 +1,6 @@
 The *SmartPort over Serial Line Internet Protocol* (SP-over-SLIP) can be used on any medium providing a transparent, duplex, lossless byte stream. Examples are a TCP connection or a USB CDC-ACM connection.
 
-SP-over-SLIP is related to the Apple II *Protocol Converter Bus* (CBus) protocol. From a high-level perspective it transports almost the same data as the CBus, but the actual coding of the data is pretty different. The primary difference in the transported data results from the fact that SP-over-SLIP runs on a point-to-point connection while the CBus protocol runs - nomen est omen - on a bus.
+SP-over-SLIP is related to the Apple II *Protocol Converter Bus* (CBus). From a high-level perspective it transports almost the same data as the CBus, but the actual coding of the data is pretty different. The primary difference in the transported data results from the fact that SP-over-SLIP runs on a point-to-point connection while the CBus protocol runs - nomen est omen - on a bus.
 
 SP-over-SLIP strictly consists of request/response packets. Every packet is encapsulated in a [SLIP](https://en.wikipedia.org/wiki/Serial_Line_Internet_Protocol) frame for two reasons:
 
