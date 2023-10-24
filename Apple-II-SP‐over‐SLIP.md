@@ -16,15 +16,15 @@ Every request/response packet starts with a Request Sequence Number. This allows
 |   1   | Request Sequence Number |
 |   1   | Command Number ($00)    |
 |   1   | SmartPort Unit Number   |
-|   1   | Status Code ($00)       |
+|   1   | Status Code             |
 
 ### Status Response
 
-| Size  | Content                             |
-|:-----:|-------------------------------------|
-|   1   | Request Sequence Number             |
-|   1   | Status                              |
-|  [3]  | Number of Blocks (if Status == $00) |
+| Size  | Content                        |
+|:-----:|--------------------------------|
+|   1   | Request Sequence Number        |
+|   1   | Status                         |
+|  [n]  | Status Data (if Status == $00) |
 
 ### ReadBlock Request
 
@@ -33,7 +33,7 @@ Every request/response packet starts with a Request Sequence Number. This allows
 |   1   | Request Sequence Number |
 |   1   | Command Number ($01)    |
 |   1   | SmartPort Unit Number   |
-|   3   | Block number            |
+|   3   | Block Number            |
 
 ### ReadBlock Response
 
@@ -41,7 +41,7 @@ Every request/response packet starts with a Request Sequence Number. This allows
 |:-----:|-------------------------------|
 |   1   | Request Sequence Number       |
 |   1   | Status                        |
-| [512] | Block data (if Status == $00) |
+| [512] | Block Data (if Status == $00) |
 
 ### WriteBlock Request
 
@@ -50,10 +50,121 @@ Every request/response packet starts with a Request Sequence Number. This allows
 |   1   | Request Sequence Number |
 |   1   | Command Number ($02)    |
 |   1   | SmartPort Unit Number   |
-|   3   | Block number            |
-|  512  | Block data              |
+|   3   | Block Number            |
+|  512  | Block Data              |
 
 ### WriteBlock Response
+
+| Size  | Content                 |
+|:-----:|-------------------------|
+|   1   | Request Sequence Number |
+|   1   | Status                  |
+
+### Format Request
+
+| Size  | Content                 |
+|:-----:|-------------------------|
+|   1   | Request Sequence Number |
+|   1   | Command Number ($03)    |
+|   1   | SmartPort Unit Number   |
+
+### Format Response
+
+| Size  | Content                 |
+|:-----:|-------------------------|
+|   1   | Request Sequence Number |
+|   1   | Status                  |
+
+### Control Request
+
+| Size  | Content                 |
+|:-----:|-------------------------|
+|   1   | Request Sequence Number |
+|   1   | Command Number ($04)    |
+|   1   | SmartPort Unit Number   |
+|   n   | Control Data            |
+
+### Control Response
+
+| Size  | Content                 |
+|:-----:|-------------------------|
+|   1   | Request Sequence Number |
+|   1   | Status                  |
+
+### Init Request
+
+| Size  | Content                 |
+|:-----:|-------------------------|
+|   1   | Request Sequence Number |
+|   1   | Command Number ($05)    |
+|   1   | SmartPort Unit Number   |
+
+### Init Response
+
+| Size  | Content                 |
+|:-----:|-------------------------|
+|   1   | Request Sequence Number |
+|   1   | Status                  |
+
+### Open Request
+
+| Size  | Content                 |
+|:-----:|-------------------------|
+|   1   | Request Sequence Number |
+|   1   | Command Number ($06)    |
+|   1   | SmartPort Unit Number   |
+
+### Open Response
+
+| Size  | Content                 |
+|:-----:|-------------------------|
+|   1   | Request Sequence Number |
+|   1   | Status                  |
+
+### Close Request
+
+| Size  | Content                 |
+|:-----:|-------------------------|
+|   1   | Request Sequence Number |
+|   1   | Command Number ($07)    |
+|   1   | SmartPort Unit Number   |
+
+### Close Response
+
+| Size  | Content                 |
+|:-----:|-------------------------|
+|   1   | Request Sequence Number |
+|   1   | Status                  |
+
+### Read Request
+
+| Size  | Content                 |
+|:-----:|-------------------------|
+|   1   | Request Sequence Number |
+|   1   | Command Number ($08)    |
+|   1   | SmartPort Unit Number   |
+|   3   | Address                 |
+|   2   | Byte Count              |
+
+### Read Response
+
+| Size  | Content                      |
+|:-----:|------------------------------|
+|   1   | Request Sequence Number      |
+|   1   | Status                       |
+|  [n]  | Read Data (if Status == $00) |
+
+### Write Request
+
+| Size  | Content                 |
+|:-----:|-------------------------|
+|   1   | Request Sequence Number |
+|   1   | Command Number ($09)    |
+|   1   | SmartPort Unit Number   |
+|   3   | Address                 |
+|   n   | Write Data              |
+
+### Write Response
 
 | Size  | Content                 |
 |:-----:|-------------------------|
