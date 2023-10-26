@@ -1,13 +1,13 @@
-The *SmartPort over Serial Line Internet Protocol* (SP-over-SLIP) can be used on any medium providing a transparent, duplex, lossless byte stream. Examples are a TCP connection or a USB CDC-ACM connection.
+*SmartPort over Serial Line Internet Protocol* (SP-over-SLIP) is related to the Apple II *Protocol Converter Bus* (CBus). From a high-level perspective it transports almost the same data as CBus, but the actual coding of the data is pretty different. The primary difference in the transported data results from the fact that SP-over-SLIP runs on a point-to-point connection while CBus runs - nomen est omen - on a bus.
 
-SP-over-SLIP is related to the Apple II *Protocol Converter Bus* (CBus). From a high-level perspective it transports almost the same data as CBus, but the actual coding of the data is pretty different. The primary difference in the transported data results from the fact that SP-over-SLIP runs on a point-to-point connection while CBus runs - nomen est omen - on a bus.
+SP-over-SLIP can be used on any medium providing a transparent, duplex, lossless byte stream. Examples are a TCP connection or a USB CDC-ACM connection.
 
 SP-over-SLIP strictly consists of request/response packets. Every packet is encapsulated in a [SLIP](https://en.wikipedia.org/wiki/Serial_Line_Internet_Protocol) frame for two reasons:
 
-1. There are variable length packets. SLIP frames serve as delimiter.
-2. USB full speed has a maximum packet size of 64 bytes, so a request/response packet may span several USB packets. SLIP allows to detect a partially received request/response packet. 
+1. SLIP frames allow to detect packet boundaries without parsing the (variable sized) packets.
+2. SLIP frames allow to detect incomplete packets caused by an Apple II Reset during packet transmission.
 
-Every request/response packet starts with a Request Sequence Number. This allows to make sure that a received response is actually the expected response (and not one left over in one of the numerous TCP or USB related buffers).
+Every request/response packet starts with a Request Sequence Number for this reason: An Apple II Reset after sending a request but before receiving the response makes the response stay in some TCP or USB related buffer. Now the next send request / receive response sequence receives that wrong, old response. The Request Sequence Number allows to detect (and discard) that response.
 
 ### Status Request
 
@@ -24,7 +24,7 @@ Every request/response packet starts with a Request Sequence Number. This allows
 |:-----:|--------------------------------|
 |   1   | Request Sequence Number        |
 |   1   | Status                         |
-|  [n]  | Status Data (if Status == $00) |
+|  [n]  | Status List (if Status == $00) |
 
 ### ReadBlock Request
 
@@ -82,7 +82,7 @@ Every request/response packet starts with a Request Sequence Number. This allows
 |   1   | Request Sequence Number |
 |   1   | Command Number ($04)    |
 |   1   | SmartPort Unit Number   |
-|   n   | Control Data            |
+|   n   | Control List            |
 
 ### Control Response
 
@@ -143,8 +143,8 @@ Every request/response packet starts with a Request Sequence Number. This allows
 |   1   | Request Sequence Number |
 |   1   | Command Number ($08)    |
 |   1   | SmartPort Unit Number   |
-|   3   | Address                 |
 |   2   | Byte Count              |
+|   3   | Address                 |
 
 ### Read Response
 
@@ -161,6 +161,7 @@ Every request/response packet starts with a Request Sequence Number. This allows
 |   1   | Request Sequence Number |
 |   1   | Command Number ($09)    |
 |   1   | SmartPort Unit Number   |
+|   2   | Byte Count              |
 |   3   | Address                 |
 |   n   | Write Data              |
 
