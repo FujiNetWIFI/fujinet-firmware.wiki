@@ -1,4 +1,4 @@
-*SmartPort over Serial Line Internet Protocol* (SP-over-SLIP) is related to the Apple II *Protocol Converter Bus* (CBus). From a high-level perspective it transports almost the same data as CBus, but the actual coding of the data is pretty different. The primary difference in the transported data results from the fact that SP-over-SLIP runs on a point-to-point connection while CBus runs - nomen est omen - on a bus.
+*SmartPort over Serial Line Internet Protocol* (SP-over-SLIP) is related to Apple II *Protocol Converter Bus* (CBus). From a high-level perspective it transports almost the same data as CBus, but the actual coding of the data is pretty different. The primary difference in the transported data results from the fact that SP-over-SLIP runs on a point-to-point connection while CBus runs - nomen est omen - on a bus.
 
 SP-over-SLIP can be used on any medium providing a transparent, duplex, lossless byte stream. Examples are a TCP connection or a USB CDC-ACM connection.
 
@@ -166,6 +166,23 @@ Every request/response packet starts with a Request Sequence Number for this rea
 |   n   | Write Data              |
 
 ### Write Response
+
+| Size  | Content                 |
+|:-----:|-------------------------|
+|   1   | Request Sequence Number |
+|   1   | Status                  |
+
+The Apple II side of SP-over-SLIP is supposed to be implemented using some processor beside the 6502 main processor. This allows the Apple II - in contrast to CBus - to inform the connected devices about a 6502 reset. This could i.e. have a modem drop an active connection or a printer eject a partially printed page. 
+
+### Reset Request
+
+| Size  | Content                 |
+|:-----:|-------------------------|
+|   1   | Request Sequence Number |
+|   1   | Command Number ($0A)    |
+|   1   | SmartPort Unit Number   |
+
+### Reset Response
 
 | Size  | Content                 |
 |:-----:|-------------------------|
