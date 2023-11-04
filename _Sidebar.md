@@ -32,7 +32,7 @@
   * [[Useful External Documentation]]
   * [[Credits]]
 * [[Apple Programming]]
-  * [[Apple II SP over SLIP]]
+  * [[Apple II SP-over-SLIP]]
   * [[Applesoft Network extensions]]
   * [[Apple IIgs Programming]]
 * [[C64 Programming]]
