@@ -15,6 +15,7 @@
   * [[AppleII & III FujiNet Quickstart Guide]]
   * [[Commodore FujiNet Quickstart Guide]]
   * [[S100 FujiNet Quickstart Guide]]
+  * [[Mac68k Quickstart Guide]]
 * [[FujiNet Flasher]]
 * [[FujiNet Configuration File: fnconfig.ini]]
 * AppKey Registry - [[SIO Command $DC Open App Key]]
