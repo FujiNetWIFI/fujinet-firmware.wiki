@@ -8,7 +8,8 @@
 * [Web User Interface](#Web-User-Interface)
 * [Updating Firmware](#Updating-Firmware)
 * [Finding and Loading Software](Finding-and-Loading-Software)
-
+* [Apple Disk Types, Filesystems and Slots](#AppleDiskTypesFilesystemsandSlots) - Oliver & wiese
+* [Apple 2 Slots and FujiNet disk drive slots](#slots) - Oliver
 
 # Current Status of the Apple II FujiNet
 
@@ -157,7 +158,7 @@ The Host names can be entered in lower-case on the Apple II, however they will a
 
 
 
-# Apple Disk Types, Filesystems and Slots
+# Apple Disk Types, Filesystems and Slots (#AppleDiskTypesFilesystemsandSlots)
 
 * The below content from Discord has been editorialized to better fit the wiki.
 * A discussion between Oliver and Wiese about properly mounting and using various Apple2 disk images on FujiNet
@@ -208,7 +209,7 @@ Then you'd have these rules:
 * MEDIATYPE_HDV: SmartPort
 
 
-## Apple 2 Slots and FujiNet disk drive slots
+## Apple 2 Slots and FujiNet disk drive slots (#slots)
 _Author: Oliver Schmidt, from Discord conversation_
 
 **Some more Apple II background:**
