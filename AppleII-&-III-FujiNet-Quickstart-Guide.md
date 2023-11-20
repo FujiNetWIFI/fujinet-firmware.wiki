@@ -38,11 +38,15 @@ The FujiApple is in its 3rd revision of hardware, Rev000 being the most recent. 
 * Apple /// & ///+
 
 ### SmartPort Cards
-* Apple Liron: SmartPort mode only, no Disk II mode
-* Yellowstone (currently not working for Apple ///)
+
+#### Extensively Testing and working
 * KBOOHK softSP Card v5 or v6 and 5.25" Disk Controller Card
 * Grappler+ w/ DIY softSP (E)EPROM and 5.25" Disk Controller Card
 * SuperSerial w/ DIY softSP (E)EPROM and 5.25" Disk Controller Card
+
+#### Minimally tested and Issues
+* Apple Liron: SmartPort mode only, no Disk II mode
+* Yellowstone (currently not working for Apple ///)
 
 ### 5.25" Disk Controller Cards
 * Original Disk II Interface Card with two IDC20 headers
@@ -151,3 +155,85 @@ There are some Apple2 disk images available on various tnfs servers:
 
 The Host names can be entered in lower-case on the Apple II, however they will appear in UPPER CASE when the CONFIG app is re-loaded. This is normal.
 
+
+
+# Apple Disk Types, Filesystems and Slots
+
+* The below content from Discord has been editorialized to better fit the wiki.
+* A discussion between Oliver and Wiese about properly mounting and using various Apple2 disk images on FujiNet
+
+
+**Oliver Schmidt:** 
+Currently, The FN code base only thinks in terms of sector order. And then we try to decide what can be mounted where on the sector order. But that is totally wrong. You can mount both sector orders in both Disk II and SmartPort. The relevant point is the file system.
+
+
+You [**wiese**] do a file system check in order to perform a sector order check. So far so good. But when I look at other targets then there are in example tapes that need to go into the virtual tape deck and disks that need to go into the virtual disk drive. So the purpose of the media type is to determine where it can be mounted.
+
+And this goes currently conceptually wrong on the Apple II. For the question where a disk image can be mounted (Disk II or SmartPort) it's not the sector order that is relevant. The sector order can always be fixed on the fly. For the question where a disk image can be mounted its the file system that is relevant. So the whole DSK DO PO thingy is wrong.
+
+**wiese**: 
+I was trying to make the minimal change for your bug report, but there were existing issues that I did not address. What would you suggest be done here?
+
+**Oliver Schmidt**: 
+The issue is that the current FN code is based on a misconception of Apple II disk images.
+
+Right now there is:
+* MEDIATYPE_DO
+* MEDIATYPE_DSK
+* MEDIATYPE_PO
+* MEDIATYPE_WOZ
+
+I think it should rather be:
+* MEDIATYPE_WOZ
+* MEDIATYPE_DO
+* MEDIATYPE_DO_PF
+* MEDIATYPE_PO
+* MEDIATYPE_PO_PF
+* MEDIATYPE_HDV
+
+Description:
+* MEDIATYPE_WOZ: Obvious
+* MEDIATYPE_DO: .DSK or .DO 140kB file with (presumed) DOS 3.3 sector order and no ProDOS file system
+* MEDIATYPE_DO_PF: .DSK or .DO 140kB file with (presumed) DOS 3.3 sector order and ProDOS file system
+* MEDIATYPE_PO: .DSK or .PO 140kB file with (presumed) ProDOS sector order and no ProDOS file system
+* MEDIATYPE_PO_PF: .DSK or .PO 140kB file with (presumed) ProDOS sector order and ProDOS file system
+* MEDIATYPE_HDV: .PO or .HDV >140kB file with ProDOS sector order and ProDOS file system
+
+Then you'd have these rules:
+* MEDIATYPE_WOZ: Disk II
+* MEDIATYPE_DO: Disk II
+* MEDIATYPE_DO_PF: Disk II or SmartPort
+* MEDIATYPE_PO: Disk II
+* MEDIATYPE_PO_PF: Disk II or SmartPort
+* MEDIATYPE_HDV: SmartPort
+
+
+## Apple 2 Slots and FujiNet disk drive slots
+_Author: Oliver Schmidt, from Discord conversation_
+
+**Some more Apple II background:**
+The original Apple II has 8 slots. Slot 0 is "somehow" limited and slot 7 is "somehow" extended. You already see the "come from two sides" approach here. Slot 0 becomes quickly used for a certain thing, so there are slots 1-7 left. The first cards are parallel char I/O for printers and then serial char I/O for modems. The cards go naturally into slot 1 and 2.
+
+When the Disk II is developed there's again the idea to come from two sides. So when char I/O comes from the low slots, block I/O might come from the high slows. But slot 7 is still special so Disk II goes naturally in slot 6. Then comes the autostart ROM that can automatically find the Disk II and boot from it. naturally that "find the Disk II" starts from slot 7 and goes downwards.
+
+What would be if there were every something one would want to rather boot from than the Disk II? Easy: Put that in slot 6 and move the Disk II to slot 5. But there wasn't something like this coming quickly enough so there was software created that relied on Disk II being in slot 6. So it became a de-facto standard.
+
+Then came SmartPort. The SmartPort card is always in a different slot than the Disk II card. You can't combine both. It's one of the most questionable decisions to put the SmartPort "card" in the //c into slot 5 instead of slot 7. Why? The SmartPort can quickly determine if there's a drive connected at all that can be booted from. And if there isn't it can have the autostart ROM try the next lower slot. On the other hand, the Disk II needs a very long time to determine that there's no disk in the drive - and usually isn't able to have the autostart ROM try the next lower slot.
+Almost all of the time, the "extensions" of slot 7 aren't relevant to the user. So today, it's usual to put the SmartPort card into slot 7. This allows to quickly autoboot for the daily business while still allowing to specifically boot i.e. via PR#6 any software that relies on Disk II in slot 6.
+
+**So what does that mean to FN?**
+
+It doesn't make sense to have the term "slot" presented to the user at any time:
+The FN internal usage of "slot" confuses the user.
+The Apple II usage of "slot" isn't possible as FN can't know nor presume any slot location of Disk II card and SmartPort card in the Apple II.
+
+The only terminology that makes sense to the Apple II user is:
+
+* Disk II
+* Drive 1
+* Drive 2
+* SmartPort
+* Drive 1
+* Drive 2
+* Drive 3
+* Drive 4
