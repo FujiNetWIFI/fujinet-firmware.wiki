@@ -238,3 +238,14 @@ The only terminology that makes sense to the Apple II user is:
 * Drive 2
 * Drive 3
 * Drive 4
+
+## Some background on the number of SmartPort drives
+
+Originally there was the Disk II interface. It has a ROM but that is only for booting. All software accesses the Disk II on hardware level. Moving from DOS3.3 to ProDOS there was the ProDOS block driver interface introduced. That's in contrast to the Disk II interface a (very simple) firmware interface so there are many totally different implementations possible and were actually done. I.e. the Slinky RAM card has such a ProDOS block driver interface, so ProDOS can use it as RAM disk without any driver software at all.
+Later, the SmartPort was introduced. The SmartPort firmware interface was designed as an extension to the PrODOS block driver firmware interface. Every SmartPort firmware is expected to also support the ProDOS block driver interface.
+Where are the benefits of the SmartPort interface over the ProDOS block driver interface?
+
+1. 3 byte block numbers vs. 2 byte block numbers (8GB vs 32MB)
+1. "many" drives vs. 2 drives
+
+However, that doesn't mean that ProDOS 8 is capable of leveraging all this. With ProDOS 8, the size limit is still 32MB and ProDOS 8 has a strict limit of 2 drives per slot. So in oder to leverage the additional drives connected to a SmartPort interface, it needs to remap additional drives to phantom slots. Without going into details, this process is limited to one phantom slot, so as a result, ProDOS 8 support 4 SmartPort drives. I personally know only little about GS/OS, but as far as I know GS/OS doesn't have that limit. So for GS/OS it might make sense to support more SmartPort drives.
