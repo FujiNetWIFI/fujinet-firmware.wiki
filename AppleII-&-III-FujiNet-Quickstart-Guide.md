@@ -7,8 +7,8 @@
 * [Navigating CONFIG](#Navigating-CONFIG)
 * [Web User Interface](#Web-User-Interface)
 * [Updating Firmware](#Updating-Firmware)
-* [Finding and Loading Software](Finding-and-Loading-Software)
-* [Apple Disk Types, Filesystems and Slots](#AppleDiskTypesFilesystemsandSlots) - Oliver & wiese
+* [Finding and Loading Software](#Finding-and-Loading-Software)
+* [Apple Disk Types, Filesystems and Slots](#Apple-Disk-Types-Filesystems-and-Slots) - Oliver & wiese
 * [Apple 2 Slots and FujiNet disk drive slots](#slots) - Oliver
 
 # Current Status of the Apple II FujiNet
@@ -158,11 +158,11 @@ The Host names can be entered in lower-case on the Apple II, however they will a
 
 
 
-# Apple Disk Types, Filesystems and Slots (#AppleDiskTypesFilesystemsandSlots)
+# Apple Disk Types, Filesystems and Slots 
+(#Apple-Disk-Types-Filesystems-and-Slots)
 
 * The below content from Discord has been editorialized to better fit the wiki.
 * A discussion between Oliver and Wiese about properly mounting and using various Apple2 disk images on FujiNet
-
 
 **Oliver Schmidt:** 
 Currently, The FN code base only thinks in terms of sector order. And then we try to decide what can be mounted where on the sector order. But that is totally wrong. You can mount both sector orders in both Disk II and SmartPort. The relevant point is the file system.
