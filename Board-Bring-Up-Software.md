@@ -1,39 +1,38 @@
 ## Bringing Up the Software Development Enviroment for FujiNet
 
 ### News
-May 2023 - moved project to PIO 6.x
+Nov 2023 - simplified doc, dropped references to PIO 3.x
 
 
-This document will take you thru the steps needed to build, modify and deploy the FujiNet project onto the ESP32 system that is the heart of the FujiNet Hardware Device. Even if you are builing a raw devkit with an ESP32 dev board [[Board Bring Up Hardware]] or if you are using a retail FuijNet purcahsed from one of the many vendors selling them, you will have to build the same project and upload it to your device.
+This document links to instructions for steps needed to build, modify and deploy the FujiNet project onto the ESP32 system that is the heart of the FujiNet Hardware Device. Even if you are builing a raw devkit with an ESP32 dev board [[Board Bring Up Hardware]] or if you are using a retail FuijNet purchased from one of the many vendors selling them, you will have to build the same project and upload it to your device.
 
 You can build new versions of FujiNet firmware on:
 * Linux
 * OSX
-* Windows
+* Windows (using WSL - on raw Windows is not recommended)
 
-The #FujiNet firmware is being written in [Platform.IO](http://platformio.org/). If you want to help work on it, you'll need to build and flash a version of the code on your hardware.
 
+# Build Directions
+This is the one to read:
 * To setup and use with the new 6x PIO - [[pio 6 x howto]]
-* Legacy guide for the 3x PIO - [[pio 3 x howto]]
 
-### If you want to skip Visual Studio Code and install from the UNIX shell:
+## Alternate Directions
+* If you want to skip using an IDE (Visual Studio Code) and just install from a UNIX shell:
 [[The Complete Linux cli-only install and setup guide]]
 
-### If you are upgrading there is a guide
-[Guide for upgrading from 3.4 to 6.1](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/pio-6-x-howto#upgrading)
 
-
-# Building in CLI
+## Already have a Build Env and just want to run a build?
+### Building in CLI
 Tired of waiting for VSCode to do unimaginable things with PIO and waste cycles of your CPU and your brain?
 If so just run build with the nice build script included with every git clone!
 The script was created by Mark J. Fisher back in Dec. 2022. Thanks Mark!
 
-## Quick Setup:
+#### Quick Setup:
 > start a terminal; go to your repo
 
 ```
-dillera@trashcan ~/code/fujinet-platformio_6.1 (master) $ export PATH=$PATH:$HOME/.platformio/penv/bin
-dillera@trashcan ~/code/fujinet-platformio_6.1 (master) $ ./build.sh  -um
+$ export PATH=$PATH:$HOME/.platformio/penv/bin
+$ ./build.sh  -um
 ```
 Above is the absolute minimum to build a Firmware image and flash. PIO will detect any file changes and compile/build as required. You can see from the full set of commands below that you can build without flashing as well as flash the UI (filesystem) when required. If you are using these commands it's best to not have VSCode running at the same time as there will be contention with files. The same goes with the FujiNet-Flasher app- don't run it at the same time you are using these commands to monitor the output via USB or there will be device contention.
 
