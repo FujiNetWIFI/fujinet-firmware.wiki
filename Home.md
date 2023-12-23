@@ -25,7 +25,7 @@ General User Documentation
 ------------------
 * [[Things to do with FujiNet]]
 * [[CONFIG Users Guide]]
-* [FujiNet Config Tools](https://github.com/FujiNetWIFI/fujinet-config-tools/tree/master/atari) - Documentation for the set of programs to aid in configuring the FujiNet device from an Atari via DOS.
+* [FujiNet Config Tools](https://github.com/FujiNetWIFI/fujinet-config-tools/tree/master/atari#readme) - Documentation for the set of programs to aid in configuring the FujiNet device from an Atari via DOS.
 * Upgrading Firmware with [[FujiNet Flasher]]
 * [[Installing a High Score Party Server]]
 * [[Setting up a TNFS Server]]
