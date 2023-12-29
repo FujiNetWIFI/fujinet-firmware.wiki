@@ -1,8 +1,8 @@
 Commodore 64 Quickstart Guide
 -----------------------------
-Version and Date: June 2023
-The information in this page is relevant for the time around June 2023.
-
+Version and Date: v1.5 DEC 2023
+Meatloaf / Fujiloaf is currently in heavy beta. Software and hardware features are subject to change.
+Connect to the Discord channel for the latest updates.
 
 # Hardware Options
 
@@ -13,7 +13,7 @@ FujiNet for Commodore is still under development and hardware is still in the ex
 You need an ESP32-WROVER Devkit board (minimum 8MB Flash, 8MB PSRAM), a DIN 6 plug and some wire to connect them. We recommend using the official ESP32-DEVKITC-VE made by Espressif. We have also had success with the Lolin D32 Pro which also has an onboard MicroSD card socket. Pinouts are defined in software and it is easiest to match the pinout of our [generic IEC board](https://github.com/FujiNetWIFI/fujinet-platformio/blob/master/include/pinmap/iec.h#L44).
 
 ## LOLIN D32 PRO 
-You could also use the LOLIN D32 PRO ESP32 board which contains hardware that may be enabled in future versions of Meatloaf. This is available from AliExpress. You would need to load the **Meatloaf-Specialty** firmware to enable operation on this board. Here is the wiring diagram:
+You could also use the LOLIN D32 PRO ESP32 board which contains hardware that may be enabled in future versions of Meatloaf. The device is available from AliExpress. You would need to load the **Meatloaf-Specialty** firmware to enable operation on this board. Here is the wiring diagram:
 <img width="660" alt="image" src="https://github.com/FujiNetWIFI/fujinet-platformio/assets/15715523/52a70172-a5ed-4187-9aff-e0fd506f34d5">
 
 ## FujiApple
@@ -45,12 +45,8 @@ then enter this, substituting in your SID and PW:
  OPEN1,15,15,"SETSSID:SSID,PASS":CLOSE1
 
 ```
-
+* Note: If your SSID has capital letters, the SETSSID command must contain the capitalized letters. This may display PETSCII in the command.
 Reboot the FN and it should connect to your wifi.
-
-
-
-
 
 # Use FujiNet as a Modem
 * startup C64 with Fujinet attached to IEC
@@ -67,6 +63,12 @@ telnet://bbs.retroacademy.it:6510
 
 Try out the Slideshows in PETSCI!
 
+PTERM is also available for use in Meatloaf. It can be loaded from the Meatloaf file repository. 
+Connect to your favorite BBS. Type:
+```
+LOAD"ML:PTERM",8
+```
+![PXL_20231229_180124649](https://github.com/FujiNetWIFI/fujinet-platformio/assets/15715523/f06c30b5-edcb-4964-be7a-414fbaad42a2)
 
 # Loading and running Apps
 
@@ -106,6 +108,9 @@ LOAD"ML:GAME$",8
 
  LOAD"ML:DIGDUG",8,1
 ```
+## Want to Run Your Own File Server?
+
+Grab the script from [Here](https://github.com/idolpx/meatloaf-specialty?tab=readme-ov-file#want-to-host-your-own-files-on-a-webserver). All you will need is a host that runs PHP.
 
 More information is available at https://meatloaf.cc
 
