@@ -12,6 +12,10 @@ FujiNet for Commodore is still under development and hardware is still in the ex
 
 You need an ESP32-WROVER Devkit board (minimum 8MB Flash, 8MB PSRAM), a DIN 6 plug and some wire to connect them. We recommend using the official ESP32-DEVKITC-VE made by Espressif. We have also had success with the Lolin D32 Pro which also has an onboard MicroSD card socket. Pinouts are defined in software and it is easiest to match the pinout of our [generic IEC board](https://github.com/FujiNetWIFI/fujinet-platformio/blob/master/include/pinmap/iec.h#L44).
 
+## LOLIN D32 PRO 
+You could also use the LOLIN D32 PRO ESP32 board which contains hardware that may be enabled in future versions of Meatloaf. This is available from AliExpress. You would need to load the **Meatloaf-Specialty** firmware to enable operation on this board. Here is the wiring diagram:
+<img width="660" alt="image" src="https://github.com/FujiNetWIFI/fujinet-platformio/assets/15715523/52a70172-a5ed-4187-9aff-e0fd506f34d5">
+
 ## FujiApple
 
 If you have a FujiApple Rev0 (FujiNet for Apple II) you can use it to test Commodore by building an adapter cable using the pinout below:
