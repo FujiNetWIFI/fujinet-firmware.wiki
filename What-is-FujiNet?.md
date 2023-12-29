@@ -41,7 +41,7 @@ Utilizing the device's Wi-Fi networking capabilities, it's possible to connect t
 |     Other     |                       | SIO2BT Bluetooth Connection. Apetime Real Time Clock (NTP). SAM Text To Speech as a printer, voice output from #FujiNet to Atari. MIDIMaze network gaming.                                    |
 
 
-Since devices are handled via the Atari OS's Central I/O (CIO) subsystem, practically any programming language on the Atari will be able to make use of these features network. For example, here's a simple networked program in BASIC:
+Since devices are handled via the Atari OS's Central I/O (CIO) subsystem, practically any programming language on the Atari will be able to make use of these network features. For example, here's a simple networked program in BASIC:
 ```basic
 10 OPEN #1,12,0,"N:HTTP://WWW.GOOGLE.COM/"
 20 DIM A$(1024):TRAP 100
