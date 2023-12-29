@@ -68,15 +68,26 @@ Connect to your favorite BBS. Type:
 ```
 LOAD"ML:PTERM",8
 ```
-![PXL_20231229_180124649](https://github.com/FujiNetWIFI/fujinet-platformio/assets/15715523/f06c30b5-edcb-4964-be7a-414fbaad42a2)
+![PXL_20231229_180124649](https://github.com/FujiNetWIFI/fujinet-platformio/assets/15715523/c6554358-0c80-4041-adfb-513766170683)
+
 
 # Loading and running Apps
 
 There are two network disk devices running in the CBM firmware: the standard (for FujiNet) TNFS device (given number 12 for CMB kernel) and the ML (Meatloaf) HTTP device 
 
+## Custom File Browser
+
+The Meatloaf distribution contains a modified version of FB64, a filebrowser for Commodore 64/128 computers originally intended . This allows easy navigation and loading of files either locally on the SD card or on internet connected file repositories running the Meatloaf file script.
+
+Load it by typing:
+```
+Load "ML:FB64",8
+```
+![PXL_20231229_050144804](https://github.com/FujiNetWIFI/fujinet-platformio/assets/15715523/36740be9-24fc-4fad-b4aa-e7059100d3e8)
+
 
 ### TNFS
-Loading via TNFS should be familar if you have used FN on other supported platforms.
+Loading via TNFS should be familiar if you have used FN on other supported platforms.
 
 Note about CASE: In these and other examples you may see the LOAD command used with URIs that are upper or lower case. Due to the strangeness of PETSCII you should always be typing in UPPER CASE. When the URIs are sent out to the remote servers they will become lower case. So even if you see an example in lowercase here, type it on the Commodore in uppercase.
 
@@ -108,6 +119,28 @@ LOAD"ML:GAME$",8
 
  LOAD"ML:DIGDUG",8,1
 ```
+
+# Other Functions
+
+## JSON
+Meatloaf supports the parsing of JSON requests. This opens possibilities of collecting and collating information from all types of sources over the internet. Here is a sample that retrieves and displays a random Chuck Norris joke:
+
+```
+10 rem *** open comms
+11 open 15,16,15, ""
+12 open 2,16,2,"https://api.chucknorris.io/jokes/random"
+
+20 rem *** receive, parse, print data
+21 print#15, "jsonparse,2"
+22 print#15, "jq,2,/value"
+23 print#15, "biteparse,2,80"
+24 input#2, j$: print j$;
+25 if(st and 64)=0 then goto 24
+
+30 rem *** close
+31 close 2: close 15
+```
+
 ## Want to Run Your Own File Server?
 
 Grab the script from [Here](https://github.com/idolpx/meatloaf-specialty?tab=readme-ov-file#want-to-host-your-own-files-on-a-webserver). All you will need is a host that runs PHP.
