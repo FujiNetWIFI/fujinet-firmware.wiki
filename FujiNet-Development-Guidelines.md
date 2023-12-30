@@ -213,6 +213,7 @@ If you're working on your own fork, and do not have direct push access to the ma
 Start by pushing your changes:
 
 ```bash
+# If this is the first time you've pushed your branch to github, use the following to tell it the branch name:
 $ git push --set-upstream origin xp-ipify
 
 Enumerating objects: 8, done.
@@ -230,6 +231,8 @@ To github.com:markjfisher/fujinet-apps.git
  * [new branch]        xp-ipify -> xp-ipify
 branch 'xp-ipify' set up to track 'origin/xp-ipify'.
 ```
+
+Note, you only have to use the `--set-upstream origin xp-ipify` part once when you first push your new branch to github. After that, you can just use `git push` if you're pushing multiple changes to the remote. But it's best to aim for only pushing to github once if possible, unless you're asked to do some rework on your changes.
 
 As you can see from the output, github has shown you how you can make a Pull Request, by clicking on the link.
 
