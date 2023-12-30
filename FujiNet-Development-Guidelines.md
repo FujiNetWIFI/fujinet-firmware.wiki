@@ -239,7 +239,7 @@ When the code has been merged, you can go back to the start of this document, an
 
 If you have appropriate access, you can directly push your changes to the upstream repository.
 
-To do this, if you were developing on a branch first rebase your branch onto master
+To do this, if you were developing on a branch, then first rebase your branch onto master
 
 ```shell
 git checkout master             # change to master
@@ -247,6 +247,6 @@ git merge xp-ipify --ff-only    # fetch the changes from your branch
 git push                        # push changes to master branch of your own fork
 git push upstream               # push changes to main repo
 ```
-Note: It is vital you use `--ff-only` to ensure you do not create a merge request, and that all you are doing is changing your master branch pointer to the same place as your branch's HEAD.
+Note: It is vital you use `--ff-only` to ensure you do not create a merge request, and that all you are doing is changing your master branch pointer to the same place as your branch's HEAD. You can alternatively simply do `git rebase xp-ipify` in this example for the 2nd line, but doing merge with `--ff-only` doubly ensures you are not going to create merge commits.
 
 As you should have already pulled the latest changes from master and rebased your code (as described in the previous sections), the reverse of pulling your changes into master should just be a matter of moving the master branch pointer to the same commit, and not actually having to do a merge.
