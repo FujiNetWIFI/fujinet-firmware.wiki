@@ -4,9 +4,9 @@ The following is an attempt to give people some simple instructions on how to de
 
 Throughout this guide, I will use the fujinet-apps repo as an example, but it applies to any other repo in the project.
 
-* Git setup
+# Git setup
 
-1. Fork the target repository, and clone it to your machine
+## Fork the target repository, and clone it to your machine
 
 You should first fork the repository on github through your personal account, then clone it locally:
 
@@ -14,7 +14,7 @@ You should first fork the repository on github through your personal account, th
 git clone git@github.com:markjfisher/fujinet-apps.git
 ```
 
-2. Setup an "upstream" remote to the original repository.
+## Setup an "upstream" remote to the original repository.
 
 This will allow you to easily fetch changes from other developers, and combine them with any changes you are also in the process of making.
 
@@ -28,11 +28,29 @@ git remote add upstream https://github.com/FujiNetWIFI/fujinet-apps.git
 git remote add upstream git@github.com:FujiNetWIFI/fujinet-apps.git
 ```
 
-When done, you should be able to fetch the upstream changes, for example:
-```shell
-$ git fetch upstream
-From github.com:FujiNetWIFI/fujinet-apps
- * [new tag]           apod-2023-12-29 -> apod-2023-12-29
-```
-Note, you may get a blank line indicating you're up to date.
+# Doing New Development
 
+## Locally branch for some changes you want to make
+
+Let's say I'm adding a new example application called "ipify" to the apps repo. It's going to be cross-platform, so I'm going to call the branch `xp-ipify` and commit my work into the branch.
+
+```shell
+$ git checkout -b xp-ipify
+Switched to a new branch 'xp-ipify'
+```
+
+I'm now ready to make my changes, adding files and creating local commits as I need. Finally I want to push my work up to github, and get it into the main codebase.
+
+## Reduce the commits to a single commit
+
+We first want to ensure we've only created a single commit, if possible, to represent the change. Changes work best if they are small and specific to some higher goal. In this example, I created 5 commits for all the changes, including "WIP" work in progress, and some fixes, etc. But we don't want to expose all those changes to everyone else, so we're going to first rebase the changes into a single commit.
+
+```
+$ git log --pretty=format:"%h %ad | %s%d [%an]" --graph --date=short -10
+* c76e4daa 2023-12-30 | Working ipify (HEAD -> xp-ipify) [Mark Fisher]
+* 95e52497 2023-12-30 | oops [Mark Fisher]
+* 79b7d432 2023-12-30 | WIP - makefile changes [Mark Fisher]
+* 3f89ff22 2023-12-30 | Initial Makefile [Mark Fisher]
+* 8c919098 2023-12-30 | Added README [Mark Fisher]
+* ... other changes from before we started
+```
