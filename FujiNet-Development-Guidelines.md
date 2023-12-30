@@ -150,8 +150,8 @@ Added ipify application to test nework library json functions
 
 Save and exit your editor, and it will show git's output for the operation.
 
-```bash
-$ git rebase -i HEAD~5
+```text
+...
 [detached HEAD a10c5625] Added ipify application to test nework library json functions
  Date: Sat Dec 30 18:02:29 2023 +0000
  4 files changed, 4 insertions(+)
@@ -170,3 +170,30 @@ $ git log --pretty=format:"%h %ad | %s%d [%an]" --graph --date=short -10
 * ... other commits from older work here
 ```
 
+# Preparing to push your changes back to GitHub
+
+When you're finally happy with your changes, and have crafted the single commit, you will want to push it back to GitHub.
+
+However, someone else may have already made changes since we started our own work, so we will want to put our changes on top of those before we push our changes back.
+
+**This is an important step.**
+
+Part of keeping a clean history, and to ensure your changes are not going to conflict with other developers changes, means doing a check to see if anyone else has made a change before you push.
+
+## Pull down the latest changes from Upstream
+
+```bash
+$ git checkout master
+$ git fetch upstream master
+$ git merge upstream/master --ff-only
+$ git checkout xp-ipify
+$ git rebase master
+```
+
+If successful, you have put your changes on top of the latest changes.
+
+If git reports an error in the last stage, you will have a merge-conflict. Something in your change conflicted with changes someone else made. You will need to fix the changes, add them to your commit, and finish the rebase.
+
+This is slightly more advanced than this page will go into, and should not happen unless you're making sweeping changes, which would probably mean you already know what you're doing. If not, and you do get a conflict, a quick google search for "git merge conflict" will guide you through what is needed, but it essentially boils down to fixing the issue in your editor, adding the changes to git, then continuing the rebase until git is happy it was able to take the changes. Your IDE of choice usually has ways to help here.
+
+As you get used to git workflows, you will quickly recognise when there are no upstream changes, and so you will not need to rebase your changes, as there's nothing to put them on top of. However, the above is a good working example of how to switch branches, pull changes, then switch back to your own branch and move your work on top of the latest remote changes.
