@@ -30,7 +30,22 @@ git remote add upstream git@github.com:FujiNetWIFI/fujinet-apps.git
 
 # Doing New Development
 
-## Locally branch for some changes you want to make
+## Pull latest changes from upstream
+
+```shell
+$ git fetch upstream master
+$ git merge upstream/master --ff-only
+
+Updating a853c6a7..dc641090
+Fast-forward
+ apod/CHANGES.txt                 |  3 +++
+ ... other changes here
+ 9 files changed, 85 insertions(+), 16 deletions(-)
+```
+
+The above should be done at the start of all new development, so you are working off the latest changes in master.
+
+## Locally branch for your work
 
 Let's say I'm adding a new example application called "ipify" to the apps repo. It's going to be cross-platform, so I'm going to call the branch `xp-ipify` and commit my work into the branch.
 
@@ -94,7 +109,7 @@ squash 95e52497 oops
 squash c76e4daa Working ipify
 ```
 
-It's always "leave the first as pick, change everything else to squash".
+It's always "leave the first as pick, change everything else to squash". You can use just the letter "s" instead of "squash" if you're feeling particularly lazy.
 
 Save the file, and git will work its magic, and then ask you to change the commit message of the overall single commit you're creating.
 
@@ -133,7 +148,7 @@ Added ipify application to test nework library json functions
 # with '#' will be ignored, and an empty message aborts the commit.
 ```
 
-Saving your work will show git's output for the operation.
+Save and exit your editor, and it will show git's output for the operation.
 
 ```bash
 $ git rebase -i HEAD~5
