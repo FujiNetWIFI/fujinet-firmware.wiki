@@ -66,6 +66,8 @@ I'm now ready to make my changes, adding files and creating local commits as I n
 
 We first want to ensure we've only created a single commit, if possible, to represent the change. Changes work best if they are small and specific to some higher goal. In this example, I created 5 commits for all the changes, including "WIP" work in progress, and some fixes, etc. But we don't want to expose all those changes to everyone else, so we're going to first rebase the changes into a single commit.
 
+(If in your case, you only created 1 commit, then excellent, you can skip down to the section `Preparing to push your changes back to GitHub` below.)
+
 ```bash
 $ git log --pretty=format:"%h %ad | %s%d [%an]" --graph --date=short -10
 * c76e4daa 2023-12-30 | Working ipify (HEAD -> xp-ipify) [Mark Fisher]
