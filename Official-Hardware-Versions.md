@@ -1,10 +1,18 @@
-FujiNet 1.7
+Official FujiNet hardware designs are released in the [fujinet-hardware](https://github.com/FujiNetWiFi/fujinet-hardware) repository.
+
+* [Atari 8-Bit](#Atari-8-Bit-FujiNet-1.7)
+* [Apple II](#FujiApple-Rev1)
+* [Commodore](#Commodore)
+* [Tandy CoCo](#CoCo)
+
+
+Atari 8-Bit FujiNet 1.7
 ===
 Changes from v1.6:
  * Replace MicroUSB with USB-C port
  * Add 220uF bulk capacitor to SIO 5V
 
-FujiNet 1.6
+Atari 8-Bit FujiNet 1.6
 ===
 Changes from v1.5:
  * Add SD Card Detect pin on GPIO 15
@@ -20,7 +28,7 @@ Changes from v1.5:
    * Modified 3D Printed Receptacle for new pins
    * New external antenna case designs (requires U.FL/IPEX connector and correct resistor placement on ESP32 WROVER module)
 
-FujiNet 1.5
+Atari 8-Bit FujiNet 1.5
 ===
 Changes from v1.3:
  * Flashing Problem Fix
@@ -35,7 +43,7 @@ Changes from v1.3:
  * Add 10k pull up resistors for uSD Card
  * Change SIO AUDIO_IN resistor to 10K for softer SAM output
 
-FujiNet 1.3
+Atari 8-Bit FujiNet 1.3
 ===
 This hardware version contains a bug that prevents some computers from being able to upgrade the Fujinet firmware. A [hardware fix](https://github.com/FujiNetWIFI/fujinet-hardware/blob/master/Old-Versions/FN32ROV-1.3-Q24/CP210x_RESET-BUG_FIX_FINAL.jpg) can be applied to these boards.
 
@@ -50,7 +58,7 @@ Changes from 1.0:
  * Add pull down for MOTOR for Cassette emulation
  * JTAG port removed. Signals available as test points
 
-FujiNet 1.0
+Atari 8-Bit FujiNet 1.0
 ===
 FujiNet is designed with a custom SIO plug which is intended to connect directly into any Atari 8 Bit computer and also has a custom SIO receptacle on the back for connecting to other “real” Atari peripherals. The heart of FujiNet is an ESP32-WROVER module with 16MB Flash & 8MB PSRAM. There is a MicroSD socket on the right side for storing disk images, printer PDF files and configuration information (wifi credentials, disk drive config, etc). Three buttons are easily accessible on the top and serve the following functions:
 * Button A (Left)
@@ -73,6 +81,18 @@ On the left side there is an ON/OFF slide switch (Up is on, Down is off). The Mi
 The entire hardware design is open source and available in our [github repo](https://github.com/FujiNetWIFI/fujinet-hardware).
 
 <a href="https://github.com/FujiNetWIFI/FujiNetWIFI.github.io/blob/master/wiki/FujiNet-1.0-Diagram.jpg" target="_blank"><img src="https://github.com/FujiNetWIFI/FujiNetWIFI.github.io/blob/master/wiki/FujiNet-1.0-Diagram.jpg" width="200px"></a>
+
+FujiApple Rev1
+===
+
+<a href="https://github.com/FujiNetWIFI/fujinet-hardware/blob/master/AppleII/FujiApple-Rev1/FujiApple-Rev1-Kit.png" target="_blank"><img src="https://github.com/FujiNetWIFI/fujinet-hardware/blob/master/AppleII/FujiApple-Rev1/FujiApple-Rev1-Kit.png" width="300px"></a>
+
+
+Commodore
+===
+
+CoCo
+===
 
 Prototype versions
 ===
