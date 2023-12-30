@@ -13,13 +13,13 @@
 
 # Current Status of the Apple II FujiNet
 
-The FujiApple is in its 3rd revision of hardware, Rev000 being the most recent. Rev0 and Rev00 do not support CP/M without a hardware modification to the board but all other functions are supported. A SmartPort enabled Apple II is required. FujiNet emulates the following: SmartPort drives (HDV, PO, 2MG), Disk II (WOZ & DSK), CP/M (with fixed FujiNet hardware), Clock, Modem, Printer (with custom Apple ii ROM).
+The FujiApple is in its fourth revision of hardware, Rev1 being the most recent and the first *production ready* device. Rev0 and Rev00 do not support CP/M without a hardware modification to the board but all other functions are supported. A SmartPort enabled Apple II is required. FujiNet emulates the following: SmartPort drives (HDV, PO, 2MG), Disk II (WOZ & DSK), CP/M (with fixed FujiNet hardware), Clock, Modem, Printer (with custom Apple II ROM).
 
 # Getting to Know Your FujiNet
 * The FujiNet will obtain power from the SmartPort cable and power itself when the Apple is turned on. There is no power switch for your FujiNet.
-* The right side has a push/push MicroSD socket. An SD card is not needed to use FujiNet.
-* There are 2 status LEDs; BOTTOM (white) is WiFi connection, TOP (YELLOW) is BUS (SmartPort) activity status.
-* There are 2 buttons; TOP (S2) is Reset, BOTTOM (S1) is To Be Determined
+* FujiNet has a push/push MicroSD socket. An SD card is not required for use.
+* There are 2 status LEDs; white is WiFi connection, amber/yellow is bus activity status (SmartPort/DiskII).
+* There are 2 buttons; Button A (Function To Be Determined) and Reset
 * The left side has one IDC20 port for SmartPort/Disk II connections
 * In the center is a 0.1"/2.54mm double row header for debugging purposes (eg, logic analyzer)
 
