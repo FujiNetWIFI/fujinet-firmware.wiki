@@ -25,6 +25,7 @@
   * [[Deploying your Favorite BBS]]
 * [[Official Hardware Versions]]
 * [[Prototype Board Revisions]]
+* [[FujiNet Development Guidelines]]
 * [[Atari Programming]]
   * [[SIO Commands for Device ID $70]]
   * [[SIO Commands for Device IDs $71 to $78]]
