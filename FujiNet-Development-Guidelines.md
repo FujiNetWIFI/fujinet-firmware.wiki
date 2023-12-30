@@ -45,6 +45,12 @@ Fast-forward
 
 The above should be done at the start of all new development, so you are working off the latest changes in master.
 
+If you pulled any changes down (maybe your repo hasn't been updated in a while), you can now push these latest changes to your own fork:
+
+```
+git push
+```
+
 ## Locally branch for your work
 
 Let's say I'm adding a new example application called "ipify" to the apps repo. It's going to be cross-platform, so I'm going to call the branch `xp-ipify` and commit my work into the branch.
