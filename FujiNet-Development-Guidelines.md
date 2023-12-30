@@ -197,3 +197,40 @@ If git reports an error in the last stage, you will have a merge-conflict. Somet
 This is slightly more advanced than this page will go into, and should not happen unless you're making sweeping changes, which would probably mean you already know what you're doing. If not, and you do get a conflict, a quick google search for "git merge conflict" will guide you through what is needed, but it essentially boils down to fixing the issue in your editor, adding the changes to git, then continuing the rebase until git is happy it was able to take the changes. Your IDE of choice usually has ways to help here.
 
 As you get used to git workflows, you will quickly recognise when there are no upstream changes, and so you will not need to rebase your changes, as there's nothing to put them on top of. However, the above is a good working example of how to switch branches, pull changes, then switch back to your own branch and move your work on top of the latest remote changes.
+
+## Push your changes
+
+### Creating a Pull/Merge Request in Github
+
+If you're working on your own fork, and do not have direct push access to the main repository (the norm for most developers), you can push your changes to your fork, and then create a Merge Request in github.
+
+Start by pushing your changes:
+
+```bash
+$ git push --set-upstream origin xp-ipify
+
+Enumerating objects: 8, done.
+Counting objects: 100% (8/8), done.
+Delta compression using up to 24 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (7/7), 534 bytes | 267.00 KiB/s, done.
+Total 7 (delta 1), reused 0 (delta 0), pack-reused 0
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+remote: 
+remote: Create a pull request for 'xp-ipify' on GitHub by visiting:
+remote:      https://github.com/markjfisher/fujinet-apps/pull/new/xp-ipify
+remote:
+To github.com:markjfisher/fujinet-apps.git
+ * [new branch]        xp-ipify -> xp-ipify
+branch 'xp-ipify' set up to track 'origin/xp-ipify'.
+```
+
+As you can see from the output, github has shown you how you can make a Pull Request, by clicking on the link.
+
+Click the link, and edit the details of the page, and generate a Pull Request. You can mention your work in Discord, and someone will be along to look at your change and check it's in a good shape to merge into the main repo.
+
+Congratulations, you just merged code into the main repository!
+
+Afterwards, you can clean up your branch, by deleting it if you no longer need it.
+
+When the code has been merged, you can go back to the start of this document, and pull the latest changes from upstream to see your changes in the main code line.
