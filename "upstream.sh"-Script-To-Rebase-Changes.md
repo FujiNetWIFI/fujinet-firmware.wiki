@@ -2,7 +2,7 @@ I offer the following as an example of a script that can do a lot of the grunt w
 
 It can do the following:
 
-- Pull latest changes from master/main/<named> branch in the remote into your own repository
+- Pull latest changes from master/main/a-named-branch in the remote into your own repository
 - Rebase your changes on top of the current HEAD from the remote, from either working on a local branch (as described in the guide) or on master itself
 
 It has some prerequisites, that match the information in [The Guidelines](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/FujiNet-Development-Guidelines)
