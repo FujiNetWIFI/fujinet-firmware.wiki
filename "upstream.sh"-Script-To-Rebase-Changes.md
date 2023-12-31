@@ -1,3 +1,14 @@
+# TL;DR:
+
+Run the following before starting new work, or after you have made changes in a branch and want to rebase your work on top of new changes:
+```
+$ upstream.sh
+```
+
+Then you can retest and push your work to your fork.
+
+# The full version
+
 I offer the following as an example of a script that can do a lot of the grunt work of rebasing your changes for you.
 
 It can do the following:
