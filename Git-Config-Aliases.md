@@ -107,3 +107,5 @@ $ git amend            # this uses the alias
 This will apply `git commit --amend` but use the same commit message you previously typed, skipping the message dialog completely.
 
 There is an important thing to realise here: you are forever changing your previous commit, so you cannot get back to the previous version easily if your "amend" needs to be rolled back, it can't. Usually this isn't a problem, you forgot a small part, and want to just update the current commit you made rather than having 2 commits you later squash. Simply 'amend' the current commit with the new changes. This alias helps you do that without the annoying commit message dialog.
+
+But remember, do not use `amend` if you have already pushed the change to a shared repository. That will lead to a lot of problems. It's a simple rule, if you've pushed a change to a remote repository, don't amend the commit locally. Only amend commits you haven't yet sent anywhere else. This includes rebasing, which is just another form of amending commits.
