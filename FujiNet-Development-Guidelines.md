@@ -4,6 +4,10 @@ The following is an attempt to give people some simple instructions on how to de
 
 Throughout this guide, I will use the fujinet-apps repo as an example, but it applies to any other repo in the project.
 
+Some follow up reading after this page are the sub-pages of this guide:
+- [Git Aliases to ease your life](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/Git-Config-Aliases)
+- [Git History Examples](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/Git-History-Examples)
+
 # Git setup
 
 ## Fork the target repository, and clone it to your machine
