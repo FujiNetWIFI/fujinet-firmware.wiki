@@ -20,9 +20,7 @@ The FujiApple is in its fourth revision of hardware, Rev1 being the most recent 
 * FujiNet has a push/push MicroSD socket. An SD card is not required for use.
 * There are 2 status LEDs; white is WiFi connection, amber/yellow is bus activity status (SmartPort/DiskII).
 * There are 2 buttons; Button A (Function To Be Determined) and Reset
-* The left side has one IDC20 port for SmartPort/Disk II connections
-* In the center is a 0.1"/2.54mm double row header for debugging purposes (eg, logic analyzer)
-
+* There is one IDC20 port for SmartPort/Disk II connections
 
 # Supported Apple II/III Systems
 
