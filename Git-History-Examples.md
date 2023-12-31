@@ -61,7 +61,7 @@ Here, 2 changes were made:
 
 This is a clean example of an external change from a developer using a Pull Request to make changes, and the history kept clean.
 
-# An example of a bad history
+# An example of a ~~bad~~ complicated history
 
 Using `git hist` again on the platformio project will show the kind of thing that happens in a repository where developers have not been pulling changes down and rebasing regularly.
 
