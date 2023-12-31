@@ -181,4 +181,6 @@ The recent changes to platformio have been a lot better, as I type this the hist
 
 Only a couple of places where merges were needed because the work wasn't rebased, so overall much better.
 
+The culprit commits are c9a6af25, which was needed because e4dfa448 was not rebased from a recent change. It should have been rebased on 6f4c758c, as that was available at the time the changes were pushed back to the upstream repository, which would have negated the need for the merge.
 
+Similarly, 44128875 should have been rebased from 305a56f3, but instead, ce7e4ec3 was first created to merge the changes with current master, then the PR merge also happened, so we have 2 merges instead of 1. This isn't the worst practice, locally a merge was made, but instead a rebase of the changes would have been better to keep the commit history a little cleaner.
