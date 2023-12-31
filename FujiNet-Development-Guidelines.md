@@ -64,9 +64,13 @@ I'm now ready to make my changes, adding files and creating local commits as I n
 
 ## Reduce the commits to a single commit
 
-We first want to ensure we've only created a single commit, if possible, to represent the change. Changes work best if they are small and specific to some higher goal. In this example, I created 5 commits for all the changes, including "WIP" work in progress, and some fixes, etc. But we don't want to expose all those changes to everyone else, so we're going to first rebase the changes into a single commit.
+We first want to ensure we've only created a single commit, if possible, to represent the change. Changes work best if they are small and specific to some higher goal. In this example, I created 5 commits for all the changes, including "WIP" work in progress, and some fixes, etc.
 
-(If in your case, you only created 1 commit, then excellent, you can skip down to the section `Preparing to push your changes back to GitHub` below.)
+(Note, I've deliberately made commits with terrible commit messages here! See later on in the document for a section about Git Commit Messages, and how to properly format them. If you find yourself using "oops", "WIP", or other short commits in hurry, read the section on git commit messages a few times, and start formatting them correctly! e.g. instead of "oops", use "Fix compiler issue in atari network lib". This will help you when squashing commits and trying to work out a decent short commit subject to use.)
+
+So anyway, we don't want to expose all those changes to everyone else, and we're going to first rebase the changes into a single commit.
+
+(If in your case, you only created 1 commit with a decent subject, then excellent, you can skip down to the section `Preparing to push your changes back to GitHub` below.)
 
 ```bash
 $ git log --pretty=format:"%h %ad | %s%d [%an]" --graph --date=short -10
@@ -319,3 +323,21 @@ where 1234 is the GitHub issue number the change is related to, if you're workin
 This isn't a place to wax lyrical about your change either. Tests are usually the best way to document your change, but that isn't something we have the luxury of at the moment in this project.
 
 So keep your body short, you can mention platforms here, mention issue numbers, but things like "Used a loop to count the foo so it would be faster to process the bar" does not make for a good body.
+
+## Changing previous git messages
+
+A quick way to do this to just your most recent commit you have locally that hasn't been pushed to a remote server is to use:
+
+```
+git commit --amend
+```
+
+This will present you with an editor that you can use to change the title, and even add or change the body. Save that file and exit your editor, and git will update the commit with the new message.
+
+**NOTE: you should strive to never amend commits after you have sent them upstream. This is because you are rewriting history. Even just the commit message itself, you are generating a brand new commit (it has a different ID to the previous one), and everyone else will have your old commit.**
+
+If you want to change the commit message of a change from several commits ago (again, that you have not pushed upstream), then if you look back at the "commands" available when doing the interactive rebase earlier, one of them is "reword".
+You can use this to change just the git commit message of a particular commit. In that case, keep everything as "pick" except the commit you want to change the message for, and change that to "reword". Save the "commands", and git will then offer you a chance to edit your message on the commit you wanted to change.
+
+I have never done this. This is because instead, I will squash all commits into a single commit, and so I don't need to change the commit message of something several commits ago. And I would never do this to commits from other people, as you cannot amend commits that have come from the upstream repo, without breaking everyone elses git repo.
+
