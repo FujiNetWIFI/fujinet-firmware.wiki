@@ -68,7 +68,7 @@ We first want to ensure we've only created a single commit, if possible, to repr
 
 (Note, I've deliberately made commits with terrible commit messages here! See later on in the document for a section about Git Commit Messages, and how to properly format them. If you find yourself using "oops", "WIP", or other short commits in hurry, read the section on git commit messages a few times, and start formatting them correctly! e.g. instead of "oops", use "Fix compiler issue in atari network lib". This will help you when squashing commits and trying to work out a decent short commit subject to use.)
 
-So anyway, we don't want to expose all those changes to everyone else, and we're going to first rebase the changes into a single commit.
+So anyway, we don't want to expose all those changes to everyone else, and we're going to first "squash" the changes into a single commit using git's "rebase" functionality.
 
 (If in your case, you only created 1 commit with a decent subject, then excellent, you can skip down to the section `Preparing to push your changes back to GitHub` below.)
 
@@ -82,12 +82,13 @@ $ git log --pretty=format:"%h %ad | %s%d [%an]" --graph --date=short -10
 * ... other changes from before we started
 ```
 
-We have 5 commits, and to "squash" them into a single commit we issue in "interactive rebase"
+We have 5 commits, and to "squash" them into a single commit we issue an "interactive rebase" git command:
 
 ```bash
 git rebase -i HEAD~5
 ```
-Note the number at the end is because we're going to squash 5 commits. Change this to the number you are squashing.
+Note the number at the end is because we're going to squash 5 commits in this example, and must come after the `~` character.
+Change this to the number of commits you are squashing into one.
 
 You will then see a git window for squashing the commits. There is information on what to do in comments in the page it shows. For example:
 
