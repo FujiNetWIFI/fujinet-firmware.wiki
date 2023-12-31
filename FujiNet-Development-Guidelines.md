@@ -342,4 +342,3 @@ You can use this to change just the git commit message of a particular commit. I
 
 I have never done this. This is because instead, I will squash all commits into a single commit, and so I don't need to change the commit message of something several commits ago. And I would never do this to commits from other people, as you cannot amend commits that have come from the upstream repo, without breaking everyone elses git repo.
 
-# Commit History Examples
