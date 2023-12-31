@@ -75,7 +75,7 @@ You're now up to date locally, and can follow the guideline to create a new bran
 
 # Rebasing your work
 
-Before you push your changes, you can also use the script to rebase your changes with any incoming changes that someone else has pushed to the repository. This is described in the guide, but the `upstream.sh` script can do that for you too.
+After completing your local changes for your uber-leet new feature, and before you push your changes, you can also use the script to rebase your changes with any incoming changes that someone else has pushed to the repository. This is described in the guide, but the `upstream.sh` script can do that for you too.
 
 Let's pretend for a second that when I started work, the last commit was 0ea99c53, as we previously saw with `git hist`.
 
@@ -89,7 +89,7 @@ $ git hist 2
 * 0ea99c53 2023-12-18 | httpbin cross platform application using network library to show how to use it (origin/master, origin/httpbin-cross-pf, origin/HEAD, master, httpbin-cross-pf) [Mark Fisher]
 ```
 
-we can see the change on top of the commit, but we need to rebase it:
+we can see the change on top of the commit 0ea99c53, but we need to rebase it (i.e. move it) onto the top of the current head of the repository:
 
 ```shell
 $ upstream.sh
@@ -124,7 +124,9 @@ $ git hist 3
 *   257d5683 2023-12-29 | Merge branch 'master' of https://github.com/FujiNetWIFI/fujinet-apps [Bill Kendrick]
 ```
 
-We are now ready to push the changes to our fork, and create a PR.
+Notice how our commit id has changed! It used to be `248f743d` but has changed to `a94ba9cc`. This is because any rebase or amend to a git commit gives it a completely new hash id, as the hash is based on the history, which happens when you rebase your changes, hence the commit id changes.
+
+We are now ready to retest our changes (after all, your changes are now on top of new code, so should be retested!) before pushing them to our fork, and create a PR with `git push`.
 
 # upstream.sh
 
