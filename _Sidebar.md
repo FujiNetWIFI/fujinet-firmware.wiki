@@ -26,6 +26,8 @@
 * [[Official Hardware Versions]]
 * [[Prototype Board Revisions]]
 * [[FujiNet Development Guidelines]]
+  * [[Git Config Aliases]]
+  * [[Git History Examples]]
 * [[Atari Programming]]
   * [[SIO Commands for Device ID $70]]
   * [[SIO Commands for Device IDs $71 to $78]]
