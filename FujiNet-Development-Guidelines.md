@@ -150,7 +150,7 @@ Working ipify
 You can now craft your final commit message for the single change you're making, e.g.
 
 ```text
-Added ipify application to test nework library json functions
+Add cross-platform ipify app to test network-lib json functions
 
 # Please enter the commit message for your changes. Lines starting
 # with '#' will be ignored, and an empty message aborts the commit.
@@ -160,7 +160,7 @@ Save and exit your editor, and it will show git's output for the operation.
 
 ```text
 ...
-[detached HEAD a10c5625] Added ipify application to test nework library json functions
+[detached HEAD a10c5625] Add cross-platform ipify app to test network-lib json functions
  Date: Sat Dec 30 18:02:29 2023 +0000
  4 files changed, 4 insertions(+)
  create mode 100644 ipify/Makefile
@@ -174,7 +174,7 @@ Doing another git history will show you now have 1 commit.
 
 ```bash
 $ git log --pretty=format:"%h %ad | %s%d [%an]" --graph --date=short -10
-* a10c5625 2023-12-30 | Added ipify application to test nework library json functions (HEAD -> xp-ipify) [Mark Fisher]
+* a10c5625 2023-12-30 | Add cross-platform ipify app to test network-lib json functions (HEAD -> xp-ipify) [Mark Fisher]
 * ... other commits from older work here
 ```
 
@@ -261,3 +261,61 @@ git push upstream               # push changes to main repo
 Note: It is vital you use `--ff-only` to ensure you do not create a merge request, and that all you are doing is changing your master branch pointer to the same place as your branch's HEAD. You can alternatively simply do `git rebase xp-ipify` in this example for the 2nd line, but doing merge with `--ff-only` doubly ensures you are not going to create merge commits.
 
 As you should have already pulled the latest changes from master and rebased your code (as described in the previous sections), the reverse of pulling your changes into master should just be a matter of moving the master branch pointer to the same commit, and not actually having to do a merge.
+
+
+# Git Commit Messages
+
+There is considerable debate over what makes a good commit message. In the previous examples I deliberately gave some bad ones (like "oops" and "WIP") before squashing them into a single commit with a better message.
+
+Many companies have started using commit messages to contain additional information that helps the build process generate automated change logs, and do automatic version bumping based on the message itself. That's way too much for a project like this one, and requires considerable discipline.
+
+Instead, we should be strive for a few simple goals when writing commit messages, detailed below.
+
+A good read that already covers a lot of this can be found at https://gist.github.com/robertpainsi/b632364184e70900af4ab688decf6f53
+
+## Format of the message
+
+The git commit has a specific format. There's a subject line, (which should be kept as short as possible), followed by a blank line to separate the title from the body of the commit message, then the body of the commit message itself, if required.
+
+In most situations, the subject line should be enough, but if you need to add more detail then move it into the body section.
+
+```text
+Add ipify app to test network-lib
+
+ipify is a simple cross-platform application that exercises the network-lib
+functionality.
+```
+
+Here you can see a short title, the blank line, and the body explanation.
+
+**The blank line is actually important, git itself requires it to separate the title from the body, and without it, your body will appear in the summary on the same line as the title, so it's not good enough to start the body text on the line after the subject, there has to be a full blank line.**
+
+### Subject Line
+
+The git subject line should be able to fulfil the following statement:
+
+```
+If applied, this commit will <your subject line here>
+```
+
+So instead of past tense (e.g. "Added foo to bar"), it should be imperative, or present tense ("Add foo to bar").
+
+Read back the above statement in your head for both examples ("If applied, this commit will..."), and you'll see why Add is better than Added.
+
+### Body
+
+As mentioned previously the body should be a full blank line after the title. It can contain additional information that will help maintainers and other developers understand what the change is doing if the subject line isn't enough.
+
+It's very rare that I use this feature, but it can be useful if you want to include things like Issue Numbers in Github, for example
+
+```
+Add ipify app to test json network-lib
+
+This completes issue #1234
+```
+
+where 1234 is the GitHub issue number the change is related to, if you're working on fixing a reported bug for example.
+
+This isn't a place to wax lyrical about your change either. Tests are usually the best way to document your change, but that isn't something we have the luxury of at the moment in this project.
+
+So keep your body short, you can mention platforms here, mention issue numbers, but things like "Used a loop to count the foo so it would be faster to process the bar" does not make for a good body.
