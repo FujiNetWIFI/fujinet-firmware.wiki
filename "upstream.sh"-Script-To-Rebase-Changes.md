@@ -32,9 +32,9 @@ Merging changes (fast forward only)
 Updating 0ea99c53..dc641090
 Fast-forward
  .gitignore                                            |   3 +-
- COMMON/include/macros.inc                             | 280 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ COMMON/include/macros.inc                             | 280 +++...+++++
  COMMON/include/zp.inc                                 |  12 ++++++
- GAMEIDEAS.md                                          |  52 ++++++++++++++++++++++++++
+ GAMEIDEAS.md                                          |  52 ++++...++
  ... etc.
 ```
 
