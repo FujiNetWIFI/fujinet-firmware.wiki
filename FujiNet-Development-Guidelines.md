@@ -7,6 +7,7 @@ Throughout this guide, I will use the fujinet-apps repo as an example, but it ap
 Some follow up reading after this page are the sub-pages of this guide:
 - [Git Aliases to ease your life](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/Git-Config-Aliases)
 - [Git History Examples](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/Git-History-Examples)
+- [Upstream.sh - script that does it all](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/%22upstream.sh%22-Script-To-Rebase-Changes)
 
 # Git setup
 
