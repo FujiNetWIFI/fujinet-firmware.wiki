@@ -151,9 +151,10 @@ Here's the script, I use it on MSYS2 and Ubuntu. Untested on Mac.
 # Fetch upstream changes, merge them in with ff-only to our main/master
 # branch, then rebase our current work on top of that.
 
-USER_BRANCH="xxxxxxx"
+UB_SPECIFIED="false"
 if [ $# -eq 1 ] ; then
   USER_BRANCH="$1"
+  UB_SPECIFIED="true"
 fi
 
 if [ -n "$(git status --short)" ] ; then
@@ -169,19 +170,24 @@ if [ $? -ne 0 ] ; then
 fi
 
 # main or master branch name
-M_BRANCH=$(git branch -v --no-color | sed 's#^\*# #' | awk '{print $1}' | egrep "(\b$USER_BRANCH\b|\bmaster\b|\bmain\b)" | head -1)
+if [ "$UB_SPECIFIED" == "true" ] ; then
+  BR_MATCH="(\b$USER_BRANCH\b|\bmaster\b|\bmain\b)"
+else
+  BR_MATCH="(\bmaster\b|\bmain\b)"
+fi
+M_BRANCH=$(git branch -v --no-color | sed 's#^\*# #' | awk '{print $1}' | grep -E "$BR_MATCH" | head -1)
 
 if [ -z "$M_BRANCH" ] ; then
-  echo "Could not find branch in list: $USER_BRANCH, master, or main"
+  echo "Could not find branch to merge against. Used patter: $BR_MATCH"
   exit 1
 fi
 
 # jumps to master/main if needed, fetches, merges and pushes latest upstream/master changes to our
 # repo, then rebases our branch on top of master/main
 
-my_branch=$(git rev-parse --abbrev-ref HEAD)
-if [ "$my_branch" != "${M_BRANCH}" ]; then
-  echo "Changing from branch ${my_branch} to ${M_BRANCH}"
+current_branch=$(git rev-parse --abbrev-ref HEAD)
+if [ "$current_branch" != "${M_BRANCH}" ]; then
+  echo "Changing from branch ${current_branch} to ${M_BRANCH}"
   git checkout ${M_BRANCH}
 fi
 
@@ -199,9 +205,9 @@ if [ $? -ne 0 ] ; then
   fi
 fi
 
-if [ "$my_branch" != "${M_BRANCH}" ]; then
-  echo "Resetting back to previous branch ${my_branch}"
-  git checkout $my_branch
+if [ "$current_branch" != "${M_BRANCH}" ]; then
+  echo "Resetting back to previous branch ${current_branch}"
+  git checkout $current_branch
   echo "Rebasing local changes with external. You may need to fix merge conflicts"
   git rebase ${M_BRANCH}
 fi
