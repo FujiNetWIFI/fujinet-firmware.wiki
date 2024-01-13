@@ -147,9 +147,12 @@ Here's the script, I use it on MSYS2 and Ubuntu. Untested on Mac.
 
 ```bash
 #!/bin/bash
+# Usage: upstream.sh [target-branch-if-not-master-or-main]
 #
 # Fetch upstream changes, merge them in with ff-only to our main/master
 # branch, then rebase our current work on top of that.
+# Specify the "main" branch you want to rebase against as a parameter
+# if it is NOT one of main/master.
 
 UB_SPECIFIED="false"
 if [ $# -eq 1 ] ; then
