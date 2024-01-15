@@ -40,12 +40,16 @@ General User Documentation
 
 Developer Setup Documentation
 ------------------------------
+Now that development has become more mature it's essential that everyone works together with the source. To further that some basic, simple, and common-sense guidelines have been created. Please read these first before committing your code to the project!
+* [[FujiNet Development Guidelines]] - Git rules and procedures for FujiNet developers
+* [[The Definition of Done]] - Some advice for people doing new bring-ups. Please read!
+
+#### Common Hardware and Software Guides for Dev
 * [[Board Bring Up Hardware]] - how to build a FujiNet board, what platforms are supported
 * [[Board Bring Up Software]] - how to setup and install the software to build FujiNet Firmware bundles
 * [[Development Env for Apps]] - how to setup and build FujiNet apps for various supported platforms
-* [[FujiNet Development Guidelines]] - Git rules and procedures for FujiNet developers
 * [[Firmware Versioning]] - Versioning rules and release build process
-* [[The Definition of Done]] - Some advice for people doing new bring-ups. Please read!
+
 
 Hardware
 ----------
