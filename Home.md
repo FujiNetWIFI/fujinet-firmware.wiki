@@ -12,6 +12,14 @@ Once you have read those continue and set up a development environment (for all 
 
 [Join the Discord!](https://discord.gg/7MfFTvD)
 
+
+ 
+***
+## DEV NEWS
+Already know your way around? You may be interested in the new [[Dev News]] page. So much is going on in the wiki that from time to time something amazing will be popped into this doc to help people keep up with what is going on in Discord....
+***
+
+
 Quickstart Guides
 ----------------
 * [[Atari FujiNet Quickstart Guide]] - SIO on Atari 8bit
