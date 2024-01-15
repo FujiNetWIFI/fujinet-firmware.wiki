@@ -8,6 +8,7 @@
      * PIO 6x ->  [[pio 6 x howto]]
      * [[The Complete Linux cli-only install and setup guide]]
   * [[Development Env for Apps]]
+* [[FujiNet-Development-Guidelines]]
 * [[System Quickstarts]]
   * [[Atari FujiNet Quickstart Guide]]
   * [[Virtual FujiNet Quickstart Guide]]
