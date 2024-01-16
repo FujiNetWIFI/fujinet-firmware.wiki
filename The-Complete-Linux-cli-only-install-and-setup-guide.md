@@ -37,7 +37,7 @@ python3 ./get-platformio.py
 
 [Add the new PIO to your PATH:]
 
-export PATH='/home/dillera/.platformio/penv/bin:$PATH'
+export PATH=$PATH:~/.platformio/penv/bin
 
 pio platform install espressif32
 [more things will install]
