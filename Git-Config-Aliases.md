@@ -96,12 +96,17 @@ Here's an example session
 ```bash
 # ... we edit some files, and commit them
 $ git add -A
-$ git commit -m 'Add ipify app'
+$ git commit -m 'Add ipify app'     <----- (1)
 
 # then you notice there was a typo, or you want to change some functionality
 # so you edit the files, then at the end:
 $ git add -A           # this adds your changes to git
-$ git amend            # this uses the alias
+
+# this uses the alias to change the commit we have previously made at (1)
+# without creating a second commit.
+# Note, don't run this if you haven't already done part (1) else you'll amend
+# the current HEAD commit that's probably something from upstream!
+$ git amend
 ```
 
 This will apply `git commit --amend` but use the same commit message you previously typed, skipping the message dialog completely.
