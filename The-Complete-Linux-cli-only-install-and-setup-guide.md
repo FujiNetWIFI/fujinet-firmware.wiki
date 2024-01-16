@@ -35,6 +35,10 @@ curl -fsSL -o get-platformio.py https://raw.githubusercontent.com/platformio/pla
 python3 ./get-platformio.py
 [a bunch of install will install]
 
+[Add the new PIO to your PATH:]
+
+export PATH='/home/dillera/.platformio/penv/bin:$PATH'
+
 pio platform install espressif32
 [more things will install]
 ```
