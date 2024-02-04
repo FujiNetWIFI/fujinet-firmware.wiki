@@ -76,6 +76,77 @@ To run it
 SDL_VIDEODRIVER=wayland ./sa2
 ```
 
+#### Preset Configs and Services
+(this comes from the work done by Superbenk to make ready-to-run VM images)
+
+```
+mkdir -p "/home/$P_USERNAME/.applewin"
+cat <<EOF > "/home/$P_USERNAME/.applewin/applewin.conf"
+[Configuration\Slot 0]
+Card type=17
+
+# FujiNet-PC
+[Configuration\Slot 7]
+Card type=25
+
+[Configuration\Slot Auxiliary]
+Card type=13
+
+[sa2\geometry]
+width=800
+height=600
+x=324
+y=88
+
+[Configuration]
+Video Emulation=1
+Video Style=0
+Monochrome Color=12632256
+Video Refresh Rate=2
+EOF
+
+cat <<EOF > "$INSTALL_PATH/start-applewin.sh"
+#!/usr/bin/env bash 
+
+LOAD_DISK=""
+if [[ -n "\$1" ]]
+then
+  LOAD_DISK="-1 \$1"
+fi 
+
+sudo systemctl start fn-pc-apple
+sleep 2
+/usr/local/bin/sa2 --log \$LOAD_DISK
+
+while true
+do 
+  if ! pgrep -lf sa2 
+  then 
+    sudo systemctl stop fn-pc-apple 
+    exit 0 
+  fi 
+  sleep 1 
+done 
+EOF
+
+chmod +x "$INSTALL_PATH/start-applewin.sh"
+
+cat <<EOF > "$LAUNCHER_PATH/AppleWin.desktop"
+[Desktop Entry]
+Encoding=UTF-8
+Name=FujiNet AppleWin
+Comment=FujiNet connected to AppleWin for Linux
+Type=Application
+Exec=$INSTALL_PATH/start-applewin.sh
+Icon=/usr/local/share/applewin/resource/APPLEWIN.ICO
+EOF
+
+chmod +x "$LAUNCHER_PATH/AppleWin.desktop"
+gio set -t string "$LAUNCHER_PATH/AppleWin.desktop" metadata::xfce-exe-checksum "$(sha256sum "$LAUNCHER_PATH/AppleWin.desktop" | awk '{print $1}')"
+```
+
+
+
 Once running, open the configuration menu (System/Settings), open the Hardware TAB, In an empty slot (I've been using slot 5), choose "SPoverSLIP".
 
 This will load the card.
