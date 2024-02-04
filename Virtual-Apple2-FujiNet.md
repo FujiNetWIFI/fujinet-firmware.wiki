@@ -161,7 +161,7 @@ Icon=/usr/local/share/applewin/resource/APPLEWIN.ICO
 EOF
 
 chmod +x "~/AppleWin.desktop"
-gio set -t string "~/AppleWin.desktop" metadata::xfce-exe-checksum "$(sha256sum "~AppleWin.desktop" | awk '{print $1}')"
+gio set -t string "~/AppleWin.desktop" metadata::xfce-exe-checksum "$(sha256sum "~/AppleWin.desktop" | awk '{print $1}')"
 ```
 
 #### Manual Configuration
