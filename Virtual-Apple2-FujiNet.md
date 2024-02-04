@@ -40,7 +40,7 @@ git remote add upstream https://github.com/FujiNetWIFI/fujinet-platformio
 git fetch --all
 
 cd ../AppleWin
-git add remote upstream https://github.com/FujiNetWIFI/AppleWin
+git remote add upstream https://github.com/FujiNetWIFI/AppleWin
 git fetch --all
 ```
 
