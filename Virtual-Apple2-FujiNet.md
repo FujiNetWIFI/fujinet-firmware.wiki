@@ -33,12 +33,15 @@ git clone git@github.com:[GIT-USER]/AppleWin
 ```
 cd fujinet-apps
 git remote add upstream https://github.com/FujiNetWIFI/fujinet-apps
+git fetch --all
 
 cd ../fujinet-platformio
 git remote add upstream https://github.com/FujiNetWIFI/fujinet-platformio
+git fetch --all
 
 cd ../AppleWin
 git add remote upstream https://github.com/FujiNetWIFI/AppleWin
+git fetch --all
 ```
 
 ## Builds
