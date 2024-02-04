@@ -45,7 +45,12 @@ git fetch --all
 ```
 
 ## Builds
-Build the major components
+Build each of the major components:
+* Linux version of AppleWin -with fenrocks SLIP SP Mods
+* FujiNet-PC - it's contained in the fujinet-platformIO repo now
+* cc65 - the 6502 cross assembler to build the Apple applications for FujiNet
+* Apple Apps - some test applications that will use the FujiNet-PC and the AppleWin
+
 
 ### APPLEWIN
 ```
@@ -78,10 +83,17 @@ SDL_VIDEODRIVER=wayland ./sa2
 
 #### Preset Configs and Services
 (this comes from the work done by Superbenk to make ready-to-run VM images)
+This will setup your system and pre-configure it all for SmartPort and Fujinet. Below this are manual directions.
+
+FN_PATH="${P_FN_PATH:-/home/$P_USERNAME/FujiNet}"
+INSTALL_PATH="$FN_PATH/AppleWin"
+mkdir -p "$FN_PATH"
+cd "$FN_PATH"
+
 
 ```
-mkdir -p "/home/$P_USERNAME/.applewin"
-cat <<EOF > "/home/$P_USERNAME/.applewin/applewin.conf"
+mkdir -p "~/.applewin"
+cat <<EOF > "~/.applewin/applewin.conf"
 [Configuration\Slot 0]
 Card type=17
 
@@ -104,8 +116,12 @@ Video Style=0
 Monochrome Color=12632256
 Video Refresh Rate=2
 EOF
+```
 
-cat <<EOF > "$INSTALL_PATH/start-applewin.sh"
+This creates a startup scrip for AppleWin in your Home Directory.
+
+```
+cat <<EOF > "~/start-applewin.sh"
 #!/usr/bin/env bash 
 
 LOAD_DISK=""
@@ -129,22 +145,26 @@ do
 done 
 EOF
 
-chmod +x "$INSTALL_PATH/start-applewin.sh"
+chmod +x "~/start-applewin.sh"
+```
 
-cat <<EOF > "$LAUNCHER_PATH/AppleWin.desktop"
+This creats a desktop icon for Applewin to start it.
+```
+cat <<EOF > "~/AppleWin.desktop"
 [Desktop Entry]
 Encoding=UTF-8
 Name=FujiNet AppleWin
 Comment=FujiNet connected to AppleWin for Linux
 Type=Application
-Exec=$INSTALL_PATH/start-applewin.sh
+Exec=~/start-applewin.sh
 Icon=/usr/local/share/applewin/resource/APPLEWIN.ICO
 EOF
 
-chmod +x "$LAUNCHER_PATH/AppleWin.desktop"
-gio set -t string "$LAUNCHER_PATH/AppleWin.desktop" metadata::xfce-exe-checksum "$(sha256sum "$LAUNCHER_PATH/AppleWin.desktop" | awk '{print $1}')"
+chmod +x "~/AppleWin.desktop"
+gio set -t string "~/AppleWin.desktop" metadata::xfce-exe-checksum "$(sha256sum "~AppleWin.desktop" | awk '{print $1}')"
 ```
 
+#### Manual Configuration
 
 
 Once running, open the configuration menu (System/Settings), open the Hardware TAB, In an empty slot (I've been using slot 5), choose "SPoverSLIP".
