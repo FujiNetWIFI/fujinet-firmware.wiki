@@ -92,8 +92,8 @@ cd "$FN_PATH"
 
 
 ```
-mkdir -p "~/.applewin"
-cat <<EOF > "~/.applewin/applewin.conf"
+mkdir -p ~/.applewin
+cat <<EOF > ~/.applewin/applewin.conf
 [Configuration\Slot 0]
 Card type=17
 
@@ -121,7 +121,7 @@ EOF
 This creates a startup scrip for AppleWin in your Home Directory.
 
 ```
-cat <<EOF > "~/start-applewin.sh"
+cat <<EOF > ~/start-applewin.sh
 #!/usr/bin/env bash 
 
 LOAD_DISK=""
@@ -145,12 +145,12 @@ do
 done 
 EOF
 
-chmod +x "~/start-applewin.sh"
+chmod +x ~/start-applewin.sh
 ```
 
 This creats a desktop icon for Applewin to start it.
 ```
-cat <<EOF > "~/AppleWin.desktop"
+cat <<EOF > ~/AppleWin.desktop
 [Desktop Entry]
 Encoding=UTF-8
 Name=FujiNet AppleWin
@@ -160,8 +160,8 @@ Exec=~/start-applewin.sh
 Icon=/usr/local/share/applewin/resource/APPLEWIN.ICO
 EOF
 
-chmod +x "~/AppleWin.desktop"
-gio set -t string "~/AppleWin.desktop" metadata::xfce-exe-checksum "$(sha256sum "~/AppleWin.desktop" | awk '{print $1}')"
+chmod +x ~/AppleWin.desktop
+gio set -t string ~/AppleWin.desktop metadata::xfce-exe-checksum "$(sha256sum ~/AppleWin.desktop | awk '{print $1}')"
 ```
 
 #### Manual Configuration
