@@ -69,7 +69,7 @@ You can buy a retail FujiNet from the links maintained on the [Fujinet.online Pu
 Info For Testers
 ----------------
 * [[Testing Plan]]
-
+* [[Sample FNCONFIG.INI]]
 
 Atari 8bit System Guides
 ------------------------
