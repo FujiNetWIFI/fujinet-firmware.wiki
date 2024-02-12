@@ -1,6 +1,31 @@
+
+Current Status: ChrisT design, BenK boards booting multiple Macs.
+Date: Feb 2024
+
 Current Status: Hand built boards
 Date: Nov 2023
 
+# Error codes
+```
+Class Code    Sub Code
+F = Exception    
+    0001 Bus error
+    0002 Address error
+    0003 Illegal instruction
+    0004 Zero divide
+    0005 Check instruction
+    0006 Traps instruction
+    0007 Privilege violation
+    0008 Trace
+    0009 Line 1010
+    000A Line 1111
+    000B Other exception
+    000C Nothing
+    000D NMI (normal indication)
+    0064 Couldnt Read System File into Memory 
+```
+
+# Build Notes
 Andy's Notes:
 
 ```
