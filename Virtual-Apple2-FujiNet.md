@@ -4,7 +4,7 @@
 Assuming you have a totally fresh install of Ubuntu 22, but running this whole thing won't hurt:
 
 ```sh
-sudo apt install -y build-essential checkinstall zlib1g-dev libpcap-dev libssl-dev libyaml-dev libtool autoconf libslirp-dev libminizip-dev libboost-all-dev libsdl2-image-dev unzip curl wget git python3.10-venv libmbedtls-dev default-jre
+sudo apt install -y build-essential checkinstall zlib1g-dev libpcap-dev libssl-dev libyaml-dev libtool autoconf libslirp-dev libminizip-dev libboost-all-dev libsdl2-image-dev unzip curl wget git python3.10-venv libmbedtls-dev default-jre libserialport-dev
 
 sudo snap install cmake --classic
 ```
@@ -267,15 +267,6 @@ $ cp dist/httpbin.po ~/code/fujinet-platformio/distfiles/SD/
 
 More TBA
 
-```
-cd ~/code/fujinet-apps/testsp2
-/apple-tools$ bash ./add-bas.sh ~//code/fujinet-platformio/data/BUILD_APPLE/mount-and-boot.po ~/code/fujinet-apps/testsp2/build/testsp2.apple2 TEST1
-
-cp TEST1.Po ~/code/fujinet-platformio/build/dist/SD/
-
-
-~/code/fujinet-platformio/build/dist$ ./run-fujinet
-```
 
 
 _END_
