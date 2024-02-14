@@ -3,7 +3,7 @@
 
 Assuming you have a totally fresh install of Ubuntu 22, but running this whole thing won't hurt:
 
-```
+```sh
 sudo apt install -y build-essential checkinstall zlib1g-dev libpcap-dev libssl-dev libyaml-dev libtool autoconf libslirp-dev libminizip-dev libboost-all-dev libsdl2-image-dev unzip curl wget git python3.10-venv libmbedtls-dev default-jre
 
 sudo snap install cmake --classic
@@ -20,7 +20,7 @@ _fork AppleWin from Fujinet project into your own repo...- using web UI_
 _https://github.com/FujiNetWIFI/AppleWin.git_
 
 
-```
+```sh
 mkdir code
 cd code
 git clone git@github.com:[GIT-USER]/fujinet-platformio
@@ -30,7 +30,7 @@ git clone git@github.com:[GIT-USER]/AppleWin
 
 [Now we add an upstream remote so we can use the upstream script to keep current...]
 
-```
+```sh
 cd fujinet-apps
 git remote add upstream https://github.com/FujiNetWIFI/fujinet-apps
 git fetch --all
@@ -53,7 +53,7 @@ Build each of the major components:
 
 
 ### APPLEWIN
-```
+```sh
 cd AppleWin
 git remote add upstream https://github.com/FujiNetWIFI/AppleWin.git
 git fetch --all
@@ -69,7 +69,7 @@ make
 ```
 
 To run it
-```
+```sh
 # logs are hardcoded to /tmp/AppleWin.log by the app if you specify --log
 # the configuration file is at ~/.applewin/applewin.conf, you can remove slots if you have issues in that file
 # sa2 stands for "SDL Apple 2", i.e. sa2
@@ -91,7 +91,7 @@ mkdir -p "$FN_PATH"
 cd "$FN_PATH"
 
 
-```
+```sh
 mkdir -p ~/.applewin
 cat <<EOF > ~/.applewin/applewin.conf
 [Configuration\Slot 0]
@@ -120,7 +120,7 @@ EOF
 
 This creates a startup scrip for AppleWin in your Home Directory.
 
-```
+```sh
 cat <<EOF > ~/start-applewin.sh
 #!/usr/bin/env bash 
 
@@ -149,7 +149,7 @@ chmod +x ~/start-applewin.sh
 ```
 
 This creats a desktop icon for Applewin to start it.
-```
+```sh
 cat <<EOF > ~/AppleWin.desktop
 [Desktop Entry]
 Encoding=UTF-8
@@ -192,7 +192,7 @@ change the Slot number as you desire.
 
 #### Install PIO
 
-```
+```sh
 $ cd ~
 $ curl -fsSL -o get-platformio.py https://raw.githubusercontent.com/platformio/platformio-core-installer/master/get-platformio.py
 $ python3 ./get-platformio.py
@@ -203,7 +203,7 @@ $ pip install jinja2
 ```
 
 [Ok now go into the fujinet dir and build FujiNet-PC:]
-```
+```sh
 $ cd ~/code/fujinet-platformio
 
 $ ./build.sh -p APPLE
