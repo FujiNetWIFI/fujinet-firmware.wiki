@@ -64,6 +64,11 @@ cp platformio-sample.ini platformio.ini
 [edit platformio.ini]
 [choose one platform to build - you must do this]
 
+> Mac Note - change the serial device in platformio.ini to something like:
+
+   /dev/cu.usbserial-XX (the XX may be unique to your system)
+
+
 ./build.sh -help
 [shows the commands available in the amazing build.sh script]
 
@@ -73,12 +78,15 @@ cp platformio-sample.ini platformio.ini
 ./build.sh -fum
 [builds and flashes the FW, Image and then monitors the FN for debug output]
 
-[FW should boot!]
+[FW should flash, boot and try to find a wifi connection.]
+
+If you cannot setup wifi via CONFIG manually create a fnconfig.ini file on a SD card using your modern laptop and setup your local wifi
+credentials.
 
 DONE
 ```
 
-That's all. This to me is significantly faster than messing around with VCS- especially on a slower (older) laptop.
+That's all. This to me is significantly faster than messing around with VSC- especially on a slower (older) laptop.
 
 
 -andy
