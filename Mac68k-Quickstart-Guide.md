@@ -26,8 +26,40 @@ F = Exception
 ```
 
 # Build Notes
-Andy's Notes:
 
+## macOS
+
+
+Using [HomeBrew](https://brew.sh/) install the following packages:
+```bash
+brew install cmake gcc-arm-embedded wget pkg-config
+```
+NOTE: You may need to [remove](https://stackoverflow.com/a/77456167) `arm-none-eabi-gcc` if already installed.
+ 
+Clone the fujinet repo
+```bash
+cd ~/code/
+git clone https://github.com/FujiNetWIFI/fujinet-platformio.git
+```
+
+Grab the Pico SDK
+```
+wget https://github.com/raspberrypi/pico-sdk/archive/refs/tags/1.5.1.tar.gz
+tar xvf pico-sdk-1.5.1.tar.gz -C ~/code/
+export PICO_SDK_PATH=~/code/pico-sdk-1.5.1/
+```
+
+Build the .uf2 file for the Pico
+```bash
+cd ~/code/fijinet-platformio/pico/mac/
+cmake .
+make
+```
+
+Flash the `commands.uf2` by holding down the button on the Pico while attaching it to your computer and copying it to the USB device that shows up.
+
+
+## Linux Ubuntu
 ```
 FujiNet Pico Mac68k
 
