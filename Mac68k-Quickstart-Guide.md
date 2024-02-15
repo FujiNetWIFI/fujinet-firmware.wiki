@@ -119,14 +119,6 @@ PlatformIO Core, version 6.1.11
 # PICO Connect and Uploading
 
 
-Connect to PICO board
-
-$ pip3 install adafruit-ampy
-$ sudo addgronup dillera dialout
-/dev/ttyACM0
-
-
-ampy --port /dev/ttyACM0 ls
 
 ### Build PIO FujiNet
 
@@ -136,12 +128,26 @@ cd pico/mac
  cmake .
  make
 
-[ should have commands.uf2 file ]
-[ Drop that on the mounted PICO USB drive ]
+[ output is a **commands.uf2** file ]
+[ Drop that on the mounted PICO USB drive - hold prog. button on pico and insert USB into Linux computer. It will mount on desktop. Copy commands.uf2 over to mounted Pico and it will copy and then unmount. Pico is now ready.]
 
 ```
+This does _not_ work anymore:
+Just use above directions. Pico won't show up anymore as a /dev/tty device in Linux. It only shows up as a mounted drive for you to copy .uf2 files on to. I don't know why or how or when it stopped but it did. The below is just for reference and so people are not confused.
 
-Classic Macintosh Error Codes
+```
+Connect to PICO board
+
+$ pip3 install adafruit-ampy
+$ sudo addgronup dillera dialout
+/dev/ttyACM0
+
+
+ampy --port /dev/ttyACM0 ls
+```
+
+
+## Classic Macintosh Error Codes
 
 ```
 
