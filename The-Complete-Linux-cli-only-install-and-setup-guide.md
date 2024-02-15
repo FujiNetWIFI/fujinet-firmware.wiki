@@ -86,6 +86,11 @@ credentials.
 DONE
 ```
 
+If you need to create a fnconfig by hand check out:
+
+[[Sample-FNCONFIG.INI]]
+
+
 That's all. This to me is significantly faster than messing around with VSC- especially on a slower (older) laptop.
 
 
