@@ -101,7 +101,7 @@ You can also optionally have the script rename the firmware file. By default the
 ;platform_name = CUSTOMNAME
 ```
 
-After saving the settings to `platformio.ini`, you must first `Build Filesystem Image` and then `Build` the firmware. If the build is successful, you will see a new `firmware` dir in the `fujinet-platformio` repo dir that contains the flashable ZIP file.
+After saving the settings to `platformio.ini`, you must first run the Project Tasks `Build Filesystem Image` and then `Build` the firmware. If the build is successful, you will see a new `firmware` dir in the `fujinet-platformio` repo dir that contains the flashable ZIP file.
 
 ## Old Way
 Some users may wish to build their own firmware file for distribution (ie, custom hardware builds, special unsupported features, etc).
