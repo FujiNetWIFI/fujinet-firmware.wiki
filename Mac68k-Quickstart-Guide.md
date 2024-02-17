@@ -58,6 +58,12 @@ make
 
 Flash the `commands.uf2` by holding down the button on the Pico while attaching it to your computer and copying it to the USB device that shows up.
 
+### STDIO Over USB
+The `cmakelists.txt` file controls the build options. The messages over stdio default to UART0. To get stdio over USB include this line in the file:
+```
+pico_enable_stdio_usb(commands 1)
+```
+
 
 ## Linux Ubuntu
 ```
