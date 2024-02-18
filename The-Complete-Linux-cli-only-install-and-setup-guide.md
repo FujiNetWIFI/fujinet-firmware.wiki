@@ -63,7 +63,7 @@ If you add this line to the end of your .bashrc you'll always have pio around:
 export PATH=$PATH:~/.platformio/penv/bin
 ```
 
-## Get and Setup FujiNet
+## Get and Setup FujiNet Firmware
 Now we have PIO installed grab the FujiNet main firmware repo- and the apps repo for some fun later on...
 
 I keep all my github repos in a sub-folder called 'code' as you see below. Feel free to use whatever folder structure you are comfortable with. Note: The PIO installation should always be from your home directory top-level, the FujiNet code repo can be anywhere.
@@ -71,7 +71,7 @@ I keep all my github repos in a sub-folder called 'code' as you see below. Feel 
 ```
 mkdir code
 cd code
-git clone https://github.com/FujiNetWIFI/fujinet-platformio.git
+git clone https://github.com/FujiNetWIFI/fujinet-firmware.git
 git clone https://github.com/FujiNetWIFI/fujinet-apps.git
 
 cd fujinet-platformio/
@@ -79,13 +79,17 @@ cp platformio-sample.ini platformio.ini
 
 [edit platformio.ini]
 [choose one platform to build - you must do this]
+```
 
-> Mac Note - change the serial device in platformio.ini to something like:
-
+* Mac Note - change the serial device in platformio.ini to something like:
+```
    /dev/cu.usbserial-XX (the XX may be unique to your system)
+```
 
+## Using build.sh
 
-./build.sh -help
+```
+./build.sh -h
 [shows the commands available in the amazing build.sh script]
 
 ./build.sh -b
@@ -96,13 +100,54 @@ cp platformio-sample.ini platformio.ini
 
 [FW should flash, boot and try to find a wifi connection.]
 
+```
+
+## Using build.sh -a (build the world)
+
+```
+./build.sh -s fujinet-atari-v1
+
+[a local .ini will be created based on the platform.ini file]
+
+./build.sh -a
+
+[lots of output as all platforms are built]
+
+```
+
+* build.sh -a -- this will build every single platform we can build for, check that it built ok and give you a summary in a file called build-results.txt in the root of the fujinet-firmware directory.
+
+It looks something like this:
+
+```
+$ cat build-results.txt
+Start Time: 2024-02-18 12:42:25 - ----- Starting Build the World for Fujinet
+
+
+2024-02-18 12:45:14 - Built fujiapple-rev0
+File 'firmware.bin' found------------------------------------------------
+2024-02-18 12:47:17 - Built fujimac-rev0
+File 'firmware.bin' found------------------------------------------------
+2024-02-18 12:49:54 - Built fujinet-adam-v1
+File 'firmware.bin' found------------------------------------------------
+2024-02-18 12:52:56 - Built fujinet-atari-v1
+File 'firmware.bin' found------------------------------------------------
+2024-02-18 12:55:45 - Built fujinet-coco-lolin-d32-dw
+File 'firmware.bin' found------------------------------------------------
+2024-02-18 12:58:07 - Built fujinet-cx16
+File 'firmware.bin' found------------------------------------------------
+...
+[more platforms]
+
+```
+
+
+
+
 If you cannot setup wifi via CONFIG manually create a fnconfig.ini file on a SD card using your modern laptop and setup your local wifi
 credentials.
 
-DONE
-```
-
-If you need to create a fnconfig by hand check out:
+A sample fnconfig is here to copy and use:
 
 [[Sample-FNCONFIG.INI]]
 
