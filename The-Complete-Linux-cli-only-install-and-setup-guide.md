@@ -76,12 +76,11 @@ cd code
 git clone https://github.com/FujiNetWIFI/fujinet-firmware.git
 git clone https://github.com/FujiNetWIFI/fujinet-apps.git
 
-cd fujinet-platformio/
+cd fujinet-firmware/
 cp platformio-sample.ini platformio.ini
-
-[edit platformio.ini]
-[choose one platform to build - you must do this]
 ```
+
+* edit platformio.ini and choose at least one platform to build
 
 * Mac Note - change the serial device in platformio.ini to something like:
 ```
@@ -92,17 +91,20 @@ cp platformio-sample.ini platformio.ini
 
 ```
 ./build.sh -h
-[shows the commands available in the amazing build.sh script]
-
-./build.sh -b
-[just builds - good for a test]
-
-./build.sh -fum
-[builds and flashes the FW, Image and then monitors the FN for debug output]
-
-[FW should flash, boot and try to find a wifi connection.]
+```
+* shows help
 
 ```
+./build.sh -b
+```
+* just builds - good for a test of everything we've installed so far
+
+```
+./build.sh -fum
+```
+* builds and flashes the firmware, the image (the webUI) and then monitors the USB port for debug output
+* The FujiNet should show the flash updating, it should reboot and then try to find a wifi connection.
+
 
 ## Using build.sh -a (build the world)
 
@@ -145,16 +147,12 @@ File 'firmware.bin' found------------------------------------------------
 
 
 
+## Sample fnconfig.ini (for SD card)
 
-If you cannot setup wifi via CONFIG manually create a fnconfig.ini file on a SD card using your modern laptop and setup your local wifi
-credentials.
+If you cannot setup wifi via CONFIG manually you need to create a fnconfig.ini file on a SD card using your modern laptop and setup your local wifi credentials by hand.
 
 A sample fnconfig is here to copy and use:
 
 [[Sample-FNCONFIG.INI]]
 
 
-That's all. This to me is significantly faster than messing around with VSC- especially on a slower (older) laptop.
-
-
--andy
