@@ -4,6 +4,8 @@ This is how to do it all in Linux from the shell. I do install Sublime Text to u
 # Linux CLI Only Fujinet Setup and Build Guide
 September 2023
 
+Suitable for any UNIX style system- just update for your local packages and paths!
+
 ## Setup Host
 
 * Find a suitable older laptop
