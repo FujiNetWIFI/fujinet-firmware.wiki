@@ -30,20 +30,34 @@ sudo update-alternatives --config editor
 ```
 
 ## Install PIO and Platform
-With the Linux system setup and reasonably and minimally configured it's time to install the PIO build system. It's all python.
+With the UNIX system setup and reasonably and minimally configured it's time to install the PIO build system. It's all python.
+PIO should always be installed in your home directory.
+
+* Pull down the PIO installer from PlatformIO
 ```
 cd ~
 curl -fsSL -o get-platformio.py https://raw.githubusercontent.com/platformio/platformio-core-installer/master/get-platformio.py
+```
+
+* run the installer
+```
 python3 ./get-platformio.py
-[a bunch of install will install]
 
-[Add the new PIO to your PATH:]
+[a bunch of things will install....]
+```
 
+* Ensure the pio command is in your PATH
+```
 export PATH=$PATH:~/.platformio/penv/bin
+```
 
+* Now use the PIO command to install our 'platform' i.e. the ESP32 chip which is on the FujiNet
+```
 pio platform install espressif32
+
 [more things will install]
 ```
+
 If you add this line to the end of your .bashrc you'll always have pio around:
 ```
 export PATH=$PATH:~/.platformio/penv/bin
