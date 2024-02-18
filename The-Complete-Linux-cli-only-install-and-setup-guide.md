@@ -8,9 +8,9 @@ Suitable for any UNIX style system- just update for your local packages and path
 
 ## Setup Host
 
-* Find a suitable older laptop
-* download and put Ubuntu23 LTS on a USB stick
-* boot laptop and install full Ubuntu
+* Have a UNIX style system. This has specific examples in Ubuntu, but works for any UNIX style system as long as you adjust
+* If you have nothing but an older laptop: download and copy Ubuntu LTS onto a USB stick
+  * boot laptop and install full Ubuntu Desktop
 
 
 ## Configure Linux
