@@ -2,7 +2,8 @@ I wrote this document after having to setup and flash a FN using a Macbook M1 in
 This is how to do it all in Linux from the shell. I do install Sublime Text to used as a text editor because I enjoy having that to quickly edit files- it's not as slow as VSC.
 
 # Linux CLI Only Fujinet Setup and Build Guide
-September 2023
+v 1.1 - Feb. 2024
+v 1.0 - Sept. 2023
 
 Suitable for any UNIX style system- just update for your local packages and paths!
 
