@@ -6,6 +6,7 @@ This section is now broken up into two documents:
 * [[Board Bring up Hardware]] - hardware directions for interfacing with your hardware platform
 * [[Board Bring up Software]] - software requirements and directions for compiling the code for the ESP32 firmware
 * [[Development Env for Apps]] - how to setup a development env. to build apps that use FujiNet
+* [[Software Changes for New Platforms]] - how to ensure the build works for a new platforms
 
 
 Clearly you'll need working hardware first, unless you are working on the virtual FujiNet system for Atari 8bits (FujiNet-PC coupled with the Altirra Emulation). For that platform see [[Platform Virtual FujiNet]].
