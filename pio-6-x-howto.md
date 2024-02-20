@@ -134,9 +134,9 @@ cd Projects
 If you are only planning to test, you should then clone the repository with the following git command:
 
 ```
-git clone https://github.com/FujiNetWIFI/fujinet-platformio.git
+git clone https://github.com/FujiNetWIFI/fujinet-firmware.git
 ```
-This command will download the project to a folder named `fujinet-platformio` in the current directory.
+This command will download the project to a folder named `fujinet-firmware` in the current directory.
 
 ### Using your GitHub account
 
@@ -159,9 +159,9 @@ Copy the contents to the clipboard. Go to your account settings, select SSH Keys
 You can then check out the code with the following command:
 
 ```
-git clone git@github.com:FujiNetWIFI/fujinet-platformio.git
+git clone git@github.com:FujiNetWIFI/fujinet-firmware.git
 ```
-This command will download the project to a folder named `fujinet-platformio` in the current directory.
+This command will download the project to a folder named `fujinet-firmware` in the current directory.
 
 #### Don't like SSH?
 If you are not comfortable using SSH keys you can also use Personal Access Tokens to checkout and push code using HTTPS (not ssh).
@@ -175,17 +175,17 @@ Again, this is a requirement if you are adding and fixing code and making PR req
 
 ### Create a platformio.ini file from the sample before opening the project
 
-Before opening the project, copy the file in the project folder you just cloned (`fujinet-platformio`) named `platformio-sample.ini` to `platformio.ini`.  This file both tells the PlatformIO extension in Visual Studio Code that this is a PlatformIO project, and is the place you'll adjust settings for your particular hardware configuration (see below).  For example:
+Before opening the project, copy the file in the project folder you just cloned (`fujinet-firmware`) named `platformio-sample.ini` to `platformio.ini`.  This file both tells the PlatformIO extension in Visual Studio Code that this is a PlatformIO project, and is the place you'll adjust settings for your particular hardware configuration (see below).  For example:
 
 ```
 cp platformio-sample.ini platformio.ini
 ```
 
-Now open the project in Visual Studio Code by using the **Open Folder** option in the **File** menu and navigating to open the fujinet-platformio folder you cloned.  
+Now open the project in Visual Studio Code by using the **Open Folder** option in the **File** menu and navigating to open the fujinet-firmware folder you cloned.  
 
 [[/images/ide-6-1-g.png]]
 
-You should now see "FUJINET-PLATFORMIO" in the Explorer menu bar (click on the top-left icon that looks like a couple of stacked pages) with various folders including `data`, `lib`, and `src`.
+You should now see "FUJINET-FIRMWARE" in the Explorer menu bar (click on the top-left icon that looks like a couple of stacked pages) with various folders including `data`, `lib`, and `src`.
 
 ## Modify platformio.ini for your hardware configuration
 
@@ -452,12 +452,12 @@ I'm using OSX and so I'm doing some of the work in a terminal. It should be near
 
 ### Open a terminal window and go to where you keep your local code repos
 
-Move the existing fujinet repo over to a new dir just in case we need it, then git clone a fresh copy into a dir called fujinet-platformio_6.1
+Move the existing fujinet repo over to a new dir just in case we need it, then git clone a fresh copy into a dir called fujinet-firmware_6.1
 ```
 cd ~/code
-mv fujinet-platformio fujinet-platformio_3x
-git clone https://github.com/FujiNetWIFI/fujinet-platformio.git fujinet-platformio_6.1
-cd fujinet-platformio_6.1
+mv fujinet-fujinet-firmware fujinet-firmware_3x
+git clone https://github.com/FujiNetWIFI/fujinet-firmware.git fujinet-firmware_6.1
+cd fujinet-firmware_6.1
 cp platformio-sample.ini platformio.ini
 ```
 
