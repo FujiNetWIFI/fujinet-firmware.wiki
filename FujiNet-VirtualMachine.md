@@ -1,4 +1,4 @@
-Using the FujiNet VirtualMachine makes it possible to try out a FujiNet device on either an Atari or Apple II computer without having to purchase any hardware.  
+Using the [FujiNet VirtualMachine](https://vm.fujinet.online) makes it possible to try out a FujiNet device on either an Atari or Apple II computer without having to purchase any hardware.  
 
 ## VM Features
 
@@ -58,7 +58,6 @@ The web UI will only work once the appropriate emulator has been started.  Open 
 
 ![apple-fujinet](https://github.com/FujiNetWIFI/fujinet-firmware/assets/1457764/8c130aaf-b789-4770-9892-8f58fd04ad57)
 
+## Building & Contributing
 
-## Misc. Notes
-
-While this page is a work in progress, details about downloading & using the VM is available via https://vm.fujinet.online (redirects to the project repository).  
+The FujiNet VirtualMachine is built using [Packer](https://packer.io) in a fully scripted fashion so it can be relatively easy to make updates/changes.  For details on the construction of the VM, visit the [fujinet-vm GitHub Project](https://vm.fujinet.online).
