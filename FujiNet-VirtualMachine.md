@@ -11,6 +11,10 @@ The VM is built as a VirtualBox OVA appliance file which should be able to be im
 - FujiNet PC for Apple for connecting AppleWin to the virtual FujiNet (starts automatically)
 - Epiphany web browser for connecting to the virtual FujiNet device's web UI
 
+## Download the VM
+
+The latest build of the VM can be [downloaded here](https://mega.nz/folder/4L03hKRL#L1GOblpv8xbHROaKIPb1xg) (~3.6GB file)
+
 ## Importing the VM
 
 The easiest way to import the OVA into VirtualBox is by using the GUI:
