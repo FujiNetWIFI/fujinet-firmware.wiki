@@ -36,7 +36,7 @@ See other technical notes in the documentation available in the project's repo a
 
 ## Usage
 
-When the VM is started it will boot & login automatically to the desktop.  The following user credentials have been setup but the user has the ability to use unrestricted `sudo` without the need of a password.
+After starting the VM you will be presented eventually with a login screen.  The following user credentials have been setup & has the ability to use unrestricted `sudo` without the need of a password.
 
 - Username: `fujinet`
 - Password: `online`
@@ -45,10 +45,19 @@ To start either Altirra or AppleWin, simply double-click on the appropriate Desk
 
 ![vm-desktop](https://github.com/FujiNetWIFI/fujinet-firmware/assets/1457764/5ec88465-54c3-45f3-9e57-3078b2db9374)
 
-To manage FujiNet hosts & mounts use the virtual FujiNet's web UI's.  The web UI will only work once the appropriate emulator has been started.  Open the web browser application & navigate to one of the following URLs:
+To manage FujiNet hosts & mounts use the virtual FujiNet's web UI's.  The web browser can be launched from the dock at the bottom of the screen or via `Applications -> Internet -> Web` menu item.  The following shows the web browser launcher in the dock at the bottom of the screen (NOTE: this dock will automatically hide if there is a window behind it - simply hover your mouse over the bottom edge of the window for it to pop up):
+
+![launch-web-browser](https://github.com/FujiNetWIFI/fujinet-firmware/assets/1457764/f584b0df-492e-4259-bef8-1f4242a958c3)
+
+The web UI will only work once the appropriate emulator has been started.  Open the web browser application & navigate to one of the following URLs:
 
 - Atari - http://localhost:8000 
 - Apple - http://localhost:8001
+
+![atari-fujinet](https://github.com/FujiNetWIFI/fujinet-firmware/assets/1457764/8be73d95-12cf-4d89-956f-c94aa54f45d8)
+
+![apple-fujinet](https://github.com/FujiNetWIFI/fujinet-firmware/assets/1457764/8c130aaf-b789-4770-9892-8f58fd04ad57)
+
 
 ## Misc. Notes
 
