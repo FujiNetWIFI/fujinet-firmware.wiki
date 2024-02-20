@@ -47,3 +47,4 @@
   * [[Help me get written!]]
 * [[Testing Plan]]
 * [[Hacker List]]
+* [[FujiNet VirtualMachine]]
