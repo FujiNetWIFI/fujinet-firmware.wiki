@@ -1,0 +1,24 @@
+Software Development for FujiNet
+
+* [[Board Bring Up Software]]
+* [[Software Changes for New Platforms]]
+* [[The Complete Linux cli-only install and setup guide]]
+* [[Development Env for Apps]]
+* [[FujiNet-Development-Guidelines]]
+
+* [[FujiNet Configuration File: fnconfig.ini]]
+* AppKey Registry - [[SIO Command $DC Open App Key]]
+
+## Development Guides
+* [[FujiNet Development Guidelines]]
+  * [[Git Config Aliases]]
+  * [[Git History Examples]]
+  * [["upstream.sh" Script To Rebase Changes]]
+
+## Devlopment By Platform
+* [[Development Atari]]
+* [[Development Apple2]]
+* [[Development AppleMac]]
+* [[Development C64]]
+* [[Development ADAM]]
+* [[Development Coco]]
