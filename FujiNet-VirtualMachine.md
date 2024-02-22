@@ -32,32 +32,6 @@ The easiest way to import the OVA into VirtualBox is by using the GUI:
 
 Once the VM has been imported the various settings can be customized to your liking.  However, the VM should work without any modifications.  If more memory is available it will make a noticeable performance difference to increase the VM's allotted RAM as much as possible.
 
-See other technical notes in the documentation available in the project's repo at https://vm.fujinet.online.
+## Additional Documentation
 
-## Usage
-
-After starting the VM you will be presented eventually with a login screen.  The following user credentials have been setup & has the ability to use unrestricted `sudo` without the need of a password.
-
-- Username: `fujinet`
-- Password: `online`
-
-To start either Altirra or AppleWin, simply double-click on the appropriate Desktop Launcher icons.  While it's possible to run both at the same time, performance may suffer significantly.
-
-![vm-desktop](https://github.com/FujiNetWIFI/fujinet-firmware/assets/1457764/5ec88465-54c3-45f3-9e57-3078b2db9374)
-
-To manage FujiNet hosts & mounts use the virtual FujiNet's web UI's.  The web browser can be launched from the dock at the bottom of the screen or via `Applications -> Internet -> Web` menu item.  The following shows the web browser launcher in the dock at the bottom of the screen (NOTE: this dock will automatically hide if there is a window behind it - simply hover your mouse over the bottom edge of the window for it to pop up):
-
-![launch-web-browser](https://github.com/FujiNetWIFI/fujinet-firmware/assets/1457764/f584b0df-492e-4259-bef8-1f4242a958c3)
-
-The web UI will only work once the appropriate emulator has been started.  Open the web browser application & navigate to one of the following URLs:
-
-- Atari - http://localhost:8000 
-- Apple - http://localhost:8001
-
-![atari-fujinet](https://github.com/FujiNetWIFI/fujinet-firmware/assets/1457764/8be73d95-12cf-4d89-956f-c94aa54f45d8)
-
-![apple-fujinet](https://github.com/FujiNetWIFI/fujinet-firmware/assets/1457764/8c130aaf-b789-4770-9892-8f58fd04ad57)
-
-## Building & Contributing
-
-The FujiNet VirtualMachine is built using [Packer](https://packer.io) in a fully scripted fashion so it can be relatively easy to make updates/changes.  For details on the construction of the VM, visit the [fujinet-vm GitHub Project](https://vm.fujinet.online).
+[Official FujiNet VirtualMachine documentation](https://fujinet-vm.readthedocs.io/) is available with more in-depth help & usage information.
