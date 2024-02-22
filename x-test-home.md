@@ -1,21 +1,9 @@
 # Test Home Page
 
 
+[![Main User Guide](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/images/fn_menu_userguide.png)](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/main-user-guide)
 
-## Start Here
-
-
-[[/images/fn_menu_userguide.png]]
-[[/images/fn_menu_hardware.png][Hardware Page]][[/images/fn_menu_software.png][Software Page]]
-[[/images/fn_menu_misc.png][Misc Page]][[/images/fn_menu_virt.png][Virtualization Page]]
-
-
-![User Start Page](/images/fn_menu_userguide.png)
-
-
-
-[![User Start Page](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/images/fn_menu_userguide.png)](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/main-user-guide)
-
+[![Main Hardware](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/images/fn_menu_hardware.png)](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/main-hardware)[![Main Software](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/images/fn_menu_software.png)](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/main-software)
 
 
 # End
