@@ -1,17 +1,23 @@
-Welcome to the #FujiNet wiki!
+Welcome to the FujiNet wiki!
 =============================
 
 This is the starting page for all things FujiNet documentation.
+[Join the Discord!](https://discord.gg/7MfFTvD)
 
-Please start with these two documents:
+
+[![Main User Guide](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/images/fn_menu_userguide.png)](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/Toplevel-User-Guides)
+
+[![Main Hardware](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/images/fn_menu_hardware.png)](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/Toplevel-Hardware)[![Main Software](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/images/fn_menu_software.png)](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/Toplevel-Software)
+
+[![Main Virtualization](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/images/fn_menu_virt.png)](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/Toplevel-Virtualization)[![Main Miscellaneous](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/images/fn_menu_misc.png)](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/Toplevel-Miscellaneous)
+
+
+Want to find out more? Here are two important documents:
 
 1. [[What is FujiNet?]]
 1. [[The Definition of Done]]
 
 Once you have read those continue and set up a development environment (for all supported platforms you follow the same setup) and dive down into a specific platforms that FujiNet supports. There is ongoing work in more platforms than you see here! That work is often discussed in the Discord server. If there is something you see that is missing you can add it.
-
-[Join the Discord!](https://discord.gg/7MfFTvD)
-
 
  
 ***
