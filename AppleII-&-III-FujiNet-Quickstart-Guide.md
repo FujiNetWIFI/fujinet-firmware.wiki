@@ -70,7 +70,7 @@ FujiNet is powered directly from the Apple II bus and no external power is requi
 
 ## Apple II+ / IIe
 
-The first time you power on the Apple II FujiNet will have it's CONFIG disk mounted. Press `CTRL-RESET` to get a prompt, then type `PR#X` (X=whichever slot your DIY SoftSP ROM card is in, ex: `PR#5`), then press `ENTER` to load CONFIG. See [Navigating Config](#Navigating-Config) below.
+The first time you power on the Apple II FujiNet will have it's CONFIG disk mounted. Press `CTRL-RESET` to get a prompt, then type `PR#X` (X=whichever slot your DIY SoftSP ROM card is in, ex: `PR#5`), then press `RETURN` to load CONFIG. See [Navigating Config](#Navigating-Config) below.
 
 ## Apple IIc
 
@@ -116,8 +116,7 @@ The Driver and some prebuilt 16mb SOS images are available here:
 
 # Navigating CONFIG
 
-[[/images/fn_apple-config-1.png]]
-
+![FujiApple-CONFIG-Main-Menu-scaled](https://github.com/FujiNetWIFI/fujinet-firmware/assets/1191098/89108f4f-a673-4cbc-9a47-fe976ae3a250)
 The config screen for Apple II
 
 The first time you boot FujiNet CONFIG it will prompt you to connect to WiFi. You can select your access point and enter it's passphrase. This information is saved internally and if an SD card is present will be saved there also to [fnconfig.ini](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/FujiNet-Configuration-File%3A-fnconfig.ini)
@@ -128,7 +127,7 @@ CONFIG was designed to be intuitive and reminiscent of Apple2 programs like ProD
 
 Hosts can be an IP address or hostname of a TNFS server (eg, apps.irata.online, fujinet.diller.org, tnfs.fujinet.online). Any host can also be named `SD` which points to the onboard SD card socket. With a host entry selected, press `[E]` to edit it.
 
-To boot from a SmartPort disk, select the desired host and subsequently a disk image file. It will prompt you to select a disk drive. The first four drives are SmartPort devices and the last two are Disk II Drive 1 and Drive 2. After selecting a drive you can choose to mount it Read Only (press R or ENTER) or Read/Write (W). NOTE1: most if not all public facing TNFS servers do not allow Write access so you should mount them Read Only. NOTE2: Disk II emulation in Fujinet is Read Only so mount those disks as such. When returned to the main CONFIG screen, press `ESC` to reset the Apple II. For those systems that need it, press CTRL-RESET and PR#X (X=whichever slot your DIY SoftSP ROM card is in).
+To boot from a SmartPort disk, select the desired host and subsequently a disk image file. It will prompt you to select a disk drive. The first four drives are SmartPort devices and the last two are Disk II Drive 1 and Drive 2. After selecting a drive you can choose to mount it Read Only (press `R` or `RETURN`) or Read/Write (W). NOTE1: most if not all public facing TNFS servers do not allow Write access so you should mount them Read Only. NOTE2: Disk II emulation in Fujinet is Read Only so mount those disks as such. When returned to the main CONFIG screen, press `ESC` to reset the Apple II. For those systems that need it, press CTRL-RESET and PR#X (X=whichever slot your DIY SoftSP ROM card is in).
 
 # Web User Interface
 Your #FujiNet makes available a simple web-based configuration interface when you visit your device's IP address while it's powered on.
