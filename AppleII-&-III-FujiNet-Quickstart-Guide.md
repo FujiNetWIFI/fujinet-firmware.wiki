@@ -39,13 +39,13 @@ The FujiApple is in its fourth revision of hardware, Rev1 being the most recent 
 ### SmartPort Cards
 
 #### Extensively Tested and working
-* KBOOHK softSP Card v6 (or newer) and 5.25" Disk Controller Card
+* [KBOOHK softSP Card](https://ct6502.org/product/softsp) v6 (or newer) and 5.25" Disk Controller Card
 * Grappler+ w/ DIY softSP (E)EPROM v6 (or newer) and 5.25" Disk Controller Card
 * SuperSerial w/ DIY softSP (E)EPROM v5 and 5.25" Disk Controller Card
 
 #### Minimally tested and Issues
 * Apple Liron: SmartPort mode only, no Disk II mode
-* Yellowstone (currently not working for Apple ///)
+* [Yellowstone](https://www.bigmessowires.com/yellowstone) (currently not working for Apple ///)
   * Must be used with IDC20 cable only, no DB19 Adapter
 
 ### 5.25" Disk Controller Cards
