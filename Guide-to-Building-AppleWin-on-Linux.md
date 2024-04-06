@@ -43,8 +43,7 @@ cd AppleWin
 git remote add upstream https://github.com/FujiNetWIFI/AppleWin.git
 git fetch --all
 git checkout linux
-# as per instructions at https://github.com/markjfisher/AppleWin/tree/linux?tab=readme-ov-file#build
-# you have to checkout the git submodules
+# checkout submodules
 git submodule update --init --recursive
 mkdir build
 cd build
