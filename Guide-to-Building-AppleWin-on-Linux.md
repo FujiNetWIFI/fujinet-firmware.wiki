@@ -36,7 +36,7 @@ cd AppleWin/build
 
 
 Note: when you have finished this you will also need to run FujiNet-PC (and build it) from the fujinet-firmware repo. There may be guides for that but it boils down to checking out the repo if you don't have it and then building with:
-$ ./build -sh -e APPLE
+```$./build.sh -cp APPLE```
 
 
 [Prereqs: note: may not be all, but build for me on a base Ubuntu 22.x Linux machine]
