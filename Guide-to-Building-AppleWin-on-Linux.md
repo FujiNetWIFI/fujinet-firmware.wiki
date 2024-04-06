@@ -8,7 +8,7 @@ $ ./build -sh -e APPLE
 
 # Prereqs
 
-```
+```bash
 sudo apt install -y build-essential checkinstall zlib1g-dev libpcap-dev libssl-dev libyaml-dev libtool autoconf libslirp-dev libminizip-dev libboost-all-dev libsdl2-image-dev unzip curl wget git python3.10-venv libmbedtls-dev default-jre
 
 sudo snap install cmake --classic
@@ -19,14 +19,12 @@ This assumes you have your _own_ forks of each of these, if not just clone the d
 
 I am just clonging AppleWin directly as I'm going to assume not many people expect to commit to that repo. But if you do want to you know what you should do.
 
-```
-
+```bash
 mkdir code
 cd code
 git clone https://github.com/dillera/fujinet-firmware
 git clone https://github.com/dillera/fujinet-apps
 git clone https://github.com/dillera/AppleWin
-
 
 cd fujinet-apps
 git remote upstream https://github.com/FujiNetWIFI/fujinet-apps
@@ -40,7 +38,7 @@ git remote upstream https://github.com/FujiNetWIFI/AppleWin
 
 # Building
 
-```
+```bash
 cd AppleWin
 git remote add upstream https://github.com/FujiNetWIFI/AppleWin.git
 git fetch --all
@@ -59,7 +57,7 @@ make
 
 To run it:
 
-```
+```bash
 # logs are hardcoded to /tmp/AppleWin.log by the app if you specify --log
 # the configuration file is at ~/.applewin/applewin.conf, you can remove slots if you have issues in that file
 # sa2 stands for "SDL Apple 2", i.e. sa2
@@ -67,9 +65,8 @@ To run it:
 
 ./sa2 --log
 
-# can also specify gfx, e.g. x11, wayland.
+# OPTIONAL! you can also specify a gfx driver specifically, e.g. x11, wayland.
 SDL_VIDEODRIVER=wayland ./sa2
-
 ```
 
 Once running, open the configuration menu (System/Settings), open the Hardware TAB, In an empty slot (I've been using slot 5), choose "SPoverSLIP".
