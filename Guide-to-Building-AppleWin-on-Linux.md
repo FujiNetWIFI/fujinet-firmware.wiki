@@ -1,5 +1,40 @@
 Rough Guide For Building AppleWin Linux Version to use with FujiNet
 
+# Just the Facts TL;DR Version
+
+### build AppleWin
+```
+git clone https://github.com/FujiNetWIFI/AppleWin.git
+cd AppleWin
+git fetch --all
+git checkout linux
+git submodule update --init --recursive
+# c = clean, b = build. use -h for help
+./build.sh -cb
+```
+
+### build fujinet-pc 
+```
+git clone https://github.com/FujiNetWIFI/fujinet-firmware.git
+cd fujinet-firmware
+./build.sh -cp APPLE
+```
+
+### run them
+```
+cd fujinet-firmware/build/dist
+./run-fujinet
+
+# another shell
+cd AppleWin/build
+./sa2 --log
+```
+
+
+# Back to the regular version
+
+
+
 Note: when you have finished this you will also need to run FujiNet-PC (and build it) from the fujinet-firmware repo. There may be guides for that but it boils down to checking out the repo if you don't have it and then building with:
 $ ./build -sh -e APPLE
 
