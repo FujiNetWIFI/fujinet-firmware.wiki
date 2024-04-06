@@ -15,7 +15,9 @@ sudo snap install cmake --classic
 ```
 
 # Clone repos
-This assumes you have your _own_ forks of each of these, if not just clone the direct repo in the FujiNet Org Area
+This assumes you have your _own_ forks of each of these, if not just clone the direct repo in the FujiNet Org Area.
+
+I am just clonging AppleWin directly as I'm going to assume not many people expect to commit to that repo. But if you do want to you know what you should do.
 
 ```
 
@@ -34,19 +36,11 @@ git remote upstream https://github.com/FujiNetWIFI/fujinet-firmware
 
 cd AppleWin
 git remote upstream https://github.com/FujiNetWIFI/AppleWin
+```
 
+# Building
 
-[fork AppleWin from Fujinet project into your own repo...- using web UI]
-[https://github.com/FujiNetWIFI/AppleWin.git]
-[on your computer....]
-
-
-# clone the applewin repo (or fork it if you're going to be making changes)
-git clone git@github.com:[YOURUSERNAME]/AppleWin.git
-
-# from either https://github.com/FujiNetWIFI/AppleWin.git
-# or          git@github.com:FujiNetWIFI/AppleWin.git
-
+```
 cd AppleWin
 git remote add upstream https://github.com/FujiNetWIFI/AppleWin.git
 git fetch --all
@@ -59,12 +53,18 @@ cd build
 # You can also use RELEASE instead of DEBUG if you're not going to be doing any gdb style debugging
 cmake -DCMAKE_BUILD_TYPE=DEBUG -DBUILD_SA2=on .. 
 make
+```
 
-To run it
+# Running
+
+To run it:
+
+```
 # logs are hardcoded to /tmp/AppleWin.log by the app if you specify --log
 # the configuration file is at ~/.applewin/applewin.conf, you can remove slots if you have issues in that file
 # sa2 stands for "SDL Apple 2", i.e. sa2
 # use "./sa2 -h" to see help, defaults to x11:
+
 ./sa2 --log
 
 # can also specify gfx, e.g. x11, wayland.
