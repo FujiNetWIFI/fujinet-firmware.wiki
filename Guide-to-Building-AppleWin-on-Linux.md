@@ -1,6 +1,10 @@
-Rought Guide
+Rough Guide For Building AppleWin Linux Version to use with FujiNet
 
-[Prereqs: note: may not be all]
+Note: when you have finished this you will also need to run FujiNet-PC (and build it) from the fujinet-firmware repo. There may be guides for that but it boils down to checking out the repo if you don't have it and then building with:
+$ ./build -sh -e APPLE
+
+
+[Prereqs: note: may not be all, but build for me on a base Ubuntu 22.x Linux machine]
 
 # Prereqs
 
@@ -17,7 +21,7 @@ This assumes you have your _own_ forks of each of these, if not just clone the d
 
 mkdir code
 cd code
-git clone https://github.com/dillera/fujinet-platformio
+git clone https://github.com/dillera/fujinet-firmware
 git clone https://github.com/dillera/fujinet-apps
 git clone https://github.com/dillera/AppleWin
 
@@ -25,8 +29,8 @@ git clone https://github.com/dillera/AppleWin
 cd fujinet-apps
 git remote upstream https://github.com/FujiNetWIFI/fujinet-apps
 
-cd fujinet-platformio
-git remote upstream https://github.com/FujiNetWIFI/fujinet-platformio
+cd fujinet-firmware
+git remote upstream https://github.com/FujiNetWIFI/fujinet-firmware
 
 cd AppleWin
 git remote upstream https://github.com/FujiNetWIFI/AppleWin
