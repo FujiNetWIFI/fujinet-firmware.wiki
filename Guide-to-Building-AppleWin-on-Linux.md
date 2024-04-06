@@ -113,3 +113,9 @@ You can preconfigure your config to load SPoverSLIP with the following section:
 Card type=25
 
 change the Slot number as you desire.
+
+# Good Config Files
+BenK already has a nice set of good config files that will make using this much easier.
+Head over to: https://github.com/FujiNetWIFI/fujinet-vm/blob/main/scripts/install-applewin-linux.sh
+and take a look at that script which he uses to build the VM for all this. Those HERE docs should be used for your system to setup and configure AppleWin so that it does all the SLIP networking to talk to the FujiNet-PC instance that you also built and are running.
+
