@@ -19,7 +19,7 @@ Suitable for any UNIX style system- just update for your local packages and path
 
 ```
 sudo apt update  && sudo apt upgrade
-sudo addgroup `whoami` dialout
+sudo adduser `whoami` dialout
 newgrp dialout
 sudo snap install sublime-text --classic
 
