@@ -33,18 +33,3 @@ For people testing #FujiNet:
 ## Other Tests
 * [[S.A.M. Emulation on P4:]] (speech synthesis)
 * [[Configuration Test]]
-
-## CONFIG 2.0
-
-**Note:** The following tests must be run on the latest version of the software, please ensure that you have upgraded to the latest build as of 2020-08-12.
-
-* [[Config 2.0 Set WiFi Network]]
-* [[Config 2.0 Verify Version]]
-* [[Config 2.0 Verify Joystick Control]]
-* [[Config 2.0 Verify Slot Quick Keys]]
-* [[Config 2.0 Verify Host Slot Editing]]
-* [[Config 2.0 Verify Subdirectory Traversal]]
-* [[Config 2.0 Verify ATR Disk Booting]]
-* [[Config 2.0 Verify XEX Disk Booting]]
-* [[Config 2.0 Verify Pagination Controls]]
-* [[Config 2.0 Verify Filter]]
