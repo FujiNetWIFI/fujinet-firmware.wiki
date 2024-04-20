@@ -60,5 +60,56 @@ FujiNet booted with the following debug info:
 * Did Config boot? **Yes**
 * Did Saved host list appear? **Yes**
 
+![image](https://github.com/FujiNetWIFI/fujinet-firmware/assets/2759782/90aa6967-4ade-48f9-8afd-9c38760a2075)
+
 ## Check Config menu
 
+* Does Config show the correct version? **Yes**
+
+![image](https://github.com/FujiNetWIFI/fujinet-firmware/assets/2759782/33abfe17-e4c1-471e-8b78-c1d103b55c3d)
+
+## Check SPIFFS persistence
+
+* Remove SD card
+* Reset Fujinet
+* Does WiFi light up? **YES**
+
+## Check SPIFFS zap 
+
+(SD CARD SHOULD BE REMOVED!)
+
+* Reset FujiNet while holding second button (B)
+* Does WiFi light stay off? **YES**
+
+## Check WiFi association with Scanned Network
+
+(SD CARD SHOULD STAY REMOVED!)
+
+* Press RESET on Atari to reboot config
+* Does CONFIG load? **YES**
+* Does WiFi Scan appear with list of networks? **YES**
+
+![image](https://github.com/FujiNetWIFI/fujinet-firmware/assets/2759782/0e9dfcc6-b8c0-4df9-bac0-f49a3083d23e)
+
+* ESC Re-Scan
+* Does WiFi List re-appear? **YES**
+* Select local WiFi network
+* Enter Password
+* Does WiFi Light appear? **YES**
+* Does Host/Drive Screen appear? **YES**
+
+## Check WiFi association with arbitrary SSID (Hidden)
+
+(SD CARD SHOULD STAY REMOVED!)
+
+* Press RESET while holding B button
+* Does WiFi light stay off? **YES**
+* Press RESET on Atari to reboot config
+* Does CONFIG load? **YES**
+* Select &lt;Enter A Specific SSID&gt;
+* Enter the name of your local Network
+
+![image](https://github.com/FujiNetWIFI/fujinet-firmware/assets/2759782/f11190d8-7e07-474f-b795-b95cb37132fd)
+
+* Enter Password
+* Does WiFi Light Appear? **YES**
