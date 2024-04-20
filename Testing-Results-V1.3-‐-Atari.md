@@ -113,3 +113,9 @@ FujiNet booted with the following debug info:
 
 * Enter Password
 * Does WiFi Light Appear? **YES**
+* Does Hosts/Drives appear? **YES**
+
+![image](https://github.com/FujiNetWIFI/fujinet-firmware/assets/2759782/09b6b4de-d98b-45dd-869e-7056471f6aa5)
+
+(Paused while we temporarily revert the psk stuff)
+-Thom
