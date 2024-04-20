@@ -9,6 +9,8 @@ SP-over-SLIP strictly consists of request/response packets. Every packet is enca
 
 Every request/response packet starts with a Request Sequence Number for this reason: An Apple II Reset after sending a request but before receiving the response makes the response stay in some TCP or USB related buffer. Now the next send request / receive response sequence receives that wrong, old response. The Request Sequence Number allows to detect (and discard) that response.
 
+Note that on the Apple II implementation, all block sizes are 512 bytes, but the interface is generic, so the size must be specified in the request.
+
 ### Status Request
 
 | Size  | Content                 |
@@ -33,6 +35,7 @@ Every request/response packet starts with a Request Sequence Number for this rea
 |   1   | Request Sequence Number |
 |   1   | Command Number ($01)    |
 |   1   | SmartPort Unit Number   |
+|   2   | Block Size*             |
 |   3   | Block Number            |
 
 ### ReadBlock Response
@@ -41,7 +44,7 @@ Every request/response packet starts with a Request Sequence Number for this rea
 |:-----:|-------------------------------|
 |   1   | Request Sequence Number       |
 |   1   | Status                        |
-| [512] | Block Data (if Status == $00) |
+|  [N]  | Block Data (if Status == $00) |
 
 ### WriteBlock Request
 
@@ -50,8 +53,9 @@ Every request/response packet starts with a Request Sequence Number for this rea
 |   1   | Request Sequence Number |
 |   1   | Command Number ($02)    |
 |   1   | SmartPort Unit Number   |
+|   2   | Block Size*             |
 |   3   | Block Number            |
-|  512  | Block Data              |
+|   N   | Block Data              |
 
 ### WriteBlock Response
 
@@ -188,3 +192,4 @@ The Apple II side of SP-over-SLIP is supposed to be implemented using some proce
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
 |   1   | Status                  |
+
