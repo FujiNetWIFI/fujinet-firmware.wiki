@@ -117,5 +117,88 @@ FujiNet booted with the following debug info:
 
 ![image](https://github.com/FujiNetWIFI/fujinet-firmware/assets/2759782/09b6b4de-d98b-45dd-869e-7056471f6aa5)
 
-(Paused while we temporarily revert the psk stuff)
--Thom
+## Enter The following Hosts using Edit
+
+1. SD
+2. fujinet.online
+3. apps.irata.online
+4. tnfs.atari8bit.net
+5. fujinet.diller.org
+6. fujinet.pl
+
+By using the following procedure:
+
+* Select host slot
+* Press E to edit
+* Enter Host Name
+* Press CTRL-A
+* Does cursor go to beginning? **YES**
+* Press CTRL-E
+* Does cursor go to end? **YES**
+
+## Test persistence of host slots
+
+* RESET the Atari
+* Does CONFIG load? **YES**
+* Does Host List persist? **YES**
+
+![image](https://github.com/FujiNetWIFI/fujinet-firmware/assets/2759782/16fdb09b-edfc-4eb8-85a4-bb060097c6d2)
+
+## Test loading of ATR image
+
+* Select FUJINET.ONLINE host
+* Does Server connect and show root directory? **YES**
+* Select ATARI
+* Does it change to ATARI directory? **YES**
+* Select games
+* Go to second page by pressing > or down-arrowing until second page appears
+* Does second page appear? **YES**
+* Select Jumpman.atr
+* Does MOUNT TO DRIVE SLOT appear? **YES**
+* Ensure Slot 1 selected, press RETURN
+* Does bottom text change to RETURN Read Only W Read/Write ESC Abort? **YES**
+* Press RETURN again to mount read-only
+* Does Directory appear again? **YES**
+* Press ESC to go back to Host/Drives
+* Does Hosts/Drive appear? **YES**
+
+![image](https://github.com/FujiNetWIFI/fujinet-firmware/assets/2759782/3eb9484f-2320-4a82-a6d7-d7b49336c58c)
+
+* Press and hold OPTION.
+* Does System Mount and BOOT? **YES**
+* Did Jumpman load? **YES**
+
+![image](https://github.com/FujiNetWIFI/fujinet-firmware/assets/2759782/20ff3d32-f1cf-4bad-abeb-7c354d121983)
+
+## Test Eject
+
+* Tap reset on FUJINET
+* BOOT Atari into CONFIG
+* Press TAB to go to DRIVES
+* Does bar move to drives? **YES**
+* Press E to eject the first slot.
+* Does slot change to Empty? **YES**
+* tap OPTION
+* Does Atari boot to READY, MEMO PAD, or SELF TEST? **YES**
+
+## Test ATX support
+
+* Tap reset on FUJINET
+* BOOT Atari into CONFIG
+* Select APPS.IRATA.ONLINE
+* Select Atari_8-bit
+* Select Games
+* Select a8p
+* Press F (filter)
+* Set Fltr: to Rescue*
+* Do we see four files beginning with Rescue? **YES**
+* Select Rescue on Fractalus! v4.4 (1985)(Epyx)(US)[!].atx
+
+![image](https://github.com/FujiNetWIFI/fujinet-firmware/assets/2759782/4b7cfe70-ce0a-45a1-90e4-c7489542456a)
+
+* Mount to drive slot 1
+* Read only
+* Wait for directory list
+* Hold OPTION to boot
+* Does Rescue on Fractalus boot into game? **YES**
+
