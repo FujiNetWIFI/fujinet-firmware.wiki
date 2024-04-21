@@ -294,5 +294,82 @@ LPRINT "TESTING THE PRINTER."
 
 ![image](https://github.com/FujiNetWIFI/fujinet-firmware/assets/2759782/5f756dfa-3ff2-4da1-9755-962f3245f118)
 
+## Test SAM (since we're here, and it's printer adjacent)
 
+* Enter the following
+```
+OPEN #1,8,0,"P4:"
+```
 
+* does READY appear? **YES**
+
+* Enter the following
+```
+PRINT #1;"HELLO FROM SAM"
+```
+
+* Is SAM's voice heard? **YES**
+
+## Test MODEM 
+
+* Tap RESET on FujiNet, boot into CONFIG
+* Select apps.irata.online host
+* Select Atari_8-bit
+* Select Comms
+* Select Bobterm 1.23.atr
+* Mount to drive 1, read only
+* Hold Option to boot
+* Does the Atari 850 BEEP sound? **YES**
+* Press RETURN to go into terminal mode
+* type AT and press RETURN
+* Do we see OK? **YES**
+* type ATDTBBS.FOZZTEXX.COM
+* walk through BBS, and log off
+* Do we see NO CARRIER on disconnect? **YES**
+
+## Test Network 1: Contiki
+
+* Reset FujiNet, boot into CONFIG
+* Select FUJINET.ONLINE
+* Select ATARI
+* Select Fujinet-Apps
+* Select fn-contiki-browser.atr
+* slot 1, read only
+* hold option to boot
+* Does Contiki boot? **YES**
+* hit tab until address bar selected
+* press RETURN
+* type fujinet.online/fujifind into address bar, press RETURN
+* Does FujiFind load? **YES**
+* tab to Leap To
+* enter a www host, such as atarionline.pl
+* does it load? **YES**
+
+## Test Network 2: Mastodon
+
+* Reset Fujinet, Boot into CONFIG
+* Select APPS.IRATA.ONLINE
+* Select Atari_8-bit
+* Select Internet
+* Select Mastodon (BASIC).atr
+* mount into slot 1
+* read only
+* Tap option, to boot, enabling BASIC
+* at READY, enter:
+```
+RUN"D:MASTODON.BAS"
+```
+* Does a Mastodon post appear? **YES**
+
+## Test Network 3: Lobby
+
+* Reset FujiNet, boot into CONFIG
+* Press L for lobby
+* Press Y, then RETURN
+* Does Lobby boot? **YES**
+* Enter name, if needed
+* Does Game list appear? **YES**
+* Select Green Room 5CS, press OPTION
+* does 5CS load? **YES**
+* does it connect to server? **YES**
+* Does game work? **YES**
