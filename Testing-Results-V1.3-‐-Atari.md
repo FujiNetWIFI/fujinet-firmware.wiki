@@ -202,3 +202,49 @@ By using the following procedure:
 * Hold OPTION to boot
 * Does Rescue on Fractalus boot into game? **YES**
 
+![image](https://github.com/FujiNetWIFI/fujinet-firmware/assets/2759782/45383f44-2a04-418d-867c-12aebbf081da)
+
+## Check SD card configuration migration to SPIFFS
+
+* Re-insert previously removed SD card back into SD card slot
+* Reset FujiNet
+* Reset ATARI to boot back into config
+* Does configuration stored on SD card show up? **YES**
+
+## Check Disk image creation
+
+(this tests disk writing too)
+
+* Select SD
+* Press N for New
+* press 7 for CUSTOM
+* # of sectors 65535
+* Sector size 256
+* filename big.atr
+* mount to drive 2
+* read/write
+* Press ESC to abort
+* select Apps.irata.online
+* select Atari_8-bit
+* select DOS
+* select MyDOS 4.53.atr
+* mount in drive 1, read only
+* hold option to boot, bypass basic
+* press O
+* drive 2
+* remove drive N
+* is drive configurable Y
+* high capacity drive Y
+* drive size in sectors 65535
+* press I
+* disk to format 2
+* y to format
+* does format complete? **YES**
+* press 2
+* 65491 FREE SECTORS? **YES**
+
+![image](https://github.com/FujiNetWIFI/fujinet-firmware/assets/2759782/b3d3f9a8-8c0e-45b6-ac21-69ea5f11e9c0)
+
+
+
+
