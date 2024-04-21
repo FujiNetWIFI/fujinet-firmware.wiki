@@ -245,6 +245,54 @@ By using the following procedure:
 
 ![image](https://github.com/FujiNetWIFI/fujinet-firmware/assets/2759782/b3d3f9a8-8c0e-45b6-ac21-69ea5f11e9c0)
 
+## Clear all drive slots
+
+* Reset FujiNet
+* Reset ATARI, boot into CONFIG
+* Press TAB
+* Press SHIFT-CLEAR to clear all slots.
+* Do all slots clear? **YES**
+
+## Get Host name
+
+* Press TAB to return to host list
+* Tap C to get configuration
+* Note the host name and/or IP
+* Press any key to get back to host list
+
+## Access web UI
+
+* in nearest web browser go to host name or IP of FujiNet
+* Does Web UI appear? **YES**
+
+## Set Printer
+
+* In Printer Settings
+* Set Use as Virtual Printer to Yes
+* Set Port to P1:
+* Set Emulated Printer to Atari 1027
+* Press Save
+* Scroll back to Emulated Printer
+* Is Emulated Printer set to Atari 1027? **YES**
+
+## Boot to BASIC
+
+* With all slots empty, tap OPTION to boot to BASIC
+* READY prompt? **YES**
+
+## Test the emulated printer
+
+* Enter the following
+```
+LPRINT "TESTING THE PRINTER."
+```
+* Does the READY prompt appear, sans raspberry? **YES**
+* While still in Web UI, press Click to Download your Current Print-out.
+* Does A Printout.pdf file download? **YES**
+* Open Printout.pdf
+* Does the Printout-text appear at top of page 1? **YES**
+
+![image](https://github.com/FujiNetWIFI/fujinet-firmware/assets/2759782/5f756dfa-3ff2-4da1-9755-962f3245f118)
 
 
 
