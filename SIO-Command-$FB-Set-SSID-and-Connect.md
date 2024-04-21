@@ -18,9 +18,12 @@ Both string values are NUL terminated.
 | DSTATS | $80 |
 | DBUF | Pointer to a 97 byte buffer containing SSID and password, example struct below |
 | DTIMLO | $0F | 
-| DBYT | 97 |
+| DBYT | ENCODED DATA LENGTH |
 | DAUX1 | 1 = Ask FujiNet to store SSID and password in its configuration immediately; 0 = Information is used, but not saved until a save operation occurs |
-| DAUX2 | 0 |
+| DAUX2 | Encoding Indicator, 0 = NONE, 1 = URL ENCODED DATA |
+
+As of 2024/04/21, DAUX2 may contain the scheme used to encode any data on the wire.
+If there is no encoding, DBYT = 97, otherwise it must contain the length of the 2 encoded strings plus their NUL terminated bytes.
 
 ## Examples
 
