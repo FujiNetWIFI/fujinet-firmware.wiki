@@ -218,7 +218,7 @@ By using the following procedure:
 * Select SD
 * Press N for New
 * press 7 for CUSTOM
-* # of sectors 65535
+* num of sectors 65535
 * Sector size 256
 * filename big.atr
 * mount to drive 2
