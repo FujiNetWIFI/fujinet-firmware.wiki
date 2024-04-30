@@ -9,4 +9,4 @@
 
 * [[CP-M Support]]
 
-* Want speedy access to images? Just try [[Setting-up-a-TNFS-Server]]
+* Want speedy access to images? Just try [[Setting up a TNFS Server]]
