@@ -18,6 +18,7 @@
   * [[S100 FujiNet Quickstart Guide]]
   * [[Mac68k Quickstart Guide]]
 * [[FujiNet Flasher]]
+* [[Setting up a TNFS Server]]
 * [[FujiNet Configuration File: fnconfig.ini]]
 * AppKey Registry - [[SIO Command $DC Open App Key]]
 * [[CP-M Support]]
