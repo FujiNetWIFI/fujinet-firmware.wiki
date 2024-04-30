@@ -3,6 +3,7 @@
 * [Setting Up TNFS On Windows 10](#setting-up-tnfs-on-windows-10)
 * [Setting Up TNFS On MacOS](#setting-up-tnfs-on-macos)
 * [Allow TNFS Access to the World](#allow-tnfs-access-to-the-world)
+* [TCP on TNFS](#TCP-on-TNFS)
 
 # Overview
 
@@ -104,3 +105,35 @@ Need Info, but it works.
 # Allow TNFS Access to the World
 
 To make your TNFS server available on the public internet, on your router, configure “Port Forwarding” for UDP 16384 to the IP address of the local TNFS host machine. If you have a domain name and it is configured to point to your external IP address, you should be good. If you do not have a domain name registered and configured, use https://whatismyipaddress.com/ to get your external IP address. To test from an external Fujinet device, enter either your domain name or external IP address into an external Fujinet and try to browse/load files from your TNFS server.
+
+# TCP on TNFS
+Q&A
+
+I have what is hopefully a simple question. I have upgraded to the 1.3 firmware and compiled the latest tnfsd. My tnfsd server is not available outside of my network. Here are my two questions:
+
+1. Do I need to do anything to have tnfsd use TCP connections?
+2. Will connecting via TCP allow me to turn back on the sleep mode on my Mac? Even if you run Windows or Linux, I assume the same situation applies.
+
+
+Re: question 1 - in the 1.3 firmware the TCP for CONFIG is activated by default, if only the server supports it (and the newest version of the tnfsd does).
+
+If TCP is not supported by the tnfsd server (or e.g.: the TCP 16384 port is blocked by firewall), firmware 1.3 will fallback to UDP.
+ You can also force using TCP (and disable UDP fallback) by adding _tcp. prefix to the hostname, e.g.: _tcp.192.168.1.12. However adding this prefix usually is not required. This is only useful if you want to make sure that it's the TCP protocol which is used, not UDP.
+
+Also: tnfsd logs every new TCP connection, so you can confirm which protocol is used by watching the server output.
+
+
+## TNFS Python Client
+
+Can the tnfs python script be adapted (or maybe it just does it) to work with tcp vs udp, then you can have accurate timings of the same resource from the same site from both protocols so you're comparing apples with apples?
+
+Already done 🙂
+
+It'll behave similarly to Fujinet, so it'll try to autodetect TCP/UDP. Also, --tcp and --udp switches can be used to force using a specific protocol.
+
+https://github.com/FujiNetWIFI/spectranet-tnfs-fuse
+
+Sample Usage:
+```
+python3 tnfs_client3.py tnfs.fujinet.online
+```
