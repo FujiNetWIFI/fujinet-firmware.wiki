@@ -99,7 +99,7 @@ Once you have your TNFS server working, lock it down. Create a new user that has
 
 # Setting Up TNFS On MacOS
 
-Need Info
+Need Info, but it works.
 
 # Allow TNFS Access to the World
 
