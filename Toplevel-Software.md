@@ -6,7 +6,11 @@ Software Development for FujiNet
 * [[Development Env for Apps]]
 * [[FujiNet-Development-Guidelines]]
 
+## CONFIG
+
 * [[FujiNet Configuration File: fnconfig.ini]]
+* [[Sample-FNCONFIG.INI]] - raw fnconfig.ini file
+
 * AppKey Registry - [[SIO Command $DC Open App Key]]
 
 ## Development Guides
