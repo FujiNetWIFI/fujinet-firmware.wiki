@@ -17,7 +17,7 @@ The FujiApple is in its fourth revision of hardware, Rev1 being the most recent 
 
 # Getting to Know Your FujiNet
 * The FujiNet will obtain power from the SmartPort cable and power itself when the Apple is turned on. There is no power switch for your FujiNet.
-* FujiNet has a push/push MicroSD socket. An SD card is not required for use.
+* FujiNet has a push/push MicroSD socket. An SD card is not required for use. The SD card must be formatted FAT32. The exFAT format is not supported.
 * There are 2 status LEDs; white is WiFi connection, amber/yellow is bus activity status (SmartPort/DiskII).
 * There are 2 buttons; Button A (Function To Be Determined) and Reset
 * There is one IDC20 port for SmartPort/Disk II connections
