@@ -8,7 +8,7 @@
 
 # Getting to Know Your FujiNet
 * On the left side of the ADAM FujiNet is the power switch; pull it forward for ON and back for OFF (see also [Hooking Up FujiNet](#Hooking-Up-Fujinet))
-* The right side has a push/push MicroSD socket
+* The right side has a push/push MicroSD socket. The SD card must be formatted FAT32. The exFAT format is not supported.
 * There are 3 status LEDs on top
   * White LEFT
     * On when WiFi connected
