@@ -43,7 +43,10 @@ sudo apt-get install libpython3-dev
 sudo apt-get install python3-venv
 sudo apt-get install build-essential
 sudo apt-get install cmake
-sudo apt install libmbedtls-dev
+sudo apt-get install libmbedtls-dev
+sudo apt-get install pip
+sudo pip install Jinja2
+ 
 ```
 Then continue on....
 
@@ -162,7 +165,32 @@ File 'firmware.bin' found------------------------------------------------
 
 ```
 
+## Build FujiNet-PC
 
+```
+./build.sh -cp ATARI
+
+[a bunch of cmake lines out.....]
+[100%] Built target fujinet
+[100%] Preparing dist directory
+[100%] Built target dist
+Built PC version in build/dist folder
+
+cd build/dist
+./run-fujinet
+
+Starting FujiNet
+14:46:46.292954 >
+14:46:46.296802 >
+14:46:46.296816 > --~--~--~--
+14:46:46.296857 > FujiNet v1.3 2024-04-26 06:08:28 Started @ 27
+14:46:46.296910 > Detected Hardware Version: fujinet-pc
+14:46:46.296944 > SPIFFS mounted.
+14:46:46.298056 > SD mounted (directory "SD").
+14:46:46.298132 > fnConfig::load "fnconfig.ini"
+...
+
+```
 
 ## Sample fnconfig.ini (for SD card)
 
