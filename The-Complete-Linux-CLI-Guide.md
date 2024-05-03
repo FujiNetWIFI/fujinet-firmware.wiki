@@ -1,29 +1,35 @@
-I wrote this document after having to setup and flash a FN using a Macbook M1 in a remote location- and failing. The VSC install of PIO and the ESP32 platform is just way too slow and error-prone. 
-This is how to do it all in Linux from the shell. I do install Sublime Text to used as a text editor because I enjoy having that to quickly edit files- it's not as slow as VSC.
+I wrote this document after having to setup and flash a FujiNet using a Macbook M1 in a remote location- and failing. The VSC (VisualStudio) install of PIO and the ESP32 platform is just too slow and error-prone on some platforms. 
+This is how to do it all in Linux/UNIX environment from the shell/terminal/cli.
 
-# Linux CLI Only Fujinet Setup and Build Guide
+Suitable for any UNIX style system (Linux, Darwin, WSL) - just update for your local packages, environments and paths!
+
+
+# The Complete Linux CLI Guide
 v 1.2 - May 2024 - added notes for WSL build in W10
 v 1.1 - Feb. 2024
 v 1.0 - Sept. 2023
 
-Suitable for any UNIX style system (Linux, Darwin, WSL) - just update for your local packages and paths!
 
 ## Setup Host
 
-* Have a UNIX style system. This has specific examples in Ubuntu, but works for any UNIX style system as long as you adjust
-* If you have nothing but an older laptop: download and copy Ubuntu LTS onto a USB stick
+* Have a UNIX style system. This has specific examples in Ubuntu but works for any UNIX style system as long as you adjust
+* If you have an older laptop sitting around-- download and copy Ubuntu LTS onto a USB stick
   * boot laptop and install full Ubuntu Desktop
+* If you have Windows 10/11 install WSL from the Microsoft Store; reboot your computer.
 
 
-## Configure Linux
+## Configure Linux Environment
+This is to your taste adjust as necessary...
 
 ```
 sudo apt update  && sudo apt upgrade
+
 sudo adduser `whoami` dialout
 newgrp dialout
+
 sudo snap install sublime-text --classic
 
-sudo apt install git curl python3.10-venv -y
+sudo apt install git curl python3.10-venv cmake libmbedtls-dev -y
 
 sudo update-alternatives --config editor
 [choose wisely]
