@@ -3,7 +3,6 @@ This is how to do it all in Linux from the shell. I do install Sublime Text to u
 
 # Linux CLI Only Fujinet Setup and Build Guide
 v 1.1 - Feb. 2024
-
 v 1.0 - Sept. 2023
 
 Suitable for any UNIX style system- just update for your local packages and paths!
@@ -30,6 +29,17 @@ sudo update-alternatives --config editor
 
 [reboot]
 ```
+
+## Installing for WSL for Windows
+
+```
+apt-get update
+apt-get upgrade
+sudo apt-get install libpython3-dev
+sudo apt-get install python3-venv
+```
+Then continue on....
+
 
 ## Install PIO and Platform
 With the UNIX system setup and reasonably and minimally configured it's time to install the PIO build system. It's all python.
