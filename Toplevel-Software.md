@@ -2,7 +2,7 @@ Software Development for FujiNet
 
 * [[Board Bring Up Software]]
 * [[Software Changes for New Platforms]]
-* [[The Complete Linux cli-only install and setup guide]]
+* [[The Complete Linux CLI Guide]]
 * [[Development Env for Apps]]
 * [[FujiNet-Development-Guidelines]]
 
