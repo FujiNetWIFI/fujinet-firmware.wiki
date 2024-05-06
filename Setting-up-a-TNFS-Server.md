@@ -83,7 +83,7 @@ WantedBy=multi-user.target
 Give your Windows 10 PC a machine name, static IP address, and other values appropriate for your network. Typically a private home network will be in the “192.168.x.x” range, but there are other private ranges as well.  
 
 Download the pre-compiled binary FujiNet version of the TNFSD server.  
-[https://fujinet.online/download)
+[https://fujinet.online/download](https://fujinet.online/download)
 
 (Optional) Note that you can find the custom FujiNet tnfsd source code on Github if you want to build it yourself (and customize it). 
 [https://github.com/FujiNetWIFI/spectranet/tree/master/tnfs/tnfsd](https://github.com/FujiNetWIFI/spectranet/tree/master/tnfs/tnfsd)
