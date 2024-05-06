@@ -107,12 +107,12 @@ Your Mac likely already has a machine name. You will find it in System Settings 
 Download the pre-compiled binary FujiNet version of the TNFSD server.  
 [https://fujinet.online/download)
 
-You will need to know if you have an Intel or Apple Silicon (M series Mac) so you download the correct version of TNFSD for your Mac.
+You will need to know if you have an Intel or Apple Silicon (M series Mac) so you download the correct version of tnfsd for your Mac.
 
 (Optional) Note that you can find the custom FujiNet tnfsd source code on Github if you want to build it yourself (and customize it). 
-[https://github.com/FujiNetWIFI/spectranet/tree/master/tnfs/tnfsd](https://github.com/FujiNetWIFI/spectranet/tree/master/tnfs/tnfsd). In order to do this on your Mac, you will need the Xcode development environment available at the Mac App Store. You will want to install the Xcode command-line tools. After the command-line tools are installed, simply go to ("cd") to the tnfsd directory from the source archive you downloaded. The correct command to compile tnfsd for the Mac is "make OS=BSD" (no quotation marks) from the Terminal prompt.
+[https://github.com/FujiNetWIFI/spectranet/tree/master/tnfs/tnfsd](https://github.com/FujiNetWIFI/spectranet/tree/master/tnfs/tnfsd). In order to do this on your Mac, you will need the Xcode development environment available at the Mac App Store. You will want to install the Xcode command-line tools. After the command-line tools are installed, simply go to ("cd") to the tnfsd directory from the source archive you downloaded and you expanded using the Archive Utility (by double-clicking on the zip file). The correct command to compile tnfsd for the Mac is "make OS=BSD" (no quotation marks) from the Terminal prompt.
 
-Create a folder on your Mac where the tnfsd executable should go. With a recent Mac, you will likely create a directory under "/opt". You will probably need to use "sudo" in order to create the new directory. You could create a directory called "/opt/local" where tnfsd resides. Put the downloaded tnfsd.m1mac file in this folder. This is the server software. If you are not as comfortable with the Command prompt, you can copy the file to somewhere in your /Users (home) directory.
+Create a folder on your Mac where the tnfsd executable should go. With a recent Mac, you will likely create a directory under "/opt". You will probably need to use "sudo" in order to create the new directory. You could create a directory called "/opt/local" where tnfsd resides. Copy the downloaded tnfsd.m1mac file to this folder. You will probably need to use "sudo" again to copy tnfsd to the directory you created. This is the server software. If you are not as comfortable with the Command prompt, you can copy the file to somewhere in your /Users (home) directory.
 
 Create a folder on your Mac named “/Users/(your username)/tnfsroot”. This is where you would put subfolders and Atari 8-bit disk images, etc.  If you already have a folder on your Mac that contains your Atari 8-bit ATR, XEX, and CAR files, you can point tnfsd to that folder. For instance, you could have saved your Atari 8-bit files in "/Users/(your username)/Documents/AtariFiles". To make setting up the tnfsd server easier, it is better not to have spaces in your folder names.
 
@@ -136,11 +136,13 @@ To allow the tnfsd server to run whenever you start your Mac and log into your u
 </plist>
 ```
 
-In this example, bobc is the username. Plist files are normally named with a standard of com.(developer).program.plist. /Users/bobc/Documents/Altirra is where the Atari 8-bit files are stored. In this case, the file is called com.bobc.tnfsd.plist. Make sure to save your file in /Users/(your username)/Library/LaunchAgents". At this point, you should see the tnfsd file in your login items on your Mac. You can find your login items in System Settings/General/Login Items.
+In this example, bobc is the username. Plist files are normally named with a standard of com.(developer).(program).plist. /opt/local/tnfsd is the location where tnfsd was copied. /Users/bobc/Documents/Altirra is where the Atari 8-bit files are stored. In this case, the file is called com.bobc.tnfsd.plist. Make sure to save your file in /Users/(your username)/Library/LaunchAgents". At this point, you should see the tnfsd file in your login items on your Mac. You can find your login items in System Settings/General/Login Items.
 
-The easiest way to test your new Launch Agent is to reboot your Mac. Once the Mac is rebooted, you can see that your tnfsd server is running by running Activity Monitor (in the /Applications/Utilities folder) and searching for tnfsd.
+The easiest way to test your new Launch Agent is to reboot your Mac. Once the Mac is rebooted, you can see that your tnfsd server is running by running Activity Monitor (in the /Applications/Utilities folder) and searching for tnfsd. If you put the plist file in /Users/(your username)/Library/LaunchAgents, you will need to log onto the Mac as that user. If you want to have tnfsd start up regardless of which user is logged in, you will need to put the plist file in /Library/LaunchAgents.
 
-Depending on where you put your Atari 8-bit files, your Mac may ask you for permission to access that folder from tnfsd on the first time you try to access it from Fujinet.
+Depending on where you put your Atari 8-bit files, your Mac may ask you for permission to access that folder from tnfsd on the first time you try to access it from Fujinet. Therefore, you will want to be able to answer the question on your Mac so that Fujinet can access files using the TNFS server. 
+
+Since your Mac likely will go to sleep, you may wish to disable sleep to allow Fujinet to always access your TNFS server. Otherwise, you will need to press a key to wake up your Mac in order for the Fujinet to be able to access the server. If you wish to disable sleep on your Mac, the command to do this is: "sudo pmset -a disablesleep 1" (no quotation marks).
 
 # Allow TNFS Access to the World
 
