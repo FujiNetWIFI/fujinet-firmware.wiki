@@ -105,7 +105,7 @@ Once you have your TNFS server working, lock it down. Create a new user that has
 Your Mac likely already has a machine name. You will find it in System Settings under General/Sharing. At the bottom of the list, you will see a local hostname. Note that name because you will want to use it from Fujinet. You should set up a static IP address for your Mac. The instructions for that will vary depending on your router. Typically a private home network will be in the “192.168.x.x” range, but there are other private ranges as well.  
 
 Download the pre-compiled binary FujiNet version of the TNFSD server.  
-[https://fujinet.online/download]
+[https://fujinet.online/download](https://fujinet.online/download)
 
 You will need to know if you have an Intel or Apple Silicon (M series Mac) so you download the correct version of tnfsd for your Mac.
 
