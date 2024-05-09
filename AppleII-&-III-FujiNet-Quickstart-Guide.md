@@ -10,7 +10,7 @@
 * [Finding and Loading Software](#Finding-and-Loading-Software)
 * [Apple Disk Types, Filesystems and Slots](#Apple-Disk-Types-Filesystems-and-Slots) - Oliver & wiese
 * [Apple 2 Slots and FujiNet disk drive slots](#slots) - Oliver
-* [Apple IIc ROM Versions] - Find out what ROM you have in your IIc
+* [Apple IIc ROM Versions](#Apple-IIc-ROM-Versions) - Find out what ROM you have in your IIc
 
 # Current Status of the Apple II FujiNet
 
