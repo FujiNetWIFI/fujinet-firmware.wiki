@@ -10,6 +10,7 @@
 * [Finding and Loading Software](#Finding-and-Loading-Software)
 * [Apple Disk Types, Filesystems and Slots](#Apple-Disk-Types-Filesystems-and-Slots) - Oliver & wiese
 * [Apple 2 Slots and FujiNet disk drive slots](#slots) - Oliver
+* [Apple IIc ROM Versions] - Find out what ROM you have in your IIc
 
 # Current Status of the Apple II FujiNet
 
@@ -242,3 +243,93 @@ Where are the benefits of the SmartPort interface over the ProDOS block driver i
 1. "many" drives vs. 2 drives
 
 However, that doesn't mean that ProDOS 8 is capable of leveraging all this. With ProDOS 8, the size limit is still 32MB and ProDOS 8 has a strict limit of 2 drives per slot. So in oder to leverage the additional drives connected to a SmartPort interface, it needs to remap additional drives to phantom slots. Without going into details, this process is limited to one phantom slot, so as a result, ProDOS 8 support 4 SmartPort drives. I personally know only little about GS/OS, but as far as I know GS/OS doesn't have that limit. So for GS/OS it might make sense to support more SmartPort drives.
+
+
+# Apple IIc ROM Versions	
+https://www.apple2faq.com/apple2faq/apple-c-rom-versions/
+
+Find out your ROM version by clicking Control-Reset typing right after boot and type print peek(64447)
+
+## Original IIc ( $FBBF = $FF )
+
+ Can use the IIc external drive only
+
+ No AppleTalk firmware
+
+ PR#7 boots the second drive
+
+ Mouse firmware maps to slot 4
+
+ Serial firmware does not mask incoming linefeed characters
+
+ Serial firmware does not support XON/XOFF protocol
+
+## 3.5 ROM IIc ( $FBBF = $00 )
+
+ Can use the IIc external drive and the UniDisk 3.5 drive
+
+ AppleTalk firmware maps to slot 7
+
+ PR#7 returns the message “AppleTalk Off Line”
+
+ Mouse firmware maps to slot 4
+
+ Serial firmware defaults to mask all incoming linefeed characters
+
+ Serial firmware supports XON/XOFF protocol
+
+## Original “Memory-Expandable” IIc ( $FBBF = $03 )
+
+ Can use the IIc external drive, the UniDisk 3.5 drive, and the IIc
+Memory Expansion Card
+
+ Mouse firmware maps to slot 7
+
+ No AppleTalk firmware
+
+ PR#7 kills the system
+
+ Serial firmware defaults to mask all incoming linefeed characters
+
+ Serial firmware supports XON/XOFF protocol
+
+## Revised “Memory-Expandable” IIc ( $FBBF = $04 )
+
+Same as Original Memory-Expandable, plus:
+
+ Keyboard buffering firmware bug fixed
+
+ Firmware returns correct information when the Memory Expansion Card is
+not present
+
+## Apple IIc Plus ( $FBBF = $05 )
+
+ Can use the external IIc drive, the UniDisk 3.5 drive, the Apple 3.5
+drives, but not the original IIc Memory Expansion Card.
+
+ Contains a Memory Expansion Card connector
+
+ 3.5″ internal drive replaces 5.25″ internal drive
+
+ Mouse maps to slot 7
+
+ PR#7 kills the system
+
+ 4 MHz 65C02 microprocessor
+
+ Accelerator chip and static RAM cache permit operation up to 4 MHz
+
+ Keyboard replaced with Apple Standard Keyboard (minus numeric keypad)
+
+ Internal power supply
+
+ Internal modem connector
+
+ Serial ports refitted with mini-DIN 8 connectors
+
+ Headphone jack has been removed
+
+ Volume control relocated above the keyboard
+
+ 40/80 column switch replaced by keyboard (Sholes/Dvorak) switch
+
