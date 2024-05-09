@@ -336,6 +336,11 @@ drives, but not the original IIc Memory Expansion Card.
 
 
 # ProDOS
+
+The best ProDOS version to use is the latest, available at:
+https://prodos8.com/releases/prodos-243/
+
+### Previous Versions
 you can find these at: https://mirrors.apple2.org.za/ftp.apple.asimov.net/images/masters/prodos/
 
 ```
