@@ -8,9 +8,10 @@
 * [Web User Interface](#Web-User-Interface)
 * [Updating Firmware](#Updating-Firmware)
 * [Finding and Loading Software](#Finding-and-Loading-Software)
-* [Apple Disk Types, Filesystems and Slots](#Apple-Disk-Types-Filesystems-and-Slots) - Oliver & wiese
-* [Apple 2 Slots and FujiNet disk drive slots](#slots) - Oliver
+* [Apple Disk Types, Filesystems and Slots](#Apple-Disk-Types-Filesystems-and-Slots) - Oliver & wiese in Discord
+* [Apple 2 Slots and FujiNet disk drive slots](#Apple-2-Slots-and-FujiNet-disk-drive-slots) - Oliver in Discord
 * [Apple IIc ROM Versions](#Apple-IIc-ROM-Versions) - Find out what ROM you have in your IIc
+* [ProDOS](#ProDOS) - So many versions, this is a list of all of them.
 
 # Current Status of the Apple II FujiNet
 
@@ -203,7 +204,7 @@ Then you'd have these rules:
 * MEDIATYPE_HDV: SmartPort
 
 
-## Apple 2 Slots and FujiNet disk drive slots (#slots)
+# Apple 2 Slots and FujiNet disk drive slots
 _Author: Oliver Schmidt, from Discord conversation_
 
 **Some more Apple II background:**
@@ -333,3 +334,46 @@ drives, but not the original IIc Memory Expansion Card.
 
  40/80 column switch replaced by keyboard (Sholes/Dvorak) switch
 
+
+# ProDOS
+you can find these at: https://mirrors.apple2.org.za/ftp.apple.asimov.net/images/masters/prodos/
+
+```
+PRODOS:
+Version	Date	Size (Blocks)	Download
+ProDOS 1.0	1-Aug-83	28	prodos-1.0-aug83.shk
+ProDOS 1.0	1-Sep-83	30	prodos-1.0-sep83.shk
+ProDOS 1.0	1-Oct-83	30	prodos-1.0-oct83.shk
+ProDOS 1.0	1-Nov-83	28	prodos-1.0-nov83.shk
+ProDOS 1.0.1	1-Jan-84	30	prodos-1.0.1.shk
+ProDOS 1.0.2	15-Feb-84	30	prodos-1.0.2.shk
+ProDOS 1.1	17-Aug-84	29	prodos-1.1.shk
+ProDOS 1.1.1	18-Sep-84	29	prodos-1.1.1.shk
+ProDOS-8 1.2 exp 04	7-Mar-86	30	prodos-1.2exp04.shk
+ProDOS 8 v1.2	6-Sep-86	31	prodos-1.2.shk
+ProDOS 8 v1.3	2-Dec-86	31	prodos-1.3.shk
+ProDOS 8 v1.4 B	12-Feb-87	31	prodos-1.4_b.shk
+ProDOS 8 v1.4B	12-Feb-87	31	prodos-1.4b.shk
+ProDOS 8 v1.4	17-Apr-87	31	prodos-1.4.shk
+ProDOS 8 v1.5	2-Apr-88	31	prodos-1.5.shk
+ProDOS 8 v1.6	14-Jun-88	31	prodos-1.6.shk
+ProDOS 8 v1.7B	8-Aug-88	31	prodos-1.7b.shk
+ProDOS 8 v1.7	8-Aug-88	31	prodos-1.7.shk
+ProDOS 8 v1.8	23-May-89	31	prodos-1.8.shk
+ProDOS 8 v1.9	16-Jul-90	33	prodos-1.9.shk
+ProDOS 8 v2.0	22-Jan-92	34	prodos-2.0.shk
+ProDOS 8 v2.0.1	4-Mar-92	34	prodos-2.0.1.shk
+ProDOS 8 v2.0.2	2-Nov-92	34	prodos-2.0.2.shk
+ProDOS 8 v2.0.3	6-May-93	34	prodos-2.0.3.shk
+
+BASIC.SYSTEM:
+Version	Date	Download
+ProDOS BASIC 1.0	1-Sep-83	basic.system-1.0-sep83.shk
+ProDOS BASIC 1.0	15-Nov-83	basic.system-1.0-nov83.shk
+ProDOS BASIC 1.1	18-Jun-84	basic.system-1.1.shk
+ProDOS BASIC 1.2	14-Dec-87	basic.system-1.2.shk
+ProDOS BASIC 1.3	17-Jun-89	basic.system-1.3.shk
+ProDOS BASIC 1.4	1-Aug-89	basic.system-1.4.shk
+ProDOS BASIC 1.4.1	17-Jul-90	basic.system-1.4.1.shk
+ProDOS BASIC 1.5	6-May-93	basic.system-1.5.shk
+```
