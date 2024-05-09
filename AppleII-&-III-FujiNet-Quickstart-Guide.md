@@ -75,11 +75,11 @@ The first time you power on the Apple II FujiNet will have it's CONFIG disk moun
 
 ## Apple IIc
 
-Please help fill in this information
+Just plug in the FujiNet. Remove any floppies from the internal 5.25 drive. Power on the Apple. FujiNet will boot CONFIG.
 
 ## Apple IIc+
 
-Please help fill in this information
+Just plug in the FujiNet. Remove any floppies from the internal 3.5 drive. Power on the Apple. FujiNet will boot CONFIG.
 
 ## Apple IIGS
 
