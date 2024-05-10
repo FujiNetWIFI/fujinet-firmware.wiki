@@ -108,4 +108,13 @@ This is very low.
 15:33:21.572 > Heap: 73947
 ```
 
+## Removing MDNS
+
+* Removing mdns_xxxx() calls gives us:
 ```
+81916
+```
+
+## Network device
+
+We allocate a single network device atm, removing this initialization gives us an additional 12K. (Investigate static allocations)
