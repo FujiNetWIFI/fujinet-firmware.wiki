@@ -74,3 +74,27 @@ This is very low.
 15:20:44.425 > BUTTON_A: SHORT PRESS
 15:20:44.725 > Heap: 36468
 ```
+
+## MODEM task started at boot.
+
+* This should be changed to start the task on open.
+
+```
+15:22:32.731 > T01 0x3ffbc8e4 (17,17) 30352h  164181174r    Ready: fnLoop
+15:22:32.731 > T02 0x3ffb2cd4 ( 1, 1) 2432h      40658r  Running: fnKeys
+15:22:32.732 > T03 0x3ffb35cc ( 0, 0) 1024h  162124660r    Ready: IDLE
+15:22:32.733 > T04 0x3ffb3d50 ( 0, 0) 1020h     173598r    Ready: IDLE
+15:22:32.735 > T05 0x3ffbab14 (18,18) 2552h      69749r  Blocked: tiT
+15:22:32.736 > T06 0x3ffdef60 (10,10) 3264h      40472r  Blocked: modemTask
+15:22:32.738 > T07 0x3ffb2b60 (10,10) 1476h         45r  Blocked: card_detect_int
+15:22:32.739 > T08 0x3ffaf8f0 (24,24)  444h     213516r  Blocked: ipc0
+15:22:32.740 > T09 0x3ffafe74 (24,24)  376h      12208r  Blocked: ipc1
+15:22:32.742 > T10 0x3fff5308 (12,12) 7172h       1543r  Blocked: httpd
+15:22:32.743 > T11 0x3ffbbe98 (20,20) 2228h       6841r  Blocked: sys_evt
+15:22:32.744 > T12 0x3fff6d3c ( 1, 1) 1964h      16807r  Blocked: mdns
+15:22:32.746 > T13 0x3ffb1b3c (22,22) 3312h     252369r Suspened: esp_timer
+15:22:32.747 > T14 0x3ffe3d30 (23,23) 4572h    1738900r  Blocked: wifi
+15:22:32.747 > T15 0x3ffb46d4 ( 1, 1) 1480h         16r  Blocked: Tmr Svc
+15:22:32.749 > 
+15:22:32.749 > CPU MHz: 240
+```
