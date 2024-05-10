@@ -118,3 +118,9 @@ This is very low.
 ## Network device
 
 We allocate a single network device atm, removing this initialization gives us an additional 12K. (Investigate static allocations)
+
+## Checking memory usage by set_json_query()
+
+Low heap size is identical at start and end of set_json_query, problem isn't here.
+
+
