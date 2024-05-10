@@ -98,3 +98,14 @@ This is very low.
 15:22:32.749 > 
 15:22:32.749 > CPU MHz: 240
 ```
+
+## Only open modem task at boot
+
+* With adjustment in this commit: https://github.com/FujiNetWIFI/fujinet-firmware/commit/f4c725106742baf68dce0e9ea3840c34bc8081ab 
+
+```
+15:33:21.272 > BUTTON_A: SHORT PRESS
+15:33:21.572 > Heap: 73947
+```
+
+```
