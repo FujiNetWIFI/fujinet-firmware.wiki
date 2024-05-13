@@ -225,7 +225,8 @@ If you're working on your own fork, and do not have direct push access to the ma
 Start by pushing your changes:
 
 ```bash
-# If this is the first time you've pushed your branch to github, use the following to tell it the branch name:
+# If this is the first time you've pushed your branch to github
+# use the following to tell it the branch name, but remember to set the branch name to what you are using instead of xp-ipify.
 $ git push --set-upstream origin xp-ipify
 
 Enumerating objects: 8, done.
