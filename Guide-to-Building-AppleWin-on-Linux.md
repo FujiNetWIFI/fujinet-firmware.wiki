@@ -1,4 +1,7 @@
-Rough Guide For Building AppleWin Linux Version to use with FujiNet
+Totally Fine Guide For Building AppleWin Linux Version to use with FujiNet-PC
+
+Enjoy the Apple2 FujiNet experience in the comfort of your own modern PC.
+
 
 # Just the Facts TL;DR Version
 
@@ -12,6 +15,8 @@ git submodule update --init --recursive
 # c = clean, b = build. use -h for help
 ./build.sh -cb
 ```
+
+For requisite packages read the full directions below...
 
 ### build fujinet-pc 
 ```
@@ -118,4 +123,75 @@ change the Slot number as you desire.
 BenK already has a nice set of good config files that will make using this much easier.
 Head over to: https://github.com/FujiNetWIFI/fujinet-vm/blob/main/scripts/install-applewin-linux.sh
 and take a look at that script which he uses to build the VM for all this. Those HERE docs should be used for your system to setup and configure AppleWin so that it does all the SLIP networking to talk to the FujiNet-PC instance that you also built and are running.
+
+## Config Files are here
+
+```
+
+mkdir -p "~/.applewin"
+cat <<EOF > "~/.applewin/applewin.conf"
+[Configuration\Slot 0]
+Card type=17
+
+# FujiNet-PC
+[Configuration\Slot 7]
+Card type=25
+
+[Configuration\Slot Auxiliary]
+Card type=13
+
+[sa2\geometry]
+width=800
+height=600
+x=324
+y=88
+
+[Configuration]
+Video Emulation=1
+Video Style=0
+Monochrome Color=12632256
+Video Refresh Rate=2
+EOF
+
+cat <<EOF > "$INSTALL_PATH/start-applewin.sh"
+#!/usr/bin/env bash 
+
+LOAD_DISK=""
+if [[ -n "\$1" ]]
+then
+  LOAD_DISK="-1 \$1"
+fi 
+
+/usr/local/bin/sa2 --log \$LOAD_DISK
+
+EOF
+
+chmod +x "$INSTALL_PATH/start-applewin.sh"
+
+cat <<EOF > "$LAUNCHER_PATH"
+[Desktop Entry]
+Encoding=UTF-8
+Name=FujiNet AppleWin
+Comment=FujiNet connected to AppleWin for Linux
+Type=Application
+Exec=$INSTALL_PATH/start-applewin.sh
+Icon=/usr/local/share/applewin/resource/APPLEWIN.ICO
+EOF
+
+chmod +x "$LAUNCHER_PATH"
+gio set -t string "$LAUNCHER_PATH" metadata::xfce-exe-checksum "$(sha256sum "$LAUNCHER_PATH" | awk '{print $1}')"
+
+cat <<EOF > "$WEB_URL_PATH"
+[Desktop Entry]
+Version=1.0
+Name=FujiNet Apple Web UI
+Comment=Web UI admin console for FujiNet Apple
+Type=Link
+Icon=/home/$P_USERNAME/Pictures/fn-logo-black.png
+URL=http://localhost:8001
+EOF
+
+chmod +x "$WEB_URL_PATH"
+gio set -t string "$WEB_URL_PATH" metadata::xfce-exe-checksum "$(sha256sum "$WEB_URL_PATH" | awk '{print $1}')"
+```
 
