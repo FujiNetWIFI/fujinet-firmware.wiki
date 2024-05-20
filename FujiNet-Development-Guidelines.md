@@ -11,6 +11,14 @@ Some follow up reading after this page are the sub-pages of this guide:
 
 # Git setup
 
+## Set up your GitHub account
+
+If you have not already done so, set up your GitHub account and log into it.
+
+Then, if you have not done this for GitHub before, create a new ssh key pair, as described here: [Connecting to GitHub With SSH - Generating a New SSH Key and Adding it to the SSH Agent](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
+
+Finally, add the public key just generated to GitHub, which can be done following these steps: [Conneting to GitHub With SSH - Adding a New SSH Key to Your GitHub Account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)
+
 ## Fork the target repository, and clone it to your machine
 
 You should first fork the repository on github through your personal account, then clone it locally:
