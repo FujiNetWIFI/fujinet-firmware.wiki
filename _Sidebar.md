@@ -6,6 +6,7 @@
   * [[Board Bring Up Software]]
      * PIO 6x ->  [[pio 6 x howto]]
   * [[Software Changes for New Platforms]]
+  * [[Nightly Firmware Builds]]
 * [[The Complete Linux CLI Guide]]
 * [[Development Env for Apps]]
 * [[FujiNet-Development-Guidelines]]
