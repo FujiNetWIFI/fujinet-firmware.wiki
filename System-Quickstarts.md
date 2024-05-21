@@ -1,10 +1,14 @@
-Welcome. We are well into 2022 and there are FN devices for a number of Systems. FujiNet is working and available on a number of platforms now: Atari 8bit, ADAM, AppleII and Commodore. More platforms are actively being desiged. While there are some ready made Fujinet devices (Atari, ADAM) there are many people creating devices based off the DevKit boards and using them with newer platforms like CBM and Apple. With enough people having squared away the platform side, many are working with those platforms and looking to help with higher level testing, design and support. These pages are for you!
+Welcome. FujiNet is working and available on a number of platforms now! More platforms are actively being designed & brought up. While there are some ready made FujiNet devices there are many people creating devices based off the ESP32 DevKit boards and using them with newer platforms like CBM, Apple & others. With enough people having squared away the platform side, many are working with those platforms and looking to help with higher level testing, design and support. These pages are for you!
 
 We will try to cover all the things you need to do and be aware of for each platform below in these quickstarts.
 
 
 * [[ADAM FujiNet Quickstart Guide]] - hardware directions ADAM
-* [[AppleII FujiNet Quickstart Guide]] - hardware directions AppleII (AppleII, c, c+, IIGS)
+* [[AppleII & III FujiNet Quickstart Guide]] - hardware directions AppleII (AppleII, c, c+, IIGS)
+* [[Commodore FujiNet Quickstart Guide]] - IEC-based Commodore machines (VIC-20, C64, etc.)
+* [[S100 FujiNet Quickstart Guide]] - S-100 bus based computers
+* [[Mac68k Quickstart Guide]] - Apple early Macintosh (128k, 512k, Plus, SE)
+* [[Virtual FujiNet Quickstart Guide]] - PC-based FujiNet device for use via serial port or emulators
 
 
 You'll need working hardware first, but there are lots of people that can provide help for that for you in the Discord! Please join today if you haven't already.
