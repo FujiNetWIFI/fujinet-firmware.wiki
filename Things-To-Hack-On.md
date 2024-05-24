@@ -7,9 +7,10 @@ There are emulators that support connection to external resources over TCP socke
 To support this, the UARTManager class needs to be generalized slightly, to handle both serial port devices, and TCP sockets.
 
 The current UARTManager class can be seen here:
-https://github.com/FujiNetWIFI/fujinet-firmware/blob/master/lib/hardware/fnUART.cpp
-https://github.com/FujiNetWIFI/fujinet-firmware/blob/master/lib/hardware/fnUARTUnix.cpp
-https://github.com/FujiNetWIFI/fujinet-firmware/blob/master/lib/hardware/fnUARTWindows.cpp
+
+* https://github.com/FujiNetWIFI/fujinet-firmware/blob/master/lib/hardware/fnUART.cpp
+* https://github.com/FujiNetWIFI/fujinet-firmware/blob/master/lib/hardware/fnUARTUnix.cpp
+*https://github.com/FujiNetWIFI/fujinet-firmware/blob/master/lib/hardware/fnUARTWindows.cpp
 
 Note: The ESP_PLATFORM define is used to differentiate between the ESP32 and Fujinet-PC build.
 
