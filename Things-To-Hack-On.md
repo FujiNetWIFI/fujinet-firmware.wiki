@@ -15,3 +15,6 @@ The current UARTManager class can be seen here:
 Note: The ESP_PLATFORM define is used to differentiate between the ESP32 and Fujinet-PC build.
 
 This will be considered working, when one of the above emulators can connect to a running instance of FujiNet-PC, and be able to use FujiNet functions.
+
+If you're interested:
+https://github.com/FujiNetWIFI/fujinet-firmware/issues/728
