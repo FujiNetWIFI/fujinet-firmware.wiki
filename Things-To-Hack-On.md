@@ -10,7 +10,7 @@ The current UARTManager class can be seen here:
 
 * https://github.com/FujiNetWIFI/fujinet-firmware/blob/master/lib/hardware/fnUART.cpp
 * https://github.com/FujiNetWIFI/fujinet-firmware/blob/master/lib/hardware/fnUARTUnix.cpp
-*https://github.com/FujiNetWIFI/fujinet-firmware/blob/master/lib/hardware/fnUARTWindows.cpp
+* https://github.com/FujiNetWIFI/fujinet-firmware/blob/master/lib/hardware/fnUARTWindows.cpp
 
 Note: The ESP_PLATFORM define is used to differentiate between the ESP32 and Fujinet-PC build.
 
