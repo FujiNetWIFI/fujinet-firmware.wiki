@@ -6,6 +6,8 @@ There are emulators that support connection to external resources over TCP socke
 
 To support this, the UARTManager class needs to be generalized slightly, to handle both serial port devices, and TCP sockets.
 
+At the very least, any TCP port should be usable. A nice to have would be default port numbers for targets that use this (e.g. port 65504 for the Becker port)
+
 The current UARTManager class can be seen here:
 
 * https://github.com/FujiNetWIFI/fujinet-firmware/blob/master/lib/hardware/fnUART.cpp
