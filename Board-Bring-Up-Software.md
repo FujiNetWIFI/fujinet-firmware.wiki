@@ -18,7 +18,7 @@ This is the one to read:
 
 ## Alternate Directions
 * If you want to skip using an IDE (Visual Studio Code) and just install from a UNIX shell:
-[[The Complete Linux cli-only install and setup guide]]
+[The Complete Linux cli-only install and setup guide](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/The-Complete-Linux-CLI-Guide)
 
 
 ## Already have a Build Env and just want to run a build?
