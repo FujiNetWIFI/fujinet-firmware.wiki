@@ -37,11 +37,10 @@ https://atari8bit.net/projects/software/fujinet-tnfs-server-image/
 * sudo -i
 * apt-get install git
 * apt-get install samba samba-common-bin
-* git clone https://github.com/FujiNetWIFI/spectranet.git
-* cd spectranet
-* cd tnfs/tnfsd
+* git clone https://github.com/FujiNetWIFI/tnfsd.git
+* cd tnfsd/src
 * make OS=LINUX DEBUG=Y
-* sudo cp bin/tnfsd /usr/local/sbin
+* sudo cp ../bin/tnfsd /usr/local/sbin
 * useradd -m tnfs
 * mkdir -p /tnfs
 * chown tnfs:tnfs /tnfs
