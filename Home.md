@@ -63,7 +63,7 @@ The FujiNet-PC project provides a complete FujiNet device that runs in POSIX com
 There are two currently:
 * [[Virtual Atari FujiNet]]
 * [[Virtual Apple2 FujiNet]]
-
+* [[Virtual CoCo FujiNet]]
 
 Hardware
 ----------
