@@ -78,6 +78,8 @@ The first time you power on the Apple II FujiNet will have it's CONFIG disk moun
 
 Just plug in the FujiNet. Remove any floppies from the internal 5.25 drive. Power on the Apple. FujiNet will boot CONFIG.
 
+NOTE: it has been observed in testing on an Apple //c with the $FF ROM, the Apple will not boot the FujiNet, resulting in only a failed floppy boot (both trying PR#6 or PR#7). This was tested with firmware ver 1.3.
+
 ## Apple IIc+
 
 Just plug in the FujiNet. Remove any floppies from the internal 3.5 drive. Power on the Apple. FujiNet will boot CONFIG.
