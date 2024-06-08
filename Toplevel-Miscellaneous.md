@@ -1,6 +1,6 @@
 # Things To do with FujiNet
 
-* [[Hacker List]] - who has build FujiNet
+* [[Hacker List]] - who has built FujiNet
 
 * [[BBS]]
   * [[How FujiNet Supports Connections to BBS]]
