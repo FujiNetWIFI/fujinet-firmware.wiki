@@ -122,7 +122,24 @@ Development Platforms       2
 Tools & Toolchains          8
 --------------------------  ----------------------------------------------
 
+```
+
+This works just as well on X86 Systems, you just don't need to install Rosetta.
+
+## Benchmarks:
+
+```
+Xeon E5 3.5Ghz:
+
+Retrieving maximum program size .pio/build/fujinet-atari-v1/firmware.elf
+...
+==== [SUCCESS] Took 65.36 seconds ======
 
 
+ARM - M3 Pro:
 
+Retrieving maximum program size .pio/build/fujinet-atari-v1/firmware.elf
+...
+==== [SUCCESS] Took 11.92 seconds =========
+```
 
