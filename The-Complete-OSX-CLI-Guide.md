@@ -105,8 +105,8 @@ Change your device to match the output of you system.
 # Debugging and Troubleshooting
 
 
-
-dillera@Andrews-MBP ~ $ pio system info
+```
+$ pio system info
 --------------------------  ----------------------------------------------
 PlatformIO Core             6.1.15
 Python                      3.12.3-final.0
