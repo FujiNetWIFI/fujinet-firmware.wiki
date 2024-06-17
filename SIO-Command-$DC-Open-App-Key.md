@@ -44,6 +44,7 @@ Although there's currently no official registry for FujiNet Creator ID's, we wil
 | 0xE41C | @ericcarrgh |||
 | 0xFE0C | @fe(nr)oc(k) | 0x01 | config-ng |
 | 0x3022 | @mozzwald |||
+| 0xFEED | @TechCowboy |||
 
 * Note: Creator ID range `0x0000`-`0x00FF` is **Reserved** for FujiNet use
 
