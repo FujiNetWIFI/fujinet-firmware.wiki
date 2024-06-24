@@ -48,6 +48,7 @@
   * [[Help me get written!]]
 * [[ADAM Programming]]
   * [[Commands for Device $0F (Fujinet)]]
+  * * [[Example Read Clock on Adam]]
   * [[Commands for Device $09 (Network)]]
 * [[Testing Plan]]
 * [[Hacker List]]
