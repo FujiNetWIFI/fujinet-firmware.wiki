@@ -47,7 +47,7 @@
 * [[C64 Programming]]
   * [[Help me get written!]]
 * [[ADAM Programming]]
-  * [[Help me get written!]]
+  * [[Commands-for-Device-$0F-(Fujinet)]]
 * [[Testing Plan]]
 * [[Hacker List]]
 * [[FujiNet VirtualMachine]]
