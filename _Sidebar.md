@@ -50,6 +50,7 @@
   * [[Commands for Device $0F (Fujinet)]]
   * * [[Example Read Clock on Adam]]
   * [[Commands for Device $09 (Network)]]
+  * * [[Example Read JSON Data]]
 * [[Testing Plan]]
 * [[Hacker List]]
 * [[FujiNet VirtualMachine]]
