@@ -1,6 +1,6 @@
 # Commands for Device IDs $09 to $0C
 
-The following table shows the currently proposed Network commands for Device $09 to $10 - N: device.
+The following table shows the currently proposed Network commands for Device $09 to $0C - N: device.
 
 | Command   | Description |
 |---        |---
