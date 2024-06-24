@@ -15,16 +15,14 @@ The following table shows the currently proposed Network commands for Device $09
 | 'R'       | [[N: SIO Command 'R' - Read]] |
 | 'S'       | [[N: SIO Command 'S' - Status]] |
 | 'W'       | [[N: SIO Command 'W' - Write]] |
-| 'T'       | [[N: SIO Command 'T' - Set Translation]] |
-| 'Z'       | [[N: SIO Command 'Z' - Set PROCEED Timer Rate]] |
-| $20       | [[N: SIO Command $20 - Rename File]] |
-| $21       | [[N: SIO Command $21 - Delete File]] |
-| $25       | [[N: SIO Command $25 - Point in File]] |
-| $26       | [[N: SIO Command $26 - Note in File]] |
-| $2A       | [[N: SIO Command $2A - Make Directory]] |
-| $2B       | [[N: SIO Command $2B - Remove Directory ]] |
-| $2C       | [[N: SIO Command $2C - Change Directory]] |
-| $30       | [[N: SIO Command $30 - Get Current Directory]] |
+| ' '       | [[N: SIO Command $20 - Rename File]] |
+| '!'       | [[N: SIO Command $21 - Delete File]] |
+| '%'       | [[N: SIO Command $25 - Point in File]] |
+| '&'       | [[N: SIO Command $26 - Note in File]] |
+| '*'       | [[N: SIO Command $2A - Make Directory]] |
+| '+'       | [[N: SIO Command $2B - Remove Directory ]] |
+| ','       | [[N: SIO Command $2C - Change Directory]] |
+| '0'       | [[N: SIO Command $30 - Get Current Directory]] |
 | $FB       | [[N: SIO Command $FB - Set JSON Parameters]] |
 | $FC       | [[N: SIO Command $FC - Set Channel Mode]] |
 | $FD       | [[N: SIO Command $FD - Set Login]] |
