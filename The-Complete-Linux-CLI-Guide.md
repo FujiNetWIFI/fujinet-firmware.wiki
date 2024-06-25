@@ -11,10 +11,10 @@ As of 2024 the FujiNet-PC code base has been incorporated into the Firmware repo
 
 
 # The Complete Linux CLI Guide
-v 1.3 - June 2024 - updates with new OSX cli guide
-v 1.2 - May 2024 - added notes for WSL build in W10
-v 1.1 - Feb. 2024
-v 1.0 - Sept. 2023
+* v 1.3 - June 2024 - updates with new OSX cli guide
+* v 1.2 - May 2024 - added notes for WSL build in W10
+* v 1.1 - Feb. 2024
+* v 1.0 - Sept. 2023
 
 
 ## Setup Host
