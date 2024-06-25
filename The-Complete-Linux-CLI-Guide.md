@@ -1,11 +1,17 @@
 I wrote this document after having to setup and flash a FujiNet using a Macbook M1 (ARM) in a remote location- and failing. The VSC (VisualStudio) install of PIO and the ESP32 platform felt too slow and error-prone and I wanted to avoid any need for it. This all relies on the nice work from @fenrock which can handle config and build automation via the command line using the `build.sh` scripts he wrote.
  
-
-Even though I wrote this for Mac (OSX) I've since updated it while doing builds on Linux (Ubuntu) and updated this document. THere is a Mac ARM specific document also available - [[The-Complete-OSX-CLI-Guide]].
+Even though I wrote this for Mac (OSX) I've since updated it while doing builds on Linux (Ubuntu) and updated this document. 
 
 This document should be suitable for any Linux style system (Linux, WSL) - just update for your local packages, environments and paths!
 
-### Building Firmware or FujiNet PC
+## Interesting Bits
+
+* You can monitor the running FN without .build.sh using the command: `pio device monitor -p /dev/tty.usbserial-20`
+* Nighly builds of master are available at: https://github.com/FujiNetWIFI/fujinet-firmware/releases/tag/nightly
+* Directions for Mac are also available at [[The-Complete-OSX-CLI-Guide]]
+
+
+## Building Firmware or FujiNet PC
 As of 2024 the FujiNet-PC code base has been incorporated into the Firmware repo. FN-PC is the posix implementation of FN, it's used to run on desktop systems with emulation to provide a complete 8bit virual platform + FN without needed any other hardware. The build notes for FN-PC (as opposed to the Fujinet Firmware) are noted below. `build.sh` can build both systems.
 
 
