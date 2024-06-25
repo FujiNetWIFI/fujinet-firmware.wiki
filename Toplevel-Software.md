@@ -7,6 +7,11 @@ Software Development for FujiNet
 * [[Development Env for Apps]]
 * [[FujiNet-Development-Guidelines]]
 
+### Firmware Code
+
+* [[Firmware-Code-Book-Blue]]
+
+
 ## CONFIG
 
 * [[FujiNet Configuration File: fnconfig.ini]]
