@@ -11,3 +11,12 @@ You can buy a retail FujiNet from the links maintained on the [Fujinet.online Pu
 ### New Hardware Platform
 * [[Board bring up for FujiNet Platform.IO code]]
   * [[Board Bring Up Hardware]]
+
+# Platform Hardware
+Documents and information about the platforms themselves
+
+## [[AppleII FujiNet Plaform Reference Guide]]
+## [[Atari8 FujiNet Plaform Reference Guide]]
+## [[Coco FujiNet Plaform Reference Guide]]
+## [[C64 FujiNet Plaform Reference Guide]]
+
