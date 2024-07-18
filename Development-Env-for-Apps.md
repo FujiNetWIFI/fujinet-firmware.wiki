@@ -12,8 +12,10 @@ Building works perfectly using a Linux based host. Mac OSX should work but issue
 ### Build cc65:
 
 ``` 
-$ PREFIX=/usr/local/cc65 make
-$ sudo PREFIX=/usr/local/cc65 make install
+cd cc65
+make clean
+make 
+sudo make install
 ```
 
 ### Build an app for Apple2 platform:
