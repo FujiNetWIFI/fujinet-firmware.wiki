@@ -58,6 +58,7 @@ Key ID `0` is reserved for the player's name, and is meant to be used across all
 | 0x0001 | FujiNet | 0x01  | 0x0 | Player Name (shared) |
 | 0x0001 | FujiNet | 0x01  | 0x01 | 5 Card Stud / Poker |
 | 0x0001 | FujiNet | 0x01  | 0x02 | Reversi |
+| 0x0001 | FujiNet | 0x01  | 0x03 | Fujzee |
 
 ## Parameters
 
