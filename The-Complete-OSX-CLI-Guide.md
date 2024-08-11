@@ -33,7 +33,7 @@ Note: you must install Rosetta2 in order to build with Cmake, as there is no app
 cd ~
 curl -fsSL -o get-platformio.py https://raw.githubusercontent.com/platformio/platformio-core-installer/master/get-platformio.py
 
-python3 ./get-platformio.py
+python ./get-platformio.py
 
 export PATH=$PATH:~/.platformio/penv/bin
 
@@ -41,9 +41,9 @@ pio platform install espressif32
 
 source ./.platformio/penv/bin/activate
 
-python3 -m pip install Jinja2
+python -m pip install Jinja2
 
-python3 -m pip install --upgrade pip setuptools
+python -m pip install --upgrade pip setuptools
 ```
 
 
