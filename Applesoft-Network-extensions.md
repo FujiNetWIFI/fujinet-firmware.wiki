@@ -1,12 +1,12 @@
-## Fujinet overview
+## FujiNet overview
 
-To use the Fujinet Device in Applesoft, ampersand routines must be loaded into memory. This is provided by the FUJIAPPLE handler program on the FUJI.APPLE disk. It is typically loaded into memory by the first lines in BASIC, before any strings are defined.
+To use the FujiNet Device in Applesoft, ampersand routines must be loaded into memory. This is provided by the FUJIAPPLE handler program on the FUJI.APPLE disk. It is typically loaded into memory by the first lines in BASIC, before any strings are defined.
   
 Once loaded, and the handler is positioned into memory directly at HIMEM, and HIMEM is altered to protect it during use. 
 
 ## Loading the Applesoft Network extensions
 
-The following code example will see if the extensions are already loaded.  If not, they will be installed.
+The following code example will see if the extensions are already loaded. If not, they will be installed.
 ```
 REM *************************
 REM DETERMINE IF FUJI EXTENSIONS ARE INSTALLED
@@ -34,8 +34,8 @@ REM *************************
 # Unit
 
 BASIC unit, which will be shorten to unit in this documention, is defined as a number between 0 and 3, corresponding to the four available network devices.
-  Unit 0 corresponds to smartport device NETWORK or NETWORK_0
-  Unit 1-3 corresponds to smartport device NETWORK_1 through NETWORK_3
+  Unit 0 corresponds to SmartPort device NETWORK or NETWORK_0
+  Unit 1-3 corresponds to SmartPort device NETWORK_1 through NETWORK_3
 NOTE: Device units do not correlate to BASIC units
 
 ```
@@ -49,17 +49,17 @@ In the above example, device unit #03 corresponds to BASIC unit 0
 
 # URL
 
-a Fujinet *url* is defined as:
+a FujiNet *url* is defined as:
 ```
 N:<PROTO>://[HOSTNAME][:PORT]/[PATH]...
 ```
 Where:
 * PROTO is the desired protocol (TCP, UDP, HTTP/S, SSH, TNFS, NFS, SMB, etc.)
 * HOSTNAME is the destination host name, can be omitted for listening sockets
-* PORT is the port number. For listening sockets this is mandatory, otherwise it is optional.
-* PATH is an optional path to the desired resource.
+* PORT is the port number. For listening sockets this is mandatory, otherwise it is optional
+* PATH is an optional path to the desired resource
 
-## &amp;NOPEN unit,mode,trans,url
+## &amp;NOPEN unit, mode, trans, url$
 
 *Description* Opens a specified URL for use.  You will need check for success using &NSTATUS.
 
@@ -78,7 +78,7 @@ Where:
 
 | mode | description
 |--    |--
-| 0    | No translation (usually, you want this one.)
+| 0    | No translation (usually, you want this one)
 | 1    | CR to CR -- (not very useful)
 | 2    | LF to CR
 | 3    | CR/LF to CR
@@ -108,7 +108,7 @@ Where:
 
 ## &amp;NSTATUS unit, bw, connected, nerr
 
-*Description* Gets the status of the network connection. Stores the number of bytes waiting into variable named by *bw*. Stores the connected status (1 = connected) into variable named by *connected*. Stores the network error of the last operation into the variable named by *nerr*
+*Description* Gets the status of the network connection. Stores the number of bytes waiting into variable named by *bw*. Stores the connected status (1 = connected) into variable named by *connected*. Stores the network error of the last operation into the variable named by *nerr*.
 
 ### &amp;NSTATUS Example
 
@@ -119,7 +119,7 @@ Where:
 
 ## &amp;NREAD unit, var$, len
 
-*Description* Gets *len* number of bytes and puts them into string variable *var$*
+*Description* Gets *len* number of bytes and puts them into string variable *var$*.
 
 ### &amp;NREAD Example
 
@@ -128,7 +128,7 @@ Where:
 1000 &NREAD 0, BUF$, 128
 ```
 
-(note: I really want a network analog for INPUT, where we can get e.g. multiple comma seperated values into variables easily, but this may be a bridge way too far -thom)
+(Note: I really want a network analog for INPUT, where we can get e.g. multiple comma separated values into variables easily, but this may be a bridge way too far -thom)
 
 ## &amp;NWRITE unit, var$, len
 
@@ -141,51 +141,52 @@ Where:
 1000 &NWRITE 0, BUF$, 128
 ```
 
-## &amp;NCTRL unit, command, PAYLOAD$
+## &amp;NCTRL unit, command$, payload$
 
 *Description* Sends a specific control message to the network device to do a special command. The payload for this command is specified as the very last parameter.
 
 ### &amp;NCTRL example:
 
-To accept an incoming server connection waiting on previously opened listening socket on unit
+- To accept an incoming server connection waiting on previously opened listening socket on unit
 ```
 3052 &NCTRL 0, ASC("A"), ""
 ```
 
 ## &amp;NACCEPT unit
 
-*Description* Accept an incoming server connection waiting on previously opened listening socket
+*Description* Accept an incoming server connection waiting on previously opened listening socket.
 
 ### &amp;NACCEPT example:
 
-To accept an incoming server connection waiting on previously opened listening socket on unit 0:
+- To accept an incoming server connection waiting on previously opened listening socket on unit 0:
 ```
 3052 &NACCEPT 0
 ```
 
 ## &amp;NLIST
-## &amp;NLIST str$
+## &amp;NLIST var$
 
-*Description* Displays the smartport devices connected to the system.  If a string is supplied, then a comma separated list is stored in the string
+*Description* Displays the SmartPort devices connected to the system. If a string variable is supplied, then a comma separated list is stored in the variable.
 
 ### &amp;NLIST example:
 
-Display the smartport units connected to the display. 
+- To display the SmartPort units connected to the display. 
 ```
 3052 &NLIST
 ```
-Get the smartport units and store them into string A$
+- To get the SmartPort units and store them into string A$
 ```
 3052 &NLIST A$
 ```
 ## &amp;NSETEOL
+## &amp;NSETEOL eol
 
 *Description* Sets the end-of-line character to look for when using NINPUT, or the end-of-line character to use when using NPRINT.
 Default setting is 13 ($0D) / ASCII carriage return.
 
 ### &amp;NSETEOL example:
 
-Set the end of line character to the Atari equivalent, which is 155 ($9B) 
+- To set the end of line character to the Atari equivalent, which is 155 ($9B) 
 ```
 3052 &NSETEOL 155
 ```
@@ -193,24 +194,25 @@ Set the end of line character to the Atari equivalent, which is 155 ($9B)
 
 ## &amp;NPRINT unit, var$[;]
 
-*Description* Transmit the contents of var$.  If a semicolon is absent, then the EOL character is transmitted at the end.  (See &amp;NSETEOL)
+*Description* Transmit the contents of var$.  If a semicolon is absent, then the EOL character is transmitted at the end. (See &amp;NSETEOL).
 
 ### &amp;NPRINT example:
 
-Send "Hello, World!" to unit 0, following by a carriage return
+- To send “Hello, World!” to unit 0, following by a carriage return
 ```
 3052 &NPRINT "Hello, World!"
 ```
 
 ## &amp;NINPUT unit, var$
 
-*Description* Accept an incoming characters until either
+*Description* Accept incoming characters until either
 1) The EOL character is received (see &amp;NSETEOL) or
-2) 255 characters are received.
+2) 255 characters are received
+and store in var$.
 
 ### &amp;NINPUT example:
 
-To receive a line from unit 0
+- To receive a line from unit 0
 ```
 3052 &NINPUT 0, A$
 ```
@@ -218,11 +220,11 @@ To receive a line from unit 0
 
 ## &amp;NJSON unit, onoff
 
-*Description* Switches JSON mode on or off on a particular channel.  1=on, 0=off
+*Description* Switches JSON mode on or off on a particular channel – 1=on, 0=off.
 
 ### &amp;NJSON example:
 
-Open a website, change the channel for jason parsing, Request a tag, retrieve the value 
+- To open a website, change the channel for JSON parsing, request a tag, retrieve the value 
 ```
 20  D$="N:HTTP://api.open-notify.org/iss-now.json"
 30  Q$="/MESSAGE"
@@ -238,20 +240,21 @@ Open a website, change the channel for jason parsing, Request a tag, retrieve th
 
 ## &amp;NQUERY unit, query$, value$
 
-*Description* Requests the value of a particular tag out of the json data
+*Description* Requests the value of a particular tag out of the JSON data.
 
 ### &amp;NQUERY example:
 
 See &amp;NJSON example
 
-## &amp;NTIME YEAR,MONTH,DAY,HOUR,MINUTE,SECOND
+## &amp;NTIME year, month, day, hour, minute, second
 
-*Description* Gets the current time from the Fujinet device
+*Description* Gets the current time from the FujiNet device.
 
 ### &amp;NTIME example:
 
+- To retrieve the current date and time and print them to screen
 ```
 20 &NTIME YR,MO,DY,HR,MN,S
-30 PRINT "FUJI DATE:";Y;" ";MO;" ";D;"  ";
-40 PRINT "FUJI TIME:";H;":";M;".";S
+30 PRINT "FUJI DATE:";YR;" ";MO;" ";DY;"  ";
+40 PRINT "FUJI TIME:";HR;":";MN;".";S
 ```
