@@ -139,7 +139,7 @@ spCmdListHigh:
 
 The READ command can be used, for example, with the Network Device, to read a number of bytes that are waiting in the receive buffer, and send them to the computer.
 
-The main difference between this command (as well as the proceeding WRITE command) and the STATUS/CONTROL commands is that a buffer length is passed as part of the command list.
+The main difference between this command (as well as the following WRITE command) and the STATUS/CONTROL commands is that a buffer length is passed as part of the command list.
 
 ### Asm Implementation
 
