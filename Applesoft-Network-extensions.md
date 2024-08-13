@@ -1,6 +1,6 @@
 ## FujiNet overview
 
-To use the FujiNet Device in Applesoft, ampersand routines must be loaded into memory. This is provided by the FUJIAPPLE handler program on the [FUJIAPPLE.PO](https://apps.irata.online/apple_ii/testing/fujiapple.po) disk. It is typically loaded into memory by the first lines in BASIC, before any strings are defined.
+To use the FujiNet Device in Applesoft, ampersand routines must be loaded into memory. This is provided by the FUJIAPPLE handler program on the [FUJIAPPLE.PO](https://apps.irata.online/APPLE_II/Testing/FUJIAPPLE.po) disk. It is typically loaded into memory by the first lines in BASIC, before any strings are defined.
 
 Once loaded, the handler is positioned into memory directly at HIMEM, and HIMEM is altered to protect it during use. 
 
