@@ -61,7 +61,7 @@ Where:
 
 ## &amp;NOPEN unit, mode, trans, url$
 
-*Description* Opens a specified URL for use.  You will need check for success using &NSTATUS.
+*Description* Opens a specified URL for use.  You will need check for success using [**&NSTATUS**](#&amp;NSTATUS unit, bw, connected, nerr).
 
 
 ### &amp;NOPEN mode values
