@@ -1,6 +1,6 @@
 ## FujiNet overview
 
-To use the FujiNet Device in Applesoft, ampersand routines must be loaded into memory. This is provided by the FUJIAPPLE handler program on the tnfs://apps.irata.online/apple_ii/testing/fujiapple.po disk. It is typically loaded into memory by the first lines in BASIC, before any strings are defined.
+To use the FujiNet Device in Applesoft, ampersand routines must be loaded into memory. This is provided by the FUJIAPPLE handler program on the [FUJIAPPLE.PO](https://apps.irata.online/apple_ii/testing/fujiapple.po) disk. It is typically loaded into memory by the first lines in BASIC, before any strings are defined.
 
 Once loaded, the handler is positioned into memory directly at HIMEM, and HIMEM is altered to protect it during use. 
 
@@ -36,7 +36,8 @@ REM *************************
 BASIC unit, which will be shorten to unit in this documention, is defined as a number between 0 and 3, corresponding to the four available network devices.
   Unit 0 corresponds to SmartPort device NETWORK or NETWORK_0
   Unit 1-3 corresponds to SmartPort device NETWORK_1 through NETWORK_3
-NOTE: Device units do not correlate to BASIC units
+
+**NOTE:** Device units do not correlate to BASIC units
 
 ```
 UNIT #01 NAME: FUJINET_DISK_0
@@ -61,7 +62,7 @@ Where:
 
 ## &amp;NOPEN unit, mode, trans, url$
 
-*Description* Opens a specified URL for use.  You will need check for success using [**&NSTATUS**](#&amp;NSTATUS unit, bw, connected, nerr).
+**Description:** Opens a specified URL for use.  You will need check for success using [**&NSTATUS**](#NSTATUS-unit-bw-connected-nerr).
 
 
 ### &amp;NOPEN mode values
@@ -97,7 +98,7 @@ Where:
 
 ## &amp;NCLOSE unit
 
-*Description* Closes a network connection.
+**Description:** Closes a network connection.
 
 ### &amp;NCLOSE Example
 
@@ -108,7 +109,7 @@ Where:
 
 ## &amp;NSTATUS unit, bw, connected, nerr
 
-*Description* Gets the status of the network connection. Stores the number of bytes waiting into variable named by *bw*. Stores the connected status (1 = connected) into variable named by *connected*. Stores the network error of the last operation into the variable named by *nerr*.
+**Description:** Gets the status of the network connection. Stores the number of bytes waiting into variable named by *bw*. Stores the connected status (1 = connected) into variable named by *connected*. Stores the network error of the last operation into the variable named by *nerr*.
 
 ### &amp;NSTATUS Example
 
@@ -119,7 +120,7 @@ Where:
 
 ## &amp;NREAD unit, var$, len
 
-*Description* Gets *len* number of bytes and puts them into string variable *var$*.
+**Description:** Gets *len* number of bytes and puts them into string variable *var$*.
 
 ### &amp;NREAD Example
 
@@ -128,11 +129,11 @@ Where:
 1000 &NREAD 0, BUF$, 128
 ```
 
-(Note: I really want a network analog for INPUT, where we can get e.g. multiple comma separated values into variables easily, but this may be a bridge way too far -thom)
+*(**Note:** I really want a network analog for INPUT, where we can get e.g. multiple comma separated values into variables easily, but this may be a bridge way too far -thom)*
 
 ## &amp;NWRITE unit, var$, len
 
-*Description* Gets *len* number of bytes and puts them into string variable *var$*
+**Description:** Gets *len* number of bytes and puts them into string variable *var$*
 
 ### &amp;NWRITE Example
 
@@ -143,7 +144,7 @@ Where:
 
 ## &amp;NCTRL unit, command$, payload$
 
-*Description* Sends a specific control message to the network device to do a special command. The payload for this command is specified as the very last parameter.
+**Description:** Sends a specific control message to the network device to do a special *command*. The *payload* for this command is specified as the very last parameter.
 
 ### &amp;NCTRL example:
 
@@ -154,7 +155,7 @@ Where:
 
 ## &amp;NACCEPT unit
 
-*Description* Accept an incoming server connection waiting on previously opened listening socket.
+**Description:** Accept an incoming server connection waiting on previously opened listening socket.
 
 ### &amp;NACCEPT example:
 
@@ -166,7 +167,7 @@ Where:
 ## &amp;NLIST
 ## &amp;NLIST var$
 
-*Description* Displays the SmartPort devices connected to the system. If a string variable is supplied, then a comma separated list is stored in the variable.
+**Description:** Displays the SmartPort devices connected to the system. If a string variable is supplied, then a comma separated list is stored in the variable.
 
 ### &amp;NLIST example:
 
@@ -181,7 +182,7 @@ Where:
 ## &amp;NSETEOL
 ## &amp;NSETEOL eol
 
-*Description* Sets the end-of-line character to look for when using NINPUT, or the end-of-line character to use when using NPRINT.
+**Description:** Sets the end-of-line character to look for when using [**&NINPUT**](#ninput-unit-var), or the end-of-line character to use when using [**&NPRINT**](#nprint-unit-var).
 Default setting is 13 ($0D) / ASCII carriage return.
 
 ### &amp;NSETEOL example:
@@ -194,7 +195,7 @@ Default setting is 13 ($0D) / ASCII carriage return.
 
 ## &amp;NPRINT unit, var$[;]
 
-*Description* Transmit the contents of var$.  If a semicolon is absent, then the EOL character is transmitted at the end. (See &amp;NSETEOL).
+**Description:** Transmit the contents of *var$*.  If a semicolon is absent, then the EOL character is transmitted at the end. (See [**&NSETEOL**](#netseteol)).
 
 ### &amp;NPRINT example:
 
@@ -205,11 +206,11 @@ Default setting is 13 ($0D) / ASCII carriage return.
 
 ## &amp;NINPUT unit, var$
 
-*Description* Accept incoming characters until either
-1) The EOL character is received (see &amp;NSETEOL) or
+**Description:** Accept incoming characters until either
+1) The EOL character is received (see [**&NSETEOL**](#netseteol)) or
 2) 255 characters are received
 
-and store in var$.
+and store in *var$*.
 
 ### &amp;NINPUT example:
 
@@ -221,7 +222,7 @@ and store in var$.
 
 ## &amp;NJSON unit, onoff
 
-*Description* Switches JSON mode on or off on a particular channel – 1=on, 0=off.
+**Description:** Switches JSON mode on or off on a particular channel – 1=on, 0=off.
 
 ### &amp;NJSON example:
 
@@ -241,15 +242,15 @@ and store in var$.
 
 ## &amp;NQUERY unit, query$, value$
 
-*Description* Requests the value of a particular tag out of the JSON data.
+**Description:** Requests the value of a particular tag out of the JSON data.
 
 ### &amp;NQUERY example:
 
-See &amp;NJSON example
+See [**&NJSON**](#njson-unit-onoff) example
 
 ## &amp;NTIME year, month, day, hour, minute, second
 
-*Description* Gets the current time from the FujiNet device.
+**Description:** Gets the current time from the FujiNet device.
 
 ### &amp;NTIME example:
 
