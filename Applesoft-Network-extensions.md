@@ -208,6 +208,7 @@ Default setting is 13 ($0D) / ASCII carriage return.
 *Description* Accept incoming characters until either
 1) The EOL character is received (see &amp;NSETEOL) or
 2) 255 characters are received
+
 and store in var$.
 
 ### &amp;NINPUT example:
