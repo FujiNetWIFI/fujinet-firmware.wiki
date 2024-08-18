@@ -86,9 +86,9 @@ It's important to make sure the Becker Port is ON in MAME's UI (under Machine Co
 `xroar -default-machine coco3 -machine-cart becker`
 
 <br>
-**VCC** - [https://github.com/VCCE/VCC`](https://github.com/VCCE/VCC)
+**VCC** - [https://github.com/VCCE/VCC](https://github.com/VCCE/VCC)
 <br>
-**OVCC** https://github.com/WallyZambotti/OVCC](https://github.com/WallyZambotti/OVCC
+**OVCC** [https://github.com/WallyZambotti/OVCC](https://github.com/WallyZambotti/OVCC)
 <br><br>
 
 ```
