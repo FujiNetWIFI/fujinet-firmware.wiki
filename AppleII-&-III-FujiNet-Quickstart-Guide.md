@@ -192,7 +192,6 @@ There are some Apple II disk images available on various TNFS servers:
 The Host names can be entered in lower-case on the Apple II, however they will appear in UPPER CASE when the CONFIG app is re-loaded. This is normal.
 
 # Apple Disk Types, Filesystems and Slots 
-(#Apple-Disk-Types-Filesystems-and-Slots)
 
 * The below content from Discord has been editorialized to better fit the wiki.
 * A discussion between Oliver and Wiese about properly mounting and using various Apple II disk images on FujiNet
@@ -271,6 +270,16 @@ The only terminology that makes sense to the Apple II user is:
     * Drive 2
     * Drive 3
     * Drive 4
+
+**Some notes about Yellowstone Disk II and SmartPort modes**
+
+In order to have ProDOS detect both SmartPort and Disk II, there need to be two firmwares in two Apple II expansion slots.
+
+The Disk II plus SoftSP are two firmwares in two expansion slots (and the CFFA3000 is two firmwares in two expansion slots.) The Yellowstone is only one firmware in one expansion slot.
+
+If you put the Yellowstone in SmartPort mode, it does all the Disk II handling on its own and makes the Disk II drives look like 140kB SmartPort devices to ProDOS. This may look like the same thing but it isn’t, i.e. ProDOS 2.5 comes with an improved Disk II handling but the Yellowstone doesn't know about it (at least not without a firmware update).
+
+And if you want to switch between ProDOS and DOS3.3 you need to switch Yellowstone between SmartPort mode and Disk II mode.
 
 ## Some background on the number of SmartPort drives
 
