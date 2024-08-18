@@ -58,15 +58,15 @@ The FujiApple is in its fourth revision of hardware, Rev1 being the most recent 
 
 |Card/Computer|SmartPort|DIsk II D1<sup>1</sup>|Disk II D2<sup>1</sup>|
 |---|:---:|:---:|:---:|
-|Disk II Interface Card (IDC20)|Y<sup>2</sup>|Y<sup>3</sup>|Y<sup>3</sup>|
-|I/O Controller/5.25 Drive Controller (DB19)|Y2|Y|Y|
-|LIRON Card (DB19)|Y|N|N|
-|Yellowstone (IDC20)<sup>4,5</sup>|Y|Y|Y|
-|Apple IIc ROM 255 (DB19)|N|N|Y<sup>6</sup>|
-|Apple IIc ROM 0, 3, 4 (DB19)|Y|Y|Y|
-|Apple IIc+ (DB19)|Y|Y|Y|
-|Apple IIgs (DB19)|Y|Y|Y|
-|Apple III/III+<sup>7</sup>|Y<sup>8</sup>|Y<sup>3</sup>|Y<sup>3</sup>|
+|**Disk II Interface Card (IDC20)**|Y<sup>2</sup>|Y<sup>3</sup>|Y<sup>3</sup>|
+|**I/O Controller/5.25 Drive Controller (DB19)**|Y<sup>2</sup>|Y|Y|
+|**LIRON Card (DB19)**|Y|N|N|
+|**Yellowstone (IDC20)<sup>4,5</sup>**|Y|Y|Y|
+|**Apple IIc ROM 255 (DB19)**|N|N|Y<sup>6</sup>|
+|**Apple IIc ROM 0, 3, 4 (DB19)**|Y|Y|Y|
+|**Apple IIc+ (DB19)**|Y|Y|Y|
+|**Apple IIgs (DB19)**|Y|Y|Y|
+|**Apple III/III+ (IDC26)<sup>7</sup>**|Y<sup>8</sup>|Y<sup>3</sup>|Y<sup>3</sup>|
 1. Disk II emulation is currently (Aug 2024) Read Only.
 2. With SoftSP card or equivalents.
 3. Only one Disk II can be emulated, depending on how FujiNet is connected – Drive 1 when connected to the Apple II Interface Card’s Drive 1 header or Apple III/III+’s internal drive header, or Drive 2 when connected to the Apple II Interface Card’s Drive 2 header or Apple III/III+’s external port. Load disk image into FujiNet’s Disk II Drive 1 slot, which is presented to the interface as the sole emulated Disk II. Apple III/III+ require 26 pin to 20 pin adaptor.
@@ -75,6 +75,16 @@ The FujiApple is in its fourth revision of hardware, Rev1 being the most recent 
 6. When plugged into Apple IIc ROM 255’s external DB19 floppy port.
 7. Requires [driver](https://github.com/FujiNetWIFI/fujinet-apps/tree/master/drivers/apple3)
 8. With SoftSP card (or equivalent) via 26 pin to 20 pin adaptor cable or LIRON card, supports only the first two SmartPort block devices.
+
+### Support Image Types by Drive Type
+
+|Drive Type|DSK/DO|WOZ|PO|HDV|2MG|
+|---|:---:|:---:|:---:|:---:|:---:|
+|**SmartPort**|Y<sup>1</sup>|N|Y|Y|Y|
+|**Disk II**|Y|Y<sup>2</sup>|Y<sup>2</sup>|N|N|
+
+1. ProDOS images only.
+2. 5¼" images only.
 
 # Hooking Up FujiNet
 For systems with native SmartPort or a DB19 Disk Drive card you will need a DB19 to IDC20 adapter that connects to the FujiNet.
