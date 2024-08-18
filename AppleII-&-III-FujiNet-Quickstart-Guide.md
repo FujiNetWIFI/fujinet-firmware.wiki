@@ -63,7 +63,7 @@ The FujiApple is in its fourth revision of hardware, Rev1 being the most recent 
 |**LIRON Card (DB19)**|Y|N|N|
 |**Yellowstone (IDC20)<sup>4,5</sup>**|Y|Y|Y|
 |**Apple IIc ROM 255 (DB19)**|N|N|Y<sup>6</sup>|
-|**Apple IIc ROM 0, 3, 4 (DB19)**|Y|Y|Y|
+|**Apple IIc ROM 0, 3, 4 (DB19)**|Y|N|Y|
 |**Apple IIc+ (DB19)**|Y|Y|Y|
 |**Apple IIgs (DB19)**|Y|Y|Y|
 |**Apple III/III+ (IDC26/DB25)<sup>7</sup>**|Y<sup>8</sup>|Y<sup>3</sup>|Y<sup>3</sup>|
