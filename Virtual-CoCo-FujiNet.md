@@ -81,14 +81,18 @@ Starting FujiNet
 It's important to make sure the Becker Port is ON in MAME's UI (under Machine Configuration and accessible using the TAB key)
 
 <br>
+
 **XRoar** - https://www.6809.org.uk/xroar/
 
 `xroar -default-machine coco3 -machine-cart becker`
 
 <br>
+
 **VCC** - https://github.com/VCCE/VCC
+
 <br>
-**OVCC** https://github.com/WallyZambotti/OVCC
+**OVCC** - https://github.com/WallyZambotti/OVCC
+
 <br><br>
 
 ```
