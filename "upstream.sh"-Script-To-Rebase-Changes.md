@@ -1,11 +1,16 @@
 # TL;DR:
 
-Run the following before starting new work, or after you have made changes in a branch and want to rebase your work on top of new changes:
+Pre-requirements:
+
+1. Create a fork of the repository
+2. Create a remote to the main repository in your local version called "upstream" using `git remote add upstream https://github.com/FujiNetWIFI/fujinet-firmware.git`
+
+Now you can run the following before starting new work, or after you have made changes in a branch and want to rebase your work on top of new changes:
 ```
 $ upstream.sh
 ```
 
-Then you can retest and push your work to your fork.
+Then you can retest and push your work to your fork. Once happy, create a PR from your change to the upstream repository in the normal github way.
 
 # The full version
 
