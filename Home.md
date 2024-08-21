@@ -12,7 +12,7 @@ This is the starting page for all things FujiNet documentation.
 [![Main Virtualization](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/images/fn_menu_virt.png)](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/Toplevel-Virtualization)[![Main Miscellaneous](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/images/fn_menu_misc.png)](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/Toplevel-Miscellaneous)
 
 
-Want to find out more? Here are two important documents:
+Want to find out more? Here are three important documents:
 
 1. [[What is FujiNet?]]
 2. [[Contributing to the Project]]
