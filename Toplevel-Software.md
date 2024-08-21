@@ -1,4 +1,6 @@
-Software Development for FujiNet
+Please read [Contributing to the Project](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/Contributing-to-the-Project)
+
+# Software Development for FujiNet
 
 * [[Board Bring Up Software]]
 * [[Software Changes for New Platforms]]
