@@ -18,7 +18,7 @@ Then you can retest and push your work to your fork. Once happy, create a PR fro
 
 # The full version
 
-_**Small warning:**_ Yes, git can go awry sometimes when you use scripts like this, as they generally assume the previous steps worked fine, and continue to do probably bad things making it worse. Please ensure you know what you're doing before running any scripts that do things like I'm doing below. If you're worried about your work, consider manually performing the steps and learning how it all works before diving in with this.
+_**Small warning:**_ Yes, git can go awry sometimes when you use scripts like this, as they generally assume the previous steps worked fine, and continue to do probably bad things making it worse. The script tries its best to recover from any errors. Please ensure you know what you're doing before running any scripts that do things like I'm doing below. If you're worried about your work, consider manually performing the steps and learning how it all works before diving in with this. Having said all that, I have been using this script without issue since I wrote it over a year ago, in many repositories, not just fujinet.
 
 I offer the following as an example of a script that can do a lot of the grunt work of rebasing your changes for you.
 
