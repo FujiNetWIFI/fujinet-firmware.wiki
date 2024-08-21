@@ -3,7 +3,11 @@
 Pre-requirements:
 
 1. Create a fork of the repository
-2. Create a remote to the main repository in your local version called "upstream" using `git remote add upstream https://github.com/FujiNetWIFI/fujinet-firmware.git`
+2. Create a remote to the main repository in your local version called "upstream" using:
+
+```
+git remote add upstream https://github.com/FujiNetWIFI/fujinet-firmware.git
+```
 
 Now you can run the following before starting new work, or after you have made changes in a branch and want to rebase your work on top of new changes:
 ```
