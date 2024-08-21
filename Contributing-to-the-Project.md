@@ -16,6 +16,6 @@ It also means the github actions run on your fork before they are run in the mai
 
 More information can be found at [the development guidelines](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/FujiNet-Development-Guidelines), particularly about rebasing changes to a single commit.
 
-There is also [a script to help make this process as painless and simple as possible](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/%22upstream.sh%22-Script-To-Rebase-Changes) in case you aren't a git guru.
+There is also [a script to help make the process as painless and simple as possible](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/%22upstream.sh%22-Script-To-Rebase-Changes) in case you aren't a git guru.
 
 Thank you for your continued contributions!
