@@ -8,10 +8,10 @@
 * [Web User Interface](#Web-User-Interface)
 * [Updating Firmware](#Updating-Firmware)
 * [Finding and Loading Software](#Finding-and-Loading-Software)
-* [Apple Disk Types, Filesystems and Slots](#Apple-Disk-Types-Filesystems-and-Slots) - Oliver & wiese in Discord
-* [Apple II Slots and FujiNet disk drive slots](#Apple-II-Slots-and-FujiNet-disk-drive-slots) - Oliver in Discord
-* [Apple IIc ROM Versions](#Apple-IIc-ROM-Versions) - Find out what ROM you have in your IIc
-* [ProDOS](#ProDOS) - So many versions, this is a list of all of them.
+* [Apple Disk Types, Filesystems and Slots](#Apple-Disk-Types-Filesystems-and-Slots) – Oliver & wiese in Discord
+* [Apple II Slots and FujiNet disk drive slots](#Apple-II-Slots-and-FujiNet-disk-drive-slots) – Oliver in Discord
+* [Apple IIc ROM Versions](#Apple-IIc-ROM-Versions) – Find out what ROM you have in your IIc
+* [ProDOS](#ProDOS) – So many versions, this is a list of all of them.
 
 # Current Status of the Apple II FujiNet
 
@@ -144,7 +144,7 @@ Ctrl-OA-OPT-N  at sliding Apple    Credits
 
 ## Apple /// & ///+
 Two options available to connect the FujiNet:
-* Liron card - allows SmartPort drives only. This needs DB19 pin to 20 pin adapter to connect the FujiNet to the Liron card.
+* Liron card – allows SmartPort drives only. This needs DB19 pin to 20 pin adapter to connect the FujiNet to the Liron card.
 * SoftSP card or DIY SoftSP on Grappler+. FujiNet is connected to either the external or internal drive port with a 26pin to 20 adapter cable.
 
 The Driver and some prebuilt 16mb SOS images are available here:
@@ -161,7 +161,13 @@ The first time you boot FujiNet CONFIG it will prompt you to connect to WiFi. Yo
 
 CONFIG was designed to be intuitive and reminiscent of Apple II programs like ProDOS. On the main CONFIG screen you will see host slots on top and disk slots on bottom. You can jump between the host slots and disk slots with `[TAB]`. Selecting a host slot (`[RETURN]`) will begin the process of selecting and mounting a disk image from the host to an emulated disk drive.
 
-Hosts can be an IP address or hostname of a TNFS server (e.g. apps.irata.online, fujinet.diller.org, tnfs.fujinet.online). Any host can also be named `SD` which points to the onboard SD card socket. With a host entry selected, press `[E]` to edit it.
+Hosts can be:
+* an IP address or hostname of a TNFS server (e.g. apps.irata.online, fujinet.diller.org, tnfs.fujinet.online).
+* an SMB or FTP server url in the form `SMB://server.address[/directory]` or `FTP://server.address[/directory]` – both require anonymous access, availability of which varies by server solution.
+
+Any host can also be named `SD` which points to the onboard SD card socket.
+
+With a host entry selected, press `[E]` to edit it – host entries can be up to 30 characters long.
 
 To boot from a SmartPort disk, select the desired host and subsequently a disk image file. It will prompt you to select a disk drive. The first four drives are SmartPort devices and the last two are Disk II Drive 1 and Drive 2. After selecting a drive you can choose to mount it Read Only (press `R` or `RETURN`) or Read/Write (W).
 
@@ -250,7 +256,7 @@ When the Disk II is developed there’s again the idea to come from two sides. S
 
 What would be if there were ever something one would want to rather boot from than the Disk II? Easy: Put that in slot 6 and move the Disk II to slot 5. But there wasn’t something like this coming quickly enough so there was software created that relied on Disk II being in slot 6. So it became a de-facto standard.
 
-Then came SmartPort. The SmartPort card is always in a different slot than the Disk II card. You can’t combine both. It’s one of the most questionable decisions to put the SmartPort “card” in the //c into slot 5 instead of slot 7. Why? The SmartPort can quickly determine if there’s a drive connected at all that can be booted from. And if there isn’t it can have the autostart ROM try the next lower slot. On the other hand, the Disk II needs a very long time to determine that there’s no disk in the drive - and usually isn’t able to have the autostart ROM try the next lower slot.
+Then came SmartPort. The SmartPort card is always in a different slot than the Disk II card. You can’t combine both. It’s one of the most questionable decisions to put the SmartPort “card” in the //c into slot 5 instead of slot 7. Why? The SmartPort can quickly determine if there’s a drive connected at all that can be booted from. And if there isn’t it can have the autostart ROM try the next lower slot. On the other hand, the Disk II needs a very long time to determine that there’s no disk in the drive – and usually isn’t able to have the autostart ROM try the next lower slot.
 
 Almost all of the time, the “extensions” of slot 7 aren’t relevant to the user. So today, it’s usual to put the SmartPort card into slot 7. This allows to quickly autoboot for the daily business while still allowing to specifically boot i.e. via PR#6 any software that relies on Disk II in slot 6.
 
