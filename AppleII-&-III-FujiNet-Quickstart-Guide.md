@@ -41,18 +41,18 @@ The FujiApple is in its fourth revision of hardware, Rev1 being the most recent 
 ### SmartPort Cards
 
 #### Extensively Tested and working
-* [KBOOHK softSP Card](https://ct6502.org/product/softsp) v6 (or newer) and 5.25" Disk Controller Card
-* Grappler+ w/ DIY softSP (E)EPROM v6 (or newer) and 5.25" Disk Controller Card
-* SuperSerial w/ DIY softSP (E)EPROM v5 and 5.25" Disk Controller Card
+* [KBOOHK softSP Card](https://ct6502.org/product/softsp) v6 (or newer) and I/O Controller/5.25 Drive Controller Card
+* Grappler+ w/ DIY softSP (E)EPROM v6 (or newer) and I/O Controller/5.25 Drive Controller Card
+* SuperSerial w/ DIY softSP (E)EPROM v5 and I/O Controller/5.25 Drive Controller Card
 
 #### Minimally tested and Issues
 * Apple Liron: SmartPort mode only, no Disk II mode
 * [Yellowstone](https://www.bigmessowires.com/yellowstone) (currently not working for Apple ///)
   * Must be used with IDC20 cable only, no DB19 Adapter
 
-### 5.25" Disk Controller Cards
+### “Solo” 5.25" Disk Controller Cards (no softSP)
 * Original Disk II Interface Card with two IDC20 headers
-* Apple 5.25 Drive Controller with DB19 connector
+* Apple I/O Controller/5.25 Drive Controller with DB19 connector
 
 ### Supported Drive Types by Interface Card/Computer
 
@@ -104,7 +104,7 @@ FujiNet is powered directly from the Apple II bus and no external power is requi
 
 ## Apple II+/IIe
 
-The first time you power on the Apple II FujiNet will have its CONFIG disk mounted. Press `CTRL-RESET` to get a prompt, then type `PR#X` (X=whichever slot your DIY SoftSP ROM card is in, e.g. `PR#5`), then press `RETURN` to load CONFIG. See [Navigating CONFIG](#Navigating-CONFIG) below.
+The first time you power on the Apple II FujiNet will have its CONFIG disk mounted. Press `[CTRL-RESET]` to get a prompt, then type `PR#X` (X=whichever slot your DIY SoftSP ROM card is in, e.g. `PR#5`), then press `[RETURN]` to load CONFIG. See [Navigating CONFIG](#Navigating-CONFIG) below.
 
 ## Apple IIc
 
@@ -118,7 +118,7 @@ Just plug in the FujiNet. Remove any floppies from the internal 3.5 drive. Power
 
 ## Apple IIGS
 
-* On Apple IIGS you can set boot device as Port 5 (SmartPort) by entering into the Control Panel at boot (Ctrl-OA-ESC). Choose Disk and set startup disk to slot 5. Now your Apple IIGS won’t miss the FujiNet and ask you to attach a drive.
+* On Apple IIGS you can set boot device as Port 5 (SmartPort) by entering into the Control Panel at boot (press `[Ctrl-OA-ESC]`). Choose Disk and set startup disk to slot 5. Now your Apple IIGS won’t miss the FujiNet and ask you to attach a drive.
 
 ### Apple IIGS Keyboard tricks:
 ```
@@ -159,26 +159,26 @@ The first time you boot FujiNet CONFIG it will prompt you to connect to WiFi. Yo
 
 **NOTE:** FujiNet is powered by the Espressif ESP32 chipset, which works on 2.4GHz WiFi networks ONLY. If you are using a “mixed” 2.4GHz/5GHz WiFi network (using both radio bands with the same SSID), you MAY have problems connecting your FujiNet device with other devices on the network.
 
-CONFIG was designed to be intuitive and reminiscent of Apple II programs like ProDOS. On the main CONFIG screen you will see host slots on top and disk slots on bottom. You can jump between the host slots and disk slots with `[TAB]`. Selecting a host slot (`[RETURN]`) will begin the process of selecting and mounting a disk image from the host to an emulated disk drive.
+CONFIG was designed to be intuitive and reminiscent of Apple II programs like ProDOS. On the main CONFIG screen you will see host slots on top and disk slots on bottom. You can jump between the host slots and disk slots with `[TAB]`. Selecting a host slot with `[RETURN]` will begin the process of selecting and mounting a disk image from the host to an emulated disk drive.
 
 Hosts can be:
-* an IP address or hostname of a TNFS server (e.g. apps.irata.online, fujinet.diller.org, tnfs.fujinet.online).
-* an SMB or FTP server url in the form `SMB://server.address[/directory]` or `FTP://server.address[/directory]` – both require anonymous access, availability of which varies by server solution.
+* an IP address or hostname of a TNFS server (e.g. `apps.irata.online`, `fujinet.diller.org`, `tnfs.fujinet.online`).
+* an SMB or FTP server url in the form `SMB://server.address[/directory]` or `FTP://server.address[/directory]` – both require anonymous access, availability of which varies by server software.
 
 Any host can also be named `SD` which points to the onboard SD card socket.
 
 With a host entry selected, press `[E]` to edit it – host entries can be up to 30 characters long.
 
-To boot from a SmartPort disk, select the desired host and subsequently a disk image file. It will prompt you to select a disk drive. The first four drives are SmartPort devices and the last two are Disk II Drive 1 and Drive 2. After selecting a drive you can choose to mount it Read Only (press `R` or `RETURN`) or Read/Write (W).
+To boot from a SmartPort disk, select the desired host and subsequently a disk image file. It will prompt you to select a disk drive. The first four drives are SmartPort devices and the last two are Disk II Drive 1 and Drive 2. After selecting a drive you can choose to mount it Read Only (press `[R]` or `[RETURN]`) or Read/Write (press `[W]`).
 
 **NOTE 1:** most if not all public facing TNFS servers do not allow Write access so you should mount them Read Only.
 
-**NOTE 2:** Disk II emulation in FujiNet is Read Only so mount those disks as such. When returned to the main CONFIG screen, press `ESC` to reset the Apple II. For those systems that need it, press CTRL-RESET and PR#X (X=whichever slot your DIY SoftSP ROM card is in).
+**NOTE 2:** Disk II emulation in FujiNet is Read Only (as of August 2024) so mount those disks as such. When returned to the main CONFIG screen, press `[ESC]` to reset the Apple II. For those systems that need it, press `[CTRL-RESET]` and `PR#X` (X=whichever slot your DIY SoftSP ROM card is in).
 
 # Web User Interface
 Your FujiNet makes available a simple web-based configuration interface when you visit your device’s IP address while it’s powered on.
 
-To find its IP address, use the `[C]` “Show Config” option, available in the main screen of the CONFIG program. You can also find the FujiNet in your router’s list of connected devices, by its hostname (default: “`FujiNet`”).
+To find its IP address, use the “Show Config” option (press `[C]`), available in the main screen of the CONFIG program. You can also find the FujiNet in your router’s list of connected devices, by its hostname (default: “`FujiNet`”).
 
 For example, if your FujiNet’s IP address on your local network is “192.168.0.123”, you would visit `http://192.168.0.123/` in a browser connected to that same network.
 
