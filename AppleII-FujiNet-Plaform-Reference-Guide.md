@@ -1,0 +1,1 @@
+Moved to [[AppleII FujiNet Plaform Reference Guide]]
