@@ -1,1 +1,1 @@
-Moved to [[AppleII & III FujiNet Quickstart Guide]]
+Moved to [[Apple II & III FujiNet Quickstart Guide]]
