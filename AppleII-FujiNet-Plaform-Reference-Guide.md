@@ -1,1 +1,1 @@
-Moved to [[AppleII FujiNet Plaform Reference Guide]]
+Moved to [[Apple II FujiNet Platform Reference Guide]]
