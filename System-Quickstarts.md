@@ -4,7 +4,7 @@ We will try to cover all the things you need to do and be aware of for each plat
 
 
 * [[ADAM FujiNet Quickstart Guide]] - hardware directions ADAM
-* [[AppleII & III FujiNet Quickstart Guide]] - hardware directions AppleII (AppleII, c, c+, IIGS)
+* [[Apple II & III FujiNet Quickstart Guide]] - hardware directions Apple II (Apple II, c, c+, IIGS)
 * [[Commodore FujiNet Quickstart Guide]] - IEC-based Commodore machines (VIC-20, C64, etc.)
 * [[S100 FujiNet Quickstart Guide]] - S-100 bus based computers
 * [[Mac68k Quickstart Guide]] - Apple early Macintosh (128k, 512k, Plus, SE)
