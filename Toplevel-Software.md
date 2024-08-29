@@ -29,8 +29,8 @@ Please read [Contributing to the Project](https://github.com/FujiNetWIFI/fujinet
 
 ## Devlopment By Platform
 * [[Development Atari]]
-* [[Development Apple2]]
-* [[Development AppleMac]]
+* [[Development Apple II]]
+* [[Development Apple Mac 68k]]
 * [[Development C64]]
 * [[Development ADAM]]
 * [[Development Coco]]
