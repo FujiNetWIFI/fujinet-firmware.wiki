@@ -7,7 +7,7 @@
    * https://github.com/FujiNetWIFI/fujinet-apps
 
 ## Build
-Building works perfectly using a Linux based host. Mac OSX should work but issues have been seen building cc65.
+Building works perfectly using a Linux based host. macOS should work but issues have been seen building cc65.
 
 ### Build cc65:
 
