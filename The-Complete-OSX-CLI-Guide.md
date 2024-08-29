@@ -1,0 +1,1 @@
+Moved to [[The Complete macOS CLI Guide]]
