@@ -8,7 +8,7 @@ This document links to instructions for steps needed to build, modify and deploy
 
 You can build new versions of FujiNet firmware on:
 * Linux
-* OSX
+* macOS
 * Windows (using WSL - on raw Windows is not recommended)
 
 
@@ -67,7 +67,7 @@ NotPlatformIOProjectError: Not a PlatformIO project. `platformio.ini` file has n
 Now edit the platformio.ini file as described here in the wiki guides; set a target and set your USB device.
 
 ### Macintosh Terminal Notes
-To find out which /dev/ device OSX is using for the FujiNet ensure you have plugged in the FN to the Mac via USB. Then this command will show you:
+To find out which /dev/ device macOS is using for the FujiNet ensure you have plugged in the FN to the Mac via USB. Then this command will show you:
 
 ```
 dillera@trashcan $ ls /dev/tty* | grep usb
