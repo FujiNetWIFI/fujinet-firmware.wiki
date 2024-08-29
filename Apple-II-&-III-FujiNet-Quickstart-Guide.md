@@ -91,7 +91,7 @@ For systems with native SmartPort or a DB19 Disk Drive card you will need a DB19
 
 For systems with an IDC20 header (two rows of ten pins), connect the FujiNet with an IDC20 cable. If using the Disk II card, be sure the cable is plugged in correctly to the Disk II or you could damage the FujiNet. FujiNet Rev1 can work as Drive 2 with the custom FujiNet DB19 adapter only. Older Rev0(00) prototypes and Rev1 without custom DB19 only support Disk II Drive 1.
 
-**NOTE:** The custom FujiNet DB19 adapter ***SHOULD NOT*** be used with other devices without confirming the pinout conforms to the other device pinout.
+>**NOTE:** The custom FujiNet DB19 adapter ***SHOULD NOT*** be used with other devices without confirming the pinout conforms to the other device pinout.
 
 You can get adapters from the locations below:
 * [FujiNet DB19 to IDC20 adapter](https://mozzwald.com/product-category/appleii/) or [build your own](https://github.com/FujiNetWIFI/fujinet-hardware/tree/master/AppleII)
@@ -110,7 +110,7 @@ The first time you power on the Apple II FujiNet will have its CONFIG disk mount
 
 Just plug in the FujiNet. Remove any floppies from the internal 5.25 drive. Power on the Apple. FujiNet will boot CONFIG.
 
-**NOTE:** it has been observed in testing on an Apple //c with the $FF ROM, the Apple will not boot the FujiNet, resulting in only a failed floppy boot (both trying PR#6 or PR#7). This was tested with firmware v1.3.
+>**NOTE:** it has been observed in testing on an Apple //c with the $FF ROM, the Apple will not boot the FujiNet, resulting in only a failed floppy boot (both trying PR#6 or PR#7). This was tested with firmware v1.3.
 
 ## Apple IIc+
 
@@ -157,7 +157,7 @@ The CONFIG screen for Apple II
 
 The first time you boot FujiNet CONFIG it will prompt you to connect to WiFi. You can select your access point and enter its passphrase. This information is saved internally and if an SD card is present will be saved there also to [fnconfig.ini](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/FujiNet-Configuration-File%3A-fnconfig.ini)
 
-**NOTE:** FujiNet is powered by the Espressif ESP32 chipset, which works on 2.4GHz WiFi networks ONLY. If you are using a “mixed” 2.4GHz/5GHz WiFi network (using both radio bands with the same SSID), you MAY have problems connecting your FujiNet device with other devices on the network.
+>**NOTE:** FujiNet is powered by the Espressif ESP32 chipset, which works on 2.4GHz WiFi networks ONLY. If you are using a “mixed” 2.4GHz/5GHz WiFi network (using both radio bands with the same SSID), you MAY have problems connecting your FujiNet device with other devices on the network.
 
 CONFIG was designed to be intuitive and reminiscent of Apple II programs like ProDOS. On the main CONFIG screen you will see host slots on top and disk slots on bottom. You can jump between the host slots and disk slots with `[TAB]`. Selecting a host slot with `[RETURN]` will begin the process of selecting and mounting a disk image from the host to an emulated disk drive.
 
@@ -171,9 +171,9 @@ With a host entry selected, press `[E]` to edit it – host entries can be up to
 
 To boot from a SmartPort disk, select the desired host and subsequently a disk image file. It will prompt you to select a disk drive. The first four drives are SmartPort devices and the last two are Disk II Drive 1 and Drive 2. After selecting a drive you can choose to mount it Read Only (press `[R]` or `[RETURN]`) or Read/Write (press `[W]`).
 
-**NOTE 1:** most if not all public facing TNFS servers do not allow Write access so you should mount them Read Only.
+>**NOTE 1:** most if not all public facing TNFS servers do not allow Write access so you should mount them Read Only.
 
-**NOTE 2:** Disk II emulation in FujiNet is Read Only (as of August 2024) so mount those disks as such. When returned to the main CONFIG screen, press `[ESC]` to reset the Apple II. For those systems that need it, press `[CTRL-RESET]` and `PR#X` (X=whichever slot your DIY SoftSP ROM card is in).
+>**NOTE 2:** Disk II emulation in FujiNet is Read Only (as of August 2024) so mount those disks as such. When returned to the main CONFIG screen, press `[ESC]` to reset the Apple II. For those systems that need it, press `[CTRL-RESET]` and `PR#X` (X=whichever slot your DIY SoftSP ROM card is in).
 
 # Web User Interface
 Your FujiNet makes available a simple web-based configuration interface when you visit your device’s IP address while it’s powered on.
@@ -184,7 +184,7 @@ For example, if your FujiNet’s IP address on your local network is “192.168.
 
 [[/images/fn_full-web-ui-1.png]]
 
-**NOTE:** not all components of the web UI work with Apple II at this point.
+>**NOTE:** not all components of the web UI work with Apple II at this point.
 
 # Updating Firmware
 You can download the FujiNet-Flasher (for Windows, macOS, or Linux), from [https://fujinet.online/download/](https://fujinet.online/download/). For more information, see [FujiNet-Flasher](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/FujiNet-Flasher)
