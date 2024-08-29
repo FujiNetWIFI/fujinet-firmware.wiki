@@ -5,7 +5,7 @@ Please read [Contributing to the Project](https://github.com/FujiNetWIFI/fujinet
 * [[Board Bring Up Software]]
 * [[Software Changes for New Platforms]]
 * [[The Complete Linux CLI Guide]]
-* [[The Complete OSX CLI Guide]]
+* [[The Complete macOS CLI Guide]]
 * [[Development Env for Apps]]
 * [[FujiNet-Development-Guidelines]]
 
