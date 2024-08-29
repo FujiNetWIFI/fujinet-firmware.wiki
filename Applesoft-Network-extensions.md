@@ -38,15 +38,15 @@ BASIC unit, which will be shorten to unit in this documention, is defined as a n
   Unit 1-3 corresponds to SmartPort device NETWORK_1 through NETWORK_3
 
 >**NOTE:** Device units do not correlate to Applesoft BASIC units
-
-```
-UNIT #01 NAME: FUJINET_DISK_0
-UNIT #02 NAME: FUJINET_DISK_1
-UNIT #03 NAME: NETWORK
-UNIT #04 NAME: NETWORK_1
-UNIT #05 NAME: NETWORK_2
-```
-In the above example, device unit #03 corresponds to BASIC unit 0
+>
+>```
+>UNIT #01 NAME: FUJINET_DISK_0
+>UNIT #02 NAME: FUJINET_DISK_1
+>UNIT #03 NAME: NETWORK
+>UNIT #04 NAME: NETWORK_1
+>UNIT #05 NAME: NETWORK_2
+>```
+>In the above example, device unit #03 corresponds to BASIC unit 0
 
 # URL
 
