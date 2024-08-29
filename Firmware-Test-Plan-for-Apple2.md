@@ -1,6 +1,6 @@
-# Firmware Test Plan for Apple2
+# Firmware Test Plan for Apple II
 
-## All Apple 2 Family computers
+## All Apple II Family computers
 
 Please connect the USB port on the FujiNet to a computer running Windows, MacOS or Linux and launch the [FujiNet Flasher application](https://fujinet.online/download/).  This will allow you to flash to the newest release and load the Serial diagnostic shell to view the activity log/debug output messages that will be needed for troubleshooting.
 
