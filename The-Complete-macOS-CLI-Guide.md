@@ -1,6 +1,6 @@
 Build Fujinet Firmware on your Macintosh using just the terminal
 
-Tested on OSX Sonoma, 14.5, with Apple Silicon M3 chip.
+Tested on macOS Sonoma, 14.5, with Apple Silicon M3 chip.
 
 
 # Install required Packages
@@ -24,7 +24,7 @@ brew install mbedtls
 ```
 /usr/sbin/softwareupdate --install-rosetta --agree-to-license
 ```
-Note: you must install Rosetta2 in order to build with Cmake, as there is no apple silicon cmake target as of 2024.
+Note: you must install Rosetta2 in order to build with Cmake, as there is no Apple Silicon cmake target as of 2024.
 
 
 ## Install PIO - Platform IO
