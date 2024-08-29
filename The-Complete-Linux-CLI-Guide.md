@@ -42,9 +42,9 @@ sudo apt update  && sudo apt upgrade
 sudo adduser `whoami` dialout
 newgrp dialout
 
-sudo apt install git curl python3.10-venv cmake libmbedtls-dev -y
+sudo apt install git curl python3-venv cmake libmbedtls-dev libexpat1-dev -y
 
-[reboot]
+[reboot] (for groups- only needed to flash to usb)
 ```
 
 ## Installing for WSL for Windows
