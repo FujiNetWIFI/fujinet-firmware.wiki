@@ -12,7 +12,7 @@ Please start with a base/simple system
 
 Once you have a fully functional base/simple system, then retest your system with each additional card.
 
-> **Remember:** if you make two changes at once and something doesn't work then you don't know which change caused the issue. We know this is tedious but it is how a robust system is created.
+> **REMEMBER:** if you make two changes at once and something doesn't work then you don't know which change caused the issue. We know this is tedious but it is how a robust system is created.
 
 ### Apple ][+, //e, //e Enhanced, //e Platinum
 
@@ -133,7 +133,7 @@ Can your FujiNet connect to WiFi? If not, try the following:
 1. When you selected your SSID, did you enter the correct password?
 1. Anything else?
 
->**Note:** If your 5GHZ and 2.4GHz networks have the same name, FujiNet may have trouble connecting to the 2.4GHz network.
+>**NOTE:** If your 5GHZ and 2.4GHz networks have the same name, FujiNet may have trouble connecting to the 2.4GHz network.
 
 Once Wireless is working, can you get to the FujiNet web page by using a browser to `http://fujinet`, `http://fujinet.local/` or `http://<fujinet_ip_address>` (shown in CONFIG after pressing `[C]` on main screen)?
 
