@@ -1,0 +1,1 @@
+moved to [[Firmware Test Plan for Apple II]].
