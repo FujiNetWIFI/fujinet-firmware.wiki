@@ -54,9 +54,9 @@ Create a new, blank disk image on the specified host.
         OS.dcb.daux=0; 
         siov();
         
-## Apple2 specific
+## Apple II specific
 
-For Apple2, an additional field 't' was added to specify disk image type:
+For Apple II, an additional field 't' was added to specify disk image type:
 
 | t  | description
 |--- |---          
