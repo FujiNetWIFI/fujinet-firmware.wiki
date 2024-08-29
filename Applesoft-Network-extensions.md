@@ -37,7 +37,7 @@ BASIC unit, which will be shorten to unit in this documention, is defined as a n
   Unit 0 corresponds to SmartPort device NETWORK or NETWORK_0
   Unit 1-3 corresponds to SmartPort device NETWORK_1 through NETWORK_3
 
-**NOTE:** Device units do not correlate to BASIC units
+>**NOTE:** Device units do not correlate to Applesoft BASIC units
 
 ```
 UNIT #01 NAME: FUJINET_DISK_0
@@ -50,7 +50,7 @@ In the above example, device unit #03 corresponds to BASIC unit 0
 
 # URL
 
-a FujiNet *url* is defined as:
+A FujiNet *url* is defined as:
 ```
 N:<PROTO>://[HOSTNAME][:PORT]/[PATH]...
 ```
@@ -129,7 +129,7 @@ Where:
 1000 &NREAD 0, BUF$, 128
 ```
 
-*(**Note:** I really want a network analog for INPUT, where we can get e.g. multiple comma separated values into variables easily, but this may be a bridge way too far -thom)*
+>*(**NOTE:** I really want a network analog for INPUT, where we can get e.g. multiple comma separated values into variables easily, but this may be a bridge way too far -thom)*
 
 ## &amp;NWRITE unit, var$, len
 
