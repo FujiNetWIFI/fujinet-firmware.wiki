@@ -18,7 +18,7 @@ make
 sudo make install
 ```
 
-### Build an app for Apple2 platform:
+### Build an app for Apple II platform:
 ```
 $ cd /fujinet-apps/netcat/apple2
 
