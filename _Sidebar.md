@@ -8,7 +8,7 @@
   * [[Software Changes for New Platforms]]
   * [[Nightly Firmware Builds]]
 * [[The Complete Linux CLI Guide]]
-* [[The Complete OSX CLI Guide]]
+* [[The Complete macOS CLI Guide]]
 * [[Development Env for Apps]]
 * [[FujiNet-Development-Guidelines]]
 * [[System Quickstarts]]
