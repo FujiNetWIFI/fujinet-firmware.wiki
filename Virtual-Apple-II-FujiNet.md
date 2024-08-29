@@ -16,7 +16,7 @@ _Good practice is to put all the repo code into a directory called code
 This assumes you have forked all the repos so we can cleanly create PRs
 replace [GIT-USER] below with your git username...._
 
-_fork AppleWin from Fujinet project into your own repo...- using web UI_
+_fork AppleWin from FujiNet project into your own repo...- using web UI_
 _https://github.com/FujiNetWIFI/AppleWin.git_
 
 
@@ -46,7 +46,7 @@ git fetch --all
 
 ## Builds
 Build each of the major components:
-* Linux version of AppleWin -with fenrocks SLIP SP Mods
+* Linux version of AppleWin -with fenrock's SP-SLIP Mods
 * FujiNet-PC - it's contained in the fujinet-platformIO repo now
 * cc65 - the 6502 cross assembler to build the Apple applications for FujiNet
 * Apple Apps - some test applications that will use the FujiNet-PC and the AppleWin
@@ -83,7 +83,7 @@ SDL_VIDEODRIVER=wayland ./sa2
 
 #### Preset Configs and Services
 (this comes from the work done by Superbenk to make ready-to-run VM images)
-This will setup your system and pre-configure it all for SmartPort and Fujinet. Below this are manual directions.
+This will setup your system and pre-configure it all for SmartPort and FujiNet. Below this are manual directions.
 
 FN_PATH="${P_FN_PATH:-/home/$P_USERNAME/FujiNet}"
 INSTALL_PATH="$FN_PATH/AppleWin"
@@ -118,7 +118,7 @@ Video Refresh Rate=2
 EOF
 ```
 
-This creates a startup scrip for AppleWin in your Home Directory.
+This creates a startup script for AppleWin in your Home Directory.
 
 ```sh
 cat <<EOF > ~/start-applewin.sh
@@ -166,12 +166,11 @@ gio set -t string ~/AppleWin.desktop metadata::xfce-exe-checksum "$(sha256sum ~/
 
 #### Manual Configuration
 
-
 Once running, open the configuration menu (System/Settings), open the Hardware TAB, In an empty slot (I've been using slot 5), choose "SPoverSLIP".
 
 This will load the card.
 
-If you exit AppleWin, your config is saved to the previously mentioned applwin.conf.
+If you exit AppleWin, your config is saved to the previously mentioned `applewin.conf`.
 Then when you run it again, it'll auto start with the card in.
 
 You can preconfigure your config to load SPoverSLIP with the following section:
@@ -250,7 +249,7 @@ $ make
 $ sudo make avail
 ```
 
-[This builds both the cc65 binaries (located in the 'bin' subdirectory) and the cc65 libraries. Now cc65 is fully functional without further steps. Enter sudo make avail. This creates symbolic links to the binaries in '/usr/local/bin'.]
+[This builds both the cc65 binaries (located in the 'bin' subdirectory) and the cc65 libraries. Now cc65 is fully functional without further steps. Enter `sudo make avail` – this creates symbolic links to the binaries in '/usr/local/bin'.]
 
 
 [now go into the FujiNet Apps Repo - where the Actual app is located.]
