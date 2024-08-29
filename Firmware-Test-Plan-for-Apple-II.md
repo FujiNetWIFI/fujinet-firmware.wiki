@@ -146,7 +146,7 @@ If not, try the following:
 
 Test that CP/M works if you have a Rev000 or Rev1 FujiNet.
 
->**_NOTE:_** Rev0 and Rev00 do not support CP/M without hardware modification
+>**NOTE:** Rev0 and Rev00 do not support CP/M without hardware modification
 
 1. From the `NAVIGATE` screen of CONFIG connect to `APPS.IRATA.ONLINE` 
 1. Select `VT100.PO` from within `APPLE_II/NEEDSWORK/` (Don't be alarmed by the `NEEDSWORK` directory – the `VT100.PO` app does work but isn't considered 100% complete yet)
