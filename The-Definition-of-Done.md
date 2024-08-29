@@ -8,7 +8,7 @@ This is why it is important to understand as part of a bring-up, what can actual
 
 (in order of usage) 
 
-* The Fuji Device
+* The FujiNet Device
 * Disk Drives (D:)
 * Printer (P:)
 * Modem (R:)
@@ -47,14 +47,13 @@ _* info was taken from [PageTable's Bus Overview](https://www.pagetable.com/?p=1
 * speed of 62.5k
 * six message types
 
-### For the Apple2 there are two protocols:
+### For the Apple II there are two protocols:
 1. SmartPort
 1. DISKII
-Of those, only SmartPort is able to emulate more than just a disk device. Not every Apple2 has a SmartPort chip however.
 
+Of those, only SmartPort is able to emulate more than just a disk device. Not every Apple II has a SmartPort chip however (see [[Apple II & III FujiNet Quickstart Guide]].
 
-
-## The Fuji Device
+## The FujiNet Device
 
 This, may or may not be directly exposed to the target operating system. The purpose of this device is to provide the support commands required by the CONFIG program, so that disks can be mounted by the Disk drive. On the Atari, this is implemented as SIO device 0x70.
 
