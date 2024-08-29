@@ -50,11 +50,11 @@ The ADAM platform is fully supported and you can purchase a retail FujiNet and u
 * [Vintage Computer Center](https://www.vintagecomputercenter.com/product/colecovision-adam-fujinet)
 
 ## Apple II 
-* The Prototype board is here and in it's 2nd revision. SPI work is almost done. Talk directly to Moz on the Discord to get a Apple2 prototype board - you must be willing to directly help the project in some manner to get one pre-retail.
+* The Prototype board is here and in its 2nd revision. SPI work is almost done. Talk directly to Moz on the Discord to get an Apple II prototype board - you must be willing to directly help the project in some manner to get one pre-retail.
 * the Prototype board does _NOT_ include an ESP32- you must also buy one of the DEVKit-Cs and plug it into the board.
 
 ## Commodore 64
-* The Apple2 prototype board will boot a C64 with the addition of an IEC cable to connect to the pins on the proto board. You will also need to use a special meatloaf blend of FujiNet in a separate repo- but it does boot, even over HTTP. Hop on the Discord and ask because you will need help for this one at this point in time.
+* The Apple II prototype board will boot a C64 with the addition of an IEC cable to connect to the pins on the proto board. You will also need to use a special meatloaf blend of FujiNet in a separate repo- but it does boot, even over HTTP. Hop on the Discord and ask because you will need help for this one at this point in time.
 
 # Platforms in Development
 All other platforms require a development kit and custom wiring to interface with the FujiNet software ecosystem.
@@ -62,7 +62,7 @@ All other platforms require a development kit and custom wiring to interface wit
 ## DevKit
 Used for any platform that does not already have a specific retail FujiNet device created for it.
 
-* NOTE You will need to buy a ESP32-DevKitC and install it on the Apple2 prototype board!
+* NOTE You will need to buy a ESP32-DevKitC and install it on the Apple II prototype board!
 
 
 ### Building a DevKit
