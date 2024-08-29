@@ -1,6 +1,6 @@
 I wrote this document after having to setup and flash a FujiNet using a Macbook M1 (ARM) in a remote location- and failing. The VSC (VisualStudio) install of PIO and the ESP32 platform felt too slow and error-prone and I wanted to avoid any need for it. This all relies on the nice work from @fenrock which can handle config and build automation via the command line using the `build.sh` scripts he wrote.
  
-Even though I wrote this for Mac (OSX) I've since updated it while doing builds on Linux (Ubuntu) and updated this document. 
+Even though I wrote this for macOS I've since updated it while doing builds on Linux (Ubuntu) and updated this document. 
 
 This document should be suitable for any Linux style system (Linux, WSL) - just update for your local packages, environments and paths!
 
@@ -8,7 +8,7 @@ This document should be suitable for any Linux style system (Linux, WSL) - just 
 
 * You can monitor the running FN without .build.sh using the command: `pio device monitor -p /dev/tty.usbserial-20`
 * Nighly builds of master are available at: https://github.com/FujiNetWIFI/fujinet-firmware/releases/tag/nightly
-* Directions for Mac are also available at [[The-Complete-OSX-CLI-Guide]]
+* Directions for Mac are also available at [[The-Complete-macOS-CLI-Guide]]
 
 
 ## Building Firmware or FujiNet PC
@@ -17,10 +17,11 @@ As of 2024 the FujiNet-PC code base has been incorporated into the Firmware repo
 
 
 # The Complete Linux CLI Guide
-* v 1.3 - June 2024 - updates with new OSX cli guide
+* v 1.4 - Aug 2024 - macOS nomenclature update
+* v 1.3 - Jun 2024 - updates with new macOS cli guide
 * v 1.2 - May 2024 - added notes for WSL build in W10
-* v 1.1 - Feb. 2024
-* v 1.0 - Sept. 2023
+* v 1.1 - Feb 2024
+* v 1.0 - Sep 2023
 
 
 ## Setup Host
