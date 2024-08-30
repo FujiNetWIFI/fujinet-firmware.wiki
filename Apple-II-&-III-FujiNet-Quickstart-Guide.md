@@ -11,7 +11,7 @@
 * [Apple Disk Types, Filesystems and Slots](#Apple-Disk-Types-Filesystems-and-Slots) – Oliver & wiese in Discord
 * [Apple II Slots and FujiNet disk drive slots](#Apple-II-Slots-and-FujiNet-disk-drive-slots) – Oliver in Discord
 * [Apple IIc ROM Versions](#Apple-IIc-ROM-Versions) – Find out what ROM you have in your IIc
-* [ProDOS](#ProDOS) – So many versions, this is a list of all of them.
+* [ProDOS](#ProDOS) – So many versions, this is a list of all of them
 
 # Current Status of the Apple II FujiNet
 
