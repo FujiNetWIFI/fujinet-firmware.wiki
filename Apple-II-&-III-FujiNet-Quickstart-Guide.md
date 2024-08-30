@@ -15,28 +15,28 @@
 
 # Current Status of the Apple II FujiNet
 
-The FujiApple is in its fourth revision of hardware, Rev1 being the most recent and the first *production ready* device. Rev0 and Rev00 do not support CP/M without a hardware modification to the board but all other functions are supported. A SmartPort enabled Apple II is required. FujiNet emulates the following: SmartPort drives (HDV, PO, 2MG), Disk II (WOZ & DSK), CP/M (with current FujiNet hardware or modified prototypes), Clock, Modem, Printer (with custom Apple II ROM).
+The FujiApple is in its fourth revision of hardware, Rev1 being the most recent and the first *production ready* device. Rev0 and Rev00 do not support CP/M without a hardware modification to the board but all other functions are supported. A SmartPort enabled Apple II is required. FujiNet emulates the following: SmartPort drives (HDV, PO, 2MG), Disk II (WOZ, PO [140k], DSK), CP/M (with current FujiNet hardware or modified prototypes), Clock, Modem, Printer (currently with custom Apple IIc ROM).
 
 # Getting to Know Your FujiNet
 * The FujiNet will obtain power from the SmartPort cable and power itself when the Apple is turned on. There is no power switch for your FujiNet.
 * FujiNet has a push/push MicroSD socket. An SD card is not required for use. The SD card must be formatted FAT32. The exFAT format is not supported.
-* There are 2 status LEDs: white is WiFi connection, amber/yellow is bus activity status (SmartPort/DiskII).
+* There are 2 status LEDs: white is WiFi connection, amber/yellow is bus activity status (SmartPort/Disk II).
 * There are 2 buttons: Button A (Function To Be Determined) and Reset
-* There is one IDC20 port for SmartPort/Disk II connections
+* There is one IDC20 port for SmartPort/Disk II connections with the suitable cable/adaptor based on interface/controller
 
 # Supported Apple II/III Systems
 
 ### Natively
-* Apple IIGS
+* Apple IIgs
+* Apple IIc (SmartPort functionality not available on ROM 255)
 * Apple IIc+
-* Apple IIc
 
 ### With SmartPort Card
 * Apple II+
 * Apple IIe
-* Apple IIe Enhanced
+* Apple IIe Enhanced/Platinum
 * Most clones of the above machines
-* Apple /// & ///+
+* Apple III & III+
 
 ### SmartPort Cards
 
@@ -47,7 +47,7 @@ The FujiApple is in its fourth revision of hardware, Rev1 being the most recent 
 
 #### Minimally tested and Issues
 * Apple Liron: SmartPort mode only, no Disk II mode
-* [Yellowstone](https://www.bigmessowires.com/yellowstone) (currently not working for Apple ///)
+* [Yellowstone](https://www.bigmessowires.com/yellowstone) (currently not working for Apple III)
   * Must be used with IDC20 cable only, no DB19 Adapter
 
 ### “Solo” 5.25" Disk Controller Cards (no softSP)
@@ -56,7 +56,7 @@ The FujiApple is in its fourth revision of hardware, Rev1 being the most recent 
 
 ### Supported Drive Types by Interface Card/Computer
 
-|Card/Computer|SmartPort|DIsk II D1<sup>1</sup>|Disk II D2<sup>1</sup>|
+|Card/Computer|SmartPort|Disk II D1<sup>1</sup>|Disk II D2<sup>1</sup>|
 |---|:---:|:---:|:---:|
 |**Disk II Interface Card (IDC20)**|Y<sup>2</sup>|Y<sup>3</sup>|Y<sup>3</sup>|
 |**I/O Controller/5.25 Drive Controller (DB19)**|Y<sup>2</sup>|Y|Y|
@@ -87,9 +87,11 @@ The FujiApple is in its fourth revision of hardware, Rev1 being the most recent 
 2. 5¼" images only.
 
 # Hooking Up FujiNet
-For systems with native SmartPort or a DB19 Disk Drive card you will need a DB19 to IDC20 adapter that connects to the FujiNet.
+For systems with native SmartPort or a DB19 Drive Controller card you will need a DB19 to IDC20 adapter that connects to the FujiNet.
 
-For systems with an IDC20 header (two rows of ten pins), connect the FujiNet with an IDC20 cable. If using the Disk II card, be sure the cable is plugged in correctly to the Disk II or you could damage the FujiNet. FujiNet Rev1 can work as Drive 2 with the custom FujiNet DB19 adapter only. Older Rev0(00) prototypes and Rev1 without custom DB19 only support Disk II Drive 1.
+For systems with an IDC20 header (two rows of ten pins), connect the FujiNet with an IDC20 cable. If using the Disk II card, be sure the cable is plugged in correctly to the Disk II or you could damage the FujiNet.
+
+FujiNet Rev1 can emulate a second drive with the custom FujiNet DB19 adapter only when connected to the I/O Controller/5.25 Drive Controller cards. Older Rev0(00) prototypes and Rev1 without custom DB19 only support Disk II Drive 1.
 
 >**NOTE:** The custom FujiNet DB19 adapter ***SHOULD NOT*** be used with other devices without confirming the pinout conforms to the other device pinout.
 
@@ -98,7 +100,7 @@ You can get adapters from the locations below:
 * BMOW [DB-19 Male Adapter and Extension Cable](https://shop.bigmessowires.com/products/db-19-adapter-and-extension-cable)
 * [A2Heaven Adapter](http://www.a2heaven.com/webshop/index.php?rt=product/product&product_id=125)
 
-FujiNet is powered directly from the Apple II bus and no external power is required. You can, however, optionally power the FujiNet from the USB port onboard. The USB port is also used to [upgrade firmware](#Updating-Firmware) and provides debug output messages to a serial monitor on a computer.
+FujiNet is powered directly from the Apple II bus and no external power is required. You can, however, optionally power the FujiNet from the USB port onboard. The USB port is also used to [upgrade firmware](#Updating-Firmware) and provides debug output messages to a serial monitor on a computer. The web-based management and WebDAV access to the SD can continue to be accessed if powered from USB while the host Apple II is powered down.
 
 # Apple II System Specifics
 
@@ -110,45 +112,42 @@ The first time you power on the Apple II FujiNet will have its CONFIG disk mount
 
 Just plug in the FujiNet. Remove any floppies from the internal 5.25 drive. Power on the Apple. FujiNet will boot CONFIG.
 
->**NOTE:** it has been observed in testing on an Apple //c with the $FF ROM, the Apple will not boot the FujiNet, resulting in only a failed floppy boot (both trying PR#6 or PR#7). This was tested with firmware v1.3.
+>**NOTE:** it has been observed in testing on an Apple //c with the $FF (255) ROM, the Apple will not boot the FujiNet, resulting in only a failed floppy boot (both trying PR#6 or PR#7). This is a limitation of the Rom 255 Apple IIc as it did not have built-in support for SmartPort.
 
 ## Apple IIc+
 
 Just plug in the FujiNet. Remove any floppies from the internal 3.5 drive. Power on the Apple. FujiNet will boot CONFIG.
 
-## Apple IIGS
+## Apple IIgs
 
-* On Apple IIGS you can set boot device as Port 5 (SmartPort) by entering into the Control Panel at boot (press `[Ctrl-OA-ESC]`). Choose Disk and set startup disk to slot 5. Now your Apple IIGS won’t miss the FujiNet and ask you to attach a drive.
+On Apple IIgs you can set boot device as Port 5 (SmartPort) by entering the Control Panel at boot (press `[Ctrl-Open Apple-Esc]`). Choose Disk and set startup disk to slot 5. Now your Apple IIgs won’t miss the FujiNet and ask you to attach a drive.
 
-### Apple IIGS Keyboard tricks:
-```
-Keys                               function
------------------------------------------------------------------
-Ctrl-OA-Reset                      Reboot
-Ctrl-Shift-OA-Reset                Reboot and re-load BRAM (ROM 03)
-Ctrl-OA-OPT-Reset                  System test (OA-OPT to repeat)
-Option while power-on              Menu to Reset standards
-Ctrl-OPT-Reset                     Reboot and give menu
-Ctrl-OA-ESC                        Go to control panel
-Ctrl-OA-Shift-ESC                  More direct to control panel
-Shift 5 times                      Enable sticky keys (ROM 03 or Sys 6)
-Shift-OA-Clear                     Enable keyboard mouse (ROM 03 or Sys 6)
-Ctrl-OA-Del                        Clear keybard type-ahead buffer
-Hold OA, then Ctrl-Del             Auto fire Button 0
-Shift-Period on keypad             Comma
-Ctrl-OA-2 in GS/OS desktip app     Select “About...”
-Control-6, then <key> in BASIC     Set cursor to <key>
-Ctrl-OA-OPT-N  at sliding Apple    Credits
-          (i.e “Check Startup” screen)
-```
+### Apple IIgs Keyboard tricks:
+|Keys|Function|
+|---|---|
+|`Ctrl-Open Apple-Reset`|Reboot|
+|`Ctrl-Shift-Open Apple-Reset`|Reboot and re-load BRAM (ROM 03)|
+|`Ctrl-Open Apple-Option-Reset`|System test (`Open Apple-Option` to repeat)|
+|`Option` while power-on|Menu to Reset standards|
+|`Ctrl-Option-Reset`|Reboot and give menu|
+|`Ctrl-Open Apple-Esc`|Go to Control Panel|
+|`Ctrl-Open Apple-Shift-Esc`|More direct to Control Panel|
+|`Shift` 5 times|Enable sticky keys (ROM 03 or Sys 6)|
+|`Shift-Open Apple-Clear`|Enable keyboard mouse (ROM 03 or Sys 6)|
+|`Ctrl-Open Apple-Del`|Clear keyboard type-ahead buffer|
+|Hold `Open Apple`, then `Ctrl-Del`|Auto fire Button 0|
+|`Shift-Period` on keypad|Comma|
+|`Ctrl-Open Apple-2` in GS/OS desktop app|Select “About...”|
+|`Ctrl-6`, then <key> in BASIC|Set cursor to <key>|
+|`Ctrl-Open Apple-Option-N` at sliding Apple (i.e “Check Startup” screen)|Credits|
 
-## Apple /// & ///+
+## Apple III & III+
 Two options available to connect the FujiNet:
 * Liron card – allows SmartPort drives only. This needs DB19 pin to 20 pin adapter to connect the FujiNet to the Liron card.
 * SoftSP card or DIY SoftSP on Grappler+. FujiNet is connected to either the external or internal drive port with a 26pin to 20 adapter cable.
 
-The Driver and some prebuilt 16mb SOS images are available here:
-[Apple /// Driver](https://github.com/FujiNetWIFI/fujinet-apps/tree/master/drivers/apple3)
+The Driver and some prebuilt 16MB SOS images are available here:
+[Apple III FujiNet Driver](https://github.com/FujiNetWIFI/fujinet-apps/tree/master/drivers/apple3)
 
 # Navigating CONFIG
 
@@ -157,13 +156,13 @@ The CONFIG screen for Apple II
 
 The first time you boot FujiNet CONFIG it will prompt you to connect to WiFi. You can select your access point and enter its passphrase. This information is saved internally and if an SD card is present will be saved there also to [fnconfig.ini](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/FujiNet-Configuration-File%3A-fnconfig.ini)
 
->**NOTE:** FujiNet is powered by the Espressif ESP32 chipset, which works on 2.4GHz WiFi networks ONLY. If you are using a “mixed” 2.4GHz/5GHz WiFi network (using both radio bands with the same SSID), you MAY have problems connecting your FujiNet device with other devices on the network.
+>**NOTE:** FujiNet is powered by the Espressif ESP32 chipset, which works on 2.4GHz WiFi networks **ONLY**. If you are using a “mixed” 2.4GHz/5GHz WiFi network (using both radio bands with the same SSID/network name), you ***MAY*** have problems connecting your FujiNet device to the network.
 
-CONFIG was designed to be intuitive and reminiscent of Apple II programs like ProDOS. On the main CONFIG screen you will see host slots on top and disk slots on bottom. You can jump between the host slots and disk slots with `[TAB]`. Selecting a host slot with `[RETURN]` will begin the process of selecting and mounting a disk image from the host to an emulated disk drive.
+CONFIG was designed to be intuitive and reminiscent of Apple II programs like ProDOS. On the main CONFIG screen you will see host slots on top and disk slots on bottom. You can jump between the host slots and disk slots by pressing `[TAB]`. Pressing `[RETURN]` while a host slot is highlighted will begin the process of selecting and mounting a disk image from the host to an emulated disk drive.
 
 Hosts can be:
-* an IP address or hostname of a TNFS server (e.g. `apps.irata.online`, `fujinet.diller.org`, `tnfs.fujinet.online`).
-* an SMB or FTP server url in the form `SMB://server.address[/directory]` or `FTP://server.address[/directory]` – both require anonymous access, availability of which varies by server software.
+* an IP address or hostname of a TNFS server (e.g. `apps.irata.online`, `fujinet.diller.org`, `tnfs.fujinet.online`, `10.0.27.222`)
+* an SMB or FTP server URL in the form `SMB://server.address` or `FTP://server.address` – both require anonymous access, availability of which varies by server software, `server.address` can be an IP address or a domain name
 
 Any host can also be named `SD` which points to the onboard SD card socket.
 
@@ -173,14 +172,20 @@ To boot from a SmartPort disk, select the desired host and subsequently a disk i
 
 >**NOTE 1:** most if not all public facing TNFS servers do not allow Write access so you should mount them Read Only.
 
->**NOTE 2:** Disk II emulation in FujiNet is Read Only (as of August 2024) so mount those disks as such. When returned to the main CONFIG screen, press `[ESC]` to reset the Apple II. For those systems that need it, press `[CTRL-RESET]` and `PR#X` (X=whichever slot your DIY SoftSP ROM card is in).
+>**NOTE 2:** Disk II emulation in FujiNet is Read Only (as of August 2024) so mount those disks as such.
+
+When returned to the main CONFIG screen, press `[Esc]` to reset the Apple II. For those systems that need it, press `[CTRL-RESET]` and `PR#X` (X=whichever slot your DIY SoftSP ROM card is in, or the slot the physical drive interface card in in to boot from the Disk II emulated drive).
 
 # Web User Interface
 Your FujiNet makes available a simple web-based configuration interface when you visit your device’s IP address while it’s powered on.
 
-To find its IP address, use the “Show Config” option (press `[C]`), available in the main screen of the CONFIG program. You can also find the FujiNet in your router’s list of connected devices, by its hostname (default: “`FujiNet`”).
+For example, if your FujiNet’s IP address on your local network is “192.168.0.222”, you would visit `http://192.168.0.222/` in a browser connected to that same network.
 
-For example, if your FujiNet’s IP address on your local network is “192.168.0.123”, you would visit `http://192.168.0.123/` in a browser connected to that same network.
+To find the FujiNet's IP address, use the “Show Config” option (press `[C]`)when in the main screen of the CONFIG program.
+
+You can also find the FujiNet in your router’s list of connected devices, or by its hostname (default: `FujiNet`, so you can usually navigate to `FujiNet.local`).
+
+You can amend the FujiNet hostname if desired.
 
 [[/images/fn_full-web-ui-1.png]]
 
@@ -195,7 +200,7 @@ There are some Apple II disk images available on various TNFS servers:
 * fujinet.diller.org
 * apps.irata.online
 
-The Host names can be entered in lower-case on the Apple II, however they will appear in UPPER CASE when the CONFIG app is re-loaded. This is normal.
+The Host names can be entered in lower-case on the Apple II, however they will appear in UPPER CASE when the CONFIG app is reloaded. This is normal.
 
 # Apple Disk Types, Filesystems and Slots 
 
@@ -358,48 +363,48 @@ Find out your ROM version by clicking Control-Reset typing right after boot and 
 
 # ProDOS
 
-The best ProDOS version to use is the latest, available at:
-https://prodos8.com/releases/prodos-243/
+The best ProDOS version to use is the latest (currently [August 2024] 2.4.3), available at:
+https://prodos8.com/releases/
 
-### Previous Versions
-you can find these at: https://mirrors.apple2.org.za/ftp.apple.asimov.net/images/masters/prodos/
+### Previous (Apple) ProDOS and BASIC.SYSTEM Versions
+You can find these at: https://mirrors.apple2.org.za/Apple%20II%20Documentation%20Project/Software/Operating%20Systems/Apple%20ProDOS/Disk%20Images/
 
-```
-PRODOS:
-Version	Date	Size (Blocks)	Download
-ProDOS 1.0	1-Aug-83	28	prodos-1.0-aug83.shk
-ProDOS 1.0	1-Sep-83	30	prodos-1.0-sep83.shk
-ProDOS 1.0	1-Oct-83	30	prodos-1.0-oct83.shk
-ProDOS 1.0	1-Nov-83	28	prodos-1.0-nov83.shk
-ProDOS 1.0.1	1-Jan-84	30	prodos-1.0.1.shk
-ProDOS 1.0.2	15-Feb-84	30	prodos-1.0.2.shk
-ProDOS 1.1	17-Aug-84	29	prodos-1.1.shk
-ProDOS 1.1.1	18-Sep-84	29	prodos-1.1.1.shk
-ProDOS-8 1.2 exp 04	7-Mar-86	30	prodos-1.2exp04.shk
-ProDOS 8 v1.2	6-Sep-86	31	prodos-1.2.shk
-ProDOS 8 v1.3	2-Dec-86	31	prodos-1.3.shk
-ProDOS 8 v1.4 B	12-Feb-87	31	prodos-1.4_b.shk
-ProDOS 8 v1.4B	12-Feb-87	31	prodos-1.4b.shk
-ProDOS 8 v1.4	17-Apr-87	31	prodos-1.4.shk
-ProDOS 8 v1.5	2-Apr-88	31	prodos-1.5.shk
-ProDOS 8 v1.6	14-Jun-88	31	prodos-1.6.shk
-ProDOS 8 v1.7B	8-Aug-88	31	prodos-1.7b.shk
-ProDOS 8 v1.7	8-Aug-88	31	prodos-1.7.shk
-ProDOS 8 v1.8	23-May-89	31	prodos-1.8.shk
-ProDOS 8 v1.9	16-Jul-90	33	prodos-1.9.shk
-ProDOS 8 v2.0	22-Jan-92	34	prodos-2.0.shk
-ProDOS 8 v2.0.1	4-Mar-92	34	prodos-2.0.1.shk
-ProDOS 8 v2.0.2	2-Nov-92	34	prodos-2.0.2.shk
-ProDOS 8 v2.0.3	6-May-93	34	prodos-2.0.3.shk
+ProDOS:
+|Version|Date|Size (Blocks)|Download|
+|---|---|---|---|
+|ProDOS 1.0|01-Aug-83|28|prodos-1.0-aug83.shk|
+|ProDOS 1.0|01-Sep-83|30|prodos-1.0-sep83.shk|
+|ProDOS 1.0|01-Oct-83|30|prodos-1.0-oct83.shk|
+|ProDOS 1.0|01-Nov-83|28|prodos-1.0-nov83.shk|
+|ProDOS 1.0.1|01-Jan-84|30|prodos-1.0.1.shk|
+|ProDOS 1.0.2|15-Feb-84|30|prodos-1.0.2.shk|
+|ProDOS 1.1|17-Aug-84|29|prodos-1.1.shk|
+|ProDOS 1.1.1|18-Sep-84|29|prodos-1.1.1.shk|
+|ProDOS-8 1.2 exp 04|07-Mar-86|30|prodos-1.2exp04.shk|
+|ProDOS 8 v1.2|06-Sep-86|31|prodos-1.2.shk|
+|ProDOS 8 v1.3|02-Dec-86|31|prodos-1.3.shk|
+|ProDOS 8 v1.4 B|12-Feb-87|31|prodos-1.4_b.shk|
+|ProDOS 8 v1.4B|12-Feb-87|31|prodos-1.4b.shk|
+|ProDOS 8 v1.4|17-Apr-87|31|prodos-1.4.shk|
+|ProDOS 8 v1.5|02-Apr-88|31|prodos-1.5.shk|
+|ProDOS 8 v1.6|14-Jun-88|31|prodos-1.6.shk|
+|ProDOS 8 v1.7B|08-Aug-88|31|prodos-1.7b.shk|
+|ProDOS 8 v1.7|08-Aug-88|31|prodos-1.7.shk|
+|ProDOS 8 v1.8|23-May-89|31|prodos-1.8.shk|
+|ProDOS 8 v1.9|16-Jul-90|33|prodos-1.9.shk|
+|ProDOS 8 v2.0|22-Jan-92|34|prodos-2.0.shk|
+|ProDOS 8 v2.0.1|04-Mar-92|34|prodos-2.0.1.shk|
+|ProDOS 8 v2.0.2|02-Nov-92|34|prodos-2.0.2.shk|
+|ProDOS 8 v2.0.3|06-May-93|34|prodos-2.0.3.shk|
 
 BASIC.SYSTEM:
-Version	Date	Download
-ProDOS BASIC 1.0	1-Sep-83	basic.system-1.0-sep83.shk
-ProDOS BASIC 1.0	15-Nov-83	basic.system-1.0-nov83.shk
-ProDOS BASIC 1.1	18-Jun-84	basic.system-1.1.shk
-ProDOS BASIC 1.2	14-Dec-87	basic.system-1.2.shk
-ProDOS BASIC 1.3	17-Jun-89	basic.system-1.3.shk
-ProDOS BASIC 1.4	1-Aug-89	basic.system-1.4.shk
-ProDOS BASIC 1.4.1	17-Jul-90	basic.system-1.4.1.shk
-ProDOS BASIC 1.5	6-May-93	basic.system-1.5.shk
-```
+|Version|Date|Download|
+|---|---|---|
+|ProDOS BASIC 1.0|01-Sep-83|basic.system-1.0-sep83.shk|
+|ProDOS BASIC 1.0|15-Nov-83|basic.system-1.0-nov83.shk|
+|ProDOS BASIC 1.1|18-Jun-84|basic.system-1.1.shk|
+|ProDOS BASIC 1.2|14-Dec-87|basic.system-1.2.shk|
+|ProDOS BASIC 1.3|17-Jun-89|basic.system-1.3.shk|
+|ProDOS BASIC 1.4|01-Aug-89|basic.system-1.4.shk|
+|ProDOS BASIC 1.4.1|17-Jul-90|basic.system-1.4.1.shk|
+|ProDOS BASIC 1.5|06-May-93|basic.system-1.5.shk|
