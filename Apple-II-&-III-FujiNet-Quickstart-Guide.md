@@ -51,7 +51,7 @@ The FujiApple is in its fourth revision of hardware, Rev1 being the most recent 
   * Must be used with IDC20 cable only, no DB19 Adapter
 
 ### “Solo” 5.25" Disk Controller Cards (no softSP)
-* Original Disk II Interface Card with two IDC20 headers
+* Original Disk II Interface Card with two IDC20 headers (16 sector PROMs only)
 * Apple I/O Controller/5.25 Drive Controller with DB19 connector
 
 ### Supported Drive Types by Interface Card/Computer
