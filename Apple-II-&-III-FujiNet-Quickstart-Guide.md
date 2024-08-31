@@ -42,6 +42,7 @@ The FujiApple is in its fourth revision of hardware, Rev1 being the most recent 
 
 #### Extensively Tested and working
 * [KBOOHK softSP Card](https://ct6502.org/product/softsp) v6 (or newer) and I/O Controller/5.25 Drive Controller Card
+* [A2Pico](https://jcm-1.com/product/a2pico/) with [softSP](https://github.com/oliverschmidt/softsp) v6 (or newer)
 * Grappler+ w/ DIY softSP (E)EPROM v6 (or newer) and I/O Controller/5.25 Drive Controller Card
 * SuperSerial w/ DIY softSP (E)EPROM v5 and I/O Controller/5.25 Drive Controller Card
 
