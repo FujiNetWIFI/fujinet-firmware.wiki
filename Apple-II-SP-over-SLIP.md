@@ -9,6 +9,17 @@ SP-over-SLIP strictly consists of request/response packets. Every packet is enca
 
 Every request/response packet starts with a Request Sequence Number for this reason: An Apple II Reset after sending a request but before receiving the response makes the response stay in some TCP or USB related buffer. Now the next send request / receive response sequence receives that wrong, old response. The Request Sequence Number allows to detect (and discard) that response.
 
+A SLIP message consists of a message enclosed by $C0
+-if the contents of the message contains a $C0, transmit $DB $DC instead
+-if the contents of the message contains a $DB, transmit $DB $DD instead
+Example dummy message
+```
+message:      01 DB    49 C0    15
+message sent: 01 DB DD 49 DB DC 15
+
+```
+
+
 Note that on the Apple II implementation, all block sizes are 512 bytes, but the interface is generic, so the size must be specified in the request.
 
 ### Status Request
@@ -30,22 +41,15 @@ Note that on the Apple II implementation, all block sizes are 512 bytes, but the
 |$05|Return last error status|
 |$06|Return bytes/block parameter for device|
 
+Example SLIP Status Request Message
+
 ```
-                           Sequence Number
-                            |  Status Command
-                            |  |  SmartPort
-                            |  |  |  Status Code
-                            |  |  |  |
-AppleWin -> FujiNet : b'c0 12 00 01 03 c0' - STATUS DEVICE CODE
-FujiNet -> AppleWin : b'c0 12 00 fc 18 01 00 0e 46 55 4a 49 4e 45 54 5f 44 49 53 4b 5f 30 20 20 01 40 01 0f c0'
-                            |  |  |  |     |  | |---16 bytes always                              |  | |   | 
-                            |  |  |  |     |  | |F  U  J  I  N  E  T  _  D  I  S  K  _ 0      |  |  | Firmware
-                            |  |  |  |     |  String Length                                      |  | Version
-                            |  |  |  |    /                                                      |  Subtype
-                            |  |  |  Blocks on device (3 bytes)                              Device Type
-                            |  |  General Status Byte
-                            |  Status Command
-                           Sequence Number
+                          Sequence Number
+                          |  Status Command
+                          |  |  SmartPort
+                          |  |  |  Status Code
+                          |  |  |  |
+AppleWin -> FujiNet : c0 12 00 01 03 c0 
 
 ```
 
@@ -80,7 +84,18 @@ General Status Byte
 | $0A | | 5.25-inch disk |
 | B-F | | Reserved |
 
-
+Example Status Response Message
+```
+FujiNet -> AppleWin : c0 12 00 fc 18 01 00 0e 46 55 4a 49 4e 45 54 5f 44 49 53 4b 5f 30 20 20 01 40 01 0f c0
+                          |  |  |  |     |  | |---16 bytes always---------------------------|  |  | |   | 
+                          |  |  |  |     |  | |F  U  J  I  N  E  T  _  D  I  S  K  _ 0      |  |  | Firmware
+                          |  |  |  |     |  String Length                                      |  | Version
+                          |  |  |  |    /                                                      |  Subtype
+                          |  |  |  Blocks on device (3 bytes)                              Device Type
+                          |  |  General Status Byte
+                          |  Status Command
+                          Sequence Number
+```
 
 ### ReadBlock Request
 
