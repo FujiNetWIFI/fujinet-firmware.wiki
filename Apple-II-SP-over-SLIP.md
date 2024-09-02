@@ -20,6 +20,34 @@ Note that on the Apple II implementation, all block sizes are 512 bytes, but the
 |   1   | SmartPort Unit Number   |
 |   1   | Status Code             |
 
+|Status Code|  Meaning|
+|:----:|--------------------------|
+|$00|Return device status|
+|$01|Not supported|
+|$02|Not supported|
+|$03|Return Device Information Block (DIB)|
+|$04|Return Device Information Block (DIB), extra|
+|$05|Return last error status|
+|$06|Return bytes/block parameter for device|
+
+```
+                           Sequence Number
+                            |  Status Command
+                            |  |  SmartPort
+                            |  |  |  Status Code
+                            |  |  |  |
+AppleWin -> FujiNet : b'c0 12 00 01 03 c0' - STATUS DEVICE CODE
+FujiNet -> AppleWin : b'c0 12 00 fc 18 01 00 0e 46 55 4a 49 4e 45 54 5f 44 49 53 4b 5f 30 20 20 01 40 01 0f c0'
+                            |  |  |  |     |  | |F  U  J  I  N  E  T  _  D  I  S  K  _ 0|
+                            |  |  |  |     |  String Length    
+                            |  |  |  |    /       
+                            |  |  |  Blocks on device (3 bytes)
+                            |  |  General Status Byte
+                            |  Status Command
+                           Sequence Number
+
+```
+
 ### Status Response
 
 | Size  | Content                        |
@@ -27,6 +55,18 @@ Note that on the Apple II implementation, all block sizes are 512 bytes, but the
 |   1   | Request Sequence Number        |
 |   1   | Status                         |
 |  [n]  | Status List (if Status == $00) |
+
+General Status Byte
+|Bit| Meaning|
+|:-----:|--------------------------------|
+|7|0=Character Device  1=Block Device|
+|6|Read Allowed|
+|5|Write Allowed|
+|4|Device Ready|
+|3|0=Format Allowed|
+|2|0=Write Protected (Block devices only)|
+|1|Device currently interrupting|
+|0|Device currently open (Character devices only|
 
 ### ReadBlock Request
 
