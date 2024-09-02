@@ -38,10 +38,11 @@ Note that on the Apple II implementation, all block sizes are 512 bytes, but the
                             |  |  |  |
 AppleWin -> FujiNet : b'c0 12 00 01 03 c0' - STATUS DEVICE CODE
 FujiNet -> AppleWin : b'c0 12 00 fc 18 01 00 0e 46 55 4a 49 4e 45 54 5f 44 49 53 4b 5f 30 20 20 01 40 01 0f c0'
-                            |  |  |  |     |  | |F  U  J  I  N  E  T  _  D  I  S  K  _ 0|
-                            |  |  |  |     |  String Length    
-                            |  |  |  |    /       
-                            |  |  |  Blocks on device (3 bytes)
+                            |  |  |  |     |  | |---16 bytes always                              |  | |   | 
+                            |  |  |  |     |  | |F  U  J  I  N  E  T  _  D  I  S  K  _ 0      |  |  | Firmware
+                            |  |  |  |     |  String Length                                      |  | Version
+                            |  |  |  |    /                                                      |  Subtype
+                            |  |  |  Blocks on device (3 bytes)                              Device Type
                             |  |  General Status Byte
                             |  Status Command
                            Sequence Number
@@ -67,6 +68,19 @@ General Status Byte
 |2|0=Write Protected (Block devices only)|
 |1|Device currently interrupting|
 |0|Device currently open (Character devices only|
+
+
+|Type| Subtype| Device|
+|:-----:|---------|---------|
+| $00 | $00 | Apple II memory expansion card |
+| $01 | $00 | Apple 3.5 drive |
+| $01 | $40 | UniDisk 3.5 |
+| $02 | | ProFile™ hard disk |
+| 3-9 | | Reserved |
+| $0A | | 5.25-inch disk |
+| B-F | | Reserved |
+
+
 
 ### ReadBlock Request
 
