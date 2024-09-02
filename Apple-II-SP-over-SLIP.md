@@ -14,9 +14,8 @@ A SLIP message consists of a message enclosed by $C0
 -if the contents of the message contains a $DB, transmit $DB $DD instead
 Example dummy message
 ```
-message:      01 DB    49 C0    15
-message sent: 01 DB DD 49 DB DC 15
-
+message:         01 DB    49 C0    15
+message sent: C0 01 DB DD 49 DB DC 15 C0
 ```
 
 
