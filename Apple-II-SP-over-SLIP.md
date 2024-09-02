@@ -22,6 +22,8 @@ message sent: C0 01 DB DD 49 DB DC 15 C0
 Note that on the Apple II implementation, all block sizes are 512 bytes, but the interface is generic, so the size must be specified in the request.
 
 ### Status Request
+The Status command returns information about a specific device on the SCSI bus.
+The information returned by this command is determined by status code.
 
 | Size  | Content                 |
 |:-----:|-------------------------|
@@ -97,6 +99,8 @@ FujiNet -> AppleWin : c0 12 00 fc 18 01 00 0e 46 55 4a 49 4e 45 54 5f 44 49 53 4
 ```
 
 ### ReadBlock Request
+The Read Block command reads one 512-byte block from the target device specified
+in the unit number parameter.
 
 | Size  | Content                 |
 |:-----:|-------------------------|
@@ -115,6 +119,8 @@ FujiNet -> AppleWin : c0 12 00 fc 18 01 00 0e 46 55 4a 49 4e 45 54 5f 44 49 53 4
 |  [N]  | Block Data (if Status == $00) |
 
 ### WriteBlock Request
+The Write Block command writes one 512-byte block to the target device specified
+in the unit number parameter.
 
 | Size  | Content                 |
 |:-----:|-------------------------|
@@ -133,6 +139,15 @@ FujiNet -> AppleWin : c0 12 00 fc 18 01 00 0e 46 55 4a 49 4e 45 54 5f 44 49 53 4
 |   1   | Status                  |
 
 ### Format Request
+The Format command prepares all the blocks on the device specified in the unit
+number parameter for read/write use. This command is for use on block-type
+devices only.
+The Format command checks the target device for existing partitions prior to
+beginning execution. If valid partitions are found, the command terminates and
+control is turned over in the normal fashion. If no partitions are found, a full SCSI
+FORMAT ($04) command is executed on the target device, and the routine lays
+down a DDM and DPM for the drive, treating the entire storage volume as a single
+partition.
 
 | Size  | Content                 |
 |:-----:|-------------------------|
@@ -148,6 +163,14 @@ FujiNet -> AppleWin : c0 12 00 fc 18 01 00 0e 46 55 4a 49 4e 45 54 5f 44 49 53 4
 |   1   | Status                  |
 
 ### Control Request
+The Control command provides two basic functions. The first is to execute device
+control routines designed by Apple. The second is to execute SCSI commands. The
+command interpreter handles all of the functions required to execute the routine or
+command, including the routines necessary to read your routine or command out
+of RAM and pass it to the device, and receive any data returned by the command
+and write it into the RAM address you have specified (where appropriate).
+If you need to use a SCSI command not supported by a SmartPort control code, you
+must write some special code in order to pass your command to the interpreter.
 
 | Size  | Content                 |
 |:-----:|-------------------------|
@@ -164,6 +187,9 @@ FujiNet -> AppleWin : c0 12 00 fc 18 01 00 0e 46 55 4a 49 4e 45 54 5f 44 49 53 4
 |   1   | Status                  |
 
 ### Init Request
+The Init command forces the firmware to reinitialize the SCSI bus. All the devices
+on the SCSI bus are hard reset, the partition offsets for each of the devices online
+are reinitialized, and new unit numbers are assigned, where necessary.
 
 | Size  | Content                 |
 |:-----:|-------------------------|
@@ -179,6 +205,8 @@ FujiNet -> AppleWin : c0 12 00 fc 18 01 00 0e 46 55 4a 49 4e 45 54 5f 44 49 53 4
 |   1   | Status                  |
 
 ### Open Request
+The Open command opens a logical me on the target device for data I/0. This
+command is used for character devices only.
 
 | Size  | Content                 |
 |:-----:|-------------------------|
@@ -194,6 +222,8 @@ FujiNet -> AppleWin : c0 12 00 fc 18 01 00 0e 46 55 4a 49 4e 45 54 5f 44 49 53 4
 |   1   | Status                  |
 
 ### Close Request
+The Close command closes a logical file on the target device after a data VO
+sequence is completed. This command is used for character devices only.
 
 | Size  | Content                 |
 |:-----:|-------------------------|
@@ -209,6 +239,8 @@ FujiNet -> AppleWin : c0 12 00 fc 18 01 00 0e 46 55 4a 49 4e 45 54 5f 44 49 53 4
 |   1   | Status                  |
 
 ### Read Request
+The Read command reads a specified number of bytes from the target device
+specified in the unit number parameter.
 
 | Size  | Content                 |
 |:-----:|-------------------------|
@@ -227,6 +259,8 @@ FujiNet -> AppleWin : c0 12 00 fc 18 01 00 0e 46 55 4a 49 4e 45 54 5f 44 49 53 4
 |  [n]  | Read Data (if Status == $00) |
 
 ### Write Request
+The Write command writes a specified number of bytes to the target device
+specified in the unit number p4rameter.
 
 | Size  | Content                 |
 |:-----:|-------------------------|
@@ -247,6 +281,8 @@ FujiNet -> AppleWin : c0 12 00 fc 18 01 00 0e 46 55 4a 49 4e 45 54 5f 44 49 53 4
 The Apple II side of SP-over-SLIP is supposed to be implemented using some processor beside the 6502 main processor. This allows the Apple II - in contrast to CBus - to inform the connected devices about a 6502 reset. This can i.e. have a modem drop an active connection or a printer eject a partially printed page. 
 
 ### Reset Request
+
+NOTE: This is <b>NOT</b> the smartport command SetFormatOptions
 
 | Size  | Content                 |
 |:-----:|-------------------------|
