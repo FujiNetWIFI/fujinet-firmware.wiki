@@ -128,8 +128,8 @@ and take a look at that script which he uses to build the VM for all this. Those
 
 ```
 
-mkdir -p "~/.applewin"
-cat <<EOF > "~/.applewin/applewin.conf"
+mkdir -p ~/.applewin
+cat <<EOF > ~/.applewin/applewin.conf
 [Configuration\Slot 0]
 Card type=17
 
@@ -152,8 +152,11 @@ Video Style=0
 Monochrome Color=12632256
 Video Refresh Rate=2
 EOF
+```
 
-cat <<EOF > "$INSTALL_PATH/start-applewin.sh"
+Then this:
+```
+cat <<EOF > ~/start-applewin.sh
 #!/usr/bin/env bash 
 
 LOAD_DISK=""
@@ -166,8 +169,16 @@ fi
 
 EOF
 
-chmod +x "$INSTALL_PATH/start-applewin.sh"
+```
 
+Then:
+
+```
+chmod +x ~/start-applewin.sh
+```
+
+Make a Launcher:
+```
 cat <<EOF > "$LAUNCHER_PATH"
 [Desktop Entry]
 Encoding=UTF-8
@@ -190,7 +201,10 @@ Type=Link
 Icon=/home/$P_USERNAME/Pictures/fn-logo-black.png
 URL=http://localhost:8001
 EOF
+```
 
+And Finally:
+```
 chmod +x "$WEB_URL_PATH"
 gio set -t string "$WEB_URL_PATH" metadata::xfce-exe-checksum "$(sha256sum "$WEB_URL_PATH" | awk '{print $1}')"
 ```
