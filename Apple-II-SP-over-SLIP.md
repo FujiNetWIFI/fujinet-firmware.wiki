@@ -9,9 +9,10 @@ SP-over-SLIP strictly consists of request/response packets. Every packet is enca
 
 Every request/response packet starts with a Request Sequence Number for this reason: An Apple II Reset after sending a request but before receiving the response makes the response stay in some TCP or USB related buffer. Now the next send request / receive response sequence receives that wrong, old response. The Request Sequence Number allows to detect (and discard) that response.
 
-A SLIP message consists of a message enclosed by $C0
--if the contents of the message contains a $C0, transmit $DB $DC instead
--if the contents of the message contains a $DB, transmit $DB $DD instead
+A SLIP message consists of a message enclosed by $C0 
+* if the contents of the message contains a $C0, transmit $DB $DC instead 
+* if the contents of the message contains a $DB, transmit $DB $DD instead 
+
 Example dummy message
 ```
 message:         01 DB    49 C0    15
