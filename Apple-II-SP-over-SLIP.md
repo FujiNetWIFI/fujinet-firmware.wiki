@@ -180,6 +180,34 @@ must write some special code in order to pass your command to the interpreter.
 |   1   | SmartPort Unit Number   |
 |   n   | Control List            |
 
+#### FujiNet Specific
+| Command | Byte  | Content                 |
+|:-----:|:-----:|-------------------------|
+|   'O'  | 0 | Open
+|       |  0-1   | payload size |
+|       |   2 | mode read, write or both|
+| | 3 | translation |
+| | 4... | url |
+| | | |
+|   'C'  | 0 | Close
+|       |  0-1   | payload size of zero |
+| | | |
+|   'R'  | 0 | Read
+|       |  0-1   | payload size |
+|       |   2... | data|
+| | | |
+|   'W'  | 0 | Write
+|       |  0-1   | payload size |
+|       |   2... | data|
+| | | |
+|   'A'  | 0 | Accept
+|       |  0-1   | payload size $00 |
+| | | |
+|   'D'  | 0 | udp destination
+|       |  0-1   | payload size |
+|       |   2... | url |
+
+
 ### Control Response
 
 | Size  | Content                 |
