@@ -1,5 +1,5 @@
 # Table of Contents
-* [Status of the Apple II FujiNet](#Current-Status-of-the-Apple-II-FujiNet)
+* [FujiApple: the Apple II & III FujiNet](#FujiApple-the-Apple-II–III-fujinet)
 * [Getting to Know Your FujiNet](#Getting-to-Know-Your-FujiNet)
 * [Supported Apple II Systems](#Supported-Apple-II-Systems)
 * [Hooking Up FujiNet](#Hooking-Up-FujiNet)
@@ -13,9 +13,13 @@
 * [Apple IIc ROM Versions](#Apple-IIc-ROM-Versions) – Find out what ROM you have in your IIc
 * [ProDOS](#ProDOS) – So many versions, this is a list of all of them
 
-# Current Status of the Apple II FujiNet
+# FujiApple: the Apple II & III FujiNet
 
-The FujiApple is in its fourth revision of hardware, Rev1 being the most recent and the first *production ready* device. Rev0 and Rev00 do not support CP/M without a hardware modification to the board but all other functions are supported. A SmartPort enabled Apple II is required. FujiNet emulates the following: SmartPort drives (HDV, PO, 2MG), Disk II (WOZ, PO [140k], DSK), CP/M (with current FujiNet hardware or modified prototypes), Clock, Modem, Printer (currently with custom Apple IIc ROM).
+The “production ready” version of the FujiApple, Rev1, was released in June 2023. A SmartPort enabled Apple II/III is required for most functions (see below for expansion card combinations providing SmartPort functionality for non-SmartPort-native Apples).
+
+FujiNet emulates the following: SmartPort drives (HDV, PO, 2MG), Disk II (WOZ, PO [140k], DSK), CP/M, clock, modem, and printer. The clock, modem, and printer are presented as SmartPort devices, and therefore require software or ROM support (e.g. printer support is available via a custom Apple IIc ROM on that model).
+
+>**NOTE:** Rev0 and Rev00 do not support CP/M without a hardware modification to the board, but all other functions are supported. 
 
 # Getting to Know Your FujiNet
 * The FujiNet will obtain power from the SmartPort cable and power itself when the Apple is turned on. There is no power switch for your FujiNet.
