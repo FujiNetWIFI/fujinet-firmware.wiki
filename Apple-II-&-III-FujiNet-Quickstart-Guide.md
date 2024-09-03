@@ -1,5 +1,5 @@
 # Table of Contents
-* [FujiApple: the Apple II & III FujiNet](#FujiApple-the-Apple-II–-III-fujinet)
+* [FujiApple: the Apple II & III FujiNet](#FujiApple-the-Apple-II–-III-FujiNet)
 * [Getting to Know Your FujiNet](#Getting-to-Know-Your-FujiNet)
 * [Supported Apple II Systems](#Supported-Apple-II-Systems)
 * [Hooking Up FujiNet](#Hooking-Up-FujiNet)
