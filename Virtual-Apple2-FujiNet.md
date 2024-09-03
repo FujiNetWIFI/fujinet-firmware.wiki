@@ -1,1 +1,1 @@
-Moved to [[Virtual Apple II FujiNet].
+Moved to [[FujiNet-VirtualMachine]].
