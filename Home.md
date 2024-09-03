@@ -61,8 +61,7 @@ Virtualization
 ----------
 The FujiNet-PC project provides a complete FujiNet device that runs in POSIX compatible systems. You do not need any FujiNet hardware to run this. It work on Macintosh, Linux and Windows systems. This has allowed other platform virtualization to use this device and create complete FujiNet enabled environments with out requiring any hardware (other than the system to run the visualizations).
 
-* [[Virtual Atari FujiNet]]
-* [[Virtual Apple2 FujiNet]]
+* [Virtual Atari and Apple II FujiNet](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/FujiNet-VirtualMachine)
 * [[Virtual CoCo FujiNet]]
 
 Hardware
