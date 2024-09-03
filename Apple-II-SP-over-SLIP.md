@@ -22,26 +22,25 @@ message sent: C0 01 DB DD 49 DB DC 15 C0
 
 Note that on the Apple II implementation, all block sizes are 512 bytes, but the interface is generic, so the size must be specified in the request.
 
-### Status Request
-The Status command returns information about a specific device on the SCSI bus.
-The information returned by this command is determined by status code.
+### Status Request (0x00)
+The Status call returns information about a particular device or about the SmartPort itself.
+Only Status calls that return general information are listed here. 
+
 
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Command Number ($00)    |
+|   1   | Command Number (0x00)   |
 |   1   | SmartPort Unit Number   |
 |   1   | Status Code             |
 
 |Status Code|  Meaning|
 |:----:|--------------------------|
 |$00|Return device status|
-|$01|Not supported|
-|$02|Not supported|
+|$01|Return device control block |
+|$02|Return newline status (character devices only)|
 |$03|Return Device Information Block (DIB)|
-|$04|Return Device Information Block (DIB), extra|
-|$05|Return last error status|
-|$06|Return bytes/block parameter for device|
+
 
 Example SLIP Status Request Message
 
@@ -67,13 +66,13 @@ General Status Byte
 |Bit| Meaning|
 |:-----:|--------------------------------|
 |7|0=Character Device  1=Block Device|
-|6|Read Allowed|
-|5|Write Allowed|
-|4|Device Ready|
-|3|0=Format Allowed|
-|2|0=Write Protected (Block devices only)|
-|1|Device currently interrupting|
-|0|Device currently open (Character devices only|
+|6|1=Write Allowed|
+|5|1=Read Allowed|
+|4|1=device on line or disk in drive|
+|3|1=format allowed |
+|2|1=media write-protected (block devices only) |
+|1|Reserved; must=0|
+|0|1=Device currently open (Character devices only|
 
 
 |Type| Subtype| Device|
@@ -99,14 +98,14 @@ FujiNet -> AppleWin : c0 12 00 fc 18 01 00 0e 46 55 4a 49 4e 45 54 5f 44 49 53 4
                           Sequence Number
 ```
 
-### ReadBlock Request
-The Read Block command reads one 512-byte block from the target device specified
-in the unit number parameter.
+### ReadBlock Request (0x01)
+The ReadBlock call reads one 512-byte block from the block device specified by the unit
+number.
 
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Command Number ($01)    |
+|   1   | Command Number (0x01)   |
 |   1   | SmartPort Unit Number   |
 |   2   | Block Size*             |
 |   3   | Block Number            |
@@ -117,43 +116,38 @@ in the unit number parameter.
 |:-----:|-------------------------------|
 |   1   | Request Sequence Number       |
 |   1   | Status                        |
-|  [N]  | Block Data (if Status == $00) |
+|  [N]  | Block Data (if Status == 0x00)|
 
-### WriteBlock Request
-The Write Block command writes one 512-byte block to the target device specified
-in the unit number parameter.
+### WriteBlock Request (0x02)
+The WriteBlock call writes one 512-byte block to the block device specified by the unit
+number.
 
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Command Number ($02)    |
+|   1   | Command Number (0x02)   |
 |   1   | SmartPort Unit Number   |
 |   2   | Block Size*             |
 |   3   | Block Number            |
 |   N   | Block Data              |
 
-### WriteBlock Response
+### WriteBlock Response (0x03)
 
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
 |   1   | Status                  |
 
-### Format Request
-The Format command prepares all the blocks on the device specified in the unit
-number parameter for read/write use. This command is for use on block-type
-devices only.
-The Format command checks the target device for existing partitions prior to
-beginning execution. If valid partitions are found, the command terminates and
-control is turned over in the normal fashion. If no partitions are found, a full SCSI
-FORMAT ($04) command is executed on the target device, and the routine lays
-down a DDM and DPM for the drive, treating the entire storage volume as a single
-partition.
+### Format Request (0x03)
+The Format call formats a block device. The formatting performed by this call is not
+linked to any operating system; it only prepares all blocks on the medium for reading and
+writing. Operating-system-specific catalog information, such as bit maps and directories,
+are not prepared by this call. 
 
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Command Number ($03)    |
+|   1   | Command Number (0x03)   |
 |   1   | SmartPort Unit Number   |
 
 ### Format Response
@@ -163,20 +157,16 @@ partition.
 |   1   | Request Sequence Number |
 |   1   | Status                  |
 
-### Control Request
-The Control command provides two basic functions. The first is to execute device
-control routines designed by Apple. The second is to execute SCSI commands. The
-command interpreter handles all of the functions required to execute the routine or
-command, including the routines necessary to read your routine or command out
-of RAM and pass it to the device, and receive any data returned by the command
-and write it into the RAM address you have specified (where appropriate).
-If you need to use a SCSI command not supported by a SmartPort control code, you
-must write some special code in order to pass your command to the interpreter.
+
+
+### Control Request (0x04)
+The Control call sends control information to the device. The information may be either
+general or device specific. 
 
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Command Number ($04)    |
+|   1   | Command Number (0x04)   |
 |   1   | SmartPort Unit Number   |
 |   n   | Control List            |
 
@@ -215,15 +205,16 @@ must write some special code in order to pass your command to the interpreter.
 |   1   | Request Sequence Number |
 |   1   | Status                  |
 
-### Init Request
-The Init command forces the firmware to reinitialize the SCSI bus. All the devices
-on the SCSI bus are hard reset, the partition offsets for each of the devices online
-are reinitialized, and new unit numbers are assigned, where necessary.
+### Init Request (0x05)
+The Init call causes SmartPort to execute its initialization sequence, causing a hardware
+reset of all devices and assigning a unit number to each device. This call is not made to a
+specific unit; rather, it is made to the SmartPort as a whole. This call is executed
+automatically on system startup or forced cold reset. 
 
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Command Number ($05)    |
+|   1   | Command Number (0x05)   |
 |   1   | SmartPort Unit Number   |
 
 ### Init Response
@@ -233,14 +224,13 @@ are reinitialized, and new unit numbers are assigned, where necessary.
 |   1   | Request Sequence Number |
 |   1   | Status                  |
 
-### Open Request
-The Open command opens a logical me on the target device for data I/0. This
-command is used for character devices only.
+### Open Request (0x06)
+The Open Request call prepares a character device for reading or writing. 
 
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Command Number ($06)    |
+|   1   | Command Number (0x06)   |
 |   1   | SmartPort Unit Number   |
 
 ### Open Response
@@ -250,14 +240,14 @@ command is used for character devices only.
 |   1   | Request Sequence Number |
 |   1   | Status                  |
 
-### Close Request
-The Close command closes a logical file on the target device after a data VO
-sequence is completed. This command is used for character devices only.
+### Close Request (0x07)
+The Close call tells a character device that a sequence of read or write operations has ended.
+For a printer, this call could have the effect of flushing the print buffer. 
 
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Command Number ($07)    |
+|   1   | Command Number (0x07)   |
 |   1   | SmartPort Unit Number   |
 
 ### Close Response
@@ -267,14 +257,14 @@ sequence is completed. This command is used for character devices only.
 |   1   | Request Sequence Number |
 |   1   | Status                  |
 
-### Read Request
-The Read command reads a specified number of bytes from the target device
-specified in the unit number parameter.
+### Read Request (0x08)
+The Read Request reads the number of bytes specified by the byte count
+parameter. 
 
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Command Number ($08)    |
+|   1   | Command Number (0x08)   |
 |   1   | SmartPort Unit Number   |
 |   2   | Byte Count              |
 |   3   | Address                 |
@@ -287,14 +277,14 @@ specified in the unit number parameter.
 |   1   | Status                       |
 |  [n]  | Read Data (if Status == $00) |
 
-### Write Request
-The Write command writes a specified number of bytes to the target device
-specified in the unit number p4rameter.
+### Write Request (0x09)
+The Write call writes the number of bytes specified by the byte count to the device
+specified by the unit number.  
 
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Command Number ($09)    |
+|   1   | Command Number (0x09)   |
 |   1   | SmartPort Unit Number   |
 |   2   | Byte Count              |
 |   3   | Address                 |
@@ -309,7 +299,7 @@ specified in the unit number p4rameter.
 
 The Apple II side of SP-over-SLIP is supposed to be implemented using some processor beside the 6502 main processor. This allows the Apple II - in contrast to CBus - to inform the connected devices about a 6502 reset. This can i.e. have a modem drop an active connection or a printer eject a partially printed page. 
 
-### Reset Request
+### Reset Request (0x0A)
 
 NOTE: This is <b>NOT</b> the smartport command SetFormatOptions
 
