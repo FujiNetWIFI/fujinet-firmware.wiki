@@ -59,7 +59,7 @@ AppleWin -> FujiNet : c0 12 00 01 03 c0
 | Size  | Content                        |
 |:-----:|--------------------------------|
 |   1   | Request Sequence Number        |
-|   1   | Status                         |
+|   1   | Status Code                        |
 |  [n]  | Status List (if Status == $00) |
 
 General Status Byte
@@ -94,7 +94,7 @@ FujiNet -> AppleWin : c0 12 00 fc 18 01 00 0e 46 55 4a 49 4e 45 54 5f 44 49 53 4
                           |  |  |  |    /                                                      |  Subtype
                           |  |  |  Blocks on device (3 bytes)                              Device Type
                           |  |  General Status Byte
-                          |  Status Command
+                          |  Status Code
                           Sequence Number
 ```
 
@@ -115,7 +115,7 @@ number.
 | Size  | Content                       |
 |:-----:|-------------------------------|
 |   1   | Request Sequence Number       |
-|   1   | Status                        |
+|   1   | Status Code                        |
 |  [N]  | Block Data (if Status == 0x00)|
 
 ### WriteBlock Request (0x02)
@@ -155,7 +155,7 @@ are not prepared by this call.
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Status                  |
+|   1   | Status Code                  |
 
 
 
@@ -203,7 +203,7 @@ general or device specific.
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Status                  |
+|   1   | Status Code                  |
 
 ### Init Request (0x05)
 The Init call causes SmartPort to execute its initialization sequence, causing a hardware
@@ -222,7 +222,7 @@ automatically on system startup or forced cold reset.
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Status                  |
+|   1   | Status Code                 |
 
 ### Open Request (0x06)
 The Open Request call prepares a character device for reading or writing. 
@@ -238,7 +238,7 @@ The Open Request call prepares a character device for reading or writing.
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Status                  |
+|   1   | Status Code                  |
 
 ### Close Request (0x07)
 The Close call tells a character device that a sequence of read or write operations has ended.
@@ -255,7 +255,7 @@ For a printer, this call could have the effect of flushing the print buffer.
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Status                  |
+|   1   | Status Code                 |
 
 ### Read Request (0x08)
 The Read Request reads the number of bytes specified by the byte count
@@ -274,7 +274,7 @@ parameter.
 | Size  | Content                      |
 |:-----:|------------------------------|
 |   1   | Request Sequence Number      |
-|   1   | Status                       |
+|   1   | Status Code                      |
 |  [n]  | Read Data (if Status == $00) |
 
 ### Write Request (0x09)
@@ -295,7 +295,7 @@ specified by the unit number.
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Status                  |
+|   1   | Status Code                 |
 
 ### Reset Request (0x0A)
 
@@ -312,5 +312,5 @@ The Apple II side of SP-over-SLIP is supposed to be implemented using some proce
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Status                  |
+|   1   | Status Code                 |
 
