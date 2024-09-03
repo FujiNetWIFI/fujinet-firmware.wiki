@@ -1,6 +1,6 @@
 Or, as my friend Joe Decuir says, *"Shoot the engineer; ship the product."*
 
-FujiNet can do a lot, and it is very tempting to just keep working on a bring-up until it is perfect. Please **don't do this.** You'll never get it done. So what IS done?
+FujiNet can do a lot, and it is very tempting to just keep working on a bring-up until it is perfect. Please ***don't do this.*** You'll never get it done. So what ***IS*** done?
 
 Simply put, if the things most users use work without crashing, it's ready to release.
 
@@ -24,32 +24,32 @@ The base protocol needs to be determined, and laid out for each bring-up. The pu
 
 * 255 possible device IDs
 * 255 possible command IDs
-* two 8-bit (or one 16-bit) parameter values
-* half duplex operation, with the ability to specify payload direction
+* Two 8-bit (or one 16-bit) parameter values
+* Half duplex operation, with the ability to specify payload direction
 
 Each of the devices on the Atari are designed with this in mind.
 
 ### For the Commodore 64 and family, this is IEC:
 _IEC is a serial implementation of the IEEE-488 standard_
 
-* all participants are daisy-chained
-* one dedicated controller (the computer) does bus arbitration of up to 31 devices
-* one-to-many: Any participant can send data to any set of participants
-* a device has multiple channels for different functions
-* data transmission is byte stream based
+* All participants are daisy-chained
+* One dedicated controller (the computer) does bus arbitration of up to 31 devices
+* One-to-many: Any participant can send data to any set of participants
+* A device has multiple channels for different functions
+* Data transmission is byte stream-based
 
 _* info was taken from [PageTable's Bus Overview](https://www.pagetable.com/?p=1018)_
 
 ### For the ADAM this is ADAMNet:
-* token based, message passing network
-* one node assumes control of the network and passes tokens
+* Token based, message passing network
+* One node assumes control of the network and passes tokens
 * 15 possible device types
-* speed of 62.5k
-* six message types
+* Speed of 62.5k
+* Six message types
 
 ### For the Apple II there are two protocols:
-1. SmartPort
-1. DISKII
+* SmartPort
+* Disk II
 
 Of those, only SmartPort is able to emulate more than just a disk device. Not every Apple II has a SmartPort chip however (see [[Apple II & III FujiNet Quickstart Guide]].
 
@@ -74,7 +74,7 @@ You can see the commands implemented for the disk drive here: https://github.com
 
 ## Printer (P:)
 
-The printer's only concern is to funnel character data into the printer-emulator code, so that a PDF can be rendered using one of the built-in printers. Ultimately, this involves, getting a pointer to the printer emulator, and using its process() method to send printer data to it.
+The printer's only concern is to funnel character data into the printer-emulator code, so that a PDF can be rendered using one of the built-in printers. Ultimately, this involves getting a pointer to the printer emulator and using its process() method to send printer data to it.
 
 * Implement the appropriate write command. Really, that's it.
 
@@ -86,7 +86,7 @@ Because the most common MODEM connection on the Atari was the Atari 850 RS232 in
 * Set line parameters
 * Enable/disable the modem
 * Process modem commands vs online mode
-* hook up the modem sniffer
+* Hook up the modem sniffer
 * Be able to connect to a host using modem and interact with it.
 
 Any additional code that you need to integrate the modem into the system needs to be addressed, the goal is to be able to use the modem with the most common terminal programs (for the Atari, this meant testing with BobTerm, ICE-T, AMODEM, and 850 Express!)
@@ -101,8 +101,8 @@ The network device is, next to the Fuji device, the most complex device in the s
 * Read and write to it
 * Close a connection
 * Programming information on how to use the (N:) device, example documentation: https://github.com/FujiNetWIFI/fujinet-platformio/wiki/SIO-Commands-for-Device-IDs-%2471-to-%2478
-* attempt to implement netcat: https://github.com/FujiNetWIFI/fujinet-platformio/wiki/A-Simple-NetCat-Program
-* attempt to implement ISS tracker to test JSON parsing: https://github.com/FujiNetWIFI/fujinet-apps/tree/master/iss-tracker
+* Attempt to implement netcat: https://github.com/FujiNetWIFI/fujinet-platformio/wiki/A-Simple-NetCat-Program
+* Attempt to implement ISS tracker to test JSON parsing: https://github.com/FujiNetWIFI/fujinet-apps/tree/master/iss-tracker
 
 It really helps to take an existing network.cpp that's closest to your system, and hollow out each function, implementing one at a time: https://github.com/FujiNetWIFI/fujinet-platformio/blob/master/lib/device/sio/network.cpp
 
@@ -121,7 +121,7 @@ Again, it doesn't have to be perfect. We're not writing avionics software, we're
 * Modem (and/or)
 * Network
 
-and get the Fuji device up enough so that Config will work.
+and get the Fuji device up enough so that CONFIG will work.
 
 This will ensure that we can get systems brought-up and not get caught in the never ending spiral of trying to make something perfect, before we release it. 
 
