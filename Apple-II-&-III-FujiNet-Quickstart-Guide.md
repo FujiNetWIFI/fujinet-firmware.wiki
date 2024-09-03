@@ -1,9 +1,9 @@
 # Table of Contents
 * [FujiApple: the Apple II & III FujiNet](#fujiapple-the-apple-ii--iii-fujinet)
 * [Getting to Know Your FujiNet](#Getting-to-Know-Your-FujiNet)
-* [Supported Apple II Systems](#Supported-Apple-II-Systems)
+* [Supported Apple II/III Systems](#Supported-Apple-II-Systems)
 * [Hooking Up FujiNet](#Hooking-Up-FujiNet)
-* [Apple II System Specifics](#Apple-II-System-Specifics)
+* [Apple System Specifics](#Apple-System-Specifics)
 * [Navigating CONFIG](#Navigating-CONFIG)
 * [Web User Interface](#Web-User-Interface)
 * [Updating Firmware](#Updating-Firmware)
@@ -109,7 +109,7 @@ You can get adapters from the locations below:
 
 FujiNet is powered directly from the Apple II bus and no external power is required. You can, however, optionally power the FujiNet from the USB port onboard. The USB port is also used to [upgrade firmware](#Updating-Firmware) and provides debug output messages to a serial monitor on a computer. The web-based management and WebDAV access to the SD can continue to be accessed if powered from USB while the host Apple II is powered down.
 
-# Apple II System Specifics
+# Apple System Specifics
 
 ## Apple II+/IIe
 
