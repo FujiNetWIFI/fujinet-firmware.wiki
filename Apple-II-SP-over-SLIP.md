@@ -131,7 +131,7 @@ number.
 |   3   | Block Number            |
 |   N   | Block Data              |
 
-### WriteBlock Response (0x03)
+### WriteBlock Response
 
 | Size  | Content                 |
 |:-----:|-------------------------|
