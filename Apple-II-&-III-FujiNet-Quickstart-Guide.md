@@ -75,13 +75,13 @@ CP/M support is via a fully emulated [RunCPM](https://github.com/MockbaTheBorg/R
 |**Apple IIgs (DB19)**|Y|Y|Y|
 |**Apple III/III+ (IDC26/DB25)<sup>7</sup>**|Y<sup>8</sup>|Y<sup>3</sup>|Y<sup>3</sup>|
 1. Disk II emulation is currently Read Only (Aug 2024).
-2. With SoftSP card or equivalents.
-3. Only one Disk II can be emulated, depending on how FujiNet is connected – Drive 1 when connected to the Apple II Interface Card’s Drive 1 header or Apple III/III+’s internal drive header, or Drive 2 when connected to the Apple II Interface Card’s Drive 2 header or Apple III/III+’s external port. Load disk image into FujiNet’s Disk II Drive 1 slot, which is presented to the interface as the sole emulated Disk II. Apple III/III+ require 26 pin to 20 pin adaptor.
-4. Must be used with IDC20 cable, not DB19 adaptor. Yellowstone acts in either SmartPort *or* Disk II mode, not both at the same time.
-5. Not currently working for Apple III/III+.
-6. When plugged into Apple IIc ROM 255’s external DB19 floppy port.
-7. Requires [driver](https://github.com/FujiNetWIFI/fujinet-apps/tree/master/drivers/apple3). Internal port is IDC26, external port for Apple III is IDC26, and for Apple III+ is DB25.
-8. With SoftSP card (or equivalent) via 26 pin to 20 pin adaptor cable or LIRON card, supports only the first two SmartPort block devices.
+1. With SoftSP card or equivalents.
+1. Only one Disk II can be emulated, depending on how FujiNet is connected – Drive 1 when connected to the Apple II Interface Card’s Drive 1 header or Apple III/III+’s internal drive header, or Drive 2 when connected to the Apple II Interface Card’s Drive 2 header or Apple III/III+’s external port. Load disk image into FujiNet’s Disk II Drive 1 slot, which is presented to the interface as the sole emulated Disk II. Apple III/III+ require 26 pin to 20 pin adaptor.
+1. Must be used with IDC20 cable, not DB19 adaptor. Yellowstone acts in either SmartPort *or* Disk II mode, not both at the same time.
+1. Not currently working for Apple III/III+.
+1. When plugged into Apple IIc ROM 255’s external DB19 floppy port.
+1. Requires [driver](https://github.com/FujiNetWIFI/fujinet-apps/tree/master/drivers/apple3). Internal port is IDC26, external port for Apple III is IDC26, and for Apple III+ is DB25.
+1. With SoftSP card (or equivalent) via 26 pin to 20 pin adaptor cable or LIRON card, supports only the first two SmartPort block devices.
 
 ### Support Image Types by Drive Type
 
@@ -91,7 +91,7 @@ CP/M support is via a fully emulated [RunCPM](https://github.com/MockbaTheBorg/R
 |**Disk II**|Y|Y<sup>2</sup>|Y<sup>2</sup>|N|N|
 
 1. ProDOS images only.
-2. 5¼" images only.
+1. 5¼" images only.
 
 # Hooking Up FujiNet
 For systems with native SmartPort or a DB19 Drive Controller card you will need a DB19 to IDC20 adapter that connects to the FujiNet.
