@@ -1,12 +1,12 @@
-The fujinet project has grown and accepted changes from nearly 60 contributors since its inception in 2019.
+The FujiNet project has grown and accepted changes from nearly 60 contributors since its inception in 2019.
 
 We will continue to welcome all changes to the repository, no matter how small or large.
 
 With the growth in contributors, and parallel changes coming into different platforms, we are laying out a simple set of rules before contributions will be accepted:
 
 1. Fork the repository
-2. Ensure your changes are merged and tested with the latest changes in your fork (rebasing to a single commit is preferred, see below)
-3. Create a PR to the main repository
+1. Ensure your changes are merged and tested with the latest changes in your fork (rebasing to a single commit is preferred, see below)
+1. Create a PR to the main repository
 
 This ensures that all contributions are following the same process, and that changes have been locally tested before they are submit.
 
