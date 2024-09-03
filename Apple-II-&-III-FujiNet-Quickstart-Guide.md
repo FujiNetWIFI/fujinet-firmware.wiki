@@ -19,11 +19,13 @@ The “production ready” version of the FujiApple, Rev1, was released in June 
 
 FujiNet emulates the following: SmartPort drives (HDV, PO, 2MG), Disk II (WOZ, PO [140k], DSK), CP/M, clock, modem, and printer. The clock, modem, and printer are presented as SmartPort devices, and therefore require software or ROM support (e.g. printer support is available via a custom Apple IIc ROM on that model).
 
+CP/M support is via a fully emulated [RunCPM](https://github.com/MockbaTheBorg/RunCPM) environment with storage provided by the built-in microSD slot.
+
 >**NOTE:** Rev0 and Rev00 do not support CP/M without a hardware modification to the board, but all other functions are supported. 
 
 # Getting to Know Your FujiNet
 * The FujiNet will obtain power from the SmartPort cable and power itself when the Apple is turned on. There is no power switch for your FujiNet.
-* FujiNet has a push/push MicroSD socket. An SD card is not required for use. The SD card must be formatted FAT32. The exFAT format is not supported.
+* FujiNet has a push/push MicroSD slot. An SD card is not required for use. The SD card must be formatted FAT32. The exFAT format is not supported.
 * There are 2 status LEDs: white is WiFi connection, amber/yellow is bus activity status (SmartPort/Disk II).
 * There are 2 buttons: Button A (Function To Be Determined) and Reset
 * There is one IDC20 port for SmartPort/Disk II connections with the suitable cable/adaptor based on interface/controller
