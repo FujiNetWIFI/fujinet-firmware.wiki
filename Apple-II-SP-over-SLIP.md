@@ -301,7 +301,7 @@ The Apple II side of SP-over-SLIP is supposed to be implemented using some proce
 
 ### Reset Request (0x0A)
 
-NOTE: This is <b>NOT</b> the smartport command SetFormatOptions
+The Apple II side of SP-over-SLIP is supposed to be implemented using some processor beside the 6502 main processor. This allows the Apple II - in contrast to CBus - to inform the connected devices about a 6502 reset. This can i.e. have a modem drop an active connection or a printer eject a partially printed page.
 
 | Size  | Content                 |
 |:-----:|-------------------------|
