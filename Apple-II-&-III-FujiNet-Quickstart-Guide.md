@@ -1,7 +1,7 @@
 # Table of Contents
 * [FujiApple: the Apple II & III FujiNet](#fujiapple-the-apple-ii--iii-fujinet)
 * [Getting to Know Your FujiNet](#Getting-to-Know-Your-FujiNet)
-* [Supported Apple II/III Systems](#Supported-Apple-II-Systems)
+* [Supported Apple II & III Systems](#Supported-Apple-II-III-Systems)
 * [Hooking Up FujiNet](#Hooking-Up-FujiNet)
 * [Apple System Specifics](#Apple-System-Specifics)
 * [Navigating CONFIG](#Navigating-CONFIG)
@@ -30,7 +30,7 @@ CP/M support is via a fully emulated [RunCPM](https://github.com/MockbaTheBorg/R
 * There are 2 buttons: Button A (Function To Be Determined) and Reset
 * There is one IDC20 port for SmartPort/Disk II connections with the suitable cable/adaptor based on interface/controller
 
-# Supported Apple II/III Systems
+# Supported Apple II & III Systems
 
 ### Natively
 * Apple IIgs
