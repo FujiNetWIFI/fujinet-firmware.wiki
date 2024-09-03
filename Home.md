@@ -15,8 +15,8 @@ This is the starting page for all things FujiNet documentation.
 Want to find out more? Here are three important documents:
 
 1. [[What is FujiNet?]]
-2. [[Contributing to the Project]]
-3. [[The Definition of Done]]
+1. [[Contributing to the Project]]
+1. [[The Definition of Done]]
 
 Once you have read those continue and set up a development environment (for all supported platforms you follow the same setup) and dive down into a specific platforms that FujiNet supports. There is ongoing work in more platforms than you see here! That work is often discussed in the Discord server. If there is something you see that is missing you can add it.
 
