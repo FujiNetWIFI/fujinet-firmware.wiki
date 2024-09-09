@@ -248,6 +248,12 @@ The Open Request call prepares a character device for reading or writing.
 |   1   | Request Sequence Number |
 |   1   | Status Code                  |
 
+Example
+```
+AppleWin ->  FujiNet c0 65 06 07 c0 
+ FujiNet -> AppleWin c0 65 00 c0 
+
+```
 ### Close Request (0x07)
 The Close call tells a character device that a sequence of read or write operations has ended.
 For a printer, this call could have the effect of flushing the print buffer. 
@@ -264,6 +270,12 @@ For a printer, this call could have the effect of flushing the print buffer.
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
 |   1   | Status Code                 |
+
+Example
+```
+AppleWin ->  FujiNet c0 6c 07 07 c0 
+ FujiNet -> AppleWin c0 6c 00 c0 
+```
 
 ### Read Request (0x08)
 The Read Request reads the number of bytes specified by the byte count
@@ -284,6 +296,13 @@ parameter.
 |   1   | Request Sequence Number      |
 |   1   | Status Code                      |
 |  [n]  | Read Data (if Status == $00) |
+
+Example
+```
+AppleWin ->  FujiNet c0 6b 08 07 0b 00 00 00 00 c0 
+ FujiNet -> AppleWin c0 6b 00 31 37 32 35 38 38 34 32 36 30 0a c0 
+                      .  k  .  1  7  2  5  8  8  4  2  6  0  .  . 
+```
 
 ### Write Request (0x09)
 The Write call writes the number of bytes specified by the byte count to the device
