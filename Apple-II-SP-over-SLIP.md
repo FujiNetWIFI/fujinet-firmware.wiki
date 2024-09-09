@@ -170,32 +170,32 @@ general or device specific.
 |   1   | SmartPort Unit Number   |
 |   n   | Control List            |
 
-#### FujiNet Specific
+#### FujiNet Specific Control List
 | Command | Byte  | Content                 |
 |:-----:|:-----:|-------------------------|
 |   'O'  | 0 | Open
-|       |  0-1   | payload size |
-|       |   2 | mode read, write or both|
-| | 3 | translation |
-| | 4... | url |
+|       |  1-2   | payload size |
+|       |   3 | mode read, write or both|
+| | 4 | translation |
+| | 5... | url |
 | | | |
 |   'C'  | 0 | Close
-|       |  0-1   | payload size of zero |
+|       |  1-2   | payload size of zero |
 | | | |
 |   'R'  | 0 | Read
-|       |  0-1   | payload size |
-|       |   2... | data|
+|       |  1-2   | payload size |
+|       |   3... | data|
 | | | |
 |   'W'  | 0 | Write
-|       |  0-1   | payload size |
-|       |   2... | data|
+|       |  1-2   | payload size |
+|       |   3... | data|
 | | | |
 |   'A'  | 0 | Accept
-|       |  0-1   | payload size $00 |
+|       |  1-2   | payload size $00 |
 | | | |
 |   'D'  | 0 | udp destination
-|       |  0-1   | payload size |
-|       |   2... | url |
+|       |  1-2   | payload size |
+|       |   3... | url |
 
 
 ### Control Response
@@ -205,6 +205,14 @@ general or device specific.
 |   1   | Request Sequence Number |
 |   1   | Status Code                  |
 
+Example Message
+```
+AppleWin ->  FujiNet c0 66 04 07 4f 2b 00 0c 80 4e 3a 48 54 54 50 3a 2f 2f 61 70 69 2e 6f 70 65 6e 2d 6e 6f 74 69 66 79 2e 6f 72 67 2f 69 73 73 2d 6e 6f 77 2e 6a 73 6f 6e c0 
+                      .  f  .  .  O  +  .  .  .  N  :  H  T  T  P  :  /  /  a  p  i  .  o  p  e  n  -  n  o  t  i  f  y  .  o  r  g  /  i  s  s  -  n  o  w  .  j  s  o  n  . 
+
+ FujiNet -> AppleWin c0 66 00 c0 
+
+```
 ### Init Request (0x05)
 The Init call causes SmartPort to execute its initialization sequence, causing a hardware
 reset of all devices and assigning a unit number to each device. This call is not made to a
