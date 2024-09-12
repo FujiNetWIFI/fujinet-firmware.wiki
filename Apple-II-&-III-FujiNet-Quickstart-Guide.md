@@ -12,6 +12,7 @@
 * [Apple II Slots and FujiNet disk drive slots](#Apple-II-Slots-and-FujiNet-disk-drive-slots) – Oliver in Discord
 * [Apple IIc ROM Versions](#Apple-IIc-ROM-Versions) – Find out what ROM you have in your IIc
 * [ProDOS](#ProDOS) – So many versions, this is a list of all of them
+* [DOS Breakdown](##DOS3-vs-ProDOS) - a technical exploration of the differences in DOS for Apple 2
 
 # FujiApple: the Apple II & III FujiNet
 
@@ -415,3 +416,84 @@ BASIC.SYSTEM:
 |ProDOS BASIC 1.4|01-Aug-89|basic.system-1.4.shk|
 |ProDOS BASIC 1.4.1|17-Jul-90|basic.system-1.4.1.shk|
 |ProDOS BASIC 1.5|06-May-93|basic.system-1.5.shk|
+
+
+## DOS3 vs ProDOS 
+- a technical exploration
+
+DOS 3.3 and ProDOS are two major disk operating systems for the Apple II series, and they differ significantly in how they handle data storage on floppy disks, particularly in the way they use disk sectors and blocks. Here's a technical comparison of the two:
+
+### **DOS 3.3 Overview**
+- **Year Released**: 1978
+- **Disk Structure**: DOS 3.3 uses a **sector-based** system.
+  - **Sectors**: The floppy disk is divided into **35 tracks**. Each track has **16 sectors**. Each sector is **256 bytes** in size. This gives a total capacity of about **143 KB** on a standard Apple II 5.25-inch floppy disk.
+  - **Addressing**: DOS 3.3 uses a **track/sector** addressing system to locate data on the disk. To access a file, DOS 3.3 looks up the appropriate track and sector in a File Allocation Table (FAT)-like system.
+  - **Disk Layout**:
+    - Track 0 is usually reserved for the **catalog** (file directory) and DOS itself.
+    - Other tracks hold file data.
+    - Files can be fragmented across the disk by sectors.
+  
+  - **Sector Skew**: DOS 3.3 uses a sector skewing method, meaning the sectors on a track are written in a specific non-sequential order to account for the delay in the disk rotation speed. This reduces the time the read/write head must wait for the next sector to rotate under it, optimizing performance.
+
+  - **Disk I/O**: The operating system reads and writes to specific sectors using machine code routines, which perform low-level manipulation of the floppy disk controller to issue read/write commands.
+
+### **ProDOS Overview**
+- **Year Released**: 1983
+- **Disk Structure**: ProDOS introduced a **block-based** system, moving away from the sector-based system of DOS 3.3.
+  - **Blocks**: ProDOS uses **512-byte blocks** instead of 256-byte sectors. The same 5.25-inch floppy disk that DOS 3.3 uses (with 143 KB capacity) now contains **280 blocks** of 512 bytes each.
+  - **Addressing**: ProDOS uses **block numbers** instead of track/sector pairs. This simplifies disk access because the system doesn’t need to keep track of two separate values (track and sector). Blocks are addressed in a linear fashion, and the ProDOS file system manages file data more efficiently.
+  
+  - **Disk Layout**:
+    - **Block 0** and **Block 1** are reserved for the boot block (loader).
+    - The directory and file information are stored in **special blocks** instead of being tied to specific tracks and sectors, allowing for a more flexible system.
+  
+  - **Optimized I/O**: ProDOS’s use of 512-byte blocks, larger than DOS 3.3’s 256-byte sectors, aligns with hardware that was more efficient at reading and writing larger chunks of data. This also reduces overhead when managing disk space and simplifies the low-level disk access code.
+
+  - **No Sector Skewing**: Because of the use of blocks and the more efficient disk access routines, ProDOS does not need the same sector skewing method that DOS 3.3 uses, as the block access system reduces the need to optimize for disk rotation.
+
+### **Low-Level Floppy Usage and Differences**
+
+#### **File System Structure**:
+- **DOS 3.3**: 
+  - The catalog and directory structure are stored in sectors, with each entry pointing to specific tracks and sectors. As files grow, they can become fragmented across the disk, resulting in inefficiencies when the system reads from scattered sectors.
+  - The file system is tightly bound to physical disk geometry (i.e., track and sector layout).
+
+- **ProDOS**:
+  - Files are stored in blocks, which are managed in a more abstract way compared to DOS 3.3. The directory structure is more advanced, supporting hierarchical file systems (folders and subdirectories), which DOS 3.3 lacks. ProDOS also supports larger storage devices, which is made possible by the block addressing system.
+  - ProDOS can more efficiently manage disk space, and it’s better suited for higher-capacity media, like hard drives and RAM disks, as it isn't constrained by the limits of track/sector addressing.
+
+#### **Disk Access Efficiency**:
+- **DOS 3.3**:
+  - Since it uses smaller 256-byte sectors, file access can involve more disk reads/writes, especially when files grow large. The disk drive’s head must move between different tracks and sectors, which can introduce delays due to the mechanical movement of the drive.
+  - The use of sector skewing improves performance by reducing the waiting time for consecutive sectors, but it's still not as efficient as a block-based system.
+
+- **ProDOS**:
+  - The 512-byte block system reduces the number of I/O operations compared to DOS 3.3, especially for larger files. This results in better performance, especially when accessing larger files that span multiple blocks.
+  - The block-based system also allows ProDOS to efficiently manage file fragmentation and reduce the amount of disk seeking needed for large files.
+
+#### **Boot Process**:
+- **DOS 3.3**: The first sector of track 0 contains the boot loader, which is responsible for loading DOS into memory. Once DOS is loaded, it takes control of the disk and file management system.
+  
+- **ProDOS**: The first two blocks (block 0 and block 1) contain the ProDOS boot code. When the system is booted, it reads these blocks, which contain a more sophisticated boot loader than DOS 3.3’s, partly because ProDOS is designed to support a wider range of devices (such as hard drives and larger storage systems).
+
+### **Why the Transition to ProDOS?**
+The transition to ProDOS from DOS 3.3 was driven by several factors:
+- **Larger Storage Needs**: ProDOS was designed to support more than just 5.25-inch floppy disks. It could handle larger storage devices like 3.5-inch floppies, hard drives, and RAM disks, which DOS 3.3 struggled with.
+- **Advanced File System**: ProDOS introduced a hierarchical file system, allowing for directories and subdirectories, which was critical as programs and data became more complex. DOS 3.3’s flat file system was too limiting for these needs.
+- **Performance**: The 512-byte block system offered better performance for larger file operations and storage management.
+
+### **Summary of Key Differences**:
+| **Feature**             | **DOS 3.3**                             | **ProDOS**                               |
+|-------------------------|-----------------------------------------|------------------------------------------|
+| **Release Year**         | 1978                                    | 1983                                     |
+| **Data Unit**            | Sector (256 bytes)                      | Block (512 bytes)                        |
+| **Addressing**           | Track/Sector                            | Block Number                             |
+| **Disk Capacity**        | 143 KB (35 tracks, 16 sectors/track)    | 143 KB (280 blocks)                      |
+| **File System**          | Flat (no subdirectories)                | Hierarchical (supports directories)      |
+| **Fragmentation**        | File fragmented across sectors          | Files managed in blocks, less fragmentation |
+| **Boot Structure**       | Track 0, Sector 0 (boot sector)         | Block 0 and Block 1 (boot blocks)        |
+| **Performance**          | Slower, uses sector skewing             | Faster, no sector skewing needed         |
+| **Device Support**       | Only floppies                           | Supports hard drives, RAM disks, and floppies |
+
+ProDOS was a significant step forward in terms of storage efficiency, system flexibility, and performance, marking a notable improvement over DOS 3.3 for Apple II systems.
+
