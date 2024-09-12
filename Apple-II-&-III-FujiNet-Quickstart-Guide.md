@@ -440,16 +440,18 @@ DOS 3.3 and ProDOS are two major disk operating systems for the Apple II series,
 ### **ProDOS Overview**
 - **Year Released**: 1983
 - **Disk Structure**: ProDOS introduced a **block-based** system, moving away from the sector-based system of DOS 3.3.
-  - **Blocks**: ProDOS uses **512-byte blocks** instead of 256-byte sectors. The same 5.25-inch floppy disk that DOS 3.3 uses (with 143 KB capacity) now contains **280 blocks** of 512 bytes each.
+  - **Blocks**: ProDOS uses **512-byte blocks** instead of 256-byte sectors. The same 5.25-inch floppy disk that DOS 3.3 uses (with 143 KB capacity) now contains **280 blocks** of 512 bytes each. ProDOS blocks still consist of two 256-byte sectors, so each physical read/write operation at the block level is really two sector reads/writes. 
   - **Addressing**: ProDOS uses **block numbers** instead of track/sector pairs. This simplifies disk access because the system doesn’t need to keep track of two separate values (track and sector). Blocks are addressed in a linear fashion, and the ProDOS file system manages file data more efficiently.
   
   - **Disk Layout**:
     - **Block 0** and **Block 1** are reserved for the boot block (loader).
     - The directory and file information are stored in **special blocks** instead of being tied to specific tracks and sectors, allowing for a more flexible system.
   
-  - **Optimized I/O**: ProDOS’s use of 512-byte blocks, larger than DOS 3.3’s 256-byte sectors, aligns with hardware that was more efficient at reading and writing larger chunks of data. This also reduces overhead when managing disk space and simplifies the low-level disk access code.
+  - **Optimized I/O**: ProDOS’s use of 512-byte blocks, larger than DOS 3.3’s 256-byte sectors, aligns with hardware that was more efficient at reading and writing larger chunks of data. This also reduces overhead when managing disk space and simplifies the low-level disk access code. 
 
-  - **No Sector Skewing**: Because of the use of blocks and the more efficient disk access routines, ProDOS does not need the same sector skewing method that DOS 3.3 uses, as the block access system reduces the need to optimize for disk rotation.
+  - **Sector Skew**: ProDOS uses a sector skewing method, since it still must read and write the sectors that make up the blocks.
+
+**See more about sector skew below in the Follow Up Section.**
 
 ### **Low-Level Floppy Usage and Differences**
 
@@ -496,4 +498,46 @@ The transition to ProDOS from DOS 3.3 was driven by several factors:
 | **Device Support**       | Only floppies                           | Supports hard drives, RAM disks, and floppies |
 
 ProDOS was a significant step forward in terms of storage efficiency, system flexibility, and performance, marking a notable improvement over DOS 3.3 for Apple II systems.
+
+## Follow Up To above
+
+> For sector skewing - doesn't Prodos still use sectors under the blocks? And don't they have to skew since the floppy drives and circuts are all the same it can't magically make them faster? Can you examine that aspect more?
+
+Yes, you're absolutely right! ProDOS *does* still rely on sectors at the hardware level, even though it operates with a higher-level abstraction of blocks. ProDOS blocks consist of two 256-byte sectors, so each physical read/write operation at the block level is really two sector reads/writes. The need for sector skewing remains because, as you mentioned, the hardware (the floppy drives and their circuits) hasn't changed. The rotational speed of the Apple II floppy drive is the same regardless of whether you're using DOS 3.3 or ProDOS, and thus the time it takes for the next sector to rotate under the read/write head must be accounted for.
+
+Let's break this down and examine the implications more carefully:
+
+### **Sector Skewing in DOS 3.3**
+- **What is Sector Skewing?**: Floppy disks are spinning continuously, and once the read/write head reads a sector on the disk, the next sequential sector might have already spun past by the time the head is ready to read again. To prevent the system from having to wait for an entire disk rotation to catch the next sector, **sector skewing** ensures that sectors are written in a specific non-sequential order to reduce waiting time between reads.
+  
+  For example, DOS 3.3 doesn't store the sectors in purely sequential order on a track. Instead, if you want to read sector 1, the next physically adjacent sector might be sector 5 (depending on the skew factor), rather than sector 2.
+
+- **How it Works in DOS 3.3**: The track layout of DOS 3.3 is skewed so that after reading one sector, the disk controller has just enough time to process the sector and be ready for the next one. This sector skew optimizes for the specific characteristics of the Apple II floppy drive's rotation speed.
+
+### **Sector Skewing in ProDOS**
+- **Block-Based System**: In ProDOS, even though it works at the level of 512-byte blocks, each block is still made up of two 256-byte sectors. So, when ProDOS reads a block, it’s really reading two sectors from the disk. Since ProDOS addresses the disk at the block level, these blocks are logically contiguous, but at the hardware level, you're still dealing with individual sectors. This means that **sector skewing is still necessary**, just as it was in DOS 3.3, because the drive mechanism has not changed.
+
+- **Block Access**: While ProDOS abstracts storage into blocks, the physical floppy drive can’t bypass the need to read the two sectors sequentially from the disk. This means the system still has to consider how much time it will take for the next sector to come around under the read/write head after reading the first sector in the block. So, **ProDOS continues to skew sectors** within blocks to ensure the next sector in a block is available for reading by the time the drive has processed the first sector.
+
+- **ProDOS’s Approach to Skewing**: The sector skew used by ProDOS differs from DOS 3.3, in part because ProDOS is designed with a more generalized disk access model. ProDOS aims for performance that works across multiple types of storage devices (like hard drives and RAM disks), whereas DOS 3.3 was designed specifically for 5.25-inch floppies. However, for 5.25-inch floppies, ProDOS maintains a sector skew to minimize rotational delay when reading the two sectors of a block.
+
+### **Why Sector Skewing Still Matters in ProDOS**:
+- **Floppy Drive Rotational Speed**: The floppy drives on Apple II machines spin at about 300 RPM (revolutions per minute), which translates to one revolution every 200 milliseconds. The Apple Disk II drive can read a 256-byte sector in about 15-20 milliseconds, so there’s always a need for sector skewing to ensure the next sector is available by the time the system is ready to read it.
+
+- **Mechanical Constraints**: Because the Apple II floppy drives are mechanical devices, there's a delay in reading consecutive sectors. Even though ProDOS reads two sectors at a time (since each block is made up of two sectors), the mechanical nature of the drive means that if the sectors were written sequentially, it could lead to wasted time while waiting for the second sector in a block to rotate back around.
+
+  By skewing the sectors within a block, ProDOS can minimize this rotational delay, ensuring that after reading one sector, the next sector is available to be read almost immediately.
+
+### **Differences in Sector Skewing Between DOS 3.3 and ProDOS**:
+- **DOS 3.3** uses a sector skew designed specifically to optimize the reading of individual sectors. Since files could be spread across different tracks and sectors, the system needed to optimize reading small chunks of data scattered across the disk.
+  
+- **ProDOS** optimizes at the block level, which means it skews sectors in a way that ensures efficient reading of **two sectors** at a time, minimizing delay between reading the two sectors that make up a block. While the exact skewing strategy differs from DOS 3.3, it still uses skewing to reduce waiting time between sector reads.
+
+### **Key Takeaways**:
+- **ProDOS does indeed still rely on sectors under the hood** when reading and writing to floppy disks. Blocks are made up of two 256-byte sectors, so the need for skewing hasn’t disappeared.
+- **Sector skewing is still necessary** in ProDOS because the mechanical limitations of the Apple II floppy drives remain the same, regardless of whether DOS 3.3 or ProDOS is being used.
+- The main difference between DOS 3.3 and ProDOS lies in how the skewing is implemented: DOS 3.3 optimizes for individual sector access, while ProDOS optimizes for block-based access.
+
+This subtle but important detail helps ensure that ProDOS can deliver better performance by reducing unnecessary delays between sector reads, even though it operates at a higher level of abstraction (blocks).
+
 
