@@ -10,3 +10,8 @@
 * [[CP-M Support]]
 
 * Want speedy access to images? Just try [[Setting up a TNFS Server]]
+
+# Other Guides To Platforms And Generally Good Information
+## Apple II
+* [[ChatGPT Ruminations on DOS]]
+*  [Weyhrich DOS Book for AppleII](https://www.apple2history.org/history/ah15/)
