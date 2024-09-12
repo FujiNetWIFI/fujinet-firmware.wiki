@@ -12,7 +12,7 @@
 * [Apple II Slots and FujiNet disk drive slots](#Apple-II-Slots-and-FujiNet-disk-drive-slots) – Oliver in Discord
 * [Apple IIc ROM Versions](#Apple-IIc-ROM-Versions) – Find out what ROM you have in your IIc
 * [ProDOS](#ProDOS) – So many versions, this is a list of all of them
-* [DOS Breakdown](##DOS3-vs-ProDOS) - a technical exploration of the differences in DOS for Apple 2
+* [DOS Breakdown](#DOS3-vs-ProDOS) - a technical exploration of the differences in DOS for Apple 2
 
 # FujiApple: the Apple II & III FujiNet
 
@@ -418,8 +418,8 @@ BASIC.SYSTEM:
 |ProDOS BASIC 1.5|06-May-93|basic.system-1.5.shk|
 
 
-## DOS3 vs ProDOS 
-- a technical exploration
+# DOS3 vs ProDOS 
+A technical exploration
 
 DOS 3.3 and ProDOS are two major disk operating systems for the Apple II series, and they differ significantly in how they handle data storage on floppy disks, particularly in the way they use disk sectors and blocks. Here's a technical comparison of the two:
 
