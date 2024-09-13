@@ -194,7 +194,7 @@ You can also find the FujiNet in your router’s list of connected devices, or b
 
 You can amend the FujiNet hostname if desired.
 
-[[/images/fn_full-web-ui-1.png]]
+![FujiApple 1 4 Web Interface](https://github.com/user-attachments/assets/121e6248-7b4d-4062-a2b9-905ac2e74e57)
 
 >**NOTE:** not all components of the web UI work with Apple II at this point.
 
