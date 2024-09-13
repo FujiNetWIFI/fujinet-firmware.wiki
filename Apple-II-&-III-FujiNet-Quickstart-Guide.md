@@ -190,7 +190,7 @@ For example, if your FujiNet’s IP address on your local network is “192.168.
 
 To find the FujiNet's IP address, use the “Show Config” option (press `[C]`)when in the main screen of the CONFIG program.
 
-You can also find the FujiNet in your router’s list of connected devices, or by its hostname (default: `FujiNet`, so you can usually navigate to `FujiNet.local`).
+You can also find the FujiNet in your router’s list of connected devices, or by its hostname (default: `FujiNet`, so you can usually navigate to [FujiNet.local](http://fujinet.local)).
 
 You can amend the FujiNet hostname if desired.
 
