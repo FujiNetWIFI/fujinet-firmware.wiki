@@ -1,3 +1,11 @@
+Get a FAT formatted SD card, 4 or 8GB is the best size. Too large and there are issues.
+
+make a new text file on the card named `fnconfig.ini` - lower case.
+
+Put the content of this below in the file.
+
+- change the wifi sid and pw for your local wifi
+
 ```
 [General]
 devicename=fujiMac
