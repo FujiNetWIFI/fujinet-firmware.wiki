@@ -1,9 +1,9 @@
-Build Fujinet Firmware on your Macintosh using just the terminal
+Build FujiNet Firmware on your Macintosh using just the terminal
 
-Tested on macOS Sonoma, 14, Sequioia, 15, with Apple Silicon M3 chip.
+Tested on macOS Sonoma (14)and Sequioia (15) with Apple Silicon M3 chip.
 
 
-# Install required Packages
+# Install required packages
 
 install brew - will install xcode command line tools (build-env) and allow easier package installation and management.
 
@@ -31,6 +31,7 @@ Note: you must install Rosetta2 in order to build with Cmake, as there is no App
 
 ```
 cd ~
+
 curl -fsSL -o get-platformio.py https://raw.githubusercontent.com/platformio/platformio-core-installer/master/get-platformio.py
 
 python ./get-platformio.py
@@ -65,8 +66,8 @@ git clone https://github.com/FujiNetWIFI/fujinet-firmware.git
 cd fujinet-firmware/
 ```
 
-## Find your local FN device on USB
-Ensure you have connected the FN via USB and it's powered on so the Mac can see it.
+## Find your local FujiNet device on USB
+Ensure you have connected the FujiNet via USB and it's powered on so the Mac can see it.
 
 ```
 $ ls -l /dev | grep tty.usb
@@ -100,7 +101,6 @@ Add:
 
 ```
 [env]
-
 upload_speed = 460800 ;921600
 upload_port = /dev/tty.usbserial-1140
 monitor_speed = 460800 ;921600
