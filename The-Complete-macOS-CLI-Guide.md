@@ -164,6 +164,13 @@ Retrieving maximum program size .pio/build/fujinet-atari-v1/firmware.elf
 ==== [SUCCESS] Took 65.36 seconds ======
 
 
+Quad Core i5 3.4Ghz 27" iMac:
+
+Retrieving maximum program size .pio/build/fujiapple-d32pro/firmware.elf
+...
+==== [SUCCESS] Took 73.67 seconds ======
+
+
 ARM - M3 Pro:
 
 Retrieving maximum program size .pio/build/fujinet-atari-v1/firmware.elf
