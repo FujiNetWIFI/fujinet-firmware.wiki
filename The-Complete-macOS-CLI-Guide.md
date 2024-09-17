@@ -1,6 +1,6 @@
 Build Fujinet Firmware on your Macintosh using just the terminal
 
-Tested on macOS Sonoma, 14.5, with Apple Silicon M3 chip.
+Tested on macOS Sonoma, 14, Sequioia, 15, with Apple Silicon M3 chip.
 
 
 # Install required Packages
