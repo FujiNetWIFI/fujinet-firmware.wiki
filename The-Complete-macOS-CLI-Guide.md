@@ -47,10 +47,10 @@ python -m pip install --upgrade pip setuptools
 ```
 
 
--  Ensure the pio command is in your PATH - for next time you want to build:
+-  Ensure the pio command is in your PATH every time you start a shell - for next time you want to build:
 
 ```
-export PATH=$PATH:~/.platformio/penv/bin
+echo 'export PATH=$PATH:~/.platformio/penv/bin' >> ~/.bashrc
 ```
 
 # Pull the FujiNet Firmware repo and get ready to build it
