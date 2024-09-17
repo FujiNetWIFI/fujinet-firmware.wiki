@@ -53,7 +53,6 @@ python -m pip install --upgrade pip setuptools
 cd ~/code
 
 git clone https://github.com/FujiNetWIFI/fujinet-firmware.git
-git clone https://github.com/FujiNetWIFI/fujinet-apps.git
 
 cd fujinet-firmware/
 ```
@@ -77,6 +76,15 @@ Setup a target platform with build.sh
 ```
  ~/code/fujinet-firmware (master) $ ./build.sh -s fujinet-atari-v1
 ```
+or
+```
+ ~/code/fujinet-firmware (master) $ ./build.sh -s fujiapple-rev0
+
+```
+
+depending on your platform target. Just run ./build.sh by itself and it will list all the targets at the end of its output.
+You must not use the `platformio-` or the `.ini` in the parameter above to create the platform build files.
+
 
 Now edit platform.local.ini that was created in the directory. 
 Add:
@@ -94,6 +102,8 @@ Change your device to match the output of you system.
 
 # Build the Target
 
+c will clean, b will build.
+
 ```
 ./build.sh -cb
 ```
@@ -101,6 +111,17 @@ Change your device to match the output of you system.
 [builds for the platform....]
 
 
+If there are no errors you must flash the firmware:
+
+```
+./build.sh -u
+```
+
+You can and should also monitor the output, you can also combine the options, this builds, flashes and monitors the output:
+
+```
+./build.sh -bum
+```
 
 # Debugging and Troubleshooting
 
