@@ -20,7 +20,7 @@ brew install cmake
 brew install mbedtls
 ```
 
-## Install Rosetta2
+## Install Rosetta2 (if on Apple Silicon)
 ```
 /usr/sbin/softwareupdate --install-rosetta --agree-to-license
 ```
@@ -80,12 +80,13 @@ Save the output for the ini file.
 Setup a target platform with build.sh
 
 ```
- ~/code/fujinet-firmware (master) $ ./build.sh -s fujinet-atari-v1
+ cd ~/code/fujinet-firmware
+ ./build.sh -s fujinet-atari-v1
 ```
 or
 ```
- ~/code/fujinet-firmware (master) $ ./build.sh -s fujiapple-rev0
-
+ cd ~/code/fujinet-firmware
+ ./build.sh -s fujiapple-rev0
 ```
 
 depending on your platform target. Just run ./build.sh by itself and it will list all the targets at the end of its output.
