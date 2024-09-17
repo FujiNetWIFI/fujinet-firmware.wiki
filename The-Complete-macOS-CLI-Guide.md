@@ -75,7 +75,7 @@ $ ls -l /dev | grep tty.usb
 Save the output for the ini file.
 
 
-## Edit the local.ini
+## Edit the platformio.local.ini
 
 Setup a target platform with build.sh
 
