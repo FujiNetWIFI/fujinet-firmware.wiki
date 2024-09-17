@@ -168,7 +168,7 @@ Quad Core i5 3.4Ghz 27" iMac:
 
 Retrieving maximum program size .pio/build/fujiapple-d32pro/firmware.elf
 ...
-==== [SUCCESS] Took 73.67 seconds ======
+==== [SUCCESS] Took 321.98 seconds ======
 
 
 ARM - M3 Pro:
