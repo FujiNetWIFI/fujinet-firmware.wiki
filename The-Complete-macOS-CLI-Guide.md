@@ -56,6 +56,8 @@ echo 'export PATH=$PATH:~/.platformio/penv/bin' >> ~/.bashrc
 # Pull the FujiNet Firmware repo and get ready to build it
 
 ```
+mkdir -p ~/code
+
 cd ~/code
 
 git clone https://github.com/FujiNetWIFI/fujinet-firmware.git
