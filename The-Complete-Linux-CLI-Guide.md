@@ -179,7 +179,7 @@ $ ./build.sh -s fujinet-atari-v1
 
 This produces a confirmation input to make sure you want to do this- type y and then RETURN...
 
->**NOTE:** Most “retail” FujiApples use the `fujiapple-rev0` target, even if the model is Rev1. If in doubt, check on the Discord or your supplier.
+>**NOTE:** Refer to [this guide to targets](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/Board-bring-up-for-FujiNet-Platform.IO-code#currently-supported-platforms) to aid selection of the target to use for your FujiNet.
 
 ```
 WARNING! This will potentially overwrite any local changes in /home/myusername/code/fujinet-firmware/platformio.local.ini
