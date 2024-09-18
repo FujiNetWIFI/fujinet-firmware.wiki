@@ -21,7 +21,7 @@ fujinet-atari-v1|Atari 8 Bit|Current|Official|
 fujinet-v1-8mb|Atari 8 Bit|Current|custom ESP32-DEVKITC 8MB flash|
 fujinet-atari-esp32-s3-wroom-1-n16r8|Atari 8 Bit|Prototype|custom ESP32-S3 WROOM N16R8 board|
 fujinet-adam-v1|Coleco ADAM|Current|Official|
-fujiapple-rev0|Apple II|Current|Official|
+fujiapple-rev0|Apple II|Current|Official (incl. Rev1 hardware)|
 fujiapple-d32pro|Apple II|Prototype|custom Lolin D32 Pro board|
 fujinet-coco-devkitc|Tandy CoCo|Current|Official|
 fujinet-coco-esp32-s3-wroom-1-n16r8|Tandy CoCo|Prototype|custom ESP32-S3 WROOM N16R8 board|
