@@ -1,4 +1,6 @@
-Welcome. It's 2023 and the production version of the #FujiNet firmware is being written in [Platform.IO](http://platformio.org/). FujiNet is available on five platforms now: Atari 8bit, Lynx, Apple II, ADAM and Virtually (for Atari emulation on PC). Commodore 64 work is close behind, and other platforms are spinning up quickly (PC-DOC, Spectrum, Macintosh). If you want to help work on them you'll need to build or purchase some hardware to bridge to your system and then bring up the latest version of the code on your hardware. We will try to cover all the things you need to do in the following documents.
+Welcome. It's 2024 and the production version of the #FujiNet firmware is being written in [Platform.IO](http://platformio.org/). FujiNet is available on five Offically supported platforms now: Atari 8bit, Apple II - III, ADAM, and CoCo. Virtual implementations exist for Atari (Altirra), Apple II (AppleWin and AppleWinLinux) Coco (many) and ADAM. 
+
+Commodore 64 work is still being ironed out, and other platforms are spinning up (Macintosh 68k, Foenix Retro). If you want to help work on them you'll need to build or purchase some hardware to bridge to your system and then bring up the latest version of the code on your hardware. We will try to cover all the things you need to do in the following documents.
 
 
 This section is now broken up into two documents:
