@@ -161,7 +161,7 @@ This works just as well on X86 Systems, you just don't need to install Rosetta.
 ## Benchmarks:
 
 ```
-Xeon E5 3.5Ghz:
+Xeon E5 3.5Ghz (Trashcan MacPro):
 
 Retrieving maximum program size .pio/build/fujinet-atari-v1/firmware.elf
 ...
@@ -175,10 +175,18 @@ Retrieving maximum program size .pio/build/fujiapple-d32pro/firmware.elf
 ==== [SUCCESS] Took 321.98 seconds ======
 
 
-ARM - M3 Pro:
+Apple Mac15,6 - ARM aka M3 MacBookPro:
 
 Retrieving maximum program size .pio/build/fujinet-atari-v1/firmware.elf
 ...
 ==== [SUCCESS] Took 11.92 seconds =========
-```
 
+
+Intel(R) Core(TM) i5-5250U CPU @ 1.60GHz
+(Macbook Air 11" running Ubuntu 24.04.1 LTS
+ 
+Retrieving maximum program size .pio/build/fujiapple-rev0/firmware.elf
+...
+====== [SUCCESS] Took 68.92 seconds =======
+
+```
