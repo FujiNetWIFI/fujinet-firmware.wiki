@@ -17,8 +17,7 @@ This is the one to read:
 * To setup and use with the new 6x PIO - [[pio 6 x howto]]
 
 ## Alternate Directions
-* If you want to skip using an IDE (Visual Studio Code) and just install from a UNIX shell:
-[The Complete Linux cli-only install and setup guide](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/The-Complete-Linux-CLI-Guide)
+* If you want to skip using an IDE (Visual Studio Code) and just install from a UNIX shell, go to [[The Complete Linux CLI Guide]]
 
 
 ## Already have a Build Env and just want to run a build?
