@@ -11,3 +11,28 @@ This section is now broken up into two documents:
 
 Clearly you'll need working hardware first, unless you are working on the virtual FujiNet system for Atari 8bits (FujiNet-PC coupled with the Altirra Emulation). For that platform see [[Platform Virtual FujiNet]].
 
+# Currently Supported Platforms
+
+| Platform ID | Supported Systems | 
+|-------------|-------------------|
+|fujiapple-d32pro|Apple II - custom Lolin D32 Pro board|
+fujiapple-rev0|Apple II (Official)|
+fujimac-rev0|Macintosh 128, 512, Plus, SE|
+fujinet-adam-v1|Coleco Adam|
+fujinet-atari-esp32-s3-wroom-1-n16r8|Atari - custom ESP32-S3 WROOM N16R8 board|
+fujinet-atari-v1|Atari (Official)|
+fujinet-coco-devkitc|Tandy Color Computer|
+fujinet-coco-esp32-s3-wroom-1-n16r8|Tandy Color Computer - custom ESP32-S3 WROOM N16R8 board|
+fujinet-coco-esp32-s3-wroom-1-n8r8|Tandy Color Computer - custom ESP32-S3 WROOM N8R8 board|
+fujinet-coco-lolin-d32-dw|Tandy Color Computer - Lolin D32 Pro board|
+fujinet-cx16|???|
+fujinet-foenix-lolin-d32-dw|Foenix 256|
+fujinet-heathkit-h89|Heathkit H89|
+fujinet-iec-fujiapple|Commodore VIC20, C64, C128 - Apple dev board|
+fujinet-iec-lolin-d32|Commodore VIC20, C64, C128 - Lolin D32 Pro board|
+fujinet-iec-nugget|Commodore VIC20, C64, C128 (Official)
+fujinet-lynx-prototype|Atari Lynx Prototype|
+fujinet-rc2014spi-rev0|RC2014|
+fujinet-rs232-rev0|Serial RS-232|
+fujinet-s100-v1-8mb|S-100 Systems|
+fujinet-v1-8mb|???|
