@@ -24,7 +24,7 @@ brew install mbedtls
 ```
 /usr/sbin/softwareupdate --install-rosetta --agree-to-license
 ```
-Note: you must install Rosetta2 in order to build with Cmake, as there is no Apple Silicon cmake target as of 2024.
+>**NOTE:** you must install Rosetta2 in order to build with Cmake, as there is no Apple Silicon cmake target as of 2024.
 
 
 ## Install PIO - Platform IO
