@@ -95,7 +95,7 @@ or
 depending on your platform target. Just run ./build.sh by itself and it will list all the targets at the end of its output.
 You must not use the `platformio-` or the `.ini` in the parameter above to create the platform build files.
 
->**NOTE:** Most “retail” FujiApples use the `fujiapple-rev0` target, even if the model is Rev1. If in doubt, check on the Discord or your supplier.
+>**NOTE:** Refer to [this guide to targets](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/Board-bring-up-for-FujiNet-Platform.IO-code#currently-supported-platforms) to aid selection of the target to use for your FujiNet.
 
 
 Now edit platform.local.ini that was created in the directory. 
