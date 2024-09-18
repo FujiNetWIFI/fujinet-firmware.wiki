@@ -54,7 +54,7 @@ I had to install FujiNet-PC under Windows10 to run Altirra directly for some tes
 
 My build command for FujiNet-PC was for the Atari version: `build.sh -cp ATARI`
 
-Note: you can also build for Apple2 with: `build.sh -cp APPLE`
+>**NOTE:** you can also build for Apple2 with: `build.sh -cp APPLE`
 
 ```
 sudo apt-get update
@@ -115,7 +115,9 @@ Now we have PIO installed we should clone the FujiNet firmware repo.
 If you are going to never add or modify the code and simply want to build it then you can just clone from the FujiNet repo directly. If you are interested in modifying or working on it you should fork the repo and then clone your fork locally. Work should be done in new branches on your fork and then pull requests used to contribute you code back to the main repo..
 
 
-I keep all my github repos in a sub-folder called 'code' as you see below. Feel free to use whatever folder structure you are comfortable with. Note: The PIO installation should always be from your home directory top-level, the FujiNet code repo can be anywhere.
+I keep all my github repos in a sub-folder called 'code' as you see below. Feel free to use whatever folder structure you are comfortable with.
+
+>**NOTE:** The PIO installation should always be from your home directory top-level, the FujiNet code repo can be anywhere.
 
 ```
 mkdir code
@@ -176,6 +178,8 @@ $ ./build.sh -s fujinet-atari-v1
 ```
 
 This produces a confirmation input to make sure you want to do this- type y and then RETURN...
+
+>**NOTE:** Most “retail” FujiApples use the `fujiapple-rev0` target, even if the model is Rev1. If in doubt, check on the Discord or your supplier.
 
 ```
 WARNING! This will potentially overwrite any local changes in /home/myusername/code/fujinet-firmware/platformio.local.ini
