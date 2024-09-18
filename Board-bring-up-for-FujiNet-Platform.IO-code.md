@@ -36,13 +36,13 @@ fujinet-coco-esp32-s3-wroom-1-n8r8		| Tandy Color Computer	| - custom ESP32-S3 W
 fujinet-coco-lolin-d32-dw				| Tandy Color Computer 	| - Lolin D32 Pro board|
 
 
-## Older, One off
+## Older, One off Boards
+Not Generally Used
 
 | Platform ID | Supported Systems | 
 |-------------|-------------------|
-fujiapple-d32pro|Apple II - custom Lolin D32 Pro board|
+fujiapple-d32pro|Apple II - custom Lolin D32 Pro board (FozzTexx)|
 fujinet-atari-esp32-s3-wroom-1-n16r8|Atari - custom ESP32-S3 WROOM N16R8 board|
-fujinet-atari-v1|Atari (Official)|
 ffujinet-cx16|???|
 fujinet-heathkit-h89|Heathkit H89|
 fujinet-iec-fujiapple|Commodore VIC20, C64, C128 - Apple dev board|
