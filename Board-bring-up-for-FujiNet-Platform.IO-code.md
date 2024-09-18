@@ -13,6 +13,52 @@ Clearly you'll need working hardware first, unless you are working on the virtua
 
 # Currently Supported Platforms
 
+
+## What is used Sep 2024
+
+| Platform ID | Supported Systems | Notes |
+|-------------|-------------------|-------|
+fujiapple-rev0							| Apple II/III (Official)  	  | Apple Official
+fujimac-rev0							| Macintosh Pre-SCSI		  | Mac Proto, uses 2040 |
+fujinet-adam-v1							| Coleco ADAM	              | ADAM  Offical        |
+fujinet-atari-v1						| Atari     			      | Atari Offical        |
+fujinet-foenix-lolin-d32-dw				| Foenix 256				  | Uses drivewire coco, but D32 board |
+fujinet-iec-lolin-d32					| Commodore VIC20, C64, C128  | Lolin D32 Pro board - meatloaf |
+fujinet-iec-nugget						| Commodore VIC20, C64, C128  | Uses the D32 w/ Video Plug to IEC |
+
+## CoCo Land
+
+| Platform ID | Supported Systems | Notes |
+|-------------|-------------------|-------|
+fujinet-coco-devkitc					| Tandy Color Computer	| ? |
+fujinet-coco-esp32-s3-wroom-1-n16r8		| Tandy Color Computer 	|- custom ESP32-S3 WROOM N16R8 board|
+fujinet-coco-esp32-s3-wroom-1-n8r8		| Tandy Color Computer	| - custom ESP32-S3 WROOM N8R8 board|
+fujinet-coco-lolin-d32-dw				| Tandy Color Computer 	| - Lolin D32 Pro board|
+
+
+## Older, One off
+
+| Platform ID | Supported Systems | 
+|-------------|-------------------|
+fujiapple-d32pro|Apple II - custom Lolin D32 Pro board|
+fujinet-atari-esp32-s3-wroom-1-n16r8|Atari - custom ESP32-S3 WROOM N16R8 board|
+fujinet-atari-v1|Atari (Official)|
+ffujinet-cx16|???|
+fujinet-heathkit-h89|Heathkit H89|
+fujinet-iec-fujiapple|Commodore VIC20, C64, C128 - Apple dev board|
+fujinet-lynx-prototype|Atari Lynx Prototype|
+fujinet-rc2014spi-rev0|RC2014|
+fujinet-rs232-rev0|Serial RS-232|
+fujinet-s100-v1-8mb|S-100 Systems|
+fujinet-v1-8mb|???|
+
+
+
+
+----
+
+# Currently Supported Platforms
+
 | Platform ID | Supported Systems | 
 |-------------|-------------------|
 |fujiapple-d32pro|Apple II - custom Lolin D32 Pro board|
