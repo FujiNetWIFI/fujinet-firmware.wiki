@@ -1,11 +1,11 @@
-Build FujiNet Firmware on your Macintosh using just the terminal
+Build FujiNet Firmware on your Macintosh using just the terminal.
 
-Tested on macOS Sonoma (14)and Sequioia (15) with Apple Silicon M3 chip.
+Tested on macOS Sonoma (14) with Intel Core i5 and Apple Silicon M3 chip, and Sequoia (15) with Apple Silicon M3 chip.
 
 
 # Install required packages
 
-install brew - will install xcode command line tools (build-env) and allow easier package installation and management.
+Install brew - will install xcode command line tools (build-env) and allow easier package installation and management.
 
 ```
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -26,8 +26,7 @@ brew install mbedtls
 ```
 >**NOTE:** you must install Rosetta2 in order to build with Cmake, as there is no Apple Silicon cmake target as of 2024.
 
-
-## Install PIO - Platform IO
+## Install PIO (Platform IO)
 
 ```
 cd ~
@@ -47,8 +46,7 @@ python -m pip install Jinja2
 python -m pip install --upgrade pip setuptools
 ```
 
-
--  Ensure the pio command is in your PATH every time you start a shell - for next time you want to build:
+Ensure the pio command is in your PATH every time you start a shell - for next time you want to build:
 
 ```
 echo 'export PATH=$PATH:~/.platformio/penv/bin' >> ~/.bashrc
@@ -77,6 +75,7 @@ $ ls -l /dev | grep tty.usb
 
 Save the output for the ini file.
 
+>**NOTE:** This number may change across connections and reboots - check this each time you connect your FujiNet to your Mac.
 
 ## Edit the platformio.local.ini
 
@@ -97,9 +96,7 @@ You must not use the `platformio-` or the `.ini` in the parameter above to creat
 
 >**NOTE:** Refer to [this guide to targets](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/Board-bring-up-for-FujiNet-Platform.IO-code#currently-supported-platforms) to aid selection of the target to use for your FujiNet.
 
-
-Now edit platform.local.ini that was created in the directory. 
-Add:
+Now edit platform.local.ini that was created in the directory by adding:
 
 ```
 [env]
@@ -109,11 +106,11 @@ monitor_speed = 460800 ;921600
 monitor_port = /dev/tty.usbserial-1140
 ```
 
-Change your device to match the output of you system.
+Change your device to match the output of your system [found above](./#find-your-local-fujinet-device-on-usb).
 
 # Build the Target
 
-c will clean, b will build.
+`c` will clean, `b` will build.
 
 ```
 ./build.sh -cb
@@ -121,14 +118,13 @@ c will clean, b will build.
 
 [builds for the platform....]
 
-
 If there are no errors you must flash the firmware:
 
 ```
 ./build.sh -u
 ```
 
-You can and should also monitor the output, you can also combine the options, this builds, flashes and monitors the output:
+You can and should also monitor the output, you can also combine the options - this builds, flashes and monitors the output:
 
 ```
 ./build.sh -bum
@@ -156,7 +152,7 @@ Tools & Toolchains          8
 
 ```
 
-This works just as well on X86 Systems, you just don't need to install Rosetta.
+This works just as well on x86 Systems, you just don't need to install Rosetta.
 
 ## Benchmarks:
 
