@@ -1,5 +1,5 @@
 
-To facilitate network functionality on #FujiNet, an N: Device has been created. It provides an easy way to access a variety of network protocols, including:
+To facilitate network functionality on FujiNet, an N: Device has been created. It provides an easy way to access a variety of network protocols, including:
 
 * TCP
 * UDP
@@ -18,7 +18,7 @@ You can find DOS disks preconfigured with the N: device handler at TNFS server *
 Once loaded, a banner is shown, and the handler is positioned into memory directly at MEMLO, altering it to protect it during use. The handler also protects itself so that it is re-initialized at reset. The banner is re-shown at reset to indicate that it is still available.
 
 ```
-#FUJINET READY
+FUJINET READY
 ```
 
 ## Smoke Testing the N: device
@@ -26,7 +26,7 @@ Once loaded, a banner is shown, and the handler is positioned into memory direct
 N: Device operation can quickly be verified by using it to load a piece of software. For example, from BASIC:
 
 ```
-#FUJINET READY 
+FUJINET READY 
 
 READY
 RUN "N:HTTP://FUJINET-TESTING.IRATA.ONLINE/BLACKJACK.BAS"
@@ -40,7 +40,7 @@ If you instead see:
 ERROR-    130
 ```
 
-The N: device handler is not loaded! Read the previous section titled "**Loading the N: Device**" and confirm the `#FUJINET READY` banner displays on boot.
+The N: device handler is not loaded! Read the previous section titled "**Loading the N: Device**" and confirm the `FUJINET READY` banner displays on boot.
 
 If you see:
 
@@ -56,7 +56,7 @@ If you see:
 ERROR-   21
 ```
 
-or another error, please let one of the #FujiNet team know.
+or another error, please let one of the FujiNet team know.
 
 ## The N: Devicespec
 
@@ -82,11 +82,11 @@ In detail:
 
 In addition, the N: device has the concept of a "current directory" or "prefix" which can be specified by the user to automatically be pre-pended to the user's input. This can save a significant amount of typing for long protocol addresses.
 
-For example, The prefix for N: could be set to `HTTP://ATARI-APPS.IRATA.ONLINE/`, and when the user attempts to retrieve `N:BURIEDBU.COM`, the #FujiNet will automatically resolve the devicespec to: `N:HTTP://ATARI-APPS.IRATA.ONLINE/BURIEDBU.COM`. The NCD tool, as documented later, can be used to set this value. 
+For example, The prefix for N: could be set to `HTTP://ATARI-APPS.IRATA.ONLINE/`, and when the user attempts to retrieve `N:BURIEDBU.COM`, the FujiNet will automatically resolve the devicespec to: `N:HTTP://ATARI-APPS.IRATA.ONLINE/BURIEDBU.COM`. The NCD tool, as documented later, can be used to set this value. 
 
 ## Protocols
 
-The purpose of the N: device is to make it possible for the Atari computer to talk various protocols by using the #FujiNet to provide an I/O channel that the Atari can understand. Since there are many different network protocols in use on the Internet, the goal here is to provide as many of these as possible so that the Atari can easily talk to a wide variety of hosts on the network.
+The purpose of the N: device is to make it possible for the Atari computer to talk various protocols by using the FujiNet to provide an I/O channel that the Atari can understand. Since there are many different network protocols in use on the Internet, the goal here is to provide as many of these as possible so that the Atari can easily talk to a wide variety of hosts on the network.
 
 The most basic of these are the TCP and UDP protocols, which provide the lowest level of communication possible on TCP/IP.  Other, higher level protocols try to help take care of mundane details involved in working with TCP and UDP to either abstract them for filesystem use, or to make them easier to target program development.
 
@@ -169,7 +169,7 @@ Since UDP doesn't explicitly establish connections between hosts, the source add
 
 ### HTTP/HTTPS
 
-With this protocol, #Fujinet can utilize most of the common HTTP operations such as GET, POST, PUT, and DELETE. This means that the Atari can, through the N: device, read or even write files stored on a web server.
+With this protocol, FujiNet can utilize most of the common HTTP operations such as GET, POST, PUT, and DELETE. This means that the Atari can, through the N: device, read or even write files stored on a web server.
 
 If HTTPS is specified, then an encrypted TLS (née SSL) connection is negotiated. This allows the Atari to communicate with secure web sites and services.
 
@@ -190,7 +190,7 @@ N:HTTP://ATARI-APPS.IRATA.ONLINE/BURIEDBU.COM
 ```
 
 >[!note]
->HTTPS connections incur a slight pause on open, as the #FujiNet needs to negotiate encryption with the host.
+>HTTPS connections incur a slight pause on open, as the FujiNet needs to negotiate encryption with the host.
 
 ### FTP
 
@@ -391,7 +391,7 @@ The FROM and TO devicespecs must be separated by a comma. You may optionally pla
 >[!important]
 >The FROM and TO paths must correspond to valid devicespecs. For N: devicespecs, the directory prefix is utilized.
 
-Since the NCOPY command talks directly to the #FujiNet over SIO, it attempts to send and receive data with N: file systems in large 16 kilobyte chunks, making file copies marginally faster. As with the other N utilities, NDEV does not need to be present in memory.
+Since the NCOPY command talks directly to the FujiNet over SIO, it attempts to send and receive data with N: file systems in large 16 kilobyte chunks, making file copies marginally faster. As with the other N utilities, NDEV does not need to be present in memory.
 
 #### Copying from a CIO device, such as D:, to an N: device
 
@@ -448,7 +448,7 @@ Currently, the NCOPY utility does not support wildcards. They will be supported 
 
 ### NDEL
 
-NDEL can be used to delete files from network resources. Like the other N: tools, it can be used without NDEV being present, as it talks directly to the #FujiNet over SIO.
+NDEL can be used to delete files from network resources. Like the other N: tools, it can be used without NDEV being present, as it talks directly to the FujiNet over SIO.
 
 As with the other N: tools, if a parameter is not specified, one is asked for interactively.
 
