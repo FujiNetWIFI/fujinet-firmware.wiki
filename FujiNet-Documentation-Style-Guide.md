@@ -1,4 +1,5 @@
->***NOTE:** Early WIP to record some notes on proposed documentation styles. - europlus*
+>[!NOTE]
+>*Early WIP to record some notes on proposed documentation styles. - europlus*
 
 # Rationale
 
@@ -13,7 +14,7 @@ As a project by and for the users, it’s important FujiNet documentation author
 This document is primarily focused on how to consistently present information relating to the FujiNet project using the [GitHub Markdown](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github) implementation in the FujiNet Wiki.
 
 # Basics
-## Dating Information
+## Time-sensitive or Time-referenced Information
 If referring to any relational time basis (“currently”, “now”, etc.), consider putting a parenthetical timeframe to allow that information to be assessed open its currency.
 
 For example, instead of saying:
@@ -31,20 +32,20 @@ or
 Months and years may be abbreviated (e.g. “Sep 24”) when in parentheses.
 
 ## Notes
->[!NOTE]
->To be revised using [these available callout/note styles](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts). - europlus
 ### Important Information/Callouts
 When presenting a Note, consider it an important callout of information which might otherwise be easily overlooked, or not obvious.
 
 The basic note format in the FujiNet Wiki uses the following Markdown code format:
 
 ```
->**NOTE:** This is important information.
+>[!NOTE]
+>This is important information.
 ```
 
 which displays as:
 
->**NOTE:** This is important information.
+>[!NOTE]
+>This is important information.
 
 This layout easily allows Notes to visually stand out from standard text, as a callout to their importance. Bolding and capitalising “NOTE” further highlights the callout.
 
@@ -56,14 +57,49 @@ Sometimes an author would like to comment on the material in the Wiki page witho
 This can be achieved by a variation of the above Informational Note format by using the following Markdown:
 
 ```
->***NOTE:** This is a comment by the author. - authorname*
+>[!NOTE]
+>*This is a comment by the author. - authorname*
 ```
 
 which displays as:
 
->***NOTE:** This is a comment by the author. - authorname*
+>[!NOTE]
+>*This is a comment by the author. - authorname*
 
 The whole Note is in *italic*, in addition to the usual callout nature and bold "**NOTE:**" text, and the author of the note (as there may be several authors on any given page) attributes the note to themself.
+
+### Other Note Types
+GitHub’s Markdown interpreter has some additional note types which can be used to differentiate Notes based on their intent/content:
+
+```
+> [!TIP]
+> Helpful advice for doing things better or more easily.
+```
+renders as:
+> [!TIP]
+> Helpful advice for doing things better or more easily.
+
+```
+> [!IMPORTANT]
+> Key information users need to know to achieve their goal.
+```
+renders as:
+> [!IMPORTANT]
+> Key information users need to know to achieve their goal.
+```
+> [!WARNING]
+> Urgent info that needs immediate user attention to avoid problems.
+```
+renders as:
+> [!IMPORTANT]
+> Key information users need to know to achieve their goal.
+```
+> [!CAUTION]
+> Advises about risks or negative outcomes of certain actions.
+```
+renders as:
+> [!CAUTION]
+> Advises about risks or negative outcomes of certain actions.
 
 ## Numbered Lists
 Markdown makes numbered lists super easy - just prepend each line with a number followed by a period.
