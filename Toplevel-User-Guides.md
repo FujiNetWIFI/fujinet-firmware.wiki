@@ -17,8 +17,12 @@
   1. [[FujiNet Flasher]]
   1. [[FujiNet CLI Flasher]]
 
-* [[CP-M Support]]
+# Using CPM
+Fujinet comes with a working CPM 1.1 implementation running as an emulation. There are specific ways you access that which are covered in the documents.
+  * [[CP-M Support]]
 
+# Using BBSes
+You can use FujiNet to load software to access BBSes or use FujiNet to run a BBS. These are covered in this section.
 * [[BBS]]
   * [[Connecting to a BBS]]
   * [[Deploying your Favorite BBS]]
