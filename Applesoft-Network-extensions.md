@@ -129,7 +129,7 @@ Where:
 1000 &NREAD 0, BUF$, 128
 ```
 
->*(**NOTE:** I really want a network analog for INPUT, where we can get e.g. multiple comma separated values into variables easily, but this may be a bridge way too far -thom)*
+>***NOTE:** I really want a network analog for INPUT, where we can get e.g. multiple comma separated values into variables easily, but this may be a bridge way too far - thom*
 
 ## &amp;NWRITE unit, var$, len
 
