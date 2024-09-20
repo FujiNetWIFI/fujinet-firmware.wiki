@@ -29,7 +29,7 @@ apt-get install build-essential
 Which also adds a bunch of useful things.
 
 ## For Ubuntu users
-NOTE:  You need to add yourself to the dialout group and reboot
+>**NOTE:** You need to add yourself to the dialout group and reboot
 
 ```
 sudo adduser $USER dialout
