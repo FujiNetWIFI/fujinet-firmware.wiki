@@ -1,6 +1,4 @@
-NOTE: Work in progress
-<br><br>
-
+>***NOTE:** Work in progress - Jeff P.*
 
 It is beyond the scope of this initial "getting started" document to provide detailed steps of building FujiNet-PC for the CoCo or even how to build/install the CoCo emulators mentioned.  Additional detailed information may be added to this wiki over time.
 
