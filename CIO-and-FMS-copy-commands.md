@@ -99,7 +99,7 @@ and will open IOCB #2 for writing with the following filename
 D2:TEST2
 ```
 
-'''note:''' that there is no period in the TEST2 filename, copy doesn't add one in this case.
+>**NOTE:** There is no period in the TEST2 filename, copy doesn't add one in this case.
  
 OS/A+ 4.1
 =========
