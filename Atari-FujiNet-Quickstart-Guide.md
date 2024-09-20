@@ -47,7 +47,7 @@ With the SIO plug (which connects to your Atari) facing you, you will see:
 * Micro-SD card slot (local disk image and configuration storage)
   * tension-mounted (as opposed to spring-loaded)
   * insert with metal contacts facing you / facing the Atari
-  * NOTE: The Micro-SD card **MUST** be formatted as FAT32
+  * **NOTE:** The Micro-SD card **MUST** be formatted as FAT32
     * It is best to use a Micro-SD card that is <= 32GB in size, as there have been problems reported with larger cards. A 2GB card is more than big enough for just about anything you may need
 
 ## On the front
@@ -64,9 +64,9 @@ With the SIO plug (which connects to your Atari) facing you, you will see:
 * Plug the #FujiNet firmly into your Atari's SIO peripheral port
 * For now, do not plug anything into the #FujiNet's SIO receptacle
 * Optionally, provide power to the #FujiNet via a USB cable
-  * **Note:** Atari 400/800 systems (or XLs & XEs running the 800 OS) currently need to supply power to the #FujiNet. This is because the #FujiNet doesn't come online fast enough.
+  * **NOTE:** Atari 400/800 systems (or XLs & XEs running the 800 OS) currently need to supply power to the #FujiNet. This is because the #FujiNet doesn't come online fast enough.
     * In feedback to the ANTIC Podcast, Randy Gill suggested simply powering on the 800 while holding `[Start]`, to ask the Atari to attempt to boot off of cassette. Once #FujiNet is fully power up and running, hit `[Reset]` to reboot, and the Atari should boot into #FujiNet's CONFIG tool.
-  * **Note:** Also, If you connect external power to your #FujiNet, it will keep settings active, such as the disks you've mounted. If you need to keep disks mounted between boots, you should power the #FujiNet externally.
+  * **NOTE:** Also, If you connect external power to your #FujiNet, it will keep settings active, such as the disks you've mounted. If you need to keep disks mounted between boots, you should power the #FujiNet externally.
 
 * Make sure the #FujiNet's power switch is in the "On" position (up).
 
@@ -91,7 +91,7 @@ With the SIO plug (which connects to your Atari) facing you, you will see:
     <img src="https://i.imgur.com/YeiZQhv.png" alt="Host and Slot" width="400px">
 * Now you can add hosts and then map some disk images to virtual drive slots.
 
-**PLEASE NOTE**: FujiNet is powered by the Expressif "ESP32" chipset, which works on 2.4GHz WiFi networks **ONLY**.  If you are using a "mixed" 2.4GHz/5GHz WiFi network (using both radio bands with the same SSID), you **MAY** have problems connecting your FujiNet device with other devices on the network.  If you have problems doing any of the following with your FujiNet device:
+>**IMPORTANT NOTE**: FujiNet is powered by the Expressif "ESP32" chipset, which works on 2.4GHz WiFi networks **ONLY**.  If you are using a "mixed" 2.4GHz/5GHz WiFi network (using both radio bands with the same SSID), you **MAY** have problems connecting your FujiNet device with other devices on the network.  If you have problems doing any of the following with your FujiNet device:
 
 * Testing connectivity to the IP address of your FujiNet device using "ping" (ICMP) from another host on the same network (Check the **[C]onfig** screen for the current IP address of your FujiNet device)
 * Connecting to a TNFS server on your WiFi network
