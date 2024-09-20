@@ -1,13 +1,13 @@
 ## For this test, you will need
 
 * Atari
-* #FujiNet
+* FujiNet
 * Working WiFi Connection
 * atari-apps.irata.online in an available host slot.
 
 ## Steps
 
-1. Power on #FujiNet
+1. Power on FujiNet
 2. Power on Atari
 3. Wait for CONFIG to boot.
 4. In Hosts, select atari-apps.irata.online host slot.
