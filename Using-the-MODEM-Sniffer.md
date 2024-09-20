@@ -1,4 +1,4 @@
-#FujiNet provides a Modem Sniffer log, which can be enabled or disabled to capture MODEM traffic to the **modem_sniffer.txt** file on the SD card. **An SD Card Must Be Inserted.**
+FujiNet provides a Modem Sniffer log, which can be enabled or disabled to capture MODEM traffic to the **modem_sniffer.txt** file on the SD card. **An SD Card Must Be Inserted.**
 
 ## Enabling/Disabling the Modem Sniffer via AT commands
 
