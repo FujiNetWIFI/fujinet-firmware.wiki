@@ -194,7 +194,7 @@ The consonants are also divided into two groups: voiced and unvoiced. The voiced
 | UN      | functi**on** (= ASN)
 | Q       | kitt-en (glottal stop)
 
-**NOTE:** The symbol for the 'H' sound is **/H**. A glottal stop is a forced stoppage of sound.
+>**NOTE:** The symbol for the 'H' sound is **/H**. A glottal stop is a forced stoppage of sound.
 
 On the phoneme chart, you will notice six phonemes -- YX, WX, RX, LX, /X, and DX -- which are described as being used by S.A.M.'s rule system. However, they have been provided with letter codes so that you may experiment with these special sounds directly. YX and WX are weaker versions of Y and W. RX and LX are smooth gliding versions of R and L. /X is the "h" sound in "who", and DX is the quick flap of the tongue on the upper palate as in the word "pity".
 
