@@ -92,7 +92,7 @@ The most basic of these are the TCP and UDP protocols, which provide the lowest 
 
 What follows is a short description of each protocol and the devicespecs used for each.
 
-**Note:** The N: devicespecs resemble URI's used in protocols like HTTP, and in fact that is precisely what they are. It was decided that this was the best way to accomodate the parameters of a wide variety of protocols in a very efficient manner.
+>**NOTE:** The N: devicespecs resemble URI's used in protocols like HTTP, and in fact that is precisely what they are. It was decided that this was the best way to accomodate the parameters of a wide variety of protocols in a very efficient manner.
 
 ### TCP
 
@@ -100,7 +100,7 @@ This protocol can be used to open up a connection to a TCP socket specified by h
 
 TCP (Transmission Control Protocol) connections are stream oriented, the TCP/IP network does all of the hard work of ensuring that data sent via this method arrives from one host to another not only reliably, but also in the correct order.
 
-**Note:** Due to resource limitations, there is a maximum of 4 simultaneous TCP connections. An error will be returned if more than this many TCP cconnections are attempted simultaneously.
+>**NOTE:** Due to resource limitations, there is a maximum of 4 simultaneous TCP connections. An error will be returned if more than this many TCP cconnections are attempted simultaneously.
 
 #### Client 
 
@@ -187,7 +187,7 @@ To retrieve the file BURIEDBU.COM from HTTP host ATARI-APPS.IRATA.ONLINE, use th
 N:HTTP://ATARI-APPS.IRATA.ONLINE/BURIEDBU.COM
 ```
 
-**Note:** HTTPS connections incur a slight pause on open, as the #FujiNet needs to negotiate encryption with the host.
+>**NOTE:** HTTPS connections incur a slight pause on open, as the #FujiNet needs to negotiate encryption with the host.
 
 ### FTP
 
@@ -385,7 +385,7 @@ Allowing you to enter the copy parameters.
 
 The FROM and TO devicespecs must be separated by a comma. You may optionally place a space after the comma.
 
-**Note:** The FROM and TO paths must correspond to valid devicespecs. For N: devicespecs, the directory prefix is utilized.
+>**NOTE:** The FROM and TO paths must correspond to valid devicespecs. For N: devicespecs, the directory prefix is utilized.
 
 Since the NCOPY command talks directly to the #FujiNet over SIO, it attempts to send and receive data with N: file systems in large 16 kilobyte chunks, making file copies marginally faster. As with the other N utilities, NDEV does not need to be present in memory.
 
@@ -486,7 +486,7 @@ This would rename FOO.TXT to BAR.TXT on the TNFS server called TMA-1.
 
 ### NLOAD
 
-**NOTE:** This tool isn't written yet, but will be soon.
+>**NOTE:** This tool isn't written yet, but will be soon.
 
 This tool will allow you to load a binary file from an N: device and execute it. Its only parameter is a valid N: devicespec to the desired binary file.
 
