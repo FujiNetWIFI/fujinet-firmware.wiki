@@ -6,7 +6,8 @@ This is a command for Devices $71-$78 - The N: Device (see [[SIO-Commands-for-De
 
 Close the N: device pointed to by DUNIT. This immediately closes the protocol instance on the ESP, which does any housekeeping required, such as closing connections and deallocating buffers. 
 
->**NOTE:** This does not automatically flush any pending write buffers. You must do that yourself, at this level.
+>[!warning]
+>This does not automatically flush any pending write buffers. You must do that yourself, at this level.
 
 ## Parameters
 
