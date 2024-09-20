@@ -1,4 +1,4 @@
-#FujiNet Implements a wide variety of printers, rendering out to a format that can easily be read and printed from a modern PC, using the built-in web browser.
+FujiNet Implements a wide variety of printers, rendering out to a format that can easily be read and printed from a modern PC, using the built-in web browser.
 
 Only the printer that handles inverse characters is the ATASCII Printer.
 
