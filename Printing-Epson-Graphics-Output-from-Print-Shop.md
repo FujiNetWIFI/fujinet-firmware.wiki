@@ -1,7 +1,7 @@
 ## For this test, you will need
 
 * Atari Computer
-* #FujiNet
+* FujiNet
 * Working WiFi connection
 * atari-apps.irata.online should be in a host slot.
 
