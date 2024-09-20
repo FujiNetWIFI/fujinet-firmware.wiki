@@ -27,7 +27,7 @@ With this mode:
 
 ### AUX2 = COLLECT HEADERS
 
-Use this mode as the first step in retrieving headers from an HTTP response. Each header requested is written one line at a time, terminated by an ATASCII EOL ($9B). The #FujiNet will retrieve exactly the headers written in this mode, in the order in which they are written.
+Use this mode as the first step in retrieving headers from an HTTP response. Each header requested is written one line at a time, terminated by an ATASCII EOL ($9B). The FujiNet will retrieve exactly the headers written in this mode, in the order in which they are written.
 
 With this mode:
 * STATUS does not return anything meaningful, as it is a write only mode.
@@ -36,7 +36,7 @@ With this mode:
 
 ### AUX2 = GET HEADERS
 
-Causes the #FujiNet to retrieve the HTTP headers, and send each one, one line at a time, over the channel. **This causes the HTTP transaction to occur.**
+Causes the FujiNet to retrieve the HTTP headers, and send each one, one line at a time, over the channel. **This causes the HTTP transaction to occur.**
 
 With this mode:
 * STATUS returns the number of bytes for the next header value, including the ATASCII EOL.
