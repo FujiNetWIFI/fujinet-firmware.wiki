@@ -5,7 +5,7 @@ SP-over-SLIP can be used on any medium providing a transparent, duplex, lossless
 SP-over-SLIP strictly consists of request/response packets. Every packet is encapsulated in a [SLIP](https://en.wikipedia.org/wiki/Serial_Line_Internet_Protocol) frame for two reasons:
 
 1. SLIP frames allow to detect packet boundaries without parsing the (variable sized) packets.
-2. SLIP frames allow to detect incomplete packets caused by an Apple II Reset during packet transmission.
+1. SLIP frames allow to detect incomplete packets caused by an Apple II Reset during packet transmission.
 
 Every request/response packet starts with a Request Sequence Number for this reason: An Apple II Reset after sending a request but before receiving the response makes the response stay in some TCP or USB related buffer. Now the next send request / receive response sequence receives that wrong, old response. The Request Sequence Number allows to detect (and discard) that response.
 
