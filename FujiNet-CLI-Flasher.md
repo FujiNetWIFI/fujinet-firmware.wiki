@@ -1,7 +1,7 @@
 # Summary
 Use the included python script in the fujinet-firmware repo to easily flash specific releases and the daily builds without having to install anything but one python module (esptool). 
 
-Why would you do this? You want a specific release flashed on your device, or you quickly want to flash without using the Python GUI application, the web flasher, or the tools embedded in the PIO plugins for VSC for instance.
+Why would you do this? You want a specific release flashed on your device, or you quickly want to flash without using the Python GUI application, the web flasher, or the tools embedded in the PIO plugins for VSC. If you live in the terminal, this is for you.
 
 # Setup
  1. pull the fujinet-firmware repo:
@@ -15,7 +15,7 @@ Why would you do this? You want a specific release flashed on your device, or yo
 > Did you get an error? `sh: 1: esptool.py: not found` - you need to install the esptool via pip - see above!
 
 
-You will be presented with a nice list of the current releases (and dailys) from the official GH repo. Choose one.
+You will be presented with a nice list of the current releases (and nightly builds) from the official GH repo. Choose one.
 
 ```
 Available options:
@@ -30,7 +30,7 @@ Available options:
 Select an option (number): 1
 ```
 
-Then you will be presented with all the platform installs for that release. Choose one.
+Then you will be presented with all the platform. Choose one that matches your device.
 
 ```
 Available options:
@@ -43,9 +43,9 @@ Available options:
 Select an option (number): 2
 ```
 
-Now the esptool will flash your connected fujinet (it tries to determine the right USB device for OSX and Linux), reset it and the FujiNet should boot. You will automatically get log out. You can stop at any time with CTRL-C.
+Now the esptool will flash your connected fujinet (it tries to determine the right USB device for OSX and Linux), reset it, and the FujiNet should boot with the new firmware. You will automatically get logging output in the terminal to confirm. You can stop at any time with CTRL-C.
 
-But verify the first few lines to ensure you are running the right version on the right board.
+Verify the first few lines of the FujiNet boot to ensure you are running the right version, on the right board.
 
 ```
 Leaving...
