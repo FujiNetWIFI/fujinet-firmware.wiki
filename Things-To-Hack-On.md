@@ -14,7 +14,8 @@ The current UARTManager class can be seen here:
 * https://github.com/FujiNetWIFI/fujinet-firmware/blob/master/lib/hardware/fnUARTUnix.cpp
 * https://github.com/FujiNetWIFI/fujinet-firmware/blob/master/lib/hardware/fnUARTWindows.cpp
 
->**NOTE:** The ESP_PLATFORM define is used to differentiate between the ESP32 and Fujinet-PC build.
+>[!NOTE]
+>The ESP_PLATFORM define is used to differentiate between the ESP32 and Fujinet-PC build.
 
 This will be considered working, when one of the above emulators can connect to a running instance of FujiNet-PC, and be able to use FujiNet functions.
 
