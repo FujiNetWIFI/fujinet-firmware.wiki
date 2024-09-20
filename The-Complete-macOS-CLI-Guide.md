@@ -24,7 +24,8 @@ brew install mbedtls
 ```
 /usr/sbin/softwareupdate --install-rosetta --agree-to-license
 ```
->**NOTE:** you must install Rosetta2 in order to build with Cmake, as there is no Apple Silicon cmake target as of 2024.
+>[!TIP]
+>You must install Rosetta2 in order to build with Cmake, as there is no Apple Silicon cmake target as of 2024.
 
 ## Install PIO (Platform IO)
 
@@ -75,7 +76,8 @@ $ ls -l /dev | grep tty.usb
 
 Save the output for the ini file.
 
->**NOTE:** This number may change across connections and reboots - check this each time you connect your FujiNet to your Mac.
+>[!NOTE]
+>This number may change across connections and reboots - check this each time you connect your FujiNet to your Mac.
 
 ## Edit the platformio.local.ini
 
@@ -94,7 +96,8 @@ or
 depending on your platform target. Just run ./build.sh by itself and it will list all the targets at the end of its output.
 You must not use the `platformio-` or the `.ini` in the parameter above to create the platform build files.
 
->**NOTE:** Refer to [this guide to targets](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/Board-bring-up-for-FujiNet-Platform.IO-code#currently-supported-platforms) to aid selection of the target to use for your FujiNet.
+>[!TIP]
+>Refer to [this guide to targets](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/Board-bring-up-for-FujiNet-Platform.IO-code#currently-supported-platforms) to aid selection of the target to use for your FujiNet.
 
 Now edit platform.local.ini that was created in the directory by adding:
 
