@@ -21,7 +21,8 @@ FujiNet emulates the following: SmartPort drives (HDV, PO, 2MG), Disk II (WOZ, P
 
 CP/M support is via a fully emulated [RunCPM](https://github.com/MockbaTheBorg/RunCPM) environment with storage provided by the built-in microSD slot.
 
->**NOTE:** Rev0 and Rev00 do not support CP/M without a hardware modification to the board, but all other functions are supported. 
+>[!important]
+>Rev0 and Rev00 do not support CP/M without a hardware modification to the board, but all other functions are supported. 
 
 # Getting to Know Your FujiNet
 * The FujiNet will obtain power from the SmartPort cable and power itself when the Apple is turned on. There is no power switch for your FujiNet.
@@ -100,7 +101,8 @@ For systems with an IDC20 header (two rows of ten pins), connect the FujiNet wit
 
 FujiNet Rev1 can emulate a second drive with the custom FujiNet DB19 adapter only when connected to the I/O Controller/5.25 Drive Controller cards. Older Rev0(00) prototypes and Rev1 without custom DB19 only support Disk II Drive 1.
 
->**NOTE:** The custom FujiNet DB19 adapter ***SHOULD NOT*** be used with other devices without confirming the pinout conforms to the other device pinout.
+>[!CAUTION]
+>The custom FujiNet DB19 adapter ***SHOULD NOT*** be used with other devices without confirming the pinout conforms to the other device pinout.
 
 You can get adapters from the locations below:
 * [FujiNet DB19 to IDC20 adapter](https://mozzwald.com/product-category/appleii/) or [build your own](https://github.com/FujiNetWIFI/fujinet-hardware/tree/master/AppleII)
@@ -119,7 +121,8 @@ The first time you power on the Apple II FujiNet will have its CONFIG disk mount
 
 Just plug in the FujiNet. Remove any floppies from the internal 5.25 drive. Power on the Apple. FujiNet will boot CONFIG.
 
->**NOTE:** it has been observed in testing on an Apple //c with the $FF (255) ROM, the Apple will not boot the FujiNet, resulting in only a failed floppy boot (both trying PR#6 or PR#7). This is a limitation of the Rom 255 Apple IIc as it did not have built-in support for SmartPort.
+>[!NOTE]
+>It has been observed in testing on an Apple //c with the $FF (255) ROM, the Apple will not boot the FujiNet, resulting in only a failed floppy boot (both trying PR#6 or PR#7). This is a limitation of the Rom 255 Apple IIc as it did not have built-in support for SmartPort.
 
 ## Apple IIc+
 
@@ -163,7 +166,8 @@ The CONFIG screen for Apple II
 
 The first time you boot FujiNet CONFIG it will prompt you to connect to WiFi. You can select your access point and enter its passphrase. This information is saved internally and if an SD card is present will be saved there also to [fnconfig.ini](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/FujiNet-Configuration-File%3A-fnconfig.ini)
 
->**NOTE:** FujiNet is powered by the Espressif ESP32 chipset, which works on 2.4GHz WiFi networks **ONLY**. If you are using a “mixed” 2.4GHz/5GHz WiFi network (using both radio bands with the same SSID/network name), you ***MAY*** have problems connecting your FujiNet device to the network.
+>[!Important]
+>FujiNet is powered by the Espressif ESP32 chipset, which works on 2.4GHz WiFi networks **ONLY**. If you are using a “mixed” 2.4GHz/5GHz WiFi network (using both radio bands with the same SSID/network name), you ***MAY*** have problems connecting your FujiNet device to the network.
 
 CONFIG was designed to be intuitive and reminiscent of Apple II programs like ProDOS. On the main CONFIG screen you will see host slots on top and disk slots on bottom. You can jump between the host slots and disk slots by pressing `[TAB]`. Pressing `[RETURN]` while a host slot is highlighted will begin the process of selecting and mounting a disk image from the host to an emulated disk drive.
 
@@ -196,7 +200,8 @@ You can amend the FujiNet hostname if desired.
 
 ![FujiApple 1 4 Web Interface](https://github.com/user-attachments/assets/121e6248-7b4d-4062-a2b9-905ac2e74e57)
 
->**NOTE:** not all components of the web UI work with Apple II at this point.
+>[!note]
+>Not all components of the web UI work with Apple II at this point.
 
 # Updating Firmware
 You can download the FujiNet-Flasher (for Windows, macOS, or Linux), from [https://fujinet.online/download/](https://fujinet.online/download/). For more information, see [FujiNet-Flasher](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/FujiNet-Flasher)
