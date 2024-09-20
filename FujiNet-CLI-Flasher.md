@@ -66,5 +66,7 @@ Monitoring device...
 
 I verified here that I wanted the 1.4 release for Apple - and that is what I have.
 
-That is all, enjoy the Fujinet and it's new capabilities.
+That's all, enjoy the Fujinet and its new capabilities.
 
+## Other CLI Documentation
+ * [[Complete CLI Guide to Building]] - how to pull, build and flash the firmware all from a terminal
