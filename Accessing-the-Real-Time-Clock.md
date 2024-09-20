@@ -1,6 +1,6 @@
 # Accessing the #FujiNet's Real-Time Clock
 
-Note: This page uses Atari BASIC examples.
+>**NOTE:** This page uses Atari BASIC examples.
 
 ## A Brief History of Time
 Back in the 1980s, ICD created the "RTime8" cartridge for the Atari 8-bit line of computers, which was a pass-through cartridge that provided a battery-backed-up real-time clock to the Atari. SpartaDOS took advantage of this, to allow timestamps on files (something not available in, e.g., Atari DOS), and it was popular with Atari users who ran Bulletin Board Systems (BBSes).
