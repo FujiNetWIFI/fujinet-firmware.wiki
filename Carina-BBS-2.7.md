@@ -1,4 +1,4 @@
-Thanks to Jeffrey Worley of Cheeze Daddy's House of Funk BBS for taking the time to modify his Carina 2.7 installation to work with #FujiNet!
+Thanks to Jeffrey Worley of Cheeze Daddy's House of Funk BBS for taking the time to modify his Carina 2.7 installation to work with FujiNet!
 
 The following modifications were made to an unpacked copy of CAR_BBS.ARC:
 http://software.bbsdocumentary.com/ATARI/EIGHTBIT/CARINA/car_bbs.arc
