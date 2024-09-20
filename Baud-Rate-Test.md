@@ -1,4 +1,4 @@
-**NOTE:** Because BobTerm's RX buffer is very small, higher baud rates are not stable. This test uses ICE-T, which has a much larger RX buffer.
+>**NOTE:** Because BobTerm's RX buffer is very small, higher baud rates are not stable. This test uses ICE-T, which has a much larger RX buffer.
 
 ## For this test, you will need
 
