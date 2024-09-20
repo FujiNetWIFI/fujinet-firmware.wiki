@@ -1,7 +1,7 @@
 ## For this test, you will need
 
 * Atari Computer
-* #FujiNet
+* FujiNet
 * Working Internet Connection
 * Web Browser (Chrome currently broken!), on a PC or other suitable device.
 
