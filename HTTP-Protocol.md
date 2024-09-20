@@ -36,7 +36,7 @@ Currently AUX2 is used to specify the translation mode for CR/LF to EOL. [[N: AU
 
 Sending XIO 77 commands can be used to set the channel mode for an HTTP transaction, so that other forms of data can be communicated, such as getting/setting headers and/or setting POST data.
 
-**Note:** Because channel modes change the behavior of READ, WRITE, and STATUS on channels opened as read/write, XIO 77 is only meaningful for AUX1 = 12, or 13.
+>**NOTE:** Because channel modes change the behavior of READ, WRITE, and STATUS on channels opened as read/write, XIO 77 is only meaningful for AUX1 = 12, or 13.
 
 Some examples:
 
