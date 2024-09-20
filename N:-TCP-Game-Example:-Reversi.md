@@ -17,7 +17,7 @@ This game implements a full version of Reversi, that can be played by two player
 500 DIM A$(8),B$(8),F(1),S(1,9),H$(64),D$(64)
 501 LS=0
 520 OPEN #1,4,0,"K"
-530 POSITION 10,1:? " #FUJINET REVERSI ":? 
+530 POSITION 10,1:? " FUJINET REVERSI ":? 
 531 ? "BE SURE TO FORWARD TCP PORT 6502.":? 
 540 PRINT "HOSTNAME OR  RETURN  TO LISTEN"
 550 INPUT #16,H$
