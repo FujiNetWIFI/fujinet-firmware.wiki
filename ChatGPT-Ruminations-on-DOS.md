@@ -1,4 +1,4 @@
-* Note: May not be 100% accurate in every detail.
+**NOTE::** May not be 100% accurate in every detail.
 
 
 # DOS3 vs ProDOS 
