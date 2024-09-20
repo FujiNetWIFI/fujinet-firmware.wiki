@@ -28,7 +28,7 @@ or
 
 *Currently (September 2024), FujiNet is available on five platforms.*
 
-Months and years may be abbreviated (e.g. “Sep 24”).
+Months and years may be abbreviated (e.g. “Sep 24”) when in parentheses.
 
 ## Notes
 >[!NOTE]
