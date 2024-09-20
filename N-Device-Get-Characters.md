@@ -2,7 +2,8 @@
 
 Get one or more characters from a socket previously opened. If ICBLL/ICBLH is more than one, then CIOV will call this routine multiple times, fetching a character from the buffer, each time.
 
->**NOTE:** It is recommended that you call [STATUS](N-Device-Status) prior to this call, so that you can determine if any characters are available to be fetched.
+>[!TIP]
+> It is recommended that you call [STATUS](N-Device-Status) prior to this call, so that you can determine if any characters are available to be fetched.
 
 ## Parameters
 
