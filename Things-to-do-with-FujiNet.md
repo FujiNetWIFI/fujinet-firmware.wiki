@@ -225,7 +225,7 @@ Use the list of FujiNet servers (below) to connect a remote TNFS server.  Once y
 
 List of known TNFS hosts: https://github.com/FujiNetWIFI/fujinet-platformio/wiki/Known-TNFS-Hosts
 
-Note that TNFS hosts frequently appear and disappear. If your favourite TNFS host is not available, try again later.
+>**NOTE:** TNFS hosts frequently appear and disappear. If your favourite TNFS host is not available, try again later.
 
 ### Downloading a file to a SD card inserted into your FujiNet
 
