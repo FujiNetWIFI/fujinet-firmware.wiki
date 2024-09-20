@@ -275,8 +275,8 @@ Links
 + *Skill Level: Easy*
 + *Time Required: approximately 3-5 minutes per game to load*
 
-+ http://www.atari.org.pl/forum/viewtopic.php?id=17010
-+ Will use VBXE if it is installed
+* http://www.atari.org.pl/forum/viewtopic.php?id=17010
+* Will use VBXE if it is installed
 
 ### Connect to and Run PLATOTERM
 + *Skill Level: Easy*
@@ -297,14 +297,12 @@ Use the **Option** key on the Atari in the PLATOTERM program to view a **Help** 
 ### Connect to BBSes online
 + *Skill Level: Easy*
 + *Time Required: approximately 3-5 minutes*
-
-+ https://github.com/FujiNetWIFI/fujinet-platformio/wiki/Connecting-to-a-BBS
+* [[Connecting to a BBS]]
 
 ### Use the N: device to connect to things
 + *Skill Level: Easy*
 + *Time Required: approximately 3-5 minutes*
-
-+ https://github.com/FujiNetWIFI/fujinet-platformio/wiki/Using-the-N%3A-Device
+* [[Using the N: Device]]
 
 ### Use the FujiNet Utilities to interact with FujiNet and TNFS
 + *Skill Level: Easy*
@@ -313,6 +311,5 @@ Use the **Option** key on the Atari in the PLATOTERM program to view a **Help** 
 ### Have your computer talk to you via SAM (Software Automatic Mouth)
 + *Skill Level: Easy*
 + *Time Required: approximately 3-5 minutes*
-
-+ https://github.com/FujiNetWIFI/fujinet-platformio/wiki/Using-SAM-%28Voice-Synthesizer%29
+* [[Using SAM (Voice Synthesizer)]]
 ￼
