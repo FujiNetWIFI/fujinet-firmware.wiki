@@ -1,13 +1,13 @@
 ## For this test, you will need
 
 * Atari
-* #FujiNet
+* FujiNet
 * Working WiFi Connection
 * atari-apps.irata.online in an available host slot.
 
 ## Steps
 
-1. Power on #FujiNet
+1. Power on FujiNet
 2. Power on Atari
 3. Wait for CONFIG to boot.
 4. In Hosts, select atari-apps.irata.online host slot.
@@ -58,7 +58,7 @@ LOA N:KENO.EXE
 ```
 17. Keno should load.
 18. Cold start the Atari, leave option un-held to load BASIC (or insert BASIC cartridge if needed)
-19. When BASIC loads and you see #FUJINET READY, try loading SUNSET.BAS
+19. When BASIC loads and you see FUJINET READY, try loading SUNSET.BAS
 ```
 READY
 RUN"N:SUNSET.BAS
