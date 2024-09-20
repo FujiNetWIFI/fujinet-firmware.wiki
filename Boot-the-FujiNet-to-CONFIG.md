@@ -10,14 +10,14 @@
 ## Steps:
 
 1. Power on FujiNet. 
-1. Check for brief dim flash of all FujiNet LEDs, indicating #FujiNet cold start is successful. 
+1. Check for brief dim flash of all FujiNet LEDs, indicating FujiNet cold start is successful. 
 1. Power on Atari.
 1. Listen for loading beeps.
 1. Wait for CONFIG
 1. Select your network - if your network is not available, try pressing X, and specifying your network via the keyboard.
 1. Enter your network Password.
 1. Make sure Hosts and Disk Slots appears.
-1. Test complete. Power off. Atari. Press Reset on #FujiNet
+1. Test complete. Power off. Atari. Press Reset on FujiNet
 
 ## Expected Result:
 
