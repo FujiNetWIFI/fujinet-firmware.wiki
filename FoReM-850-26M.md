@@ -3,35 +3,34 @@ The FoReM 850 disk is available on atari-apps.irata.online. However, it is read 
 ## To Copy and set up your BBS
 
 1. Reset your FujiNet, start your Atari.
-2. Boot into CONFIG
-3. Select atari-apps.irata.online from your host list; add it, if not there.
-4. Select the BBS folder
-5. Select the FoReM-850-26M folder
-6. Select the FoReM-850-26M-D1.ATR disk image. Mount it in D1.
-7. Create a new 720K disk on your SD card or local TNFS server. Mount it in D2:. This will be your program and data disk.
-8. Tap option and Boot
-9. At the FoReM menu, tap BREAK key.
-10. Go to DOS. Wait for MyDOS 3.08 menu to appear.
-11. Press O to configure drive
-12. Specify drive 2
-13. Is drive configurable? Y
-14. Is Drive double sided? Y
-15. Tracks/side? 80,2
-16. Press I to format disk
-17. Drive? 2
-18. Format Drive 2? Y
-19. Press J to duplicate disk
-20. From--to? D1:,D2:
-21. Once disk is duplicated, reset #FujiNet, wait 5 seconds, Press M to run at address, type E477, this does a cold start.
-22. Once FujiNet is rebooted, eject device slots 1 and 2.
-23. Mount your new program/data disk in D1: being sure to select Read/Write
-24. Tap OPTION to boot. Wait for FoReM menu.
-25. At the FoReM menu, select BBS Initializer
-26. Initialize the BBS
-27. Follow the prompts, a good number for caller size is 255 users, and for message bases? 255 sectors.
-28. Once complete, return to the FoReM menu
-29. Start the BBS
-30. Enjoy
+1. Boot into CONFIG
+1. Select atari-apps.irata.online from your host list; add it, if not there.
+2. Select the BBS folder
+2. Select the FoReM-850-26M folder
+2. Select the FoReM-850-26M-D1.ATR disk image. Mount it in D1.
+2. Create a new 720K disk on your SD card or local TNFS server. Mount it in D2:. This will be your program and data disk.
+2. Tap option and Boot
+2. At the FoReM menu, tap BREAK key.
+1. Go to DOS. Wait for MyDOS 3.08 menu to appear.
+1. Press O to configure drive
+1. Specify drive 2
+1. Is drive configurable? Y
+1. Is Drive double sided? Y
+1. Tracks/side? 80,2
+1. Press I to format disk
+1. Drive? 2
+1. Format Drive 2? Y
+1. Press J to duplicate disk
+1. From--to? D1:,D2:
+1. Once disk is duplicated, reset #FujiNet, wait 5 seconds, Press M to run at address, type E477, this does a cold start.
+1. Once FujiNet is rebooted, eject device slots 1 and 2.3. Mount your new program/data disk in D1: being sure to select Read/Write
+1. Tap OPTION to boot. Wait for FoReM menu.
+1. At the FoReM menu, select BBS Initializer
+1. Initialize the BBS
+1. Follow the prompts, a good number for caller size is 255 users, and for message bases? 255 sectors.
+1. Once complete, return to the FoReM menu
+1. Start the BBS
+1. Enjoy
 
 ## Additional notes
 
