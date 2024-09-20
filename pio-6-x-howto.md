@@ -29,7 +29,8 @@ apt-get install build-essential
 Which also adds a bunch of useful things.
 
 ## For Ubuntu users
->**NOTE:** You need to add yourself to the dialout group and reboot
+>[!important]
+>You need to add yourself to the dialout group and reboot
 
 ```
 sudo adduser $USER dialout
@@ -243,7 +244,8 @@ build_board    = fujinet-atari-v1       ; FujiNet for Atari v1.0 and up
 
 In the `[env]` section, you need to set the communications port your board is connected to. This port is used for both loading the FujiNet firmware on the board and viewing its debugging output. The speeds defined in the sample configuration file should work in most configurations, but you'll very likely need to change the port number.  `upload_port` and `monitor_port` are usually set to the same value, and `upload_speed` and `monitor_speed` are usually set to the same value.  
 
->**NOTE:** All USB Speeds should be **460800**  - this is used for maximum compatibility.
+>[!warning]
+>All USB Speeds should be **460800**  - this is used for maximum compatibility.
 
 Example:
 
