@@ -14,25 +14,21 @@ PlatformIO provides specific documentation and notes on each of the platforms it
 [PlatformIO ESP-IDF Framework Notes](https://docs.platformio.org/en/latest/frameworks/espidf.html)
 
 ### FreeRTOS Reference
-ESP-IDF currently uses a build (or "port") of the FreeRTOS 8.2.0 multitasking RTOS for its kernel. This port includes some additional functionality - partly from backports of FreeRTOS 9.0 features and partly from ESP-specific features. 
+_"ESP-IDF FreeRTOS is a FreeRTOS implementation based on Vanilla FreeRTOS v10.5.1, but contains significant modifications to support SMP. ESP-IDF FreeRTOS only supports two cores at most (i.e., dual core SMP), but is more optimized for this scenario by design.”_ - [ESP-IDF FreeRTOS Overview](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/system/freertos.html)
 
-Here's a PDF of the FreeRTOS 8.2.3 reference manual:
-[FreeRTOS 8.2.3 Reference Manual](http://read.pudn.com/downloads752/ebook/2995918/FreeRTOS%20Reference%20Manual%20v8.2.3.pdf)
+Here's a PDF of the FreeRTOS 10.0.0 reference manual:
+[FreeRTOS 10.0.0 Reference Manual](https://www.freertos.org/media/2018/FreeRTOS_Reference_Manual_V10.0.0.pdf)
 
-Mastering the FreeRTOS Kernel (pre v9.0.0 version):
-[Mastering the FreeRTOS Real Time Kernel](https://web.archive.org/web/20190827062641/http://www.freertos.org:80/Documentation/161204_Mastering_the_FreeRTOS_Real_Time_Kernel-A_Hands-On_Tutorial_Guide.pdf)
+The following is a link to FreeRTOS documentation. The majority of it is applicable to the FreeRTOS used in ESP-IDF:
+[FreeRTOS Documentation](https://www.freertos.org/Documentation/00-Overview)
 
-The following is a link to FreeRTOS 9.0.0 documentation. The majority of it is applicable to the FreeRTOS 8.2.0 used in ESP-IDF:
-[FreeRTOS 9 Documentation](https://www.freertos.org/FreeRTOS-V9.html)
+Mastering the FreeRTOS Kernel - A Hands On Tutorial Guide (for FreeRTOS v10.6.2):
+[Mastering the FreeRTOS Real Time Kernel](https://github.com/FreeRTOS/FreeRTOS-Kernel-Book/releases/download/V1.1.0/Mastering-the-FreeRTOS-Real-Time-Kernel.v1.1.0.pdf)
 
 ### ESP-IDF Changes to FreeRTOS
-_"Various features specific to ESP-IDF FreeRTOS have been added. The features are as follows:"_
+_"This document provides information regarding the dual-core SMP implementation of FreeRTOS inside ESP-IDF.”_ - [FreeRTOS (IDF)](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/system/freertos_idf.html)
 
-[FreeRTOS Additions](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/system/freertos_additions.html)
-
-_"The ESP-IDF FreeRTOS is a modified version of vanilla FreeRTOS which supports symmetric multiprocessing (SMP). ESP-IDF FreeRTOS is based on the Xtensa port of FreeRTOS v8.2.0. This guide outlines the major differences between vanilla FreeRTOS and ESP-IDF FreeRTOS."_
-
-[ESP-IDF FreeRTOS SMP Changes](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/freertos-smp.html)
+_"ESP-IDF provides multiple features to supplement the features offered by FreeRTOS. These supplemental features are available on all FreeRTOS implementations supported by ESP-IDF (i.e., ESP-IDF FreeRTOS and Amazon SMP FreeRTOS).”_ - [FreeRTOS (Supplemental Features)](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/system/freertos_additions.html)
 
 ### GNU Compiler Collection 8.2.0
 ESP-IDF currently uses a GCC 8.2-based toolchain to build ESP32 binaries. This version of GCC supports the "C11" version of the C language and "C++14".
