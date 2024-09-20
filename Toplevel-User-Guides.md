@@ -13,7 +13,7 @@
 >Update (Flash) your Fujinet device if you have specific features you need in a new version or issues with current version.
 >FujiNet devices are impossible to brick, so don't hesitate to flash yours.
 
-* Updating Your FujiNet
+# Updating Your FujiNet
   1. [[FujiNet Flasher]]
   1. [[FujiNet CLI Flasher]]
 
