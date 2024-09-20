@@ -1,13 +1,13 @@
 ## For this test, you will need
 
 * Atari Computer
-* #FujiNet
+* FujiNet
 * a micro SD card containing the contents of the following file: [Micro SD Card ZIP](https://drive.google.com/file/d/1iYP8QHAuwjhLW_ZPk-i5W1g4wMuQKbNT/view?usp=sharing), uncompressed onto it.
 
 ## Steps
 1. Uncompress the contents of the above file onto a blank SD card, using a suitable computer.
-2. Insert the micro SD card into the #FujiNet.
-3. re-connect the #FujiNet to the Atari computer, attaching USB power.
+2. Insert the micro SD card into the FujiNet.
+3. re-connect the FujiNet to the Atari computer, attaching USB power.
 4. Power on Atari.
 5. Wait for CONFIG to boot, and HOSTS/DRIVES to appear.
 6. Edit the first host slot by pressing E.
