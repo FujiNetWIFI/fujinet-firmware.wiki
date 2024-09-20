@@ -103,7 +103,7 @@ void main(void)
 
 * **Payload:** "SETSSID:<SSID>,<PASSWORD>"
 
-(note: SSID is case sensitive, be aware when converting PETSCII to ASCII characters)
+>**NOTE:** The SSID is case sensitive, be aware when converting PETSCII to ASCII characters.
 
 ### Example from BASIC
 
