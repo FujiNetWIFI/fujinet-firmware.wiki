@@ -1,5 +1,5 @@
-**NOTE::** May not be 100% accurate in every detail.
-
+>[!Caution]
+>As this is the output of generative AI, it may not be 100% accurate in every detail.
 
 # DOS3 vs ProDOS 
 A technical exploration
