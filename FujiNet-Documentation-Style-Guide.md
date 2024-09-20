@@ -1,5 +1,5 @@
 >[!NOTE]
->*Early WIP to record some notes on proposed documentation styles. - europlus*
+>*Early WIP to record some notes on proposed documentation styles. - europlus, Sep 24*
 
 # Rationale
 
