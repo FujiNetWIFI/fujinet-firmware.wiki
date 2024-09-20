@@ -1,4 +1,4 @@
-The N: Device is somewhat different from the other devices implemented by #FujiNet, in that multiple network protocols are supported by the filespec passed into the explicit OPEN command. Because of this, a theory of operation must be discussed for the N: device.
+The N: Device is somewhat different from the other devices implemented by FujiNet, in that multiple network protocols are supported by the filespec passed into the explicit OPEN command. Because of this, a theory of operation must be discussed for the N: device.
 
 Opening a Network Connection
 ============================
@@ -52,7 +52,7 @@ Where:
 * PORTNUM is a number between 1 to 65535 specifying the port number intended to open.
 
 #### Rationale for difference
-Because #FujiNet network interfaces aren't planned to be multi-homed, I do not see a rationale to specify a path (which would ostensibly specify a network interface to listen upon.)
+Because FujiNet network interfaces aren't planned to be multi-homed, I do not see a rationale to specify a path (which would ostensibly specify a network interface to listen upon.)
 
 #### Examples
 * To listen for a TCP connection on port 2000: **N:TCP:2000**
@@ -197,7 +197,7 @@ The rest of the status information can be retrieved by looking at DVSTAT, which 
 
 Status and Interrupts
 ---------------------
-Because #FujiNet has access to the INTERRUPT and PROCEED lines, we can code the CIO handler to be more intelligent about when to poll the #FujiNet for new status information. The general mode of operation is:
+Because FujiNet has access to the INTERRUPT and PROCEED lines, we can code the CIO handler to be more intelligent about when to poll the FujiNet for new status information. The general mode of operation is:
 
 1.  On CIO handler initialization, point OS.vinter to our interrupt handler
 2.  Set the interrupt enable flag in PIA's PACTL
