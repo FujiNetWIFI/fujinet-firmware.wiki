@@ -1,4 +1,4 @@
-As of 2020-01-20, the #FujiNet firmware has support for CP/M, via the excellent [RunCPM](https://github.com/MockbaTheBorg/RunCPM) software emulation layer. This provides a Z80 CPU, and enough of an emulation core to run almost all CP/M programs, with the Atari acting as a terminal.
+As of 2020-01-20, the FujiNet firmware has support for CP/M, via the excellent [RunCPM](https://github.com/MockbaTheBorg/RunCPM) software emulation layer. This provides a Z80 CPU, and enough of an emulation core to run almost all CP/M programs, with the Atari acting as a terminal.
 
 ## Setting up CP/M Support
 
