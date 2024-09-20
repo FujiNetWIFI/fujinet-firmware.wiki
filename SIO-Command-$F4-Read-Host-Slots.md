@@ -4,7 +4,7 @@ This is a command for Device $70 - The FujiNet Device itself (see [[SIO-Commands
 
 ## Description
 
-Read the eight currently persisted hosts in #FujiNet. All eight hosts are returned at once, as a 256 byte buffer, with each host name currently being 32 bytes each. 
+Read the eight currently persisted hosts in FujiNet. All eight hosts are returned at once, as a 256 byte buffer, with each host name currently being 32 bytes each. 
 
 ## Parameters
 
