@@ -25,7 +25,8 @@ Some computers may not detect the FujiNet when it is plugged in. You may need to
 # Installing Firmware with FujiNet Flasher
 The FujiNet Flasher tool will download the latest firmware, and upload it to your #FujiNet device.
 
->**NOTE:** The flash tool only supports FujiNet hardware with 8MB PSRAM and 16MB flash for ATARI. Coleco ADAM FujiNet has support for 8MB and 16MB flash.
+>[!important]
+>The flash tool only supports FujiNet hardware with 8MB PSRAM and 16MB flash for ATARI. Coleco ADAM FujiNet has support for 8MB and 16MB flash.
 
 ## Windows
 Run with administrator privileges
