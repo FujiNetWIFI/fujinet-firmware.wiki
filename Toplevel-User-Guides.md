@@ -30,9 +30,11 @@ You can use FujiNet to load software to access BBSes or use FujiNet to run a BBS
 # Building Firmware
 So you want to build your own firmware? There are a few ways to do it, and a few guardrails you should know about.
 
-## First, how to develop and use the source
-  1. [[Development Env for Apps]]
+## First, read up on how best to obtain, enhance and contribute to the many repos in FujiNet
   1. [[FujiNet-Development-Guidelines]]
-## Guides to building
+
+## Guides to Building
   1. [[Complete CLI Guide to Builds]] - how to pull, build and flash the firmware all from a terminal
   1. [[Board Bring Up Software]] - how to build the IDE environment for building firmware (Visual Studio Code)
+  1. [Upstream.sh - script that does it all](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/%22upstream.sh%22-Script-To-Rebase-Changes)
+
