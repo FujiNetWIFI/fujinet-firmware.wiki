@@ -6,7 +6,7 @@ This is a command for Device $70 - The FujiNet Device itself (see [[SIO-Commands
 
 Causes the ESP to reboot, and thereby also re-mount the CONFIG boot disk.
 
-**Note:** It's important to wait 5 seconds after issuing this command, to give the ESP sufficient time to reboot.
+>**NOTE:** It's important to wait 5 seconds after issuing this command, to give the ESP sufficient time to reboot.
 
 ## Parameters
 
