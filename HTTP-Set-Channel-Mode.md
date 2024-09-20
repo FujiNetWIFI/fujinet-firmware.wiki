@@ -62,7 +62,7 @@ e.g.
 Authorization: Basic YWxhZGRpbjpvcGVuc2VzYW1l
 ```
 
-**NOTE:** The single white space after Key: is mandatory.
+>**NOTE:** The single white space after Key: is mandatory.
 
 With this mode:
 * STATUS does not return meaningful data, as it is a write-only mode.
