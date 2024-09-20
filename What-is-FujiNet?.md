@@ -31,8 +31,8 @@ Utilizing the device's Wi-Fi networking capabilities, it's possible to connect t
 
 ## What devices does it provide?
 
-| Device        | Status                | Notes                                                                                                                                                                                         |
-|---------------|-----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Device | Status | Notes |
+|---|---|---|
 | C: (Cassette) | Prototype Working     | Load a CAS image (FUJI format) from MicroSD named test.cas. Write CAS file to MicroSD. Use browser to set PLAY or RECORD state. Short-press Button B to enable the C: device. Install a 10-kohm pulldown resistor on the MOTOR line.                                                                                                                                                                                                |
 |   D: (Disk)   | Working               | Load floppy disk images from onboard MicroSD or networked TNFS server. Currently supports ATR and XEX. ATX in progress                                                                        |
 |   R: (Modem)  | Working               | 850 Modem emulation, supports Type 1 Poll to load handler. Works with existing communications programs such as Ice-T, BobTerm, AMODEM, PLATOTERM, and BBS servers.                            |
