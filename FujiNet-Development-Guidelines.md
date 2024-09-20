@@ -79,7 +79,7 @@ I'm now ready to make my changes, adding files and creating local commits as I n
 
 We first want to ensure we've only created a single commit, if possible, to represent the change. Changes work best if they are small and specific to some higher goal. In this example, I created 5 commits for all the changes, including "WIP" work in progress, and some fixes, etc.
 
-(Note, I've deliberately made commits with terrible commit messages here! See later on in the document for a section about Git Commit Messages, and how to properly format them. If you find yourself using "oops", "WIP", or other short commits in hurry, read the section on git commit messages a few times, and start formatting them correctly! e.g. instead of "oops", use "Fix compiler issue in atari network lib". This will help you when squashing commits and trying to work out a decent short commit subject to use.)
+>***NOTE:** I've deliberately made commits with terrible commit messages here! See later on in the document for a section about Git Commit Messages, and how to properly format them. If you find yourself using "oops", "WIP", or other short commits in hurry, read the section on git commit messages a few times, and start formatting them correctly! e.g. instead of "oops", use "Fix compiler issue in atari network lib". This will help you when squashing commits and trying to work out a decent short commit subject to use. - markjfisher*
 
 So anyway, we don't want to expose all those changes to everyone else, and we're going to first "squash" the changes into a single commit using git's "rebase" functionality.
 
@@ -202,7 +202,7 @@ When you're finally happy with your changes, and have crafted the single commit,
 
 However, someone else may have already made changes since we started our own work, so we will want to put our changes on top of those before we push our changes back.
 
-**This is an important step.**
+***THIS IS AN IMPORTANT STEP.***
 
 Part of keeping a clean history, and to ensure your changes are not going to conflict with other developers changes, means doing a check to see if anyone else has made a change before you push.
 
@@ -253,7 +253,7 @@ To github.com:markjfisher/fujinet-apps.git
 branch 'xp-ipify' set up to track 'origin/xp-ipify'.
 ```
 
-Note, you only have to use the `--set-upstream origin xp-ipify` part once when you first push your new branch to github. After that, you can just use `git push` if you're pushing multiple changes to the remote. But it's best to aim for only pushing to github once if possible, unless you're asked to do some rework on your changes.
+>**NOTE:** you only have to use the `--set-upstream origin xp-ipify` part once when you first push your new branch to github. After that, you can just use `git push` if you're pushing multiple changes to the remote. But it's best to aim for only pushing to github once if possible, unless you're asked to do some rework on your changes.
 
 As you can see from the output, github has shown you how you can make a Pull Request, by clicking on the link.
 
@@ -277,7 +277,7 @@ git merge xp-ipify --ff-only    # fetch the changes from your branch
 git push                        # push changes to master branch of your own fork
 git push upstream               # push changes to main repo
 ```
-Note: It is vital you use `--ff-only` to ensure you do not create a merge request, and that all you are doing is changing your master branch pointer to the same place as your branch's HEAD. You can alternatively simply do `git rebase xp-ipify` in this example for the 2nd line, but doing merge with `--ff-only` doubly ensures you are not going to create merge commits.
+>**NOTE:** It is vital you use `--ff-only` to ensure you do not create a merge request, and that all you are doing is changing your master branch pointer to the same place as your branch's HEAD. You can alternatively simply do `git rebase xp-ipify` in this example for the 2nd line, but doing merge with `--ff-only` doubly ensures you are not going to create merge commits.
 
 As you should have already pulled the latest changes from master and rebased your code (as described in the previous sections), the reverse of pulling your changes into master should just be a matter of moving the master branch pointer to the same commit, and not actually having to do a merge.
 
@@ -350,7 +350,7 @@ This is great if you notice spelling mistakes (and have huge OCD like me), or th
 
 So, if you're still crafting your commit, the above command will present you with an editor that you can use to change the title, and even add or change the body. Save that file and exit your editor, and git will update the commit with the new message.
 
-**NOTE: you should strive to never amend commits after you have sent them to a remote repository. This is because you are rewriting history. Even just the commit message itself, you are generating a brand new commit (it has a different ID to the previous one), and everyone else will have your old commit.**
+>**NOTE:** You should strive to **NEVER** amend commits after you have sent them to a remote repository. This is because you are rewriting history. Even just the commit message itself, you are generating a brand new commit (it has a different ID to the previous one), and everyone else will have your old commit.
 
 If you want to change the commit message of a change from several commits ago (again, that you have not pushed upstream), then if you look back at the "commands" available when doing the interactive rebase earlier, one of them is "reword".
 You can use this to change just the git commit message of a particular commit. In that case, keep everything as "pick" except the commit you want to change the message for, and change that to "reword". Save the "commands", and git will then offer you a chance to edit your message on the commit you wanted to change.
