@@ -14,6 +14,9 @@ As a project by and for the users, it’s important FujiNet documentation author
 This document is primarily focused on how to consistently present information relating to the FujiNet project using the [GitHub Markdown](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github) implementation in the FujiNet Wiki.
 
 # Basics
+## FujiNet, Fujinet, fujinet, FUJINET, #FujiNet...?
+FujiNet
+
 ## Time-sensitive or Time-referenced Information
 If referring to any relational time basis (“currently”, “now”, etc.), consider putting a parenthetical timeframe to allow that information to be assessed open its currency.
 
@@ -131,6 +134,9 @@ renders as:
 >The difference between in-list and between-list spacing shows the delineation between lists.
 
 ## Numbered Lists
+>[!note]
+>*I have now edited pages starting with A to have the new numbered list format - europlus*
+
 Markdown makes numbered lists super easy - just prepend each line with a number followed by a period.
 
 While you can manually increment the numbers, it is best to just prepend each line with `1. ` - Markdown will automatically increment the numbers and this allows easy addition, deletion, or relocation of individual lines.
