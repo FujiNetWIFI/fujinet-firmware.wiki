@@ -1,7 +1,7 @@
 ## What you need:
 
 * Atari Computer (If you have an Atari 400 or 800, the BASIC cartridge as well.)
-* #FujiNet
+* FujiNet
 * micro SD card in slot
 
 _You must have completed the [[Testing Local SD Card Storage]] test._
@@ -46,7 +46,7 @@ _**If you have an Atari 400 or 800, insert the BASIC cartridge.**_
 33. Confirm that DOS boots. IF you see a **READY** prompt, type _**DOS**_ and press _**RETURN**_
 34. You should now see a DOS menu on-screen
 
-_Your test is complete. Power off the Atari. Power off the #FujiNet._
+_Your test is complete. Power off the Atari. Power off the FujiNet._
 
 ## Expected Result:
 
