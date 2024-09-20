@@ -16,8 +16,6 @@ This document is primarily focused on how to consistently present information re
 # Basics
 ## FujiNet, Fujinet, fujinet, FUJINET, #FujiNet...?
 FujiNet
->[!Note]
->*I have edited the first three pages of 206 results for “fujinet” to get rid of # from “#fujinet” - europlus*
 
 ## Time-sensitive or Time-referenced Information
 If referring to any relational time basis (“currently”, “now”, etc.), consider putting a parenthetical timeframe to allow that information to be assessed open its currency.
