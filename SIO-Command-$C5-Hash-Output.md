@@ -15,9 +15,11 @@ Supported hash output string sizes (bytes):
 | SHA256 | 32 | 64 |
 | SHA512 | 64 | 128 |
 
->**NOTE:** You must select size based on desired output type and the last call to [Hash Compute](SIO-Command-$C7-Hash-Compute).
+>[!important]
+>You must select size based on desired output type and the last call to [Hash Compute](SIO-Command-$C7-Hash-Compute).
 
-Firmware version required: 1.1 (2023.08.22) +
+>[!note]
+>Firmware version required: 1.1 (2023.08.22) +
 
 
 ## Parameters
