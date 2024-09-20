@@ -7,7 +7,7 @@
 
 ## Steps
 
-1. Power on #FujiNet
+1. Power on FujiNet
 1. Power on Atari
 1. Wait for CONFIG to boot.
 1. Select atari-apps.irata.online
@@ -22,7 +22,7 @@
 1. Press B again to select 4800 baud.
 1. Press RETURN to enter Terminal Mode.
 1. Type AT **RETURN** (keypresses should echo)
-1. #FujiNet should respond OK
+1. FujiNet should respond OK
 1. Type ATDT southernamis.ddns.net **RETURN**
 1. Fujinet will attempt to connect to Southern Amis BBS. 
 1. Modem should respond with CONNECT 4800, followed by BBS login.
@@ -32,7 +32,7 @@
 1. Once logged in, press ? for a list of BBS commands. 
 1. Try some of these BBS commands.
 1. When you are ready to log out, press G from the main prompt and following the logout instructions.
-1. Once logged out, #FujiNet should respond with NO CARRIER.
+1. Once logged out, FujiNet should respond with NO CARRIER.
 1. Test done. Power down Atari.
 
 ## Expected Result
