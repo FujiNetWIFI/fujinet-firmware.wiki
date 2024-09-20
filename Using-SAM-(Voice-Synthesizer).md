@@ -1,4 +1,4 @@
-#FujiNet contains a built in S.A.M. speech synthesizer that is available on printer port P4:.
+FujiNet contains a built in S.A.M. speech synthesizer that is available on printer port P4:.
 
 ## Open a channel to P4:
 
