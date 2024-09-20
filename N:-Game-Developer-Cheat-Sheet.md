@@ -45,7 +45,8 @@ PUT #1,A:XIO 15,#1,12,0,"N:":REM SENDING ONE BYTE WITH A FLUSH
 130 GET #1,A:REM GETTING ONE BYTE.
 ```
 
-***NOTE:*** If you do a GET or an INPUT, and nothing is waiting, the program will block, waiting for input. This can be used to your advantage to synchronize the two end points, see the reversi example.
+>[!tip]
+>If you do a GET or an INPUT, and nothing is waiting, the program will block, waiting for input. This can be used to your advantage to synchronize the two end points, see the reversi example.
 
 ## Closing the connection
 
