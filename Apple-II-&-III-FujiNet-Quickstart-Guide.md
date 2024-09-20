@@ -181,9 +181,11 @@ With a host entry selected, press `[E]` to edit it – host entries can be up to
 
 To boot from a SmartPort disk, select the desired host and subsequently a disk image file. It will prompt you to select a disk drive. The first four drives are SmartPort devices and the last two are Disk II Drive 1 and Drive 2. After selecting a drive you can choose to mount it Read Only (press `[R]` or `[RETURN]`) or Read/Write (press `[W]`).
 
->**NOTE 1:** most if not all public facing TNFS servers do not allow Write access so you should mount them Read Only.
+>[!caution]
+>Most if not all public facing TNFS servers do not allow Write access so you should mount them Read Only.
 
->**NOTE 2:** Disk II emulation in FujiNet is Read Only (as of August 2024) so mount those disks as such.
+>[!note]
+>Disk II emulation in FujiNet is Read Only (as of August 2024) so mount those disks as such.
 
 When returned to the main CONFIG screen, press `[Esc]` to reset the Apple II. For those systems that need it, press `[CTRL-RESET]` and `PR#X` (X=whichever slot your DIY SoftSP ROM card is in, or the slot the physical drive interface card in in to boot from the Disk II emulated drive).
 
