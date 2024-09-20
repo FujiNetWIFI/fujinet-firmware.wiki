@@ -7,7 +7,7 @@
 
 ## Steps
 
-1. Power on #FujiNet
+1. Power on FujiNet
 2. Power on Atari
 3. Wait for CONFIG
 4. Verify that Atari DOS is in D1: and Test is in D2:
