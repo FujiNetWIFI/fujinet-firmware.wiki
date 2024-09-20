@@ -1,10 +1,10 @@
 Testing Plan
 ------------
 
-For people testing #FujiNet:
+For people testing FujiNet:
 
 * [[Before Each Test]]
-* [[Boot the #FujiNet to CONFIG]]
+* [[Boot the FujiNet to CONFIG]]
 
 ## D: (floppy disk) Emulation
 
