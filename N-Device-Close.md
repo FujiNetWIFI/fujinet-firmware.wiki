@@ -2,7 +2,7 @@
 
 Closes the client socket associated with the given IOCB; flushes TX buffer; discards RX buffer.
 
-**NOTE:** This does not close the associated listening socket for an IOCB. You must use the [SPECIAL - UNLISTEN](N-Device-Special-Unlisten) command to close a server socket that has been previously opened.
+>**NOTE:** This does not close the associated listening socket for an IOCB. You must use the [SPECIAL - UNLISTEN](N-Device-Special-Unlisten) command to close a server socket that has been previously opened.
 
 ## Parameters
 
