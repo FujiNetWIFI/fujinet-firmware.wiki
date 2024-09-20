@@ -4,7 +4,7 @@ This is a command for Device $70 - The FujiNet Device itself (see [[SIO-Commands
 
 ## Description
 
-Causes the #FujiNet to mount all device and host slots. This is a single command equivalent to iterating through each device slot and mounting it (and the corresponding host), and is used by the mini booter.
+Causes the FujiNet to mount all device and host slots. This is a single command equivalent to iterating through each device slot and mounting it (and the corresponding host), and is used by the mini booter.
 
 ## Parameters
 
