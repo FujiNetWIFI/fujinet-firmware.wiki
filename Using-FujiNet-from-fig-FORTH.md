@@ -1,4 +1,4 @@
-Because all I/O to #FujiNet can occur using the standard SIO routines in the Atari Operating System ROM, it is possible to write words that can talk to #FujiNet.
+Because all I/O to FujiNet can occur using the standard SIO routines in the Atari Operating System ROM, it is possible to write words that can talk to FujiNet.
 
 ## Constants
 
@@ -170,6 +170,6 @@ You can then retrieve the error number via
 ## What are other commands?
 
 Any defined SIO command on one of these two pages can be sent via this method:
-* [SIO Commands for Device $70 - #FujiNet Control](SIO-Commands-for-Device-ID-$70)
+* [SIO Commands for Device $70 - FujiNet Control](SIO-Commands-for-Device-ID-$70)
 * [SIO Commands for Devices $71 - $78 - N: Network Adapter](SIO-Commands-for-Device-IDs-$71-to-$78)
 
