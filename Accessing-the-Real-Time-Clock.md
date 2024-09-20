@@ -1,4 +1,4 @@
-# Accessing the #FujiNet's Real-Time Clock
+# Accessing the FujiNet's Real-Time Clock
 
 >[!NOTE]
 >This page uses Atari BASIC examples only.
@@ -12,9 +12,9 @@ Today (the 2020s) a drop-in replacement for ICD's cartridge is available [from T
 
 [AtariMax's](https://www.atarimax.com/) "Atari Peripheral Emulator" (APE) system -- which allows an Atari to use a modern PC as floppy disk drives and other devices, via a simple cable (similar to the SIO2PC system that first appeared in the early 1990s) -- provides the Atari with access to the PC's clock via an SIO protocol called "APETIME".
 
-The #FujiNet also responds to the APETIME protocol used by APE, allowing a stock Atari to access the current time and date without any extra cartridges or upgrades, and without even booting into a DOS!
+The FujiNet also responds to the APETIME protocol used by APE, allowing a stock Atari to access the current time and date without any extra cartridges or upgrades, and without even booting into a DOS!
 
-As an extension to the protocol, #FujiNet also allows you to specify the timezone for which you wish to receive the current time. (For example, if you want to know the time in UTC, you can do so.) See below.
+As an extension to the protocol, FujiNet also allows you to specify the timezone for which you wish to receive the current time. (For example, if you want to know the time in UTC, you can do so.) See below.
 
 ## Implementation Overview
 
@@ -161,7 +161,7 @@ if (OS.dcb.dstats == 1 /* no error */) {
 Wade Ripkowski (of Inverse ATASCII (🕭) podcast) posted examples in BASIC, Action!, and C (CC65) on his "Unfinished Bitness" blog: https://unfinishedbitness.info/tag/apetime/
 
 ## Changing timezone
-It's possible to set your #FujiNet's time zone via the device's web interface.
+It's possible to set your FujiNet's time zone via the device's web interface.
 
 You can also send a "SETTZ" ($99) request, using the following Device Control Block:
 * Set `DDEVIC` ($300) to $45, the APETIME device ID (aka `POKE 768,69`)
@@ -175,5 +175,5 @@ You can also send a "SETTZ" ($99) request, using the following Device Control Bl
 Then, call "SIOV", as described above.
 
 ## FIXME
-- Is there a `Z:` handler equivalent that works with #FujiNet?
+- Is there a `Z:` handler equivalent that works with FujiNet?
 - Is there a better way to discuss the non-necessity of `DAUX1`/`DAUX2`, `DUNUSE` (aka `DRESVD`), and `DTIMLO`?
