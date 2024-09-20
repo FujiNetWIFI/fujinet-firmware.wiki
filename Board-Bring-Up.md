@@ -26,8 +26,8 @@ If you have a board, either from us, or you've built one yourself, one way to te
   * [ESP8266 Sketch Data Upload Tool Download](https://github.com/esp8266/arduino-esp8266fs-plugin/releases) ([source](https://github.com/esp8266/arduino-esp8266fs-plugin))
   * [ESP32 Sketch Data Upload Tool Download](https://github.com/me-no-dev/arduino-esp32fs-plugin/releases) ([source](https://github.com/me-no-dev/arduino-esp32fs-plugin))
 
-### Clone the latest copy of the #FujiNet code from github.
-[#FujiNet Github Repository](https://github.com/FujiNetWIFI/atariwifi)
+### Clone the latest copy of the FujiNet code from github.
+[FujiNet Github Repository](https://github.com/FujiNetWIFI/atariwifi)
 
 ###  Open esp32/tests/multilator-rev2 in Arduino IDE. (This will work for both boards)
 * Enable debugging if you want to receive it.
@@ -38,7 +38,7 @@ If you have a board, either from us, or you've built one yourself, one way to te
 * Use the Upload function to upload the code to the board.
 * Use the Tools->ESP8266 (or ESP32) Sketch Data Upload Tool to upload the data in the data/ directory (the ATR image)
   * This happens automatically, just select the Data Upload Tool and the process will start
-* You can then connect the #FujiNet to the Atari, and attempt to boot.
+* You can then connect the FujiNet to the Atari, and attempt to boot.
 
 If all goes well, you will see the Network Configuration screen....
 
