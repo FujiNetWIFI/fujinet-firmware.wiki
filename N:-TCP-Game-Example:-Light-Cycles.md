@@ -65,7 +65,7 @@ This game implements the classic snake/light cycles game using two networked pla
 2220 IF Q$(1,1)="N" THEN 2130
 2230 GOTO 2200
 3000 ? "":DIM H$(64),D$(64),A$(8),B$(8),Q$(8),M$(40),N$(40)
-3010 ? "         #FUJINET LIGHT CYCLES       ":? 
+3010 ? "         FUJINET LIGHT CYCLES       ":? 
 3020 ? "ENTER HOST NAME OR  RETURN  TO LISTEN":INPUT #16,H$
 3030 D$="N:TCP://":D$(LEN(D$)+1)=H$:D$(LEN(D$)+1)=":6502/"
 3040 OPEN #1,12,0,D$:IF H$="" THEN LS=1
