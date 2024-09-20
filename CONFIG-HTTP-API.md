@@ -1,4 +1,4 @@
-**NOTE:** All URL data must be properly URL encoded!
+>**NOTE:** All URL data must be properly URL encoded!
 
 ## Mounting a device slot
 
