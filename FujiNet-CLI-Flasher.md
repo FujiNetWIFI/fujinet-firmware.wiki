@@ -11,6 +11,10 @@ Why would you do this? You want a specific release flashed on your device, or yo
  1. Run the flasher:
     - `$ python ./fujinet_firmware_uploader.py`
 
+> [!CAUTION]
+> Did you get an error? `sh: 1: esptool.py: not found` - you need to install the esptool via pip - see above!
+
+
 You will be presented with a nice list of the current releases (and dailys) from the official GH repo. Choose one.
 
 ```
