@@ -91,7 +91,8 @@ With the SIO plug (which connects to your Atari) facing you, you will see:
     <img src="https://i.imgur.com/YeiZQhv.png" alt="Host and Slot" width="400px">
 * Now you can add hosts and then map some disk images to virtual drive slots.
 
->**IMPORTANT NOTE**: FujiNet is powered by the Expressif "ESP32" chipset, which works on 2.4GHz WiFi networks **ONLY**.  If you are using a "mixed" 2.4GHz/5GHz WiFi network (using both radio bands with the same SSID), you **MAY** have problems connecting your FujiNet device with other devices on the network.  If you have problems doing any of the following with your FujiNet device:
+>[!important]
+>FujiNet is powered by the Expressif "ESP32" chipset, which works on 2.4GHz WiFi networks **ONLY**.  If you are using a "mixed" 2.4GHz/5GHz WiFi network (using both radio bands with the same SSID), you **MAY** have problems connecting your FujiNet device with other devices on the network.  If you have problems doing any of the following with your FujiNet device:
 
 * Testing connectivity to the IP address of your FujiNet device using "ping" (ICMP) from another host on the same network (Check the **[C]onfig** screen for the current IP address of your FujiNet device)
 * Connecting to a TNFS server on your WiFi network
