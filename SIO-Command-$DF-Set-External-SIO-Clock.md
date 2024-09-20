@@ -4,7 +4,7 @@ This is a command for Device $70 - The FujiNet Device itself (see [[SIO-Commands
 
 ## Description
 
-Tells #FujiNet to turn on an external clock using the aux1/aux2 bytes, the rate given is in kHz. This can be used to initiate synchronous serial transfer with such routines as UHSIO.
+Tells FujiNet to turn on an external clock using the aux1/aux2 bytes, the rate given is in kHz. This can be used to initiate synchronous serial transfer with such routines as UHSIO.
 
 ## Parameters
 
