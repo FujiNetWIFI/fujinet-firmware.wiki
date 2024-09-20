@@ -45,7 +45,8 @@ then enter this, substituting in your SID and PW:
  OPEN1,15,15,"SETSSID:SSID,PASS":CLOSE1
 
 ```
->**NOTE:** If your SSID has capital letters, the SETSSID command must contain the capitalized letters. This may display PETSCII in the command.
+>[!tip]
+>If your SSID has capital letters, the SETSSID command must contain the capitalized letters. This may display PETSCII in the command.
 Reboot the FN and it should connect to your wifi.
 
 # Use FujiNet as a Modem
@@ -89,7 +90,8 @@ Load "ML:FB64",8
 ### TNFS
 Loading via TNFS should be familiar if you have used FN on other supported platforms.
 
->**NOTE:** In these and other examples, you may see the LOAD command used with URIs that are upper or lower case. Due to the strangeness of PETSCII you should always be typing in UPPER CASE. When the URIs are sent out to the remote servers they will become lower case. So even if you see an example in lowercase here, type it on the Commodore in uppercase.
+>[!WARNING]
+>In these and other examples, you may see the LOAD command used with URIs that are upper or lower case. Due to the strangeness of PETSCII you should always be typing in UPPER CASE. When the URIs are sent out to the remote servers they will become lower case. So even if you see an example in lowercase here, type it on the Commodore in uppercase.
 
 ```
 LOAD"TNFS://apps.irata.online/petsciiterm.prg",12
