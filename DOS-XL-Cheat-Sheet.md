@@ -1,4 +1,5 @@
->**NOTE:** This is a temporary page for use with the current (as of 2020-12-27) N: handler. It will go away.
+>[!NOTE]
+>This is a temporary page for use with the current (as of 2020-12-27) N: handler. It will go away.
 
 ## Intrinsic Commands
 
