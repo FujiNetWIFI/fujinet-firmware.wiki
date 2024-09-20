@@ -34,7 +34,7 @@ Using [HomeBrew](https://brew.sh/) install the following packages:
 ```bash
 brew install cmake gcc-arm-embedded wget pkg-config
 ```
-NOTE: You may need to [remove](https://stackoverflow.com/a/77456167) `arm-none-eabi-gcc` if already installed.
+>**NOTE:** You may need to [remove](https://stackoverflow.com/a/77456167) `arm-none-eabi-gcc` if already installed.
  
 Clone the fujinet repo
 ```bash
