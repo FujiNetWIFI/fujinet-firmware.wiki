@@ -1,10 +1,10 @@
-## TL:DR
+## TL;DR
 
 1. Go into Ultimate 1MB BIOS, and set up Ultimate 1MB with the following settings
-  * SpartaDOS X Enabled
-  * PBI BIOS Enabled
-  * SIO Driver: HSIO
-  * SIO Devices: D1-D4 or All
+   * SpartaDOS X Enabled
+   * PBI BIOS Enabled
+   * SIO Driver: HSIO
+   * SIO Devices: D1-D4 or All
 1. [B]Save Changes and Cold boot, wait FOR SDX command processor.
 1. Press RESET button on the FujiNet. Wait 5 seconds.
 1. Type COLD /N<RETURN> at D1: prompt to force a reboot while disabling cartridge.
