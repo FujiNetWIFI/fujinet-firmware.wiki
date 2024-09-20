@@ -3,7 +3,7 @@
 Pre-requirements:
 
 1. Create a fork of the repository
-2. Create a remote to the main repository in your local version called "upstream" using:
+1. Create a remote to the main repository in your local version called "upstream" using:
 
 ```
 git remote add upstream https://github.com/FujiNetWIFI/fujinet-firmware.git
@@ -30,7 +30,7 @@ It can do the following:
 It has some prerequisites, that match the information in [The Guidelines](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/FujiNet-Development-Guidelines)
 
 1. You have forked the repository you are working against
-2. You have create an "upstream" remote pointing to the main repository you forked from
+1. You have create an "upstream" remote pointing to the main repository you forked from
 
 # Example usage
 
