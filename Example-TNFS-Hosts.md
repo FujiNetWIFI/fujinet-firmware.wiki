@@ -1,4 +1,4 @@
-Here are some TNFS hosts you can point your #FujiNet at:
+Here are some TNFS hosts you can point your FujiNet at:
 
 ## atari-apps.irata.online
 Maintained by Thomas Cherryhomes. **FIXME: Describe**
