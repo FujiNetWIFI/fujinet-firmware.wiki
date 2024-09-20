@@ -2,7 +2,8 @@
 
 The following table shows the currently proposed Network commands for Device $09 to $0C - N: device.
 
-### NOTE: The format of the Atari SIO Command and the Adam Command are the same
+>[!IMPORTANT]
+>The format of the Atari SIO Command and the Adam Command are the same
 
 | Command   | Description |
 |---        |---
