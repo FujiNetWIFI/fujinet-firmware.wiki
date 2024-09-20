@@ -1,12 +1,12 @@
 config
 ======
 
-This program is provided to the Atari by #FujiNet when it is cold started, and allows the user to configure their networking parameters, and assign host and drive slots.
+This program is provided to the Atari by FujiNet when it is cold started, and allows the user to configure their networking parameters, and assign host and drive slots.
 
 How to use
 ==========
 
-Upon cold start of #FujiNet, either by power-on or pressing the RESET button, CONFIG will boot automatically.
+Upon cold start of FujiNet, either by power-on or pressing the RESET button, CONFIG will boot automatically.
 
 Navigation
 ----------
@@ -67,7 +67,7 @@ Device Slots are ATR disk images that are assigned to one of the eight possible 
 
 ### Relationship to Atari Devices
 
-Device slots 1-8 correspond directly to Atari devices D1: to D8:. If a device slot is marked as empty, #FujiNet is not using it, and another disk drive can safely use this device number.
+Device slots 1-8 correspond directly to Atari devices D1: to D8:. If a device slot is marked as empty, FujiNet is not using it, and another disk drive can safely use this device number.
 
 Toggling Between Device and Host Slots
 --------------------------------------
