@@ -2,11 +2,11 @@
 
 * Atari Computer
 * FujiNet
-* to have completed the [[Boot the #FujiNet to CONFIG]] procedure.
+* to have completed the [[Boot the FujiNet to CONFIG]] procedure.
 
 ## Steps
 
-1. Power on #FujiNet
+1. Power on FujiNet
 1. Power on Atari
 1. Wait until the **TNFS HOST LIST** and **DRIVE SLOTS** screen appears
 1. Under **TNFS HOST LIST** cursor down to a slot labeled **EMPTY** and tap_**E**_
