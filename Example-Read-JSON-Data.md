@@ -2,7 +2,7 @@
 /**
  * json-test
  *
- * Shows how to use the #FujiNet JSON parsing functions
+ * Shows how to use the FujiNet JSON parsing functions
  *
  * @author Thomas Cherryhomes
  * @email  thom dot cherryhomes at gmail dot com
