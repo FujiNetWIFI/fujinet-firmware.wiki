@@ -91,8 +91,8 @@ renders as:
 > Urgent info that needs immediate user attention to avoid problems.
 ```
 renders as:
-> [!IMPORTANT]
-> Key information users need to know to achieve their goal.
+> [!WARNING]
+> Urgent info that needs immediate user attention to avoid problems.
 ```
 > [!CAUTION]
 > Advises about risks or negative outcomes of certain actions.
@@ -100,6 +100,35 @@ renders as:
 renders as:
 > [!CAUTION]
 > Advises about risks or negative outcomes of certain actions.
+
+## Unnumbered Lists
+Github’s Markdown parser allows several types of indicators of unnumbered lists (`-`, `*` or `+`).
+
+>[!Note]
+>Each time the list indicator changes, a new list is started.
+
+For example:
+
+```
+* An asterisk Markdown list indicator
+* With a second item
+- A dash Markdown list indicator starts a new list
+- Another dash Markdown list indicator
++ And, while a valid list indicator, changing to a plus starts a new list again
++ Which can be continued
++ As long as you keep using the same indicator
+```
+renders as:
+* An asterisk Markdown list indicator
+* With a second item
+- A dash Markdown list indicator starts a new list
+- Another dash Markdown list indicator
++ And, while a valid list indicator, changing to a plus starts a new list again
++ Which can be continued
++ As long as you keep using the same indicator
+
+>[!Note]
+>The difference between in-list and between-list spacing shows the delineation between lists.
 
 ## Numbered Lists
 Markdown makes numbered lists super easy - just prepend each line with a number followed by a period.
@@ -143,3 +172,43 @@ we end up viewing this as:
 1. MarkDown just renumbers every line
 
 Ta-da!
+
+## Lists Within lists
+If you wish to have sub-lists, you need to indent to the position of the parent item’s text.
+
+For example:
+
+```
+1. This is a Markdown numbered list
+   - Which has some sub-lists
+   - This is obviously unnumbered
+1. This is very simple
+   1. As are numbered sub-lists
+   1. While maintaining main list numbering
+1. No need to keep track of numbers
+1. If you need to move, add, or delete lines
+1. MarkDown just renumbers every line
+
+* This is an unnumbered list
+  + With sub-items
+  + With the list indicator indented to match the location of the parent item
+* And then back again
+```
+renders as:
+
+1. This is a Markdown numbered list
+   - Which has some sub-lists
+   - This is obviously unnumbered
+1. This is very simple
+   1. As are numbered sub-lists
+   1. While maintaining main list numbering
+1. No need to keep track of numbers
+1. If you need to move, add, or delete lines
+1. MarkDown just renumbers every line
+
+* This is an unnumbered list
+  + With sub-items
+  + With the list indicator indented to match the location of the parent item
+* And then back again
+
+Pretty neat!
