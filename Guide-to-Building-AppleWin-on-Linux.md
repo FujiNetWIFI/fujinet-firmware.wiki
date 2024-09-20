@@ -40,13 +40,12 @@ cd AppleWin/build
 
 
 
-Note: when you have finished this you will also need to run FujiNet-PC (and build it) from the fujinet-firmware repo. There may be guides for that but it boils down to checking out the repo if you don't have it and then building with:
+>**NOTE:** when you have finished this you will also need to run FujiNet-PC (and build it) from the fujinet-firmware repo. There may be guides for that but it boils down to checking out the repo if you don't have it and then building with:
 ```$./build.sh -cp APPLE```
 
 
-[Prereqs: note: may not be all, but build for me on a base Ubuntu 22.x Linux machine]
-
 # Prereqs
+>**NOTE:** May not be all, but build for me on a base Ubuntu 22.x Linux machine]
 
 ```bash
 sudo apt install -y build-essential checkinstall zlib1g-dev libpcap-dev libssl-dev libyaml-dev libtool autoconf libslirp-dev libminizip-dev libboost-all-dev libsdl2-image-dev unzip curl wget git python3.10-venv libmbedtls-dev default-jre
