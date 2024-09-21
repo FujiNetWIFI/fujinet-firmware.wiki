@@ -10,16 +10,16 @@
   * [[Mac68k Quickstart Guide]]
 
 >[!NOTE]
->Update (Flash) your Fujinet device if you have specific features you need in a new version or issues with current version.
+>Update (Flash) your FujiNet device if you have specific features you need in a new version or issues with current version.
 >FujiNet devices are impossible to brick, so don't hesitate to flash yours.
 
 # Updating Your FujiNet
   1. [[FujiNet Flasher]]
   1. [[FujiNet CLI Flasher]]
 
-# Using CPM
-Fujinet comes with a working CPM 1.1 implementation running as an emulation. There are specific ways you access that which are covered in the documents.
-  * [[CP-M Support]]
+# Using CP/M
+FujiNet comes with a working CP/M 1.1 implementation running as an emulation. There are specific ways you access that which are covered in the documents.
+  * [CP/M Support](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/CP-M-Support)
 
 # Using BBSes
 You can use FujiNet to load software to access BBSes or use FujiNet to run a BBS. These are covered in this section.
