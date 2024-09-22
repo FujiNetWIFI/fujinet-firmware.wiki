@@ -33,7 +33,7 @@ You can follow the [Board Bring Up Guide](https://github.com/FujiNetWIFI/fujinet
 Since there is currently (summer 2023) no working CONFIG for C64 FujiNet you have two options to configure the FN for your local network.
 
 1. Pop the SD card and copy a working fconfig.ini file with Wifi section
-2. Set the info in BASIC
+1. Set the info in BASIC
 
 This will cover option 2 above.
 
@@ -115,7 +115,7 @@ RUN
 Loading via meatloaf is done with the ML: prefix in the LOAD command. Some samples are below.
 All the programs are 
 ```
-LOAD"ML:GAME$",8
+ LOAD"ML:GAME$",8
 
  LOAD"ML:EMPIRE",8,1
 
