@@ -6,13 +6,13 @@
 ## Steps
 
 1. Reset FujiNet
-2. Power on Atari, wait for blue boot.
-3. HOLD SELECT.
-4. Wait for CONFIG to appear, and do a network scan
-5. Use arrow keys or joystick to select network.
-6. Wait for Network to connect.
-7. Wait for Hosts/Devices slots screen.
-8. Power off.
+1. Power on Atari, wait for blue boot.
+1. HOLD SELECT.
+1. Wait for CONFIG to appear, and do a network scan
+1. Use arrow keys or joystick to select network.
+1. Wait for Network to connect.
+1. Wait for Hosts/Devices slots screen.
+1. Power off.
 
 ## Expected Result
 
