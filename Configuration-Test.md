@@ -10,9 +10,9 @@
 ## Steps - Atari
 
 1. Power on FujiNet
-2. Power on Atari
-3. Wait for CONFIG to boot
-4. Press [C] to view config screen
+1. Power on Atari
+1. Wait for CONFIG to boot
+1. Press [C] to view config screen
 
 ### Expected results
 
