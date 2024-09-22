@@ -7,19 +7,19 @@
 ## Steps
 
 1. Reset FujiNet
-2. Power on Atari, wait for CONFIG
-3. Wait for Network.
-4. Wait for Hosts/Devices
-5. Select ATARI-APPS.IRATA.ONLINE host slot.
-6. Select Games/
-7. Select Jumpman.atr
-8. Select device slot 1
-9. Press RETURN To mount R/O
-10. At Hosts/Devices screen, verify that Slot 1, is R, and contains /Games/Jumpman.atr
-11. Press and hold OPTION. Verify that you see MOUNT AND BOOT, and that Atari reboots.
-12. Verify that you see Jumpman Please Wait.
-13. Verify that Jumpman loads.
-14. Power off.
+1. Power on Atari, wait for CONFIG
+1. Wait for Network.
+1. Wait for Hosts/Devices
+1. Select ATARI-APPS.IRATA.ONLINE host slot.
+1. Select Games/
+1. Select Jumpman.atr
+1. Select device slot 1
+1. Press RETURN To mount R/O
+1. At Hosts/Devices screen, verify that Slot 1, is R, and contains /Games/Jumpman.atr
+1. Press and hold OPTION. Verify that you see MOUNT AND BOOT, and that Atari reboots.
+1. Verify that you see Jumpman Please Wait.
+1. Verify that Jumpman loads.
+1. Power off.
  
 ## Expected Result
 
