@@ -7,12 +7,12 @@
 ## Steps
 
 1. Reset FujiNet
-2. Power on Atari, wait for CONFIG to boot.
-3. Wait for Network connect
-4. At Disks/Slots, press C for config.
-5. Ensure #FUJINET CONFIG is displayed, with correct version.
-6. Feel free to try C or S commands if wanted.
-7. Power off.
+1. Power on Atari, wait for CONFIG to boot.
+1. Wait for Network connect
+1. At Disks/Slots, press C for config.
+1. Ensure #FUJINET CONFIG is displayed, with correct version.
+1. Feel free to try C or S commands if wanted.
+1. Power off.
 
 ## Expected Result
 
