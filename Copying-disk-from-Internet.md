@@ -8,42 +8,42 @@
 ## Steps
 
 1. Power on FujiNet
-2. Power on Atari
-3. Wait for CONFIG
-4. Verify that Atari DOS is in D1: and Test is in D2:
-5. Press D for device slots, the first device slot should be selected.
-6. press E to eject the first device slot. It should now read Empty.
-7. Press down arrow to select second device slot.
-8. Press E to eject the second device slot. It should now read empty.
-9. Press H to switch back to Host Slots
-10. Select SD
-11. Select SCOPY810.ATR from the SD slot.
-12. Mount in Device 1
-13. Mount read only. Verify that SCOPY810.ATR is in D1: and mounted R
-14. Press down arrow to select second host slot.
-15. Press E to edit
-16. Change to fujinet.online and press **RETURN**
-17. Press **RETURN** once more to select it.
-18. Select Games
-19. Select Jumpman.atr
-20. Mount in D2:
-21. Mount R/O. Verify that Jumpman is in D2: and mounted R
-22. Select SD, once more.
-23. Select test.atr we previously created
-24. Mount in Device 3
-25. Mount R/O. Verify that test.atr is in D3: and mounted W
-26. Press and HOLD OPTION to boot. (BASIC must be disabled for SCOPY810 to work)
-27. Ensure Sector Copier 810 boots.
-28. Set Source drive to 2.
-29. Set Destination Drive to 3.
-30. Set beginning sector to 1, end sector to 2D0
-31. YES for all YES/NO options.
-32. Press START to do sector copy
-33. Wait for copy to complete. No errors should occur.
-34. Once completed, press DISK SWAP button, to rotate all disks. Wait for momentary blue blash. The copied Jumpman should now be in D1:
-35. Turn off Atari.
-36. Turn on Atari while holding down OPTION, to disable BASIC (if needed).
-37. Wait for Jumpman to boot from the now copied disk on the SD card.
+1. Power on Atari
+1. Wait for CONFIG
+1. Verify that Atari DOS is in D1: and Test is in D2:
+1. Press D for device slots, the first device slot should be selected.
+1. press E to eject the first device slot. It should now read Empty.
+1. Press down arrow to select second device slot.
+1. Press E to eject the second device slot. It should now read empty.
+1. Press H to switch back to Host Slots
+1. Select SD
+1. Select SCOPY810.ATR from the SD slot.
+1. Mount in Device 1
+1. Mount read only. Verify that SCOPY810.ATR is in D1: and mounted R
+1. Press down arrow to select second host slot.
+1. Press E to edit
+1. Change to fujinet.online and press **RETURN**
+1. Press **RETURN** once more to select it.
+1. Select Games
+1. Select Jumpman.atr
+1. Mount in D2:
+1. Mount R/O. Verify that Jumpman is in D2: and mounted R
+1. Select SD, once more.
+1. Select test.atr we previously created
+1. Mount in Device 3
+1. Mount R/O. Verify that test.atr is in D3: and mounted W
+1. Press and HOLD OPTION to boot. (BASIC must be disabled for SCOPY810 to work)
+1. Ensure Sector Copier 810 boots.
+1. Set Source drive to 2.
+1. Set Destination Drive to 3.
+1. Set beginning sector to 1, end sector to 2D0
+1. YES for all YES/NO options.
+1. Press START to do sector copy
+1. Wait for copy to complete. No errors should occur.
+1. Once completed, press DISK SWAP button, to rotate all disks. Wait for momentary blue blash. The copied Jumpman should now be in D1:
+1. Turn off Atari.
+1. Turn on Atari while holding down OPTION, to disable BASIC (if needed).
+1. Wait for Jumpman to boot from the now copied disk on the SD card.
 
 ## Expected Result
 
