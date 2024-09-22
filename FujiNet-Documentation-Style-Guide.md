@@ -135,7 +135,7 @@ renders as:
 
 ## Numbered Lists
 >[!note]
->*I have now edited pages starting with A to have the new numbered list format - europlus*
+>*I have now edited pages starting with A-C to have the new numbered list format - europlus*
 
 Markdown makes numbered lists super easy - just prepend each line with a number followed by a period.
 
