@@ -11,15 +11,15 @@ Keith has long since put this version of the BBS into the public domain. Don't l
 A pre-made disk image with this BBS has been made available on atari-apps.irata.online in the BBS folder. To use it:
 
 1. Cold start FujiNet and go into CONFIG.
-2. Mount BBS-Express-850-1.0.atr into D1:
-3. Create a new disk image on your SD card, Custom, 4004 sectors, 256 byte sectors. This gives an 8 inch disk storing 1 megabyte of data. Mount into D2:
-4. Hold OPTION and boot without BASIC.
-5. At SpartaDOS prompt, type DOS>DUPDSK to duplicate the disk from 1 to 2.
-6. Once done, Reset the Fujinet and the Atari
-7. Eject slots 1 and 2.
-8. Mount your disk image as D1: and boot.
-9. Hold OPTION to boot.
-10. Once at SpartaDOS prompt, type -BBS to start BBS Express!
+1. Mount BBS-Express-850-1.0.atr into D1:
+1. Create a new disk image on your SD card, Custom, 4004 sectors, 256 byte sectors. This gives an 8 inch disk storing 1 megabyte of data. Mount into D2:
+1. Hold OPTION and boot without BASIC.
+1. At SpartaDOS prompt, type DOS>DUPDSK to duplicate the disk from 1 to 2.
+1. Once done, Reset the Fujinet and the Atari
+1. Eject slots 1 and 2.
+1. Mount your disk image as D1: and boot.
+1. Hold OPTION to boot.
+1. Once at SpartaDOS prompt, type -BBS to start BBS Express!
 
 ## Documentation
 
