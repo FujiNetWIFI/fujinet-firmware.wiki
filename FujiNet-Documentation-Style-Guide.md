@@ -179,42 +179,63 @@ we end up viewing this as:
 
 Ta-da!
 
-## Lists Within lists
-If you wish to have sub-lists, you need to indent to the position of the parent item’s text.
+## Lists and Code Blocks Within Lists
+If you wish to have sub-lists, or code blocks within lists, you need to indent to the position of the parent item’s text.
 
 For example:
 
 ```
-1. This is a Markdown numbered list
+1. **This is a Markdown numbered list**
    - Which has some sub-lists
    - This is obviously unnumbered
 1. This is very simple
    1. As are numbered sub-lists
    1. While maintaining main list numbering
+   1. And a useful piece of code, indented
+      ```
+      ls -la
+      ```
+   1. And numbering continues
 1. No need to keep track of numbers
 1. If you need to move, add, or delete lines
 1. MarkDown just renumbers every line
 
-* This is an unnumbered list
+* **This is an unnumbered list**
   + With sub-items
   + With the list indicator indented to match the location of the parent item
+  + And a code block similarly further indented to match this list item
+
+    ```
+    ls -la
+    ```
 * And then back again
 ```
 renders as:
 
-1. This is a Markdown numbered list
+1. **This is a Markdown numbered list**
    - Which has some sub-lists
    - This is obviously unnumbered
 1. This is very simple
    1. As are numbered sub-lists
    1. While maintaining main list numbering
+
+   1. And a useful piece of code, indented
+      ```
+      ls -la
+      ```
+   1. And numbering continues
 1. No need to keep track of numbers
 1. If you need to move, add, or delete lines
 1. MarkDown just renumbers every line
 
-* This is an unnumbered list
+* **This is an unnumbered list**
   + With sub-items
   + With the list indicator indented to match the location of the parent item
+  + And a code block similarly further indented to match this list item
+
+    ```
+    ls -la
+    ```
 * And then back again
 
 Pretty neat!
