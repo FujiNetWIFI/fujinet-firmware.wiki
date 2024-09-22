@@ -16,9 +16,9 @@
 1. Highlight **Jumpman.atr** from the list, and press _**RETURN**_ 
 1. At the **MOUNT TO DRIVE SLOT** screen, highlight **1** for D1 and press _**RETURN**_
 1. Note **RETURN Read Only** **W Read/Write** prompt at the bottom. Tap **R**
-11. Hold OPTION to mount and boot. If using an XL or XE series computer, **HOLD OPTION TO DISABLE BASIC.**
-12. On a 400/800 system, press _**OPTION**_ and let go. On an XL/XE series, press and hold _**OPTION**_ held.
-13. Wait for Jumpman to boot.
+1. Hold OPTION to mount and boot. If using an XL or XE series computer, **HOLD OPTION TO DISABLE BASIC.**
+1. On a 400/800 system, press _**OPTION**_ and let go. On an XL/XE series, press and hold _**OPTION**_ held.
+1. Wait for Jumpman to boot.
 
 ## Expected Result
 
