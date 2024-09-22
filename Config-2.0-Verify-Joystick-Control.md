@@ -7,13 +7,13 @@
 ## Steps
 
 1. Reset FujiNet
-2. Power on Atari, wait for CONFIG.
-3. Wait for Network.
-4. On hosts/devices screen, press up or down on joystick. Verify this causes the host slot cursor to change.
-5. Press D. Verify that selection bar is now in Device Slots.
-6. Press up/down and verify that joystick changes slot selection there.
-7. Press H. to return to device slots.
-8. Power off.
+1. Power on Atari, wait for CONFIG.
+1. Wait for Network.
+1. On hosts/devices screen, press up or down on joystick. Verify this causes the host slot cursor to change.
+1. Press D. Verify that selection bar is now in Device Slots.
+1. Press up/down and verify that joystick changes slot selection there.
+1. Press H. to return to device slots.
+1. Power off.
 
 ## Expected Result
 
