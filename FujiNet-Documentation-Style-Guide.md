@@ -104,7 +104,8 @@ renders as:
 > [!CAUTION]
 > Advises about risks or negative outcomes of certain actions.
 
-## Unnumbered Lists
+## Lists
+### Unnumbered Lists
 Github’s Markdown parser allows several types of indicators of unnumbered lists (`-`, `*` or `+`).
 
 >[!Note]
@@ -133,10 +134,7 @@ renders as:
 >[!Note]
 >The difference between in-list and between-list spacing shows the delineation between lists.
 
-## Numbered Lists
->[!note]
->*I have now edited pages starting with A-M to have the new numbered list format - europlus*
-
+### Numbered Lists
 Markdown makes numbered lists super easy - just prepend each line with a number followed by a period.
 
 While you can manually increment the numbers, it is best to just prepend each line with `1. ` - Markdown will automatically increment the numbers and this allows easy addition, deletion, or relocation of individual lines.
@@ -179,7 +177,7 @@ we end up viewing this as:
 
 Ta-da!
 
-## Lists and Code Blocks Within Lists
+### Lists and Code Blocks Within Lists
 If you wish to have sub-lists, or code blocks within lists, you need to indent to the position of the parent item’s text.
 
 For example:
