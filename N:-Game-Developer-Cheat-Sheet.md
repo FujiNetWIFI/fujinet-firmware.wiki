@@ -4,8 +4,8 @@ BASIC Networking Cheat Sheet
 ## Before you begin
 
 1. Start with TNFS://atari-apps.irata.online/Games/lightcycles.atr.
-2. Use dupdsk on the disk to duplicate it to a new disk
-3. Boot the new disk.
+1. Use dupdsk on the disk to duplicate it to a new disk
+1. Boot the new disk.
 
 ## Opening a client connection to another Atari (or server)
 
