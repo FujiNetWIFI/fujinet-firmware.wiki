@@ -72,9 +72,9 @@ which displays as:
 >[!NOTE]
 >This is important information.
 
-This layout easily allows Notes to visually stand out from standard text, as a callout to their importance. Bolding and capitalising “NOTE” further highlights the callout.
+This layout easily allows Notes to visually stand out from standard text, as a callout to their importance. The graphical nature further highlights the callout.
 
-Further bolding, or the use of italics, can be used to highlight individual words or phrases in the Note, but the use of indiscriminate **ALL CAPS**, or **bolding**/*italicising* of the whole Note text is discouraged.
+Further bolding, or the use of italics, can be used to highlight individual words or phrases in the Note, but the use of indiscriminate **ALL CAPS**, or **bolding**/*italicising* of the whole Note text is discouraged (except for [author comments](#author-comments], below).
 
 ### Author Comments
 Sometimes an author would like to comment on the material in the Wiki page without making it “authoritative” information. For example, a comment on the “work in progress” nature of the page, or if something needs filling in.
@@ -83,15 +83,15 @@ This can be achieved by a variation of the above Informational Note format by us
 
 ```
 >[!NOTE]
->*This is a comment by the author. - authorname*
+>*This is a comment by the author - authorname*
 ```
 
 which displays as:
 
 >[!NOTE]
->*This is a comment by the author. - authorname*
+>*This is a comment by the author - authorname*
 
-The whole Note is in *italic*, in addition to the usual callout nature and bold "**NOTE:**" text, and the author of the note (as there may be several authors on any given page) attributes the note to themself.
+The whole Note is in *italics*, in addition to the usual callout nature of the Note, and the author of the note (as there may be several authors on any given page) attributes the note to themself.
 
 ### Other Note Types
 GitHub’s Markdown interpreter has some additional note types which can be used to differentiate Notes based on their intent/content:
