@@ -54,7 +54,8 @@ I had to install FujiNet-PC under Windows10 to run Altirra directly for some tes
 
 My build command for FujiNet-PC was for the Atari version: `build.sh -cp ATARI`
 
->**NOTE:** you can also build for Apple2 with: `build.sh -cp APPLE`
+> [!tip]
+> you can also build for Apple2 with: `build.sh -cp APPLE`
 
 ```
 sudo apt-get update
@@ -77,30 +78,26 @@ With the Linux system setup and reasonably and minimally configured it's time to
 **PIO should always be installed in your home directory.**
 
 * Pull down the PIO installer from PlatformIO
-```
-cd ~
-curl -fsSL -o get-platformio.py https://raw.githubusercontent.com/platformio/platformio-core-installer/master/get-platformio.py
-```
-
+  ```
+  cd ~
+  curl -fsSL -o get-platformio.py https://raw.githubusercontent.com/platformio/platformio-core-installer/master/get-platformio.py
+  ```
 * run the installer
-```
-python3 ./get-platformio.py
-
-[a bunch of things will install....]
-```
-
+  ```
+  python3 ./get-platformio.py
+  
+  [a bunch of things will install....]
+  ```
 * Ensure the pio command is in your PATH
-```
-export PATH=$PATH:~/.platformio/penv/bin
-```
-
+  ```
+  export PATH=$PATH:~/.platformio/penv/bin
+  ```
 * Now use the PIO command to install our 'platform' i.e. the ESP32 chip which is on the FujiNet
-```
-pio platform install espressif32
-
-[more things will install]
-```
-
+  ```
+  pio platform install espressif32
+  
+  [more things will install]
+  ```
 If you add this line to the end of your .bashrc you'll always have pio around- paste this into a terminal:
 
 ```
@@ -179,7 +176,8 @@ $ ./build.sh -s fujinet-atari-v1
 
 This produces a confirmation input to make sure you want to do this- type y and then RETURN...
 
->**NOTE:** Refer to [this guide to targets](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/Board-bring-up-for-FujiNet-Platform.IO-code#currently-supported-platforms) to aid selection of the target to use for your FujiNet.
+> [!tip]
+> Refer to [this guide to targets](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/Board-bring-up-for-FujiNet-Platform.IO-code#currently-supported-platforms) to aid selection of the target to use for your FujiNet.
 
 ```
 WARNING! This will potentially overwrite any local changes in /home/myusername/code/fujinet-firmware/platformio.local.ini
@@ -196,61 +194,55 @@ One of the changes you may need to make to that file is the /dev/tty device for 
 ## Find your FN USB Device
 
 * Mac Note - change the serial device in platformio.ini to something like:
-```
-   /dev/cu.usbserial-XX (the XX may be unique to your system)
-```
+  ```
+  /dev/cu.usbserial-XX (the XX may be unique to your system)
+  ```
 * WSL - it's not easy to get the Windows USB port connected to your WSL1/2 subsystem.
 I made a video that goes over this: https://youtu.be/iofdXz_x8wc
 
 
 ## Build Firmware
 
-```
-./build.sh -h
-```
-* shows help
-
-```
-./build.sh -b
-```
-* just builds - good for a test of everything we've installed so far
-
-```
-./build.sh -fum
-```
-* builds and flashes the firmware, the image (the webUI) and then monitors the USB port for debug output
+* show help:
+  ```
+  ./build.sh -h
+  ```
+* just build - good for a test of everything we've installed so far:
+  ```
+  ./build.sh -b
+  ```
+* builds and flashes the firmware, the image (the webUI) and then monitors the USB port for debug output:
+  ```
+  ./build.sh -fum
+  ```
 * The FujiNet should show the flash updating, it should reboot and then try to find a wifi connection.
-
-
-
-* build.sh -a -- this will build every single platform we can build for, check that it built ok and give you a summary in a file called build-results.txt in the root of the fujinet-firmware directory.
-
-It looks something like this:
-
-```
-$ cat build-results.txt
-Start Time: 2024-02-18 12:42:25 - ----- Starting Build the World for Fujinet
-
-
-2024-02-18 12:45:14 - Built fujiapple-rev0
-File 'firmware.bin' found------------------------------------------------
-2024-02-18 12:47:17 - Built fujimac-rev0
-File 'firmware.bin' found------------------------------------------------
-2024-02-18 12:49:54 - Built fujinet-adam-v1
-File 'firmware.bin' found------------------------------------------------
-2024-02-18 12:52:56 - Built fujinet-atari-v1
-File 'firmware.bin' found------------------------------------------------
-2024-02-18 12:55:45 - Built fujinet-coco-lolin-d32-dw
-File 'firmware.bin' found------------------------------------------------
-2024-02-18 12:58:07 - Built fujinet-cx16
-File 'firmware.bin' found------------------------------------------------
-...
-[more platforms]
-
-```
+* To build every single platform we can build for, check that it built ok and give you a summary in a file called build-results.txt in the root of the fujinet-firmware directory:
+  ```
+  build.sh -a 
+  ```
+  The output file looks something like this:
+  ```
+  $ cat build-results.txt
+  Start Time: 2024-02-18 12:42:25 - ----- Starting Build the World for Fujinet
+  
+  
+  2024-02-18 12:45:14 - Built fujiapple-rev0
+  File 'firmware.bin' found------------------------------------------------
+  2024-02-18 12:47:17 - Built fujimac-rev0
+  File 'firmware.bin' found------------------------------------------------
+  2024-02-18 12:49:54 - Built fujinet-adam-v1
+  File 'firmware.bin' found------------------------------------------------
+  2024-02-18 12:52:56 - Built fujinet-atari-v1
+  File 'firmware.bin' found------------------------------------------------
+  2024-02-18 12:55:45 - Built fujinet-coco-lolin-d32-dw
+  File 'firmware.bin' found------------------------------------------------
+  2024-02-18 12:58:07 - Built fujinet-cx16
+  File 'firmware.bin' found------------------------------------------------
+  ...
+  [more platforms]
+  ```
 
 ## Build FujiNet-PC
-
 ```
 ./build.sh -cp ATARI
 
@@ -277,7 +269,6 @@ Starting FujiNet
 ```
 
 ## Sample fnconfig.ini (for SD card)
-
 If you cannot setup wifi via CONFIG manually you need to create a fnconfig.ini file on a SD card using your modern laptop and setup your local wifi credentials by hand.
 
 A sample fnconfig is here to copy and use:
