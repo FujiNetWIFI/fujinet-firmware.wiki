@@ -233,20 +233,11 @@ We will have S.A.M. say
 
 in a number of different ways.
 
-1. WAY2 SHUH7D AY WAO5K TUX DHAH STOH5R.
-(You want a reason to do it.)
-
-2. WAY7 SHUH2D AY WAO7K TUX DHAH STOH5R.
-(You are reluctant to go.)
-
-3. WAY5 SHUH7D AY2 WAO7K TUX DHAH STOHR.
-(You want someone else to do it.)
-
-4. WAY5 SHUHD AY7 WAO2K TUX7 DHAH STOHR.
-(You'd rather drive.)
-
-5. WAY5 SHUHD AY WAO5K TUX DHAH STOH2OH7R.
-(You want to walk somewhere else.)
+1. WAY2 SHUH7D AY WAO5K TUX DHAH STOH5R. (You want a reason to do it.)
+1. WAY7 SHUH2D AY WAO7K TUX DHAH STOH5R. (You are reluctant to go.)
+1. WAY5 SHUH7D AY2 WAO7K TUX DHAH STOHR. (You want someone else to do it.)
+1. WAY5 SHUHD AY7 WAO2K TUX7 DHAH STOHR. (You'd rather drive.)
+1. WAY5 SHUHD AY WAO5K TUX DHAH STOH2OH7R. (You want to walk somewhere else.)
 
 Each of these stress examples has a slightly different meaning, even though the words are all the same. Stress markers give you the ability to let S.A.M. be expressive.
 
