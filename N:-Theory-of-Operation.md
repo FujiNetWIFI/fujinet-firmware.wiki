@@ -200,10 +200,10 @@ Status and Interrupts
 Because FujiNet has access to the INTERRUPT and PROCEED lines, we can code the CIO handler to be more intelligent about when to poll the FujiNet for new status information. The general mode of operation is:
 
 1.  On CIO handler initialization, point OS.vinter to our interrupt handler
-2.  Set the interrupt enable flag in PIA's PACTL
-3.  When Interrupt goes LOW, our vector is called, which sets "dirty flag"
-4.  If dirty flag is set, poll for new data, then reset interrupt enable to indicate it has been serviced.
-5.  Repeat to step 2.
+1.  Set the interrupt enable flag in PIA's PACTL
+1.  When Interrupt goes LOW, our vector is called, which sets "dirty flag"
+1.  If dirty flag is set, poll for new data, then reset interrupt enable to indicate it has been serviced.
+1.  Repeat to step 2.
 
 _This would imply that there should be a digitalWrite to the INTERRUPT pin to pull LOW, **when to pull back HIGH?**_
 
