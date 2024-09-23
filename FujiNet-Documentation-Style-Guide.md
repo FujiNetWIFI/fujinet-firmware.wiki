@@ -5,13 +5,13 @@
 
 Whatever form it takes, a consistent style when presenting documentation affords readers a more productive experience when reviewing docs.
 
-The aim of this document is primarily to provide a consistent look and feel, rather than to change an individual author’s “voice”.
+The aim of this document is to provide that consistent look and feel in the FujiNet docs, while not aiming to change any individual author’s “voice”.
 
 As a project by and for the users, it’s important FujiNet documentation authors feel they can present information in their own voice while allowing others to readily consume that information in a recognisable way.
 
 # Primary Focus
 
-This document is primarily focused on how to consistently present information relating to the FujiNet project using the GitHub Markdown implementation in the FujiNet Wiki.
+This document is designed to help FujiNet documentation authors (and/or site editors) to consistently present information relating to the FujiNet project in the FujiNet Wiki using the GitHub Markdown implementation.
 
 # GitHub Flavoured Markdown Basics
 ## Formatting Text
