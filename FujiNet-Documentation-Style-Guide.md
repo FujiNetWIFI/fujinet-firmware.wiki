@@ -238,6 +238,33 @@ renders as:
 
 Pretty neat!
 
+# Markdown comments
+While working on a page it is possible to leave hidden comments which do not get displayed with other text.
+
+The format is:
+
+```
+<!-- This content will not appear in the rendered Markdown -->
+```
+
+which renders as:
+<!-- This content will not appear in the rendered Markdown -->
+<!-- Hey, you found us! -->
+
+Oh, hang on, I can’t show what it looks like because it’s hidden! If you want, you can check the Markdown source of this page to confirm the comment is there!
+
+You’ll possibly see quite a few of these comments from me as I work through the documentation pages to fill out this guide and to implement its guidelines. Feel free to add your own, but please use something descriptive and sensible, such as:
+
+```
+<!-- 2024-09-23 [europlus] Introducing Markdown comments to FujiNet documentation -->
+<!-- i.e.: -->
+<!-- yyyy-mm-dd [username/nickname] Your comment goes here -->
+```
+<!-- 2024-09-23 [europlus] Introducing Markdown comments to FujiNet documentation -->
+<!-- i.e.: -->
+<!-- yyyy-mm-dd [username/nickname] Your comment goes here -->
+
+
 # Style guide scratch pad
 > [!note]
 > *Stuff I find which I think is worthwhile incorporating into the style guide - feel free to add Markdown code here, just reference back to source page with `[[Page title]]` link format, just leave this scratch pad as the last section - europlus*
