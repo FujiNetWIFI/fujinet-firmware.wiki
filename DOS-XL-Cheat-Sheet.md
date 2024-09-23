@@ -44,7 +44,7 @@ OPEN #1,8,0,"D2:DOS.SYS":CLOSE #1
 ## Make DOS XL Support 4 drives
 
 1. Put DOS XL as R/W in D1:, boot with BASIC.
-2. Patch DOS appropriately.
+1. Patch DOS appropriately.
 ```
 READY
 POKE 1802,15
@@ -56,7 +56,7 @@ OPEN #1,8,0,"D1:DOS.SYS:CLOSE #1
 ## Copy n-handler over
 
 1. Put DOS XL as R/W in D1:, Put atari-apps.irata.online/Games/lightcycles.atr in D2:, boot.
-2. copy AUTORUN.SYS over from D2:
+1. copy AUTORUN.SYS over from D2:
 ```
 D1:COPY D2:AUTORUN.SYS D1:
 ```
@@ -64,21 +64,19 @@ D1:COPY D2:AUTORUN.SYS D1:
 ## Make bootable disk for BASIC game with N: device
 
 1. Put DOS XL (now with n-handler) in D1: Put blank disk in D2:, BASIC game in D3, boot.
-2. INIT and write DOS.SYS to D2:
-3. copy over Files:
-```
-D1:COPY AUTORUN.SYS D2:
+1. INIT and write DOS.SYS to D2:
+1. copy over Files:
+   ```
+   D1:COPY AUTORUN.SYS D2:
+   
+   D1:COPY DO.COM D2:
+   
+   D1:COPY D3:GAME.BAS D2:
+   ```
+1. Make script to boot disk
 
-D1:COPY DO.COM D2:
-
-D1:COPY D3:GAME.BAS D2:
-```
-
-4. Make script to boot disk
-
-```
-D1:COPY E: D2:STARTUP.EXC
-DO CAR;RUN"D:GAME.BAS"
-```
-
-5. Disk is now ready.
+   ```
+   D1:COPY E: D2:STARTUP.EXC
+   DO CAR;RUN"D:GAME.BAS"
+   ```
+1. Disk is now ready.
