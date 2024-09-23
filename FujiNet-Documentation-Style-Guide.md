@@ -39,23 +39,6 @@ You can get more information about Github Flavoured Markdown in the pages listed
 ## FujiNet, Fujinet, fujinet, FUJINET, #FujiNet...?
 FujiNet
 
-## Time-sensitive or Time-referenced Information
-If referring to any relational time basis (“currently”, “now”, etc.), consider putting a parenthetical timeframe to allow that information to be assessed open its currency.
-
-For example, instead of saying:
-
-*Currently, FujiNet is available on five platforms.*
-
-consider the following alternatives:
-
-*As of September 2024, FujiNet is available on five platforms.*
-
-or
-
-*Currently (September 2024), FujiNet is available on five platforms.*
-
-Months and years may be abbreviated (e.g. “Sep 24”) when in parentheses.
-
 ## Notes
 ### Important Information/Callouts
 When presenting a Note, consider it an important callout of information which might otherwise be easily overlooked, or not obvious.
@@ -260,6 +243,55 @@ renders as:
 
 Pretty neat!
 
+## Time-sensitive or Time-referenced Information
+If referring to any relational time basis (“currently”, “now”, etc.), consider putting a parenthetical timeframe to allow that information to be assessed open its currency.
+
+For example, instead of saying:
+
+*Currently, FujiNet is available on five platforms.*
+
+consider the following alternatives:
+
+*As of September 2024, FujiNet is available on five platforms.*
+
+or
+
+*Currently (September 2024), FujiNet is available on five platforms.*
+
+Months and years may be abbreviated (e.g. “Sep 24”) when in parentheses.
+
+## Horizontal Rules
+These can be inserted by adding three or more dashes in a line, for example:
+```
+---
+```
+renders as:
+
+---
+
+If text is on the line immediately before the horizontal rule, it is the identical to the use of the `## ` Header Level 2 syntax (both place a horizontal rule after the header).
+
+For example:
+```
+Just plain old text before a horizontal rule.
+
+---
+
+This will be an (unintended) H2 header
+---
+```
+renders as:
+
+Just plain old text before a horizontal rule.
+
+---
+
+This will be an (unintended) H2 header
+---
+
+> [!important]
+> For consistency’s sake, please use the `## ` syntax (see [Formatting text](#formatting-text) > Headings, above) to indicate H2 headers and leave an empty line between text and a horizontal rule.
+
 ## Markdown comments
 While working on a page it is possible to leave hidden comments which do not get displayed with other text.
 
@@ -285,38 +317,6 @@ You’ll possibly see quite a few of these comments from me as I work through th
 <!-- 2024-09-23 [europlus] Introducing Markdown comments to FujiNet documentation -->
 <!-- i.e.: -->
 <!-- yyyy-mm-dd [username/nickname] Your comment goes here -->
-
-## Horizontal Rules
-These can be inserted by adding three or more dashes in a line, for example:
-```
----
-```
-renders as:
-
----
-
-If text is on the line immediately before the horizontal rule, it is the equivalent of the `## ` Header Level 2 syntax.
-
-For example:
-```
-Just plain old text before a horizontal rule.
-
----
-
-This will be an (unintended) H2 header
----
-```
-renders as:
-
-Just plain old text before a horizontal rule.
-
----
-
-This will be an (unintended) H2 header
----
-
-> [!important]
-> For consistency’s sake, please use the `## ` syntax (see [Formatting text](#formatting-text) > Headings, above) to indicate H2 headers and leave an empty line between text and a horizontal rule.
 
 # GitHub Flavoured Markdown to Avoid
 These are just recommendations, but seem sensible.
