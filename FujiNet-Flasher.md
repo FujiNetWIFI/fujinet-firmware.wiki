@@ -109,17 +109,17 @@ Some users may wish to build their own firmware file for distribution (ie, custo
 
 1. Create a new directory for the firmware files to reside and edit a new text file named `release.json` in that directory.
 
-2. Edit the `release.json` file accordingly for your target board. For an 8MB variant board:
+1. Edit the `release.json` file accordingly for your target board. For an 8MB variant board:
 
-```
-{
-	"version": "NEW VERSION NUMBER",
-	"version_date": "VERSION DATE/TIME, format: 2023-01-01 12:59:59",
-	"build_date": "BUILD DATE/TIME, format: 2023-01-01 12:59:59",
-	"description": "NOTES AND DESCRIPTION OF THE CHANGES",
-	"git_commit": "GIT COMMIT HASH",
-	"files":
-	[
+   ```
+   {
+   	"version": "NEW VERSION NUMBER",
+   	"version_date": "VERSION DATE/TIME, format: 2023-01-01 12:59:59",
+   	"build_date": "BUILD DATE/TIME, format: 2023-01-01 12:59:59",
+   	"description": "NOTES AND DESCRIPTION OF THE CHANGES",
+   	"git_commit": "GIT COMMIT HASH",
+   	"files":
+   	[
 		{
 			"filename": "bootloader.bin",
 			"offset": "0x1000"
@@ -137,12 +137,11 @@ Some users may wish to build their own firmware file for distribution (ie, custo
 			"offset": "0x600000"
 		}
 	]
-}
-```
-
-For a 16MB variant board:
-```
-{
+   }
+   ```
+   For a 16MB variant board:
+   ```
+   {
 	"version": "NEW VERSION NUMBER",
 	"version_date": "VERSION DATE/TIME, format: 2023-01-01 12:59:59",
 	"build_date": "BUILD DATE/TIME, format: 2023-01-01 12:59:59",
@@ -167,12 +166,9 @@ For a 16MB variant board:
 			"offset": "0x910000"
 		}
 	]
-}
-```
-
-3. Using [PlatformIO and VSCode](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/Board-Bring-Up-Software), build the Firmware and Filesystem images
-
-4. Copy the firmware files (`bootloader.bin`, `partitions.bin`, `firmware.bin` and `spiffs.bin`) from `fujinet-platformio/.pio/build/(target-platform)/` to the same directory with `release.json`
-
-5. Compress the files into the root of a ZIP file (not in a subfolder) and provide it to the end user
+   }
+   ```
+1. Using [PlatformIO and VSCode](https://github.com/FujiNetWIFI/fujinet-platformio/wiki/Board-Bring-Up-Software), build the Firmware and Filesystem images
+1. Copy the firmware files (`bootloader.bin`, `partitions.bin`, `firmware.bin` and `spiffs.bin`) from `fujinet-platformio/.pio/build/(target-platform)/` to the same directory with `release.json`
+1. Compress the files into the root of a ZIP file (not in a subfolder) and provide it to the end user
 
