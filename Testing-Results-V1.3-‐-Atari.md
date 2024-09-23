@@ -120,11 +120,11 @@ FujiNet booted with the following debug info:
 ## Enter The following Hosts using Edit
 
 1. SD
-2. fujinet.online
-3. apps.irata.online
-4. tnfs.atari8bit.net
-5. fujinet.diller.org
-6. fujinet.pl
+1. fujinet.online
+1. apps.irata.online
+1. tnfs.atari8bit.net
+1. fujinet.diller.org
+1. fujinet.pl
 
 By using the following procedure:
 
