@@ -237,3 +237,7 @@ renders as:
 * And then back again
 
 Pretty neat!
+
+# Style guide scratch pad
+> [!note]
+> *Stuff I find which I think is worthwhile incorporating into the style guide - feel free to add Markdown code here, just reference back to source page with `[[Page title]]` link format, just leave this scratch pad as the last section - europlus*
