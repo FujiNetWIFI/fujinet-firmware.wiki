@@ -5,12 +5,12 @@ The FoReM 850 disk is available on atari-apps.irata.online. However, it is read 
 1. Reset your FujiNet, start your Atari.
 1. Boot into CONFIG
 1. Select atari-apps.irata.online from your host list; add it, if not there.
-2. Select the BBS folder
-2. Select the FoReM-850-26M folder
-2. Select the FoReM-850-26M-D1.ATR disk image. Mount it in D1.
-2. Create a new 720K disk on your SD card or local TNFS server. Mount it in D2:. This will be your program and data disk.
-2. Tap option and Boot
-2. At the FoReM menu, tap BREAK key.
+1. Select the BBS folder
+1. Select the FoReM-850-26M folder
+1. Select the FoReM-850-26M-D1.ATR disk image. Mount it in D1.
+1. Create a new 720K disk on your SD card or local TNFS server. Mount it in D2:. This will be your program and data disk.
+1. Tap option and Boot
+1. At the FoReM menu, tap BREAK key.
 1. Go to DOS. Wait for MyDOS 3.08 menu to appear.
 1. Press O to configure drive
 1. Specify drive 2
