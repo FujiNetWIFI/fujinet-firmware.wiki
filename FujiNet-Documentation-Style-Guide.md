@@ -11,9 +11,31 @@ As a project by and for the users, it’s important FujiNet documentation author
 
 # Primary Focus
 
-This document is primarily focused on how to consistently present information relating to the FujiNet project using the [GitHub Markdown](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github) implementation in the FujiNet Wiki.
+This document is primarily focused on how to consistently present information relating to the FujiNet project using the GitHub Markdown implementation in the FujiNet Wiki.
 
-# Basics
+# GitHub Flavoured Markdown Basics
+## Formatting Text
+The following basic formatting syntax can be used “as-described” in the linked sections of the [Basic writing and formatting syntax](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) guide:
+* [Headings](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#headings)
+* [Styling Text](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#styling-text)
+* [Quoting Text](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#quoting-text)
+* [Quoting Code](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#quoting-code)
+* [Links](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#links)
+* [Ignoring Markdown Formatting](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#ignoring-markdown-formatting)
+
+## References:
+You can get more information about Github Flavoured Markdown in the pages listed below.
+> [!important]
+> Not all Markdown syntax in those pages are available for Wiki pages - see the list at the bottom of the page for known wiki-unimplemented syntax.
+
+[Quickstart for writing on GitHub](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github)
+
+[Basic writing and formatting syntax](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
+
+[GitHub Flavored Markdown Spec](https://github.github.com/gfm/)
+
+# FujiNet House Style Guide
+
 ## FujiNet, Fujinet, fujinet, FUJINET, #FujiNet...?
 FujiNet
 
@@ -238,7 +260,7 @@ renders as:
 
 Pretty neat!
 
-# Markdown comments
+## Markdown comments
 While working on a page it is possible to leave hidden comments which do not get displayed with other text.
 
 The format is:
@@ -264,22 +286,47 @@ You’ll possibly see quite a few of these comments from me as I work through th
 <!-- i.e.: -->
 <!-- yyyy-mm-dd [username/nickname] Your comment goes here -->
 
+## Horizontal Rules
+These can be inserted by adding three or more dashes in a line, for example:
+```
+---
+```
+renders as:
+
+---
+
+If text is on the line immediately before the horizontal rule, it is the equivalent of the `## ` Header Level 2 syntax.
+
+For example:
+```
+Just plain old text before a horizontal rule.
+
+---
+
+This will be an (unintended) H2 header
+---
+```
+renders as:
+
+Just plain old text before a horizontal rule.
+
+---
+
+This will be an (unintended) H2 header
+---
+
+> [!important]
+> For consistency’s sake, please use the `## ` syntax (see [Formatting text](#formatting-text) > Headings, above) to indicate H2 headers and leave an empty line between text and a horizontal rule.
+
+# GitHub Flavoured Markdown to Avoid
+These are just recommendations, but seem sensible.
+* [Task Lists](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#task-lists) - these are not “live" task lists, and are therefore prone to abandonment.
+
+# GitHub Flavoured Markdown Missing Syntax in Wiki Pages
+There’s no point using these:
+* [Footnotes](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#footnotes)
 
 # Style guide scratch pad
 > [!note]
 > *Stuff I find which I think is worthwhile incorporating into the style guide - feel free to add Markdown code here, just reference back to source page with `[[Page title]]` link format, just leave this scratch pad as the last section - europlus*
 
-## Footnotes?
-Here is a simple footnote[^1].
-
-A footnote can also have multiple lines[^2].
-
-[^1]: My reference.
-[^2]: To add line breaks within a footnote, prefix new lines with 2 spaces.
-  This is a second line.
-
-## Checklists?
-
-- [x] #739
-- [ ] https://github.com/octo-org/octo-repo/issues/740
-- [ ] Add delight to the experience when all tasks are complete :tada:
