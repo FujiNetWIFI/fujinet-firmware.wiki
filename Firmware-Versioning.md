@@ -15,9 +15,9 @@ In addition to the description, a change log is created in the release that can 
 The following steps are to be followed when creating a release build:
 
 1. Verify all platforms build with `master` branch (check Github Actions)
-2. Test that all officially released platforms can boot/use firmware built from `master` branch (as of July 2023: ATARI, APPLE2, ADAM)
-3. Modify `include/version.h` in `master` branch with new version and version date/time. Commit the change.
-4. Switch to release branch: `git checkout release`
-5. Merge with master: `git merge master`
-6. Tag new release: `git tag -a v1.0.0 -m "Short and sweet release description"`
-7. Push new tag: `git push origin v1.0.0`
+1. Test that all officially released platforms can boot/use firmware built from `master` branch (as of July 2023: ATARI, APPLE2, ADAM)
+1. Modify `include/version.h` in `master` branch with new version and version date/time. Commit the change.
+1. Switch to release branch: `git checkout release`
+1. Merge with master: `git merge master`
+1. Tag new release: `git tag -a v1.0.0 -m "Short and sweet release description"`
+1. Push new tag: `git push origin v1.0.0`
