@@ -5,12 +5,12 @@ Pre-requirements:
 1. Create a fork of the repository
 1. Create a remote to the main repository in your local version called "upstream" using:
 
-```
+```sh
 git remote add upstream https://github.com/FujiNetWIFI/fujinet-firmware.git
 ```
 
 Now you can run the following before starting new work, or after you have made changes in a branch and want to rebase your work on top of new changes:
-```
+```sh
 $ upstream.sh
 ```
 
@@ -50,7 +50,7 @@ $ git hist 3
 
 I can first run `upstream.sh` to fetch those changes and apply them to my local repository.
 
-```
+```shell
 $ upstream.sh
 Fetching upstream changes
 From github.com:FujiNetWIFI/fujinet-apps
@@ -91,7 +91,7 @@ It also tells me that I am ahead of "origin/master" by 12 commits.
 
 Thus we should push our changes to our fork. We have them locally, but not in github yet.
 
-```
+```sh
 $ git push
 Total 0 (delta 0), reused 0 (delta 0), pack-reused 0
 To github.com:markjfisher/fujinet-apps.git
@@ -144,7 +144,7 @@ It pulled and merged the upstream changes into our master, then rebased our work
 
 We can now view the history and see our commit is on top of the current upstream/master:
 
-```
+```sh
 $ git hist 3
 * a94ba9cc 2023-12-30 | Add ipify app to test network-lib json functions (HEAD -> xp-ipify) [Mark Fisher]
 * dc641090 2023-12-29 | Talk to my site via HTTPS; new version bump (tag: apod-2023-12-29, upstream/master, master) [Bill Kendrick]
