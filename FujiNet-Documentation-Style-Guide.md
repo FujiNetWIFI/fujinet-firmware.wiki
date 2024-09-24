@@ -60,6 +60,9 @@ This layout easily allows Notes to visually stand out from standard text, as a c
 
 Further bolding, or the use of italics, can be used to highlight individual words or phrases in the Note, but the use of indiscriminate **ALL CAPS**, or **bolding**/*italicising* of the whole Note text is discouraged (except for [author comments](#author-comments], below).
 
+> [!tip]
+> All of the note syntax tags mentioned here are case-insensitive.
+
 ### Author Comments
 Sometimes an author would like to comment on the material in the Wiki page without making it “authoritative” information. For example, a comment on the “work in progress” nature of the page, or if something needs filling in.
 
