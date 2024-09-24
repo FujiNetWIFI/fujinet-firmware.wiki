@@ -190,7 +190,7 @@ Ta-da!
 If you wish to have sub-lists, or code blocks within lists, you need to indent to the position of the parent item’s text.
 
 For example:
-
+<!-- 2024-09-24 [europlus] ToDo: use 4 x backticks to be able to show highest level list item code blocks -->
 ```
 1. **This is a Markdown numbered list**
    - Which has some sub-lists
@@ -246,7 +246,7 @@ renders as:
 * And then back again
 
 Pretty neat!
-
+<!-- 2024-09-24 [europlus] ToDo: Put in some notes re: code block syntax highlighting -->
 ## Time-sensitive or Time-referenced Information
 If referring to any relational time basis (“currently”, “now”, etc.), consider putting a parenthetical timeframe to allow that information to be assessed open its currency.
 
@@ -336,6 +336,7 @@ There’s no point using these:
 * [Referencing external resources](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#referencing-external-resources)
 
 # Style guide scratch pad
+<!-- 2024-09-24 [europlus] ToDo: Move to its own page -->
 > [!note]
 > *Stuff I find which I think is worthwhile incorporating into the style guide - feel free to add Markdown code here, just reference back to source page with `[[Page title]]` link format, just leave this scratch pad as the last section - europlus*
 
