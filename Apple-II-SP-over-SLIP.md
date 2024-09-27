@@ -73,7 +73,7 @@ General Status Byte
 |  0  | 1 = device currently open (character devices only |
 
 | Type  | Subtype | Device                         |
-|:-----:|---------|--------------------------------|
+|:-----:|:-------:|--------------------------------|
 |  $00  |   $00   | Apple II memory expansion card |
 |  $01  |   $00   | Apple 3.5 drive                |
 |  $01  |   $40   | UniDisk 3.5                    |
