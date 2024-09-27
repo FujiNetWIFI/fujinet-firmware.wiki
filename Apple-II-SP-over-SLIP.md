@@ -311,7 +311,7 @@ Example SLIP Read messages:
 Apple II -> FujiNet : C0 6B 08 07 0B 00 00 00 00 C0 
 
 FujiNet -> Apple II : C0 6B 00 31 37 32 35 38 38 34 32 36 30 0A C0 
-                      .  k  .  1  7  2  5  8  8  4  2  6  0  .  . 
+                       .  k  .  1  7  2  5  8  8  4  2  6  0  .  . 
 ```
 
 
