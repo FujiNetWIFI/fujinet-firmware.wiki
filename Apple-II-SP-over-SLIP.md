@@ -115,7 +115,7 @@ The ReadBlock call reads one 512-byte block from the block device specified by t
 |:-----:|--------------------------------|
 |   1   | Request Sequence Number        |
 |   1   | Status                         |
-|  [N]  | Block Data (if Status == 0x00) |
+|  [n]  | Block Data (if Status == 0x00) |
 
 
 ### WriteBlock Request (0x02)
@@ -129,7 +129,7 @@ The WriteBlock call writes one 512-byte block to the block device specified by t
 |   1   | SmartPort Unit Number   |
 |   2   | Block Size*             |
 |   3   | Block Number            |
-|   N   | Block Data              |
+|   n   | Block Data              |
 
 ### WriteBlock Response
 
