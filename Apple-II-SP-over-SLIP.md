@@ -30,14 +30,14 @@ listed here.
 |   1   | Request Sequence Number |
 |   1   | Command Number (0x00)   |
 |   1   | SmartPort Unit Number   |
-|   1   | Stat Code               |
+|   1   | Status Code             |
 
-| Stat Code | Meaning                                        |
-|:---------:|------------------------------------------------|
-|    $00    | Return device status                           |
-|    $01    | Return device control block                    |
-|    $02    | Return newline status (character devices only) |
-|    $03    | Return Device Information Block (DIB)          |
+| Status Code | Meaning                                        |
+|:-----------:|------------------------------------------------|
+|     $00     | Return device status                           |
+|     $01     | Return device control block                    |
+|     $02     | Return newline status (character devices only) |
+|     $03     | Return Device Information Block (DIB)          |
 
 Example SLIP Status Request message:
 
@@ -56,7 +56,7 @@ Apple II -> FujiNet : C0 12 00 01 03 C0
 | Size  | Content                        |
 |:-----:|--------------------------------|
 |   1   | Request Sequence Number        |
-|   1   | Status Code                    |
+|   1   | Status                         |
 |  [n]  | Status List (if Status == $00) |
 
 General Status Byte
@@ -114,7 +114,7 @@ The ReadBlock call reads one 512-byte block from the block device specified by t
 | Size  | Content                        |
 |:-----:|--------------------------------|
 |   1   | Request Sequence Number        |
-|   1   | Status Code                    |
+|   1   | Status                         |
 |  [N]  | Block Data (if Status == 0x00) |
 
 
@@ -136,7 +136,7 @@ The WriteBlock call writes one 512-byte block to the block device specified by t
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Status Code             |
+|   1   | Status                  |
 
 
 ### Format Request (0x03)
@@ -155,7 +155,7 @@ medium for reading and writing. Operating-system-specific catalog information, s
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Status Code             |
+|   1   | Status                  |
 
 
 ### Control Request (0x04)
@@ -203,7 +203,7 @@ The Control call sends control information to the device. The information may be
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Status Code             |
+|   1   | Status                  |
 
 Example SLIP Control messages:
 ```
@@ -231,7 +231,7 @@ startup or forced cold reset.
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Status Code             |
+|   1   | Status                  |
 
 
 ### Open Request (0x06)
@@ -249,7 +249,7 @@ The Open Request call prepares a character device for reading or writing.
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Status Code             |
+|   1   | Status                  |
 
 Example SLIP Open messages:
 ```
@@ -276,7 +276,7 @@ flushing the print buffer.
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Status Code             |
+|   1   | Status                  |
 
 Example SLIP Close messages:
 ```
@@ -303,7 +303,7 @@ The Read Request reads the number of bytes specified by the byte count parameter
 | Size  | Content                      |
 |:-----:|------------------------------|
 |   1   | Request Sequence Number      |
-|   1   | Status Code                  |
+|   1   | Status                       |
 |  [n]  | Read Data (if Status == $00) |
 
 Example SLIP Read messages:
@@ -333,7 +333,7 @@ The Write call writes the number of bytes specified by the byte count to the dev
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Status Code             |
+|   1   | Status                  |
 
 
 ### Reset Request (0x0A)
@@ -351,4 +351,4 @@ The Apple II side of SP-over-SLIP is supposed to be implemented using some proce
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Status Code             |
+|   1   | Status                  |
