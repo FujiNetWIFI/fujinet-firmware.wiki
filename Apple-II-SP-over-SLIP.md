@@ -45,7 +45,7 @@ Example SLIP Status Request message:
                           Sequence Number
                           |  Status Command
                           |  |  Unit Number
-                          |  |  |  Stat Code
+                          |  |  |  Status Code
                           |  |  |  |
 Apple II -> FujiNet : C0 12 00 01 03 C0 
 
