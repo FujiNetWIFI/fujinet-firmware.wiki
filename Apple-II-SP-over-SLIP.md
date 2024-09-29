@@ -91,7 +91,7 @@ FujiNet -> Apple II : C0 12 00 FC 18 01 00 0E 46 55 4A 49 4E 45 54 5F 44 49 53 4
                           |  |  |  |    /                                                      |  Subtype
                           |  |  |  Blocks on device (3 bytes)                              Device Type
                           |  |  General Status Byte
-                          |  Status Code
+                          |  Status
                           Sequence Number
 ```
 
