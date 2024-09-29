@@ -167,6 +167,7 @@ The Control call sends control information to the device. The information may be
 |   1   | Request Sequence Number |
 |   1   | Command Number (0x04)   |
 |   1   | SmartPort Unit Number   |
+|   1   | Control Code            |
 |   n   | Control List            |
 
 #### FujiNet Specific Control List
