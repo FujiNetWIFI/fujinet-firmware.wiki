@@ -59,6 +59,8 @@ Apple II -> FujiNet : C0 12 00 01 03 C0
 |   1   | Status                         |
 |  [n]  | Status List (if Status == $00) |
 
+Note: For Status Code $02 (return newline status), the Status List consists of two bytes. The first byte contains $00 if there is no NEWLINE character, and $80 if there is one. The second byte in the list contains the current NEWLINE character, if it exists.
+
 General Status Byte
 
 | Bit | Meaning                                           |
@@ -169,6 +171,8 @@ The Control call sends control information to the device. The information may be
 |   1   | SmartPort Unit Number   |
 |   1   | Control Code            |
 |   n   | Control List            |
+
+Note: For Control Code $02 (set newline status), the Control List consists of two bytes. The first byte contains $00 if there is no NEWLINE character, and $80 if there is one. The second byte in the list contains the current NEWLINE character, if it exists.
 
 #### FujiNet Specific Control List
 
