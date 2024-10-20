@@ -47,10 +47,7 @@ See [SLIP at Wikipedia](https://en.wikipedia.org/wiki/Serial_Line_Internet_Proto
 |   1   | Request Sequence Number |
 |   1   | Command Number          |
 |   1   | SmartPort Unit Number   |
-|   2   | Block Size*             |
 |   3   | Block Number            |
-
-\* Note that on the Apple II implementation, all block sizes are 512 bytes, but the interface is generic, so the size must be specified in the request.
 
 ### ReadBlock Response
 
@@ -68,11 +65,8 @@ See [SLIP at Wikipedia](https://en.wikipedia.org/wiki/Serial_Line_Internet_Proto
 |   1   | Request Sequence Number |
 |   1   | Command Number          |
 |   1   | SmartPort Unit Number   |
-|   2   | Block Size*             |
 |   3   | Block Number            |
 |   n   | Block Data              |
-
-\* Note that on the Apple II implementation, all block sizes are 512 bytes, but the interface is generic, so the size must be specified in the request.
 
 ### WriteBlock Response
 
