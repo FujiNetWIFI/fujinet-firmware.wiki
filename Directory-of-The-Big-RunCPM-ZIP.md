@@ -1,5 +1,5 @@
 Here is an index of the different drives and user areas for the large RunCPM ZIP that can be acquired here:
-https://drive.google.com/drive/folders/11WIu8rD_7pIDaET7dqTeA73CvX0jkxz2?usp=sharing
+https://drive.google.com/file/d/1ss1Hy7HbGIxLbmMONiK6wPVzh72sFPoP/view?usp=sharing
 
 ## A: System and Fun
 
