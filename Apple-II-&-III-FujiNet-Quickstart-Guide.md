@@ -52,6 +52,7 @@ CP/M support is via a fully emulated [RunCPM](https://github.com/MockbaTheBorg/R
 * [A2Pico](https://jcm-1.com/product/a2pico/) with [softSP](https://github.com/oliverschmidt/softsp) v6 (or newer)
 * Grappler+ w/ DIY softSP (E)EPROM v6 (or newer) and I/O Controller/5.25 Drive Controller Card
 * SuperSerial w/ DIY softSP (E)EPROM v5 and I/O Controller/5.25 Drive Controller Card
+  * SSC softSP v5 in slot 5, Disk II in slot 6
 >[!warning]
 >While the original Disk II interface card will work with SoftSP cards to provide SmartPort + Disk II Drive 1 functionality (or Drive 2 if Fujinet plugged into second header) the ease with which the IDC20 cable can be offset by one row or column of pins (which will cause damage to hardware) makes this a less than ideal configuration.
 >
