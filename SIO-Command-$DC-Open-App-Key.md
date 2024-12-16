@@ -34,6 +34,8 @@ Although there's currently no official registry for FujiNet Creator ID's, we wil
 | 0x0001 | FujiNet | 0x02  | FujiNet Config |
 | 0x0909 | @tschak909 | 0x01 | Reversi |
 | 0x2222 | @shawnjefferson | 0x01 | Z-Machine Client |
+| 0x3022 | @mozzwald |||
+| 0x4E42 | @nwah |||
 | 0xB0C1 | @bocianu |0x01  | Weather |
 | 0xB177 | @billkendrick |0x01 | [APOD](http://newbreedsoftware.com/fujinet-apod/) |
 | 0xB177 | @billkendrick |0x02 | [ISS Tracker](http://newbreedsoftware.com/fujinet-iss-tracker/) |
@@ -43,7 +45,6 @@ Although there's currently no official registry for FujiNet Creator ID's, we wil
 | 0xDE17 | @delysio |||
 | 0xE41C | @ericcarrgh |||
 | 0xFE0C | @fe(nr)oc(k) | 0x01 | config-ng |
-| 0x3022 | @mozzwald |||
 | 0xFEED | @TechCowboy |||
 
 * Note: Creator ID range `0x0000`-`0x00FF` is **Reserved** for FujiNet use
