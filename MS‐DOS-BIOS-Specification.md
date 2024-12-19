@@ -45,6 +45,7 @@ The number of found networks will be returned in AL.
 The target buffer will contain 34 bytes of data:
 
 | Offset | Length | Value                                     |
+|---     |---     |---                                        |
 | 0      | 33     | SSID as NULL terminated string            |
 | 34     | 1      | RSSI strength (dBm from negative to zero) |
 
