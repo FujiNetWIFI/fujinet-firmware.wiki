@@ -1,7 +1,5 @@
 # FujiNet PC BIOS Specification
 
-Still in progress. Please help if you can to optimize and improve. Keep notes.
-
 ## Reference
 
 ### INT F5H - FujiNet Control
@@ -45,7 +43,6 @@ The number of found networks will be returned in AL.
 The target buffer will contain 34 bytes of data:
 
 | Offset | Length | Value                                     |
-|---     |---     |---                                        |
 | 0      | 33     | SSID as NULL terminated string            |
 | 34     | 1      | RSSI strength (dBm from negative to zero) |
 
@@ -559,3 +556,247 @@ Total length of resulting hash is returned in AL
 
 Returns far pointer to the address of the error byte in ES:BX
 
+### INT F6H - NETWORK ADAPTER
+
+#### (AH = 0x00) GET STATUS ADDRESS
+
+| Register | Value |
+|----------|-------|
+| AH       | 0x00  |
+
+Returns far pointer to the address of the status bytes in ES:BX
+
+The Status bytes are defined as follows
+
+| Offset | Length | Description                       |
+|--------|--------|-----------------------------------|
+| 0      | 2      | Number of bytes waiting (0-65535) |
+| 2      | 1      | Connected? (1 = true, 0 = false)  |
+| 3      | 1      | Error code                        |
+
+#### (AH = 0x20) - RENAME FILE
+
+| Register | Value                                                               |
+|----------|---------------------------------------------------------------------|
+| AH       | 0x20                                                                |
+| AL       | Unit Number (0-3)                                                   |
+| ES:BX    | Pointer to 256 byte NULL terminated string with URL, example below. |
+
+``` txt
+N:SMB://WINSHARE/PUBLIC/OLDFILE.TXT,NEWFILE.TXT
+```
+
+#### (AH - 0x21) - DELETE FILE
+
+| Register | Value                                   |
+|----------|-----------------------------------------|
+| AH       | 0x21                                    |
+| AL       | Unit Number (0-3)                       |
+| ES:BX    | Pointer to 256 byte NULL terminated URL |
+
+#### (AH - 0x25) - SEEK IN FILE
+
+| Register | Value                   |
+|----------|-------------------------|
+| AH       | 0x25                    |
+| AL       | Unit Number (0-3)       |
+| BX       | LO 16-bit byte position |
+| CX       | HI 16-bit byte position |
+
+#### (AH - 0x26) - TELL IN FILE
+
+| Register | Value             |
+|----------|-------------------|
+| AH       | 0x25              |
+| AL       | Unit Number (0-3) |
+
+Return:
+
+| Register | Value                   |
+|----------|-------------------------|
+| BX       | LO 16-bit byte position |
+| CX       | HI 16-bit byte position |
+
+#### (AH - 0x2A) - MAKE DIRECTORY
+
+| Register | Value                                   |
+|----------|-----------------------------------------|
+| AH       | 0x2A                                    |
+| AL       | Unit Number 0-3)                        |
+| ES:BX    | Pointer to 256 byte NULL terminated URL |
+
+#### (AH - 0x2B) - REMOVE DIRECTORY
+
+| Register | Value                                   |
+|----------|-----------------------------------------|
+| AH       | 0x2B                                    |
+| AL       | Unit Number (0-3)                       |
+| ES:BX    | Pointer to 256 byte NULL terminated URL |
+
+#### (AH - 0x2C) - CHANGE DIRECTORY
+
+| Register | Value                                   |
+|----------|-----------------------------------------|
+| AH       | 0x2C                                    |
+| AL       | Unit Number (0-3)                       |
+| ES:BX    | Pointer to 256 byte NULL terminated URL |
+
+#### (AH - 0x30) - GET CURRENT DIRECTORY
+
+| Register | Value                                  |
+|----------|----------------------------------------|
+| AH       | 0x30                                   |
+| AL       | Unit Number (0-3)                      |
+| ES:BX    | Pointer to buffer for path (256 bytes) |
+
+#### (AH = 0x41 'A') - ACCEPT CONNECTION
+
+Accepts connection from listening socket.
+
+| Register | Value             |
+|----------|-------------------|
+| AH       | 0x41 'A'          |
+| AL       | Unit Number (0-3) |
+
+#### (AH = 0x43 'C') - CLOSE CONNECTION
+
+Closes the network connection. Does nothing if the network device is not opened.
+
+| Register | Value    |
+|----------|----------|
+| AH       | 0x43 'C' |
+
+#### (AH - 0x44 'D') - CHANGE UDP DESTINATION ADDRESS
+
+Changes destination address for the next UDP packet.
+
+| Register | Value                            |
+|----------|----------------------------------|
+| AH       | 0x44 'D'                         |
+| AL       | Unit Number (0-3)                |
+| ES:BX    | 256 byte NULL terminated UDP URL |
+
+#### (AH = 0x4C 'M') - HTTP CHANNEL MODE
+
+Changes current HTTP channel mode
+
+| Register | Value             |
+|----------|-------------------|
+| AH       | 0x4C 'M'          |
+| AL       | Unit Number (0-3) |
+| CL       | HTTP Channel Mode |
+
+HTTP Channel Modes:
+
+| CL | Description     |
+|----|-----------------|
+| 0  | BODY            |
+| 1  | COLLECT HEADERS |
+| 2  | GET HEADERS     |
+| 3  | SET HEADERS     |
+| 4  | SET POST DATA   |
+
+For more information, see this page:
+https://github.com/FujiNetWIFI/fujinet-firmware/wiki/HTTP-Set-Channel-Mode
+
+#### (AH = 0x4E 'O') - OPEN CONNECTION
+
+Opens the network connection. 
+
+| Register | Value                                   |
+|----------|-----------------------------------------|
+| AH       | 0x4F 'O'                                |
+| AL       | Unit Number (0-3)                       |
+| ES:BX    | 256 byte NULL terminated string for URL |
+| CL       | Mode                                    |
+| CH       | Translation (not used)                  |
+
+for more info see:
+https://github.com/FujiNetWIFI/fujinet-firmware/wiki/N%3A-SIO-Command-%27O%27---Open
+
+#### (AH = 0x50 'P') - PARSE JSON
+
+Read open connection and parse JSON document to be used by JSON QUERY.
+
+| Register | Value             |
+|----------|-------------------|
+| AH       | 0x50 'P'          |
+| AL       | Unit Number (0-3) |
+
+#### (AH - 0x51 'Q') - QUERY JSON
+
+| Register | Value                                                  |
+|----------|--------------------------------------------------------|
+| AH       | 0x51 'Q'                                               |
+| AL       | Unit Number (0-3)                                      |
+| ES:BX    | 256 byte NULL terminated buffer with JSON Query String |
+
+#### (AH = 0x52 'R') - READ FROM CONNECTION
+
+Read from network connection
+
+| Register | Value                            |
+|----------|----------------------------------|
+| AH       | 0x52 'R'                         |
+| AL       | Unit Number (0-3)                |
+| ES:BX    | Destination buffer for read data |
+| CX       | Length of data                   |
+
+#### (AH = 0x53 'S') - EXPLICITLY GET STATUS
+
+| Register | Value                                |
+|----------|--------------------------------------|
+| AH       | 0x53 'S'                             |
+| AL       | Unit Number (0-3)                    |
+| ES:BX    | Destination for 4 byte status buffer |
+
+Status Buffer format:
+
+| Offset | Length | Description                     |
+|--------|--------|---------------------------------|
+| 0      | 2      | # of bytes waiting (0-65535)    |
+| 2      | 1      | 1 = connected, 0 = disconnected |
+| 3      | 1      | Error code                      |
+
+#### (AH = 0x57 'W') - WRITE TO CONNECTION
+
+Write to network connection
+
+| Register | Value                           |
+|----------|---------------------------------|
+| AH       | 0x57 'W'                        |
+| AL       | Unit Number (0-3)               |
+| ES:BX    | Buffer containing data to write |
+| CX       | Length of data                  |
+
+#### (AH = 0x63 'c') - CLOSE CLIENT CONNECTION
+
+Closes a connection previously 'A'ccepted.
+
+| Register | Value             |
+|----------|-------------------|
+| AH       | 0x63 'c'          |
+| AL       | Unit Number (0-3) |
+
+#### (AH - 0xFC) - SET CHANNEL MODE
+
+| Register | Value                |
+| AH       | 0xFC                 |
+| AL       | Unit Number (0-3)    |
+| CL       | 0 = Normal, 1 = JSON |
+
+#### (AH - 0xFD) - SET USER NAME
+
+| Register | Value                                                            |
+|----------|------------------------------------------------------------------|
+| AH       | 0xFD                                                             |
+| AL       | Unit Number (0-3)                                                |
+| ES:BX    | Pointer to 256 byte buffer (NULL terminated)containing username. |
+
+#### (AH - 0xFE) - SET PASSWORD
+
+| Register | Value                                                            |
+|----------|------------------------------------------------------------------|
+| AH       | 0xFE                                                             |
+| AL       | Unit Number (0-3)                                                |
+| ES:BX    | Pointer to 256 byte buffer (NULL terminated)containing username. |
