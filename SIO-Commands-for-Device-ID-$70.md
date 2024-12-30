@@ -11,6 +11,10 @@ The following table shows the currently proposed SIO commands for Device $70 - T
 | $B3       | [[DIAGNOSTIC: Alter SIO Timing for T3]] |
 | $B4       | [[DIAGNOSTIC: Alter SIO Timing for T4]] |
 | $B5       | [[DIAGNOSTIC: Alter SIO Timing for T5]] |
+| $BC       | QR Input |
+| $BD       | QR Encode |
+| $BE       | QR Length |
+| $BF       | QR Output |
 | $C5       | [Hash Output](SIO-Command-$C5-Hash-Output) |
 | $C6       | [Hash Length](SIO-Command-$C6-Hash-Length) |
 | $C7       | [Hash Compute](SIO-Command-$C7-Hash-Compute) |
