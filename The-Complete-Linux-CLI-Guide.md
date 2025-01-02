@@ -6,7 +6,7 @@ This document should be suitable for any Linux style system (Linux, WSL) - just 
 
 ## Interesting Bits
 
-* You can monitor the running FN without .build.sh using the command: `pio device monitor -p /dev/tty.usbserial-20`
+* You can monitor the running FN without .build.sh using the command: `pio device monitor -b 460800 -p /dev/tty.usbserial-20`
 * Nighly builds of master are available at: https://github.com/FujiNetWIFI/fujinet-firmware/releases/tag/nightly
 * Directions for Mac are also available at [[The-Complete-macOS-CLI-Guide]]
 
