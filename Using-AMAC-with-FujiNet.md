@@ -5,3 +5,8 @@ If you want a listing, When setting a page size, you should use 58 lines for Let
 ```
 D1:LIVEWIRE.ASM L=P: PS=58
 ```
+
+| Printer Model | PS Value |
+|---            |---       |
+| Atari 825     | 58       |
+| Atari 1025    | 63       |
