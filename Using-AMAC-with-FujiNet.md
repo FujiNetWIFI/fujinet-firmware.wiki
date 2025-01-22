@@ -10,4 +10,6 @@ D1:LIVEWIRE.ASM L=P: PS=58
 |---            |---       |
 | Atari 825     | 58       |
 | Atari 1025    | 63       |
+| Atari 1029    | 63       |
+| Atari XMM801  | 56       |
 | Epson 80      | 56       |
