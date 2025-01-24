@@ -20,12 +20,13 @@ See [SLIP at Wikipedia](https://en.wikipedia.org/wiki/Serial_Line_Internet_Proto
 * Apple IIgs Firmware Reference, Chapter 7: SmartPort Firmware
 
 
-### Status Request ($00)
+### Status Request
 
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Command Number          |
+|   1   | Command Number ($00)    |
+|   1   | Parameter Count ($03)   |
 |   1   | SmartPort Unit Number   |
 |   1   | Status Code             |
 
@@ -40,12 +41,13 @@ See [SLIP at Wikipedia](https://en.wikipedia.org/wiki/Serial_Line_Internet_Proto
 **Note:** For Status Code $02 (return newline status), the Status List consists of two bytes. The first byte contains $00 if there is no NEWLINE character, and $80 if there is one. The second byte in the list contains the current NEWLINE character, if it exists.
 
 
-### ReadBlock Request ($01)
+### ReadBlock Request
 
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Command Number          |
+|   1   | Command Number ($01)    |
+|   1   | Parameter Count ($03)   |
 |   1   | SmartPort Unit Number   |
 |   3   | Block Number            |
 
@@ -58,12 +60,13 @@ See [SLIP at Wikipedia](https://en.wikipedia.org/wiki/Serial_Line_Internet_Proto
 |  [n]  | Block Data (if Status == 0x00) |
 
 
-### WriteBlock Request ($02)
+### WriteBlock Request
 
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Command Number          |
+|   1   | Command Number ($02)    |
+|   1   | Parameter Count ($03)   |
 |   1   | SmartPort Unit Number   |
 |   3   | Block Number            |
 |   n   | Block Data              |
@@ -76,12 +79,13 @@ See [SLIP at Wikipedia](https://en.wikipedia.org/wiki/Serial_Line_Internet_Proto
 |   1   | Status                  |
 
 
-### Format Request ($03)
+### Format Request
 
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Command Number          |
+|   1   | Command Number ($03)    |
+|   1   | Parameter Count ($01)   |
 |   1   | SmartPort Unit Number   |
 
 ### Format Response
@@ -92,12 +96,13 @@ See [SLIP at Wikipedia](https://en.wikipedia.org/wiki/Serial_Line_Internet_Proto
 |   1   | Status                  |
 
 
-### Control Request ($04)
+### Control Request
 
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Command Number          |
+|   1   | Command Number ($04)    |
+|   1   | Parameter Count ($03)   |
 |   1   | SmartPort Unit Number   |
 |   1   | Control Code            |
 |   n   | Control List            |
@@ -114,12 +119,13 @@ See [SLIP at Wikipedia](https://en.wikipedia.org/wiki/Serial_Line_Internet_Proto
 |   1   | Status                  |
 
 
-### Init Request ($05)
+### Init Request
 
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Command Number          |
+|   1   | Command Number ($05)    |
+|   1   | Parameter Count ($01)   |
 |   1   | SmartPort Unit Number   |
 
 ### Init Response
@@ -130,12 +136,13 @@ See [SLIP at Wikipedia](https://en.wikipedia.org/wiki/Serial_Line_Internet_Proto
 |   1   | Status                  |
 
 
-### Open Request ($06)
+### Open Request
 
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Command Number          |
+|   1   | Command Number ($06)    |
+|   1   | Parameter Count ($01)   |
 |   1   | SmartPort Unit Number   |
 
 ### Open Response
@@ -146,12 +153,13 @@ See [SLIP at Wikipedia](https://en.wikipedia.org/wiki/Serial_Line_Internet_Proto
 |   1   | Status                  |
 
 
-### Close Request ($07)
+### Close Request
 
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Command Number          |
+|   1   | Command Number ($07)    |
+|   1   | Parameter Count ($01)   |
 |   1   | SmartPort Unit Number   |
 
 ### Close Response
@@ -162,12 +170,13 @@ See [SLIP at Wikipedia](https://en.wikipedia.org/wiki/Serial_Line_Internet_Proto
 |   1   | Status                  |
 
 
-### Read Request ($08)
+### Read Request
 
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Command Number          |
+|   1   | Command Number ($08)    |
+|   1   | Parameter Count ($04)   |
 |   1   | SmartPort Unit Number   |
 |   2   | Byte Count              |
 |   3   | Address                 |
@@ -181,12 +190,13 @@ See [SLIP at Wikipedia](https://en.wikipedia.org/wiki/Serial_Line_Internet_Proto
 |  [n]  | Read Data (if Status == $00) |
 
 
-### Write Request ($09)
+### Write Request
 
 | Size  | Content                 |
 |:-----:|-------------------------|
 |   1   | Request Sequence Number |
-|   1   | Command Number          |
+|   1   | Command Number ($09)    |
+|   1   | Parameter Count ($04)   |
 |   1   | SmartPort Unit Number   |
 |   2   | Byte Count              |
 |   3   | Address                 |
