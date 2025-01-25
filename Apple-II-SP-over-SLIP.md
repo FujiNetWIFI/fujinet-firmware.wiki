@@ -28,7 +28,9 @@ See [SLIP at Wikipedia](https://en.wikipedia.org/wiki/Serial_Line_Internet_Proto
 |   1   | Command Number ($00)    |
 |   1   | Parameter Count ($03)   |
 |   1   | SmartPort Unit Number   |
+|   2   | Reserved ($00)          |
 |   1   | Status Code             |
+|   4   | Unused ($00)            |
 
 ### Status Response
 
@@ -49,7 +51,9 @@ See [SLIP at Wikipedia](https://en.wikipedia.org/wiki/Serial_Line_Internet_Proto
 |   1   | Command Number ($01)    |
 |   1   | Parameter Count ($03)   |
 |   1   | SmartPort Unit Number   |
+|   2   | Reserved ($00)          |
 |   3   | Block Number            |
+|   2   | Unused ($00)            |
 
 ### ReadBlock Response
 
@@ -68,7 +72,9 @@ See [SLIP at Wikipedia](https://en.wikipedia.org/wiki/Serial_Line_Internet_Proto
 |   1   | Command Number ($02)    |
 |   1   | Parameter Count ($03)   |
 |   1   | SmartPort Unit Number   |
+|   2   | Reserved ($00)          |
 |   3   | Block Number            |
+|   2   | Unused ($00)            |
 |   n   | Block Data              |
 
 ### WriteBlock Response
@@ -87,6 +93,7 @@ See [SLIP at Wikipedia](https://en.wikipedia.org/wiki/Serial_Line_Internet_Proto
 |   1   | Command Number ($03)    |
 |   1   | Parameter Count ($01)   |
 |   1   | SmartPort Unit Number   |
+|   7   | Unused ($00)            |
 
 ### Format Response
 
@@ -104,7 +111,9 @@ See [SLIP at Wikipedia](https://en.wikipedia.org/wiki/Serial_Line_Internet_Proto
 |   1   | Command Number ($04)    |
 |   1   | Parameter Count ($03)   |
 |   1   | SmartPort Unit Number   |
+|   2   | Reserved ($00)          |
 |   1   | Control Code            |
+|   4   | Unused ($00)            |
 |   n   | Control List            |
 
 **Note:** For Control Code $02 (set newline status), the Control List consists of two bytes. The first byte contains $00 if there is no NEWLINE character, and $80 if there is one. The second byte in the list contains the current NEWLINE character, if it exists.
@@ -127,6 +136,7 @@ See [SLIP at Wikipedia](https://en.wikipedia.org/wiki/Serial_Line_Internet_Proto
 |   1   | Command Number ($05)    |
 |   1   | Parameter Count ($01)   |
 |   1   | SmartPort Unit Number   |
+|   7   | Unused ($00)            |
 
 ### Init Response
 
@@ -144,6 +154,7 @@ See [SLIP at Wikipedia](https://en.wikipedia.org/wiki/Serial_Line_Internet_Proto
 |   1   | Command Number ($06)    |
 |   1   | Parameter Count ($01)   |
 |   1   | SmartPort Unit Number   |
+|   7   | Unused ($00)            |
 
 ### Open Response
 
@@ -161,6 +172,7 @@ See [SLIP at Wikipedia](https://en.wikipedia.org/wiki/Serial_Line_Internet_Proto
 |   1   | Command Number ($07)    |
 |   1   | Parameter Count ($01)   |
 |   1   | SmartPort Unit Number   |
+|   7   | Unused ($00)            |
 
 ### Close Response
 
@@ -178,6 +190,7 @@ See [SLIP at Wikipedia](https://en.wikipedia.org/wiki/Serial_Line_Internet_Proto
 |   1   | Command Number ($08)    |
 |   1   | Parameter Count ($04)   |
 |   1   | SmartPort Unit Number   |
+|   2   | Reserved ($00)          |
 |   2   | Byte Count              |
 |   3   | Address                 |
 
@@ -198,6 +211,7 @@ See [SLIP at Wikipedia](https://en.wikipedia.org/wiki/Serial_Line_Internet_Proto
 |   1   | Command Number ($09)    |
 |   1   | Parameter Count ($04)   |
 |   1   | SmartPort Unit Number   |
+|   2   | Reserved ($00)          |
 |   2   | Byte Count              |
 |   3   | Address                 |
 |   n   | Write Data              |
