@@ -2,6 +2,10 @@
 
 The FujiNet PC BIOS Specification reserves software INT F5 to provide a standardized way to communicate with the FujiNet, regardless of how it is physically connected. It is designed to send any command that the PC FujiNet can interpret, to any of its virtual devices, with or without payload, to or from the PC or FujiNet.
 
+## Canonical implementation
+
+Can be found here: https://github.com/FujiNetWIFI/fujinet-rs232/tree/main/sys
+
 ## Register AH - Set Payload direction
 
 The BIOS has exactly three functions; set by register AH. These differ in how any payload is handled, and in which direction the payload should be sent.
