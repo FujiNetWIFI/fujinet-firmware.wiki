@@ -6,6 +6,23 @@ The FujiNet PC BIOS Specification reserves software INT F5 to provide a standard
 
 Can be found here: https://github.com/FujiNetWIFI/fujinet-rs232/tree/main/sys
 
+## Registers Used
+
+| Register | Description                            |
+|---       |---                                     |
+| AH       | 00 = No Payload, 40 = READ, 80 = WRITE |
+| AL       | Subdevice                              |
+| BX       | OFFSET for payload buffer              |
+| CL       | Command                                |
+| DH       | AUX 2                                  |
+| DL       | AUX 1                                  |
+| DI       | Length of Payload Buffer               |
+| ES       | SEGMENT for payload buffer             |
+
+** Note: ** ES, DI and BX are not used for AH=00
+
+** Note: ** ES:BX Specifies the far location in memory of a payload buffer. DI specifies its length.
+
 ## Register AH - Set Payload direction
 
 The BIOS has exactly three functions; set by register AH. These differ in how any payload is handled, and in which direction the payload should be sent.
