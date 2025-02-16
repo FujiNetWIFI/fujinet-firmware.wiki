@@ -29,12 +29,10 @@ Altirra uses a custom device file to talk to the Python NetSIO bridge, which in 
 1. Altirra - https://www.virtualdub.org/altirra.html
 
 2. Fujinet NetSIO Emulator Bridge - https://github.com/a8jan/fujinet-pc-launcher/releases
- a. Download the latest fujinet-pc-scripts-* file
- b. unzip somewhere
+ - Download/unzip the latest fujinet-pc-scripts-* file
 
 3. FujiNet-PC Binaries - https://github.com/FujiNetWIFI/fujinet-firmware/releases/
- a. Find the latest FujiNet-PC nightly build
- b. Unzip into the fujinet-pc directory from step 2 above
+ - Download the latest **FujiNet-PC** nightly build, unzip to **fujinet-pc** directory from step 2 above
 
 
 ## Setup
