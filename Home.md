@@ -63,8 +63,8 @@ The FujiNet-PC project provides a complete FujiNet device that runs in POSIX com
 
 * [Virtual Atari and Apple II FujiNet](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/FujiNet-VirtualMachine)
 * [[Virtual CoCo FujiNet]]
+* [[Run FujiNet with Altirra for Atari]]
 
-Hardware
 ----------
 ### Build
 Hardware information is available on the [[Official Hardware Versions]] page (ports, button functions, etc). Details on previous versions are available on the [[Prototype Board Revisions]] page.
