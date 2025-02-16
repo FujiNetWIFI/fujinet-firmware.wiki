@@ -1,5 +1,7 @@
 FujiNet contains a built in S.A.M. speech synthesizer that is available on printer port P4:.
 
+This feature requires the XL/XE OS - it does not run on 400/800/1200 machines unless they have an OS upgrade.
+
 ## Open a channel to P4:
 
 You can use it by opening a channel to it, e.g. in BASIC:
