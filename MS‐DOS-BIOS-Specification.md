@@ -10,14 +10,14 @@ Can be found here: https://github.com/FujiNetWIFI/fujinet-rs232/tree/main/sys
 
 | Register | Description                            |
 |---       |---                                     |
-| AH       | 00 = No Payload, 40 = READ, 80 = WRITE |
+| DL       | 00 = No Payload, 40 = READ, 80 = WRITE |
 | AL       | Subdevice                              |
-| BX       | OFFSET for payload buffer              |
-| CL       | Command                                |
-| DH       | AUX 2                                  |
-| DL       | AUX 1                                  |
-| DI       | Length of Payload Buffer               |
+| AH       | Command                                |
+| CL       | AUX 1                                  |
+| CH       | AUX 2                                  |
 | ES       | SEGMENT for payload buffer             |
+| BX       | OFFSET for payload buffer              |
+| DI       | Length of Payload Buffer               |
 
 ** Note: ** ES, DI and BX are not used for AH=00
 
