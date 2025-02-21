@@ -15,19 +15,20 @@ Can be found here: https://github.com/FujiNetWIFI/fujinet-rs232/tree/main/sys
 | AH       | Command                                |
 | CL       | AUX 1                                  |
 | CH       | AUX 2                                  |
+| SI       | AUX 3 & 4 |
 | ES       | SEGMENT for payload buffer             |
 | BX       | OFFSET for payload buffer              |
 | DI       | Length of Payload Buffer               |
 
-** Note: ** ES, DI and BX are not used for AH=00
+** Note: ** ES, DI and BX are not used for DL=00
 
 ** Note: ** ES:BX Specifies the far location in memory of a payload buffer. DI specifies its length.
 
-## Register AH - Set Payload direction
+## Register DL - Set Payload direction
 
-The BIOS has exactly three functions; set by register AH. These differ in how any payload is handled, and in which direction the payload should be sent.
+The BIOS has exactly three functions; set by register DL. These differ in how any payload is handled, and in which direction the payload should be sent.
 
-| AH   | Description                                                                      |
+| DL   | Description                                                                      |
 |---   |---                                                                               |
 | 0x00 | No payload, Just send the command in the command frame.                          |
 | 0x40 | READ. Payload comes from the FujiNet to the PC to address in ES:BX, length in DI |
@@ -58,6 +59,23 @@ The FujiNet has a number of virtual devices, all referenced by device ID. Regist
 | 0x77 | Network (character device) #7 | 
 | 0x78 | Network (character device) #8 | 
 
+## Register AH
+
+The high register of AX (AH) is used to specify the command byte.
+
+For example, the commands from these pages can be used:
+
+* [[SIO Commands for Device IDs $31 to $38]]
+* [[SIO Commands for Device ID $45]]
+* [[SIO Commands for Device ID $70]]
+* [[SIO Commands for Device IDs $71 to $78]]
+
+## Register CX (CL and CH)
+
+Register CX is used to pass the AUX1 and AUX2 values for any command. These are sent as part of the command frame, and can be treated either as two 8-bit values, or a single 16-bit value. The values used for these are specific to each command and device.
+
+For example, The block devices (0x31 - 0x38) use AUX1 and AUX2 to specify a 16-bit sector value for READ and WRITE commands.
+
 ## Register/Segment ES:BX
 
 ES:BX is used to specify the segment and offset location of a buffer in the PC.
@@ -70,24 +88,7 @@ ES:BX is used to specify the segment and offset location of a buffer in the PC.
 
 ## Register DI
 
-The DI index register is used to specify the length of the payload buffer. This parameter is required if AH is either 0x40 or 0x80, and is ignored if it is 0x00.
-
-## Register CL
-
-The low register of CX (CL) is used to specify the command byte. CH is currently not used.
-
-For example, the commands from these pages can be used:
-
-* [[SIO Commands for Device IDs $31 to $38]]
-* [[SIO Commands for Device ID $45]]
-* [[SIO Commands for Device ID $70]]
-* [[SIO Commands for Device IDs $71 to $78]]
-
-## Register DX (DL and DH)
-
-Register DX is used to pass the AUX1 and AUX2 values for any command. These are sent as part of the command frame, and can be treated either as two 8-bit values, or a single 16-bit value. The values used for these are specific to each command and device.
-
-For example, The block devices (0x31 - 0x38) use AUX1 and AUX2 to specify a 16-bit sector value for READ and WRITE commands.
+The DI index register is used to specify the length of the payload buffer. This parameter is required if DL is either 0x40 or 0x80, and is ignored if it is 0x00.
 
 ## Return Value
 
@@ -97,7 +98,8 @@ For any command sent to INT F5, the AL register will contain the result code as 
 |---   |---                                                    |
 | 'C'  | Complete. The command finished without error.         |
 | 'E'  | Error. The command finished, but there was a problem. |
-| 'N'  | NAK. The command was not recognized by the device.    | 
+| 'N'  | NAK. The command was not recognized by the device.    |
+| FFh  | Timeout.                                               |
 
 **Note:** A return value of 'A' is an ACK, but this should not be seen by the user programs, and indicates a potential protocol implementation error.
 
@@ -106,12 +108,12 @@ For any command sent to INT F5, the AL register will contain the result code as 
 The following assembler example will send a command to reset the FujiNet by sending command 0xFF, to device 0x70. 
 
 ```asm
-        MOV AH,00                ; No payload
-        MOV CL,FF                ; FF = Reset
+        MOV DL,00                ; No payload
+        MOV AH,FF                ; FF = Reset
         INT F5                   ; Do it. AL contains result (e.g. 'C')
 ```
 
-## C Example 1: AH Function 0x40: FAC - Show FujiNet Adapter Config
+## C Example 1: DL Function 0x40: FAC - Show FujiNet Adapter Config
 
 ```c
 /**
@@ -141,9 +143,9 @@ unsigned char get_adapterconfig(AdapterConfig *ac)
 	union  REGS r;
 	struct SREGS sr;
 
-	r.h.ah = 0x40; /* READ               */
+	r.h.dl = 0x40; /* READ               */
 	r.h.al = 0x70; /* FUJI Device        */
-	r.h.cl = 0xe8; /* Get Adapter Config */
+	r.h.ah = 0xe8; /* Get Adapter Config */
 	r.x.di = sizeof(AdapterConfig);  /* Expecting 140 bytes */
 	
 	sr.es = FP_SEG(ac);
@@ -222,7 +224,7 @@ int main(void)
 }
 ```
 
-## Example 2: AH Function 0x80 - Set SSID
+## Example 2: DL Function 0x80 - Set SSID
 
 ```c
 /**
@@ -256,9 +258,9 @@ int main(int argc, char *argv[])
 	strcpy(ss.ssid,argv[1]);
 	strcpy(ss.password,argv[2]);
 
-	r.h.ah = 0x80; /* WRITE */
+	r.h.dl = 0x80; /* WRITE */
 	r.h.al = 0x70; /* to FUJI device */
-	r.h.cl = 0xFB; /* Set SSID command */
+	r.h.ah = 0xFB; /* Set SSID command */
 
 	/* set payload */
 	sr.es  = FP_SEG(&ss);
