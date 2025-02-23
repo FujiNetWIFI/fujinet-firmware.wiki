@@ -18,3 +18,9 @@
 | 8    | PUT
 | 12   | GET
 | 13   | POST
+
+### AUX1 = 4 versus AUX1 = 12
+
+* 4 = ATARI thinks it's opening a file, do magical shit behind the scenes.
+* 12 = App developer is doing an actual HTTP GET request, don't fuck with it.
+
