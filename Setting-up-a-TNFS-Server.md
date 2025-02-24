@@ -85,7 +85,7 @@ Download the pre-compiled binary FujiNet version of the TNFSD server.
 [https://fujinet.online/download](https://fujinet.online/download)
 
 (Optional) Note that you can find the custom FujiNet tnfsd source code on Github if you want to build it yourself (and customize it). 
-[https://github.com/FujiNetWIFI/spectranet/tree/master/tnfs/tnfsd](https://github.com/FujiNetWIFI/spectranet/tree/master/tnfs/tnfsd)
+[https://github.com/FujiNetWIFI/tnfsd](https://github.com/FujiNetWIFI/tnfsd)
 
 Create a folder on the Windows 10 box named “C:\tnfsd”. Put the downloaded tnfsd.exe file in this folder. This is the server software.
 
@@ -109,7 +109,7 @@ Download the pre-compiled binary FujiNet version of the TNFSD server.
 You will need to know if you have an Intel or Apple Silicon (M series Mac) so you download the correct version of tnfsd for your Mac.
 
 (Optional) Note that you can find the custom FujiNet tnfsd source code on Github if you want to build it yourself (and customize it). 
-[https://github.com/FujiNetWIFI/spectranet/tree/master/tnfs/tnfsd](https://github.com/FujiNetWIFI/spectranet/tree/master/tnfs/tnfsd). In order to do this on your Mac, you will need the Xcode development environment available at the Mac App Store. You will need to install the Xcode command-line tools. After the command-line tools are installed, simply go to ("cd") to the tnfsd directory from the source archive you downloaded and expanded by double-clicking on the zip file. The correct command to compile tnfsd for the Mac is "make OS=BSD" (no quotation marks) from the Terminal prompt.
+[https://github.com/FujiNetWIFI/tnfsd](https://github.com/FujiNetWIFI/tnfsd). In order to do this on your Mac, you will need the Xcode development environment available at the Mac App Store. You will need to install the Xcode command-line tools. After the command-line tools are installed, simply go to ("cd") to the tnfsd directory from the source archive you downloaded and expanded by double-clicking on the zip file. The correct command to compile tnfsd for the Mac is "make OS=BSD" (no quotation marks) from the Terminal prompt.
 
 Create a folder on your Mac where the tnfsd executable should go. With a recent Mac, you will likely create a directory under "/opt". You will probably need to use "sudo" in order to create the new directory. You could create a directory called "/opt/local" where tnfsd resides. Copy the downloaded tnfsd.m1mac file to this folder. You will probably need to use "sudo" again to copy tnfsd to the directory you created. This is the server software. If you are not as comfortable with the Command prompt, you can copy the file to somewhere in your /Users (home) directory.
 
