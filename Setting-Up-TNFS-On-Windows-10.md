@@ -13,7 +13,7 @@ Download the pre-compiled binary FujiNet version of the TNFSD server.
 [https://fujinet.online/download)
 
 (Optional) Note that you can find the custom FujiNet tnfsd source code on Github if you want to build it yourself (and customize it). 
-[https://github.com/FujiNetWIFI/spectranet/tree/master/tnfs/tnfsd](https://github.com/FujiNetWIFI/spectranet/tree/master/tnfs/tnfsd)
+[https://github.com/FujiNetWIFI/tnfsd](https://github.com/FujiNetWIFI/tnfsd)
 
 Create a folder on the Windows 10 box named “C:\tnfsd”. Put the downloaded tnfsd.exe file in this folder. This is the server software.
 
