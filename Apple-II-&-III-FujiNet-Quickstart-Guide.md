@@ -49,7 +49,7 @@ CP/M support is via a fully emulated [RunCPM](https://github.com/MockbaTheBorg/R
 
 #### Extensively Tested and working
 * [KBOOHK softSP Card](https://ct6502.org/product/softsp) v6 (or newer) and I/O Controller/5.25 Drive Controller Card
-* [A2Pico](https://jcm-1.com/product/a2pico/) with [softSP](https://github.com/oliverschmidt/softsp) v6 (or newer)
+* [A2Pico](https://jcm-1.com/product/a2pico/) with [softSP](https://github.com/oliverschmidt/softsp) v6 (or newer) and I/O Controller/5.25 Drive Controller Card
 * Grappler+ w/ DIY softSP (E)EPROM v6 (or newer) and I/O Controller/5.25 Drive Controller Card
 * SuperSerial w/ DIY softSP (E)EPROM v5 and I/O Controller/5.25 Drive Controller Card
   * SSC softSP v5 in slot 5, Disk II in slot 6
