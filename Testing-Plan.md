@@ -1,6 +1,15 @@
 Testing Plan
 ------------
 
+Platform
+* [[Atari8]]
+* [[Apple2]]
+* [[CoCo]]
+* [[DOS]]
+* [[C64]]
+
+
+
 For people testing FujiNet:
 
 * [[Before Each Test]]
