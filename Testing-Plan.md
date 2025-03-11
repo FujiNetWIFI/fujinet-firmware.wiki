@@ -10,6 +10,7 @@
 
 # Platform
 * [[Atari8]]
+* [[Adam]]
 * [[Apple2]]
 * [[CoCo]]
 * [[DOS]]
