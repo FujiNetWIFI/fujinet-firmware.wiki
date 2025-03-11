@@ -1,6 +1,3 @@
-Testing Plan
-------------
-
 # Process
 
 * Before embarking on each test unit, ensure that:
