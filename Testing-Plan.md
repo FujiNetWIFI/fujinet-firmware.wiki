@@ -11,7 +11,7 @@ Testing Plan
 * Then [[Boot the FujiNet to CONFIG]]
 
 
-Platform
+# Platform
 * [[Atari8]]
 * [[Apple2]]
 * [[CoCo]]
