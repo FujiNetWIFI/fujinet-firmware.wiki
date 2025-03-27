@@ -24,6 +24,7 @@ make clean
 make 
 sudo make install
 ```
+cc65 is most happy in `/usr/local` and that is where it will install with those defaults. Only change that if you know what you need or you don't have a `/usr/local` that you can use on your system.
 
 # Apple2
 
@@ -56,15 +57,21 @@ $ cp dist.apple2/dist.po ~/scratch/fujinet-app-staging/netcat-ssh.po
 
 To build apps and make disk images out of them the dir2atr tool is used. Here are some steps on building that system for a Unix based system (below are details for a Macintosh Apple Silicon ARM based system).
 
+
+## Install DIR2ATR
+ * there is a dep for atasm, which is easily installed via brew for Macintosh systems....
+
 ```
 
-brew install atasm 
-git clone https://github.com/FujiNetWIFI/fujinet-build-tools
+$ brew install atasm 
 
-cd fujinet-build-tools/
-cd AtariSIO/
-cd tools
-make -f Makefile.posix CXX=clang++
+$ git clone https://github.com/FujiNetWIFI/fujinet-build-tools
+
+$ cd fujinet-build-tools/
+$ cd AtariSIO/
+$ cd tools
+
+$ make -f Makefile.posix CXX=clang++
 
 $ dir2atr 
 dir2atr 0.30-221009
@@ -97,13 +104,12 @@ Copy dir2atr into a directory in your $PATH:
 cp dir2atr /usr/local/bin
 ```
 
-
 Now you can use makefiles in this ecosystem that assume that dir2atr is on your system and read to create the .ATR disk images that Fujinet will use with the Atari computer.
 
 
 
 ### Build an App for Atari Platform
-Build an app for Atari is a one step process. make will build, link and create a XEX file for the Atari. There is no need to wrap this xex file into an ATR as the FujiNet does this dynamically at load & boot time.
+Build an app for Atari is a one step process. make will build, link and create a XEX or ATR file for the Atari. There is no need to wrap this xex file into an ATR as the FujiNet does this dynamically at load & boot time.
 
 MediaTypeXEX in FujiNet firmware builds a synthetic disk with a DOS 2 filesystem, puts picoboot.bin in the first three sectors, which loads the first file on the disk, which as part of the process, a quick set of directory sectors is built to do this. all in memory.
 
