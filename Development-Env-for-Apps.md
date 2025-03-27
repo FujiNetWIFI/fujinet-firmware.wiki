@@ -1,10 +1,12 @@
 # How to Setup a Development Env for Building FujiNet Apps
 
 ## Pull down required code
- * pull down cc65 repo:
+ * clone cc65 repo:
    * https://github.com/cc65/cc65
+     * always check out HEAD don't use a release!
+     * `git clone https://github.com/cc65/cc65`
  * pull down FujiNet Apps repo:
-   * https://github.com/FujiNetWIFI/fujinet-apps
+   * `git clone https://github.com/FujiNetWIFI/fujinet-apps`
 
 ## Build
 Building works perfectly using a Linux based host. macOS should work but issues have been seen building cc65.
