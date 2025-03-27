@@ -7,6 +7,11 @@
      * `git clone https://github.com/cc65/cc65`
  * pull down FujiNet Apps repo:
    * `git clone https://github.com/FujiNetWIFI/fujinet-apps`
+   * many of the most exciting apps have their own repos so check
+ * clone FujiNet Build tools repo:
+   * `git clone https://github.com/FujiNetWIFI/fujinet-build-tools`
+   * this contains tools to help make apple2 and atari disk images
+
 
 ## Build
 Building works perfectly using a Linux based host. macOS should work but issues have been seen building cc65.
