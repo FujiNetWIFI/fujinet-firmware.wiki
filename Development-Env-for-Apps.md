@@ -18,6 +18,8 @@ make
 sudo make install
 ```
 
+# Apple2
+
 ### Build an app for Apple II platform:
 ```
 $ cd /fujinet-apps/netcat/apple2
@@ -42,6 +44,56 @@ Now the .po disk image is created, move it to a location where you can mount it 
 ```
 $ cp dist.apple2/dist.po ~/scratch/fujinet-app-staging/netcat-ssh.po
 ```
+
+# Atari
+
+To build apps and make disk images out of them the dir2atr tool is used. Here are some steps on building that system for a Unix based system (below are details for a Macintosh Apple Silicon ARM based system).
+
+```
+
+brew install atasm 
+git clone https://github.com/FujiNetWIFI/fujinet-build-tools
+
+cd fujinet-build-tools/
+cd AtariSIO/
+cd tools
+make -f Makefile.posix CXX=clang++
+
+$ dir2atr 
+dir2atr 0.30-221009
+(c) 2004-2022 Matthias Reichl <hias@horus.com>
+usage: dir2atr [-admpSDEPQ] [-b <DOS>] [-B file] [sectors] atrfile directory
+  -d        create double density image (default: single density)
+  -m        create MyDOS image (default: DOS 2.x)
+  -S/E/D/Q  create standard SD/ED/DD/QD image
+  -p        create PICONAME.TXT (long filename description)
+  -P        create PICONAME.TXT (with file extensions stripped)
+  -a        enable MyPicoDos autorun mode
+  -b <DOS>  create bootable disk for specified DOS
+            Supported DOS are: Dos20, Dos25, OSAplus210, DosXL230
+            MyDos4533, MyDos4534, MyDos455Beta4
+            TurboDos21, TurboDos21HS, XDos243F, XDos243N,
+            MyPicoDos403, MyPicoDos403HS,
+            MyPicoDos404, MyPicoDos404N, MyPicoDos404R, MyPicoDos404RN,
+            MyPicoDos404B,
+            MyPicoDos405, MyPicoDos405A, MyPicoDos405N,
+            MyPicoDos405R, MyPicoDos405RA, MyPicoDos405RN,
+            MyPicoDos405B, MyPicoDos405S0, MyPicoDos405S1, PicoBoot405
+            MyPicoDos406, MyPicoDos406A, MyPicoDos406N
+            MyPicoDos406R, MyPicoDos406RA, MyPicoDos406RN
+            MyPicoDos406B, MyPicoDos406S0, MyPicoDos406S1, PicoBoot406
+  -B <FILE> load boot sector data from <FILE>
+```
+Copy dir2atr into a directory in your $PATH:
+
+```
+cp dir2atr /usr/local/bin
+```
+
+
+Now you can use makefiles in this ecosystem that assume that dir2atr is on your system and read to create the .ATR disk images that Fujinet will use with the Atari computer.
+
+
 
 ### Build an App for Atari Platform
 Build an app for Atari is a one step process. make will build, link and create a XEX file for the Atari. There is no need to wrap this xex file into an ATR as the FujiNet does this dynamically at load & boot time.
