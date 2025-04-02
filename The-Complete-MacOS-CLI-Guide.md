@@ -1,6 +1,6 @@
-Build FujiNet Firmware on your Macintosh using just the terminal.
+Build FujiNet Firmware on your Macintosh using just the terminal- using the amazing `build.sh` script.
 
-Tested on macOS Sonoma (14) with Intel Core i5 and Apple Silicon M3 chip, and Sequoia (15) with Apple Silicon M3 chip.
+Tested on macOS (14,15) with Intel and Apple Silicon.
 
 
 # Install required packages
