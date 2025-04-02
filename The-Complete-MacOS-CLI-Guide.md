@@ -133,6 +133,46 @@ You can and should also monitor the output, you can also combine the options - t
 ./build.sh -bum
 ```
 
+# Building FujiNet PC Builds with Cmake 4
+Recently the FujinetFirmware moved to cmake 4.x from 3.x - and cmake is used to build the FN-PC versions to support running virtual systems (Atari, Apple2, Coco) on a "PC" i.e. Mac or Windows or Linux system.
+
+For OSX you need to install a few new packages to ensure cmake 4.x works and builds without errors. Below are the commands you want to run in your shell. This assumes you already have brew installed to do package management on the Mac, if not please install it.
+
+## Moving to Cmake 4.x on OSX 15.x
+
+```
+$ brew upgrade cmake
+
+$ cmake --version
+cmake version 4.0.0
+
+
+$ brew install argp-standalone doxygen
+
+$ source ~/.platformio/penv/bin/activate
+
+pip install abimap
+
+
+$ ./build.sh -cp ATARI
+
+....
+[yes, lots of warnings from clang and about sprintf]
+...
+
+
+[100%] Built target fujinet
+[100%] Preparing dist directory
+[100%] Built target dist
+Built PC version in build/dist folder
+
+```
+
+Now you should have the latest FC-PC build in the build/dist directory.
+
+
+
+
 # Debugging and Troubleshooting
 
 
