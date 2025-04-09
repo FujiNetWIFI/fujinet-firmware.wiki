@@ -21,8 +21,8 @@ Want to find out more? Here are three important documents:
 Once you have read those continue and set up a development environment (for all supported platforms you follow the same setup) and dive down into a specific platforms that FujiNet supports. There is ongoing work in more platforms than you see here! That work is often discussed in the Discord server. If there is something you see that is missing you can add it.
 
 ## FEP - FujiNet Enhancement Proposal
-1. [[FEP-001]]
-
+1. [[FEP-001]] - Parsing URLs in Fujinet
+2. [[FEP-002]] - Lobby Server Game Results and Leaderboard
  
 ***
 ## DEV NEWS
