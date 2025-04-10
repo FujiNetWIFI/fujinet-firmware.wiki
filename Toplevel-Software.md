@@ -10,16 +10,24 @@ Please read [Contributing to the Project](https://github.com/FujiNetWIFI/fujinet
 * [[FujiNet-Development-Guidelines]]
 
 ### Firmware Code
-
 * [[Firmware-Code-Book-Blue]]
 
-
 ## CONFIG
-
 * [[FujiNet Configuration File: fnconfig.ini]]
 * [[Sample-FNCONFIG.INI]] - raw fnconfig.ini file
 
 * AppKey Registry - [[SIO Command $DC Open App Key]]
+
+## Apps for FujiNet
+
+### YAIL 
+Yet Another Image Loader
+* [[YAIL Home]]
+
+### Lobby Server
+The central Lobby server for the Fujinet Game System
+* [[LOBBY Home]]
+
 
 ## Development Guides
 * [[FujiNet Development Guidelines]]
