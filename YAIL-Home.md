@@ -1,6 +1,10 @@
 This page contains the resources for the YAIL application for the FujiNet device.
 
 
+***
+ [YAIL Feature Project](https://github.com/orgs/FujiNetWIFI/projects/2/views/1)
+***
+
 YAIL is currently broken into 2 bodied of code- the server and client. Client currently runs on Atari 8bit computers but plans are to port it for Apple2 and other FujiNet supported systems.
 
 _All code is based on Brad Colbert's original code and idea:_
