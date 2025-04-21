@@ -8,7 +8,7 @@ Put the content of this below in the file.
 
 ```
 [General]
-devicename=fujiMac
+devicename=fujinet
 hsioindex=8
 rotationsounds=1
 configenabled=1
@@ -38,11 +38,11 @@ name=SD
 
 [Host2]
 type=TNFS
-name=fujinet.diller.org
+name=tnfs.fujinet.online
 
 [Host3]
 type=TNFS
-name=fujinet.atari8bit.net
+name=irata.online
 
 [Host4]
 type=TNFS
