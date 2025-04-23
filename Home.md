@@ -23,7 +23,8 @@ Once you have read those continue and set up a development environment (for all 
 ## FEP - FujiNet Enhancement Proposal
 1. [[FEP-001]] - Parsing URLs in Fujinet
 2. [[FEP-002]] - Lobby Server Game Results and Leaderboard
- 
+3. [[FEP-003]] - The NetSIO Protocol (for Fujinet PC)
+
 ***
 ## DEV NEWS
 Already know your way around? You may be interested in the new [[Dev News]] page. So much is going on in the wiki that from time to time something amazing will be popped into this doc to help people keep up with what is going on in Discord....
