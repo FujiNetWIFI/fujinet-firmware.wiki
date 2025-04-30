@@ -53,6 +53,7 @@ The following table shows the currently proposed SIO commands for Device $70 - T
 | $E8       | [Get Adapter Config](SIO-Command-$E8-Get-Adapter-Config) |
 | $E9       | [Unmount Device Image](SIO-Command-$E9-Unmount-Device-Image) |
 | $EA       | Get WiFi Enabled |
+| $EB       | [Set UART baudrate](SIO-Command-$EB-Set-UART-Baudrate) |
 | $F0       | [Enable UDPStream mode](SIO-Command-$F0-Enable-UDPStream-Mode) |
 | $F1       | [Write Device Slots](SIO-Command-$F1-Write-Device-Slots) |
 | $F2       | [Read Device Slots](SIO-Command-$F2-Read-Device-Slots) |
