@@ -6,6 +6,7 @@ Screenshot of Apple2 and Atari clients playing a game:
 
 ## Basic Facts 
 * Written in C, by Eric Carr.
+* Can currently compile with Open-Watcom 2.0. Should be compilable with Borland/Turbo C, as well.
 * Separate modules for Screen, Input, and FujiNet I/O
 * Client is a terminal, all logic happens at server.
 
