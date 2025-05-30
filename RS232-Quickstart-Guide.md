@@ -23,3 +23,30 @@ ncopy/     is a PC<->Network copy app
 nc/        is a simple dumb terminal that uses the network device.
 news/      is an example news reader.
 ```
+
+## Building RS232
+
+What do I need to do to build fujinet-rs232?
+
+#### Fujinet - check out the repo:
+[Repo](https://github.com/FujiNetWIFI/fujinet-rs232/)
+
+#### Open Watcom
+open-watcom 2.0. [WATCOM!](https://github.com/open-watcom/open-watcom-v2/releases/tag/Current-build)
+
+Once installed, you can start the owsetenv(.sh or .bat) script to provide the build environment, and you can build the sys/ and printer/ bits with wmake. There is a wrapper for GNU make to call wmake as well.
+
+Fujicom needs to be built first.
+
+The relevant folders are:
+```
+fujicom/,
+sys/,
+printer/,
+iss/,
+ncopy/,
+nc/,
+news/
+
+```
+
