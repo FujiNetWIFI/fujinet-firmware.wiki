@@ -2,13 +2,22 @@ Welcome. FujiNet is working and available on a number of platforms now! More pla
 
 We will try to cover all the things you need to do and be aware of for each platform below in these quickstarts.
 
-
-* [[ADAM FujiNet Quickstart Guide]] - hardware directions ADAM
-* [[Apple II & III FujiNet Quickstart Guide]] - hardware directions Apple II (Apple II, c, c+, IIGS)
-* [[Commodore FujiNet Quickstart Guide]] - IEC-based Commodore machines (VIC-20, C64, etc.)
-* [[S100 FujiNet Quickstart Guide]] - S-100 bus based computers
-* [[Mac68k Quickstart Guide]] - Apple early Macintosh (128k, 512k, Plus, SE)
+## Officially Supported Platforms
+* [[Atari FujiNet Quickstart Guide]] - Atari's 8bit Personal Computers
+* [[ADAM FujiNet Quickstart Guide]] - Coleo Adam
+* [[Apple II & III FujiNet Quickstart Guide]] - Apple II (Apple II, c, c+, IIGS) & ///
+* [[CoCo FujiNet Quickstart Guide]] - Tandy's Color Computer
 * [[Virtual FujiNet Quickstart Guide]] - PC-based FujiNet device for use via serial port or emulators
+
+## Supported Platforms
+* [[Commodore FujiNet Quickstart Guide]] - IEC-based Commodore machines (VIC-20, C64, etc.)
+* [[Mac68k Quickstart Guide]] - Apple early Macintosh (128k, 512k, Plus, SE)
+* [[RS232 Quickstart Guide]] - serial support for MS-DOS 2,3,6 but not 5
+
+## Supported Dreams
+* [[S100 FujiNet Quickstart Guide]] - S-100 bus based computers
+
+
 
 
 You'll need working hardware first, but there are lots of people that can provide help for that for you in the Discord! Please join today if you haven't already.
