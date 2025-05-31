@@ -1,4 +1,4 @@
-The RS232 FujiNet is an entirely different sort of Fujinet. There are at least three things that make this incarnation of the Fuji distinct from it's brothers.
+The RS232 FujiNet is an entirely different sort of Fujinet. There are at least three things that make this incarnation of the Fuji distinct from its brothers:
 
 1. It's based on the ESP-S3 SOC
 1. It does not boot the host device
