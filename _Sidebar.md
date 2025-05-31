@@ -19,6 +19,7 @@
   * [[Commodore FujiNet Quickstart Guide]]
   * [[S100 FujiNet Quickstart Guide]]
   * [[Mac68k Quickstart Guide]]
+  * [[RS232 Quickstart Guide]]
 * [[FujiNet Flasher]]
 * [[Setting up a TNFS Server]]
 * [[FujiNet Configuration File: fnconfig.ini]]
