@@ -17,14 +17,16 @@
 Building works perfectly using a Linux based host. macOS should work but issues have been seen building cc65.
 
 ### Build cc65:
-
-``` 
-cd cc65
-make clean
-make 
-sudo make install
 ```
-cc65 is most happy in `/usr/local` and that is where it will install with those defaults. Only change that if you know what you need or you don't have a `/usr/local` that you can use on your system.
+git clone https://github.com/cc65/cc65.git
+cd cc65
+make
+sudo make avail
+```
+
+This will symlink the binaries for you from your built git clone, allowing you to pull latest and just recompile with make whenever you need to, and never have to copy the binaries to a system dir.
+
+
 
 # Apple2
 
