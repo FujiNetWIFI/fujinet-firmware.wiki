@@ -1,4 +1,4 @@
-Totally Fine Guide For Building AppleWin Linux Version to use with FujiNet-PC
+Totally Fine Guide (not rough) For Building AppleWin Linux Version to use with FujiNet-PC
 
 Enjoy the Apple2 FujiNet experience in the comfort of your own modern PC.
 
@@ -16,7 +16,46 @@ git submodule update --init --recursive
 ./build.sh -cb
 ```
 
-For requisite packages read the full directions below...
+### Deploy a good config file
+
+```
+mkdir -p ~/.config/applewin
+
+cat <<'EOF' > ~/.config/applewin/applewin.conf
+[Configuration]
+SPoverSLIP Run Listener At Start=1
+SPoverSLIP Listener Address=0.0.0.0
+SPoverSLIP Listener Port=1985
+SPoverSLIP Response Timeout=10
+Video Emulation=3
+Video Style=0
+Monochrome Color=12632256
+Video Refresh Rate=2
+
+[Configuration\Slot 3]
+Uthernet Interface=
+Card type=0
+
+[Configuration\Slot 0]
+Card type=17
+
+[Configuration\Slot Auxiliary]
+Card type=13
+Number of Banks=1
+
+[sa2\geometry]
+width=1767
+height=1210
+x=3711
+y=593
+
+[Configuration\Slot 7]
+Card type=25
+EOF
+```
+
+
+## You need fujinet-pc:
 
 ### build fujinet-pc 
 ```
@@ -25,7 +64,8 @@ cd fujinet-firmware
 ./build.sh -cp APPLE
 ```
 
-### run them
+### run fn-pc in a shell, then run sa2 (sdl2 apple2) from another terminal:
+
 ```
 cd fujinet-firmware/build/dist
 ./run-fujinet
@@ -34,7 +74,6 @@ cd fujinet-firmware/build/dist
 cd AppleWin/build
 ./sa2 --log
 ```
-
 
 # Back to the regular version
 
