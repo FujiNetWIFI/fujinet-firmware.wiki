@@ -49,15 +49,6 @@ wget https://github.com/raspberrypi/pico-sdk/archive/refs/tags/1.5.1.tar.gz
 tar xvf pico-sdk-1.5.1.tar.gz -C ~/code/
 export PICO_SDK_PATH=~/code/pico-sdk-1.5.1/
 ```
-
-If you are a developer, you may want to use this instead, as this allows downloads the TinyUSB library which is necessary for diagnostics of the Pico code:
-
-```
-cd ~/code/
-git clone --branch 1.5.1 --recurse-submodules https://github.com/raspberrypi/pico-sdk pico-sdk-1.5.1
-export PICO_SDK_PATH=~/code/pico-sdk-1.5.1/
-```
-
 Build the .uf2 file for the Pico
 ```bash
 cd ~/code/fijinet-platformio/pico/mac/
@@ -68,11 +59,18 @@ make
 Flash the `commands.uf2` by holding down the button on the Pico while attaching it to your computer and copying it to the USB device that shows up.
 
 ### STDIO Over USB
-The `cmakelists.txt` file controls the build options. The messages over stdio default to UART0. To get stdio over USB include this line in the file:
+
+The `CMakeLists.txt` file controls the build options. The messages over stdio default to UART0. To get stdio over USB include this line in the file:
 ```
 pico_enable_stdio_usb(commands 1)
 ```
+It is also necessary to download the SDK as follows, otherwise you will get a message about TinyUSB being missing:
 
+```
+cd ~/code/
+git clone --branch 1.5.1 --recurse-submodules https://github.com/raspberrypi/pico-sdk pico-sdk-1.5.1
+export PICO_SDK_PATH=~/code/pico-sdk-1.5.1/
+```
 
 ## Linux Ubuntu
 ```
