@@ -50,6 +50,14 @@ tar xvf pico-sdk-1.5.1.tar.gz -C ~/code/
 export PICO_SDK_PATH=~/code/pico-sdk-1.5.1/
 ```
 
+If you are a developer, you may want to use this instead, as this allows downloads the TinyUSB library which is necessary for diagnostics of the Pico code:
+
+```
+cd ~/code/
+git clone --branch 1.5.1 --recurse-submodules https://github.com/raspberrypi/pico-sdk pico-sdk-1.5.1
+export PICO_SDK_PATH=~/code/pico-sdk-1.5.1/
+```
+
 Build the .uf2 file for the Pico
 ```bash
 cd ~/code/fijinet-platformio/pico/mac/
