@@ -32,6 +32,28 @@ Congratulations on getting a FujiNet!  This page will briefly get you started us
 # Getting to know your FujiNet
 <a href="https://github.com/FujiNetWIFI/FujiNetWIFI.github.io/blob/master/wiki/FujiNet-1.0-Diagram.jpg" target="_blank"><img src="https://github.com/FujiNetWIFI/FujiNetWIFI.github.io/blob/master/wiki/FujiNet-1.0-Diagram.jpg" alt="Diagram of FujiNet: Buttons A, B, and Reset on top, micro USB port and power on left, micro SD slot on right, SIO plug at the bottom, SIO receptacle on reverse side, lights: left (white) WiFi, middle (blue) BlueTooth, right (orange) SIO activity" width="200px"></a>
 
+# FujiNet physical interface
+
+## Lights
+Left-to-right, the lights visible on a FujiNet are:
+- White: WiFi enabled
+- Blue: BlueTooth enabled
+- Orange: SIO activity
+
+## Buttons
+Left-to-right, the buttons are:
+- Button A
+  - Tap: Disk swap
+  - Hold: Toggle "SIO2BT" mode (Requires SIO2BT Firmware)
+- Button B
+  - Tap: Print debug info to serial console
+  - Hold: "Safe reset" (unmounts SD card before reboot)
+  - Hold on powerup: Reset FujiNet config
+- Reset
+  - Upon rebooting Atari, with FujiNet responding as "drive #1", return to FujiNet CONFIG (rather than disk mounted in drive slot #1)
+
+
+
 With the SIO plug (which connects to your Atari) facing you, you will see:
 
 ## On top
