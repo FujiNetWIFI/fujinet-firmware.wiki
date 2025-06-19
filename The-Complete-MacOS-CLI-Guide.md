@@ -175,6 +175,17 @@ Now you should have the latest FC-PC build in the build/dist directory.
 
 # Debugging and Troubleshooting
 
+## Python Modules missing
+
+```
+ModuleNotFoundError: No module named 'pkg_resources':
+```
+Error? install setuptools
+
+```
+$ python -m pip install --upgrade pip setuptools
+
+```
 
 ```
 $ pio system info
