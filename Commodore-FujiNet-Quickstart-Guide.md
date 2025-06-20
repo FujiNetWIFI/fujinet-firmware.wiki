@@ -42,7 +42,7 @@ First, go to upper/lower mode ( press the commodore key and shift)
 then enter this, substituting in your SID and PW:
 
 ```
- OPEN1,15,15,"SETSSID:SSID,PASS":CLOSE1
+ open1,15,15,"setssid:SSID,PASS":close1
 
 ```
 >[!tip]
