@@ -7,6 +7,7 @@
 * [Tips for flashing problems](#tips-for-flashing-problems)
 * [Flashing a custom firmware file](#flashing-a-custom-firmware-file)
 * [Creating a custom firmware file](#creating-a-custom-firmware-file)
+* [App and Code Signing the Macintosh Flasher](#app-and-code-signing-the-Macintosh-flasher)
 
 # Overview
 Occasionally, new versions of the FujiNet firmware (the software that runs _on_ the FujiNet device itself) are released.  The main FujiNet website has a page dedicated to the FujiNet Flasher tool, located here: https://fujinet.online/download/
