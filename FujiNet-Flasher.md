@@ -172,3 +172,46 @@ Some users may wish to build their own firmware file for distribution (ie, custo
 1. Copy the firmware files (`bootloader.bin`, `partitions.bin`, `firmware.bin` and `spiffs.bin`) from `fujinet-platformio/.pio/build/(target-platform)/` to the same directory with `release.json`
 1. Compress the files into the root of a ZIP file (not in a subfolder) and provide it to the end user
 
+
+# App and Code Signing the Macintosh Flasher
+In order to not have a modern Mac (OSX) refuse to allow you to run the Flasher.app when you first download and run it- it should be code signed and app notorized with Apple. This requires a paid apple Dev account.
+
+Andy Diller has one and has signed the 10.5 release. Below are directions if anyone in the future or present would like to sign their own build for some reason. You would have already setup your Dev account, made a Team, created an app and app password.
+
+## Step 1
+Get the Build Flasher.zip from Mozzwald. This is aleady in the right structure to sign and then zip back up. The commands below assume you have taken the zip from Moz and simply unzipped it into it's own directory. Remove the original zip file as you will creating a new one.
+
+## Step 2
+Follow the below commands. They should make some sense if you know what you are doing. If they do not make sense then ask a friend or use one that is already signed.
+
+
+### Commands
+```
+export SIGN_ID="Developer ID Application: YOUR NAME (YOUR ID)"
+export APP_PATH="/Users/sjobs/flasher-sign/15/FujiNet-Flasher.app"
+
+
+codesign --force --timestamp --options runtime --sign "$SIGN_ID" "$APP_PATH/Contents/MacOS/FujiNet-Flasher"
+
+codesign --force --deep --options runtime --timestamp --sign "$SIGN_ID" "$APP_PATH"
+
+codesign --verify --deep --strict --verbose=2 "$APP_PATH"
+
+ditto -c -k --keepParent FujiNet-Flasher.app FujiNet-Flasher_v1.5.0_macos-10.15+s.zip
+
+xcrun notarytool submit FujiNet-Flasher_v1.5.0_macos-10.15.zip \
+  --apple-id "YOUR_ID" \
+  --team-id "YOUR_TEAM_ID" \
+  --password "APP_PW_YOU_CREATED_FOR_TEAM" \
+  --wait
+
+xcrun stapler staple "$APP_PATH"
+
+spctl --assess --type exec --verbose=4 "$APP_PATH"
+
+
+```
+
+You are done. You can take that new ZIP and it should install on other's Mac's without requiring them to go into Pref/Security and "Run Anyway" etc. etc. etc...
+
+
