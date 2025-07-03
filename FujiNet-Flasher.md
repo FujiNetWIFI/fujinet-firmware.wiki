@@ -198,7 +198,7 @@ codesign --force --deep --options runtime --timestamp --sign "$SIGN_ID" "$APP_PA
 
 codesign --verify --deep --strict --verbose=2 "$APP_PATH"
 
-ditto -c -k --keepParent FujiNet-Flasher.app FujiNet-Flasher_v1.5.0_macos-10.15+s.zip
+ditto -c -k --keepParent FujiNet-Flasher.app FujiNet-Flasher_v1.5.0_macos-10.15.zip
 
 xcrun notarytool submit FujiNet-Flasher_v1.5.0_macos-10.15.zip \
   --apple-id "YOUR_ID" \
