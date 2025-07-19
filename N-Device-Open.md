@@ -11,7 +11,7 @@ Opens an IOCB for network communication, and clears and resets the transmit and 
 | FILENAME  | [[N: Devicespec]]
 
 For more information see:
-[[N: SIO Command 'O' Open]]
+[[N: SIO Command 'O' - Open]]
 
 ## Returns
 
