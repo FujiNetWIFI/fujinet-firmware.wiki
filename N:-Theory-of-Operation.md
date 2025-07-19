@@ -28,7 +28,7 @@ Types of Network Filespecs that can be opened:
 The network filespec is of one of two possible forms, for client connections which do not open listening sockets, and server connections, which do not connect to a specific host, but open a listening socket. Not all protocols support both connection methods, and any attempt to open an unsupported filespec to a protocol should return an SIO error, which can have its status returned by a SIO STATUS command (and pulled from the fourth byte of DVSTAT)
 
 ### Client (non-listening connections)
-Nx:PROTOCOL:PATH:PORTNUM
+Nx:PROTOCOL://PATH:PORTNUM/
 
 Where:
 
@@ -63,13 +63,13 @@ Tying Open All Together
 So, from BASIC, the command:
 
 ```
-OPEN #1,12,0,"N:TCP:192.168.1.8:2000"
+OPEN #1,12,0,"N:TCP://192.168.1.8:2000/"
 ```
 
 Would be interpreted by the CIO handler as a READ/WRITE channel, and would emit the following SIO request:
 
 ```
-char* pathspec[256]="N:TCP:192.168.1.8:2000"
+char* pathspec[256]="N:TCP://192.168.1.8:2000/"
 
 OS.dcb.ddevic=0x71;
 OS.dcb.dunit=1;
