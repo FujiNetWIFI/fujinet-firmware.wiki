@@ -39,12 +39,12 @@ Where:
 
 #### Examples
 
-* To open a TCP connection to BBS.FOZZTEXX.COM port 23: **N:TCP:FOZZTEXX.COM:23**
-* To open a UDP connection to 192.168.1.8 port 2000: **N:UDP:192.168.1.8:2000**
-* To open an HTTP connection to WWW.GOOGLE.COM: **N:HTTP://WWW.GOOGLE.COM:80**
+* To open a TCP connection to BBS.FOZZTEXX.COM port 23: **N:TCP://FOZZTEXX.COM:23//**
+* To open a UDP connection to 192.168.1.8 port 2000: **N:UDP://192.168.1.8:2000/**
+* To open an HTTP connection to WWW.GOOGLE.COM: **N:HTTP://WWW.GOOGLE.COM:80/**
 
 ### Server (listening connections)
-Nx:PROTOCOL:PORT
+Nx:PROTOCOL//:PORT/
 
 Where:
 * x specifies the device #. Either N:, N1:, N2:, N3:, N4:, N5:, N6:, N7: or N8:, N: implies N1:
@@ -55,8 +55,8 @@ Where:
 Because FujiNet network interfaces aren't planned to be multi-homed, I do not see a rationale to specify a path (which would ostensibly specify a network interface to listen upon.)
 
 #### Examples
-* To listen for a TCP connection on port 2000: **N:TCP:2000**
-* To listen for UDP packets on port 2000 **N:UDP:2000**
+* To listen for a TCP connection on port 2000: **N:TCP//:2000**
+* To listen for UDP packets on port 2000 **N:UDP//:2000**
 
 Tying Open All Together
 -----------------------
