@@ -6,9 +6,12 @@ Opens an IOCB for network communication, and clears and resets the transmit and 
 
 | Parameter | Description 
 |---        |---          
-| AUX1      | 4 = READ, 8 = WRITE, 12 = UPDATE
-| AUX2      | 0 = Client, 1 = Server.
+| AUX1      | Passed through to SIO layer
+| AUX2      | Passed through to SIO layer
 | FILENAME  | [[N: Devicespec]]
+
+For more information see:
+[[N: SIO Command 'O' Open]]
 
 ## Returns
 
