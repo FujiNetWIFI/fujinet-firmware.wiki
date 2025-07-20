@@ -12,6 +12,13 @@ Please read [Contributing to the Project](https://github.com/FujiNetWIFI/fujinet
 ### Firmware Code
 * [[Firmware-Code-Book-Blue]]
 
+### FEP - FujiNet Enhancement Proposals
+* [[FEP-001]]
+* [[FEP-002]]
+* [[FEP-003]]
+* [[FEP-004]]
+
+
 ## CONFIG
 * [[FujiNet Configuration File: fnconfig.ini]]
 * [[Sample-FNCONFIG.INI]] - raw fnconfig.ini file
