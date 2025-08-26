@@ -87,3 +87,25 @@ Tests done by: Thom Cherryhomes, 2025-08-26 starting at 17:10
 * Selected Cherryhomes
 * Entered Password
 * Network Connection successful
+
+## Spdevs
+
+Current device list:
+
+| Unit | Name
+|---   |---
+| 1    | FUJINET_DISK_0
+| 2    | FUJINET_DISK_1
+| 3    | FUJINET_DISK_2
+| 4    | FUJINET_DISK_3
+| 5    | CPM
+| 6    | FN_CLOCK
+| 7    | NETWORK
+| 8    | THE_FUJI
+| 9    | PRINTER
+| 10   | MODEM
+
+## Edit host Slot
+
+* Pick empty host slot
+* enter a TNFS host name
