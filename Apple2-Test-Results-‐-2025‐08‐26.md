@@ -1,0 +1,89 @@
+Tests done by: Thom Cherryhomes, 2025-08-26 starting at 17:10
+
+* FujiApple Rev1
+* Apple //c
+* 2GB SanDisk SD
+
+## Erase Flash
+
+* Successful
+
+## Upload Filesystem
+
+* Successful
+
+## Upload and Monitor
+
+* Successful
+
+## Tap reset and verify startup behavior
+
+```
+17:23:22.723 > --~--~--~--
+17:23:22.723 > FujiNet v1.5.0 2025-04-02 10:07:01 (APPLE) Started @ 6
+17:23:22.724 > Starting heap: 4349124
+17:23:22.724 > [src/main.cpp:156] main_setup(): Heap: 208787
+17:23:22.727 > 
+17:23:22.741 > FujiApple Rev1 Buffered Bus
+17:23:22.741 > FujiApple NO3STATE Enabled
+17:23:22.741 > FujiApple SPI fix Enabled
+17:23:22.742 > Detected Hardware Version: Rev1 and up
+17:23:22.742 > Button A Enabled on IO0
+17:23:22.743 > Button B Disabled
+17:23:22.743 > Button C (Safe Reset) Enabled on IO4
+17:23:22.762 > LittleFS mounted.
+17:23:22.839 > SD mounted.
+17:23:22.839 > fnConfig::load
+17:23:22.842 > Load fnconfig.ini from SD
+17:23:22.846 > fopen = /fnconfig.ini rb : ok
+17:23:22.849 > fnConfig::load read 1056 bytes from config file
+17:23:22.849 > Reading wifi section
+17:23:22.856 > FLASH Config Storage: Enabled
+17:23:22.857 > fnConfig::load read 1056 bytes from FLASH config file
+17:23:22.857 > iwmNetwork::iwmNetwork()
+17:23:22.859 > 
+17:23:22.859 > Config General Boot Mode: 0
+17:23:22.859 > FileSystemLittleFS::filehandler_open /autorun.po rb
+17:23:22.860 > disk MOUNT /autorun.po
+17:23:22.860 > 
+17:23:22.860 > Media Type PO
+17:23:22.862 > IWM FujiNet based on SmartportSD v1.15
+17:23:22.862 > 
+17:23:22.862 > FujiNet Hardware timer started
+17:23:22.864 > RMT configured for Disk ][ Output
+17:23:22.864 > SPI configured for smartport I/O
+17:23:22.865 > IWM GPIO configured
+17:23:22.865 > Available heap: 4181348
+17:23:22.866 > Setup complete @ 148 (142ms)
+17:23:22.866 > [src/main.cpp:470] main_setup(): Low Heap: 89839
+17:23:22.879 > WiFiManager::start() complete
+17:23:22.954 > WiFiManager attempting to connect:
+17:23:22.954 > ssid = Cherryhomes
+17:23:22.954 > WiFi connect attempt to SSID "Cherryhomes"
+17:23:22.955 > WIFI_EVENT_STA_START
+17:23:22.955 > esp_wifi_connect returned 0
+17:23:23.812 > WIFI_EVENT_STA_CONNECTED
+17:23:26.172 > IP_EVENT_STA_GOT_IP
+17:23:26.172 > Obtained IP address: 192.168.1.23
+17:23:26.172 > SNTP client start
+17:23:26.175 > Starting web server on port 80
+17:23:29.106 > SNTP time sync event: Tue Aug 26, 17:23:29 2025 -0500
+```
+
+## Verify boot into CONFIG
+
+* Successful
+
+## Check Config
+
+* FujiNet config shows correct network information
+* FNVer currently showing 1.5.0 (change to 1.5.1?)
+
+## Change SSID
+
+* Welcome to FujiNet! 
+* MAC Address shown correctly
+* Networks scanning correctly
+* Selected Cherryhomes
+* Entered Password
+* Network Connection successful
