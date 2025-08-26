@@ -90,7 +90,7 @@ Tests done by: Thom Cherryhomes, 2025-08-26 starting at 17:10
 
 ## Spdevs
 
-Current device list:
+Returned device list:
 
 | Unit | Name
 |---   |---
@@ -109,3 +109,17 @@ Current device list:
 
 * Pick empty host slot
 * enter a TNFS host name
+* verify it can connect
+* back to host list.
+
+## Total Replay
+
+* Select apps.irata.online host slot
+* /Apple_II/Games/Total Replay.hdv
+* Slot 1
+* Read only
+* ESC to Hosts/Devices
+* ESC to boot.
+* Total Replay Boots
+* Run for 30 minutes
+
