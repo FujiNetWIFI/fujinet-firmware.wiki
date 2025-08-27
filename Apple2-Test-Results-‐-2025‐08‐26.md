@@ -112,7 +112,7 @@ Returned device list:
 * verify it can connect
 * back to host list.
 
-## Total Replay
+## Disk Read Only Test (Total Replay)
 
 * Select apps.irata.online host slot
 * /Apple_II/Games/Total Replay.hdv
@@ -121,5 +121,31 @@ Returned device list:
 * ESC to Hosts/Devices
 * ESC to boot.
 * Total Replay Boots
-* Run for 30 minutes
+* Run for 30 minutes (successful)
+* Power off
+* Reset
+* Back to hosts
+
+## Disk Creation
+
+* Slot 1: /Apple_II/Utilites/2018-01-23 - Prodos8.2mg (R)
+* Slot 2: Create 32MB disk on SD card called test32.po (W)
+* Boot
+* /UTIL/PRODOS.UTILS/SYSUTIL.SYSTEM
+* Drive Slot 1 enumerated as Slot 5, Drive 1
+* Drive Slot 2 enumerated as Slot 5, Drive 2
+* volume name /TEST
+* Catalog disk, slot 5, drive 2
+* 22 blocks used, 65513 available.
+* successful
+
+## Copy files to newly created disk
+
+* copy files
+* slot and drive
+* source: slot 5, drive 1
+* dest: slot 5, drive 2
+* Some files on disk
+* Select PRODOS, *.SYSTEM
+* Successful
 
