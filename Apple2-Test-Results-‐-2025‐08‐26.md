@@ -149,3 +149,13 @@ Returned device list:
 * Select PRODOS, *.SYSTEM
 * Successful
 
+## Disk ][ emulation (READ)
+
+* DOS 3.3 floppy required.
+* Reset FujiNet
+* Reboot into CONFIG
+* Clear host slots
+* Put Prodos utils in smartport slot 1
+* Put DOS33.WOZ from apps.irata.online :: /APPLE_II/Testing/dos33.woz into disk ][ slot 2
+* Attempt to access DOS33.
+* Unsuccessful (need to investigate)
