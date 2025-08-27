@@ -159,3 +159,79 @@ Returned device list:
 * Put DOS33.WOZ from apps.irata.online :: /APPLE_II/Testing/dos33.woz into disk ][ slot 2
 * Attempt to access DOS33.
 * Unsuccessful (need to investigate)
+
+## ISS Tracker
+
+* Reset FujiNet
+* Reboot into CONFIG
+* Mount apps.irata.online/Apple_II/FujiNet/iss.po
+* Boot
+* ISS works. successful.
+
+## PLATO
+
+* Reboot FujiNet
+* Reboot into CONFIG
+* mount apps.irata.online/Apple_II/FujiNet/plato.po
+* Boot
+* Success. Log in as guest/guest
+* ESC CTRL-S to STOP
+* ESC CTRL-S again to log off
+* CTRL-B to really log off. ;)
+
+## modem-and-cpm (CPM)
+
+* Reboot FujiNet
+* Reboot into Config
+* mount apps.irata.online/Apple_II/FujiNet/modem-and-cpm.po
+* Boot
+* try 'C'pm
+* Nothing. damn it. unsuccessful.
+
+## modem-and-cpm (MODEM)
+
+* REboot Apple2 (keep fujinet mounted)
+* Select 'M'odem
+* AT
+* OK (successful)
+* ATDTBBS.FOZZTEXX.COM
+* log in as VISITOR
+* Log off
+* successful
+
+## Lobby (5 card stud)
+
+* Reboot FujiNet
+* Reboot Apple2
+* inside CONFIG ,select 'L'obby
+* Boot to lobby Y
+* Game list successful
+* Select 5 card stud (6 bots)
+* Play a round
+* Successful
+
+## Lobby (Fujitzee)
+
+* Reboot FujiNet
+* Reboot Apple2
+* inside CONFIG ,select 'L'obby
+* Boot to lobby Y
+* Game list successful
+* Select Fujitzee (4 AI bots)
+* Play a round
+* Successful
+
+## Httpbin
+
+* Reboot FujiNet
+* Reboot Apple2
+* mount tnfs.fujinet.online/APPLE2/Testing/httpbin_106.po
+* let tests run
+* successful
+
+--------------
+
+## Unsuccessful
+
+* Disk ][ support
+* CP/M support
