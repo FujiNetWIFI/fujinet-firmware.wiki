@@ -13,3 +13,11 @@
 11. RUN
 12. PRINT SHOP LOADS.
 
+## CONFIG
+
+* Switch character set to lowercase.
+* Fix hang when mounting all at exit
+* prettying up
+* Build for plus4
+* make screen handler for vic20, and build for vic20
+
