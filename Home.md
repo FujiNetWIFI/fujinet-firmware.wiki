@@ -37,7 +37,7 @@ Quickstart Guides
 * [[ADAM FujiNet Quickstart Guide]] - AdamNet on Coleco ADAM
 * [[Apple II & III FujiNet Quickstart Guide]] - SmartPort and Disk II on Apple 8-bits
 * [[Commodore FujiNet Quickstart Guide]] - IEC on Commodore
-* [[PC-DOS FujiNet Quickstart Guide]] - RS/232 on DOS
+* [[RS232 Quickstart Guide]] - RS232 on MS-DOS
 * [[Virtual FujiNet Quickstart Guide]] - Emulate the Atari FujiNet on your computer
 
 General User Documentation
