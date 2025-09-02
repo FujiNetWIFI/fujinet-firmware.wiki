@@ -3,6 +3,9 @@
 * [Overview](#Overview)
 * [Hardware](#Hardware)
 * [Software](#Software)
+  * [Driver](#Driver)
+  * [Apps](#Apps)
+* [Connecting to Wifi](#Connecting-to-Wifi)
 
 ## Overview
 
@@ -16,56 +19,27 @@ The RS232 hardware is different than previous FujiNets in that it uses the new E
 
 ## Software
 
+### Driver
 
-The RS232 FujiNet is an entirely different sort of Fujinet. There are at least three things that make this incarnation of the Fuji distinct from its brothers:
-
-1. It's based on the ESP-S3 SOC
-1. It does not boot the host device
-1. It requires some driver code to function (and that needs to be on your boot device)
-
-> [!NOTE]
-> RS232 FujiNets are not yet available to purchase, but they can be built. Files are in the hardware repo..
-
-
-With that out of the way here is some information about this facinating device. Once you do have MS-DOS (DOS) booted on your PC (as in Personal COmputer, IBM compatible) and the fujinet.sys driver loaded the FN on your serial port, with a wifi connection can map drives and make entire remote filesystems and apps available for your pleasure.
-
-## Notes
-
-These are the PC side application drivers and programs.
+A DOS driver is required to use FujiNet which can be found in the `fujinet-rs232` repository [Releases](https://github.com/FujiNetWIFI/fujinet-rs232). Download the `fujinet.sys` driver and copy it to your systems boot disk/drive. Add a new line to your `CONFIG.SYS` to load the driver:
 
 ```
-fujicom/   is the library that implements the protocol that fujinet-rs232 uses.
-sys/       is the config.sys driver that provides disk and INT F5 functions.
-printer/   is the temporary driver where I am testing out printing functionality.
-iss/       is the Int'l space Station app
-ncopy/     is a PC<->Network copy app
-nc/        is a simple dumb terminal that uses the network device.
-news/      is an example news reader.
+DEVICE=FUJINET.SYS FUJI_BPS=115200 FUJI_PORT=1
 ```
 
-## Building RS232
-
-What do I need to do to build fujinet-rs232?
-
-#### Fujinet - check out the repo:
-[Repo](https://github.com/FujiNetWIFI/fujinet-rs232/)
-
-#### Open Watcom
-open-watcom 2.0. [WATCOM!](https://github.com/open-watcom/open-watcom-v2/releases/tag/Current-build)
-
-Once installed, you can start the owsetenv(.sh or .bat) script to provide the build environment, and you can build the sys/ and printer/ bits with wmake. There is a wrapper for GNU make to call wmake as well.
-
-Fujicom needs to be built first.
-
-The relevant folders are:
-```
-fujicom/,
-sys/,
-printer/,
-iss/,
-ncopy/,
-nc/,
-news/
+`FUJI_PORT` defaults to 1 but can be changed to the number of the corresponding serial port FujiNet is connected to (ie, 2 or 3). `FUJI_BPS` can be changed to the highest baud rate compatible for your machine. The default is 115200 and must be set in both `CONFIG.SYS` as shown above and in FujiNet's [fnconfig.ini](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/Sample-FNCONFIG.INI) file as shown below:
 
 ```
+[RS232]
+baud=115200
+```
 
+### Apps
+
+Some FujiNet enabled apps are available in the same [fujinet-rs232](https://github.com/FujiNetWIFI/fujinet-rs232) respository in source code form. These can be built with the [Open Watcom](http://www.openwatcom.org/) compiler or precompiled versions are available on `apps.irata.online` tnfs server.
+
+## Connecting to Wifi
+
+As of September 1, 2025 the CONFIG app (mounted by default when FujiNet starts) does not work completely and thus you cannot setup wifi or mount disks from the Host computer. Until CONFIG is working, you can manually edit the [fnconfig.ini](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/Sample-FNCONFIG.INI) file on SD card with your wifi credentials to get the FujiNet connected.
+
+Once connected, point your browser to `fujinet.local` or the IP address acquired by the FujiNet and you will be presented with a web interface for mounting disks.
