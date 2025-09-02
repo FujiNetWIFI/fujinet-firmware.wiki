@@ -29,6 +29,9 @@ devicename=SIO2BTFujiNet
 enabled=0
 baud=19200
 
+[RS232]
+baud=115200
+
 [Network]
 sntpserver=pool.ntp.org
 
