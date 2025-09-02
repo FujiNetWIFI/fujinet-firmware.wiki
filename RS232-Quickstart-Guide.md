@@ -1,3 +1,22 @@
+## Table of Contents
+
+* [Overview](#Overview)
+* [Hardware](#Hardware)
+* [Software](#Software)
+
+## Overview
+
+FujiNet RS232 currently targets MS-DOS (PC Compatible) systems over a serial port. Support for other serial devices will likely come in the future.
+
+## Hardware
+
+The RS232 hardware is different than previous FujiNets in that it uses the new ESP32-S3 chipset instead of the usual (older) ESP32. This newer silicon is similar in function to the original ESP32 with some beneficial upgrades.
+
+<img src="https://github.com/user-attachments/assets/2f8c52d8-3b39-4b27-968f-a169037e44bd" width="500">
+
+## Software
+
+
 The RS232 FujiNet is an entirely different sort of Fujinet. There are at least three things that make this incarnation of the Fuji distinct from its brothers:
 
 1. It's based on the ESP-S3 SOC
