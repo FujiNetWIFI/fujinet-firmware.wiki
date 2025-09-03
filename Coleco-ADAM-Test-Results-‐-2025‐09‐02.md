@@ -1,3 +1,10 @@
+## WiFi Network Test
+
+1. Boot Config
+2. Select IV (config)
+3. Select SSID
+4. Do you see the same # of networks that you have in the past? (I am definitely not)
+
 ## CP/M Disk Image Test
 
 Slot 1: apps.irata.online /Coleco_Adam/CPM/CP-M 2.2 with FujiNet.dsk
