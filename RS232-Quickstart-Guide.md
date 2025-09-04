@@ -24,14 +24,22 @@ The RS232 hardware is different than previous FujiNets in that it uses the new E
 A DOS driver is required to use FujiNet which can be found in the `fujinet-rs232` repository [Releases](https://github.com/FujiNetWIFI/fujinet-rs232). Download the `fujinet.sys` driver and copy it to your systems boot disk/drive. Add a new line to your `CONFIG.SYS` to load the driver:
 
 ```
-DEVICE=FUJINET.SYS FUJI_BPS=115200 FUJI_PORT=1
+DEVICE=FUJINET.SYS
 ```
 
-`FUJI_PORT` defaults to 1 but can be changed to the number of the corresponding serial port FujiNet is connected to (ie, 2 or 3). `FUJI_BPS` can be changed to the highest baud rate compatible for your machine. The default is 115200 and must be set in both `CONFIG.SYS` as shown above and in FujiNet's [fnconfig.ini](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/Sample-FNCONFIG.INI) file as shown below:
+`FUJI_PORT` defaults to 1 but can be changed to the number of the corresponding serial port FujiNet is connected to (ie, 2 or 3). `FUJI_BPS` can be changed to the highest baud rate compatible for your machine. The default speed is 115200. If you want to change it to something else, it must be set in both `CONFIG.SYS` and in FujiNet's [fnconfig.ini](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/Sample-FNCONFIG.INI) file as shown below:
+
+Add `FUJI_BPS` and/or `FUJI_PORT` to `CONFIG.SYS`:
+
+```
+DEVICE=FUJINET.SYS FUJI_BPS=9600 FUJI_PORT=2
+```
+
+Update `fnconfig.ini`:
 
 ```
 [RS232]
-baud=115200
+baud=9600
 ```
 
 ### Apps
