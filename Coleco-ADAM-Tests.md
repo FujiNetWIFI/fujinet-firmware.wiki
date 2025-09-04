@@ -12,8 +12,16 @@ Slot 2: Create new disk on SD, do not format with EOS
 
 1. Mount as above
 2. Boot
-3. FORMAT DRIVE B
-4. VERIFY FORMAT
-5. PIP B:=A:*.*[v]
+3. `FORMAT` drive `B`
+4. Say yes when it asks you if you want to verify the format
+5. `PIP B:=A:*.*[v]`
 
 Repeat a few times.
+
+To create a disk:
+1. Go into `CONFIG`
+2. Go into your SD card slot
+3. Press `INSERT` to create a new disk image.
+4. Place into slot 2.
+5. Select 160K format.
+6. DO NOT format with EOS header for this test.
