@@ -12,10 +12,13 @@
 FujiNet RS232 currently targets MS-DOS (PC Compatible) systems over a serial port. Support for other serial devices will likely come in the future.
 
 ## Hardware
-
+### Description
 The RS232 hardware is different than previous FujiNets in that it uses the new ESP32-S3 chipset instead of the usual (older) ESP32. This newer silicon is similar in function to the original ESP32 with some beneficial upgrades.
 
 <img src="https://github.com/user-attachments/assets/2f8c52d8-3b39-4b27-968f-a169037e44bd" width="500">
+
+### Power
+The FujiNet for RS-232 requires a standard 5 volt USB power source. It is recommended to use a supply that provides at least 1 AMP of power. Be sure to provide power to the FujiNet before powering up your computer.
 
 ## Software
 
