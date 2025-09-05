@@ -18,7 +18,7 @@ The RS232 hardware is different than previous FujiNets in that it uses the new E
 <img src="https://github.com/user-attachments/assets/2f8c52d8-3b39-4b27-968f-a169037e44bd" width="500">
 
 ### Power
-The FujiNet for RS-232 requires a standard 5 volt USB power source. It is recommended to use a supply that provides at least 1 AMP of power. Be sure to provide power to the FujiNet before powering up your computer.
+The FujiNet for RS-232 requires a standard 5 volt USB-C power source. It is recommended to use a supply that provides at least 1 AMP of power. Be sure to provide power to the FujiNet before powering up your computer.
 
 ## Software
 
