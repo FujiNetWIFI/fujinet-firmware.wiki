@@ -8,6 +8,7 @@
   * [[Commodore FujiNet Quickstart Guide]]
   * [[S100 FujiNet Quickstart Guide]]
   * [[Mac68k Quickstart Guide]]
+  * [[RS232 Quickstart Guide]]
 
 >[!NOTE]
 >Update (Flash) your FujiNet device if you have specific features you need in a new version or issues with current version.
