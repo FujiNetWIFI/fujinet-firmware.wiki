@@ -30,7 +30,7 @@ A DOS driver is required to use FujiNet which can be found in the `fujinet-rs232
 DEVICE=FUJINET.SYS
 ```
 
-`FUJI_PORT` defaults to 1 but can be changed to the number of the corresponding serial port FujiNet is connected to (ie, 2 or 3). `FUJI_BPS` can be changed to the highest baud rate compatible for your machine. The default speed is 115200. If you want to change it to something else, it must be set in both `CONFIG.SYS` and in FujiNet's [fnconfig.ini](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/Sample-FNCONFIG.INI) file as shown below:
+`FUJI_PORT` defaults to 1 but can be changed to the number of the corresponding serial port FujiNet is connected to (ie, 2 or 3). `FUJI_BPS` can be changed to the highest baud rate compatible for your machine. The default speed is 115200. If you find that your computer hangs when accessing FujiNet mounted drives, try lowering your baud rate. (For instance, try 57600, then 38400, all the way down to 9600.) If you want to change it to something else, it must be set in both `CONFIG.SYS` and in FujiNet's [fnconfig.ini](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/Sample-FNCONFIG.INI) file as shown below:
 
 Add `FUJI_BPS` and/or `FUJI_PORT` to `CONFIG.SYS`:
 
