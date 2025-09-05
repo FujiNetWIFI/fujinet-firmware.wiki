@@ -24,13 +24,15 @@ The FujiNet for RS-232 requires a standard 5 volt USB-C power source. It is reco
 
 ### Driver
 
-A DOS driver is required to use FujiNet which can be found in the `fujinet-rs232` repository [Releases](https://github.com/FujiNetWIFI/fujinet-rs232/releases). The most recent version of the driver will be at the top of the page. From the Releases page, expand the "Assets" link and download the .sys file. (currently named fujinet-4bb4134.sys). Rename the driver file to fujinet.sys and copy it to your system's boot disk/drive. Add a new line to your `CONFIG.SYS` to load the driver:
+A DOS driver is required to use FujiNet which can be found in the `fujinet-rs232` repository [Releases](https://github.com/FujiNetWIFI/fujinet-rs232/releases). The most recent version of the driver will be at the top of the page. From the Releases page, expand the "Assets" link and download the .sys file. (currently named 'fujinet-4bb4134.sys'). Rename the driver file to 'fujinet.sys' and copy it to your system's boot disk/drive. Add a new line to your `CONFIG.SYS` to load the driver:
 
 ```
 DEVICE=FUJINET.SYS
 ```
 
-`FUJI_PORT` defaults to 1 but can be changed to the number of the corresponding serial port FujiNet is connected to (ie, 2 or 3). `FUJI_BPS` can be changed to the highest baud rate compatible for your machine. The default speed is 115200. If you find that your computer hangs when accessing FujiNet mounted drives, try lowering your baud rate. (For instance, try 57600, then 38400, all the way down to 9600.) If you want to change it to something else, it must be set in both `CONFIG.SYS` and in FujiNet's [fnconfig.ini](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/Sample-FNCONFIG.INI) file as shown below:
+`FUJI_PORT` defaults to 1 (for serial COM port 1) but can be changed to the number of the corresponding serial port FujiNet is connected to (ie, 2 or 3).
+
+`FUJI_BPS` can be changed to the highest baud rate compatible for your machine. The default speed is 115200. If you find that your computer hangs when accessing FujiNet mounted drives, try lowering your baud rate. (For instance, try 57600, then 38400, all the way down to 9600.) If you want to change it to something else, it must be set in both `CONFIG.SYS` and in FujiNet's [fnconfig.ini](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/Sample-FNCONFIG.INI) file as shown below:
 
 Add `FUJI_BPS` and/or `FUJI_PORT` to `CONFIG.SYS`:
 
