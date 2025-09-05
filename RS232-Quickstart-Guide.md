@@ -21,7 +21,7 @@ The RS232 hardware is different than previous FujiNets in that it uses the new E
 
 ### Driver
 
-A DOS driver is required to use FujiNet which can be found in the `fujinet-rs232` repository [Releases](https://github.com/FujiNetWIFI/fujinet-rs232/releases). From the Releases page, expand the "Assets" link and download the .sys file. (currently named fujinet-4bb4134.sys). Rename the driver file to fujinet.sys and copy it to your system's boot disk/drive. Add a new line to your `CONFIG.SYS` to load the driver:
+A DOS driver is required to use FujiNet which can be found in the `fujinet-rs232` repository [Releases](https://github.com/FujiNetWIFI/fujinet-rs232/releases). The most recent version of the driver will be at the top of the page. From the Releases page, expand the "Assets" link and download the .sys file. (currently named fujinet-4bb4134.sys). Rename the driver file to fujinet.sys and copy it to your system's boot disk/drive. Add a new line to your `CONFIG.SYS` to load the driver:
 
 ```
 DEVICE=FUJINET.SYS
