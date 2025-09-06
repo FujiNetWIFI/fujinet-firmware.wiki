@@ -2,7 +2,7 @@ Internal notes describing observations of AdamNet timings with other peripherals
 
 ## Digital Data Packs
 
-Multiple units: These use unit 8, but have two logical units. How? You can specify the second device by specifying device 0x18 instead of device 0x08, but how does the tape controller know this is the case, given that the tape controller does not have access to the Master 6801's DCB?
+Multiple units: The DCB has a unit number, which can specify the unit number for a drive. This gets reflected in the very last data byte of the requested block number. (This is why the send block command has 5 bytes).
 
 ## Write Timings:
 
