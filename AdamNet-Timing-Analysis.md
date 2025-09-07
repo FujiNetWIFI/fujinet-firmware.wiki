@@ -1,5 +1,9 @@
 Internal notes describing observations of AdamNet timings with other peripherals. 
 
+## Interesting things to look at
+
+TAPEUTL always reads blocks cleanly from the FujiNet. Are we messing up status timing?
+
 ## Digital Data Packs
 
 Multiple units: The DCB has a unit number, which can specify the unit number for a drive. This gets reflected in the very last data byte of the requested block number. (This is why the send block command has 5 bytes).
@@ -8,3 +12,4 @@ Multiple units: The DCB has a unit number, which can specify the unit number for
 
 * Time between D8 and 98: 164 microseconds
 * Time between 98 and 68: 124 microseconds
+
