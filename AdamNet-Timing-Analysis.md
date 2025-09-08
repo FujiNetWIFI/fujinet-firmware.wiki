@@ -8,6 +8,7 @@ A Block is 1K of data from a disk or data pack.
 graph TD
     A(["MN_STATUS"])-->B("NM_STATUS")-->C(["MN_ACK"])
     D(["MN_READY"])-->E("NM_ACK")-->F(["MN_SEND"])-->G("NM_ACK")
+    H(["MN_RECEIVE"])-->I("NM_ACK")-->J("MN_CLR")-->K("NM_SEND")-->L(["MN_ACK"])
 ```
 
 ## Interesting things to look at
