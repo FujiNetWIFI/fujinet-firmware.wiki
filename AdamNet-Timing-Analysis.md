@@ -6,7 +6,7 @@ A Block is 1K of data from a disk or data pack.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Adam asks for Status
+    [*] --> Adam_asks_for_Status
 
     %% --- Transaction 1: MN_STATUS ---
     state MN_Status_Exchange {
