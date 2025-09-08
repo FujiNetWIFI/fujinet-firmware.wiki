@@ -6,7 +6,7 @@ A Block is 1K of data from a disk or data pack.
 
 ```mermaid
 graph TD
-    A-->B
+    A(["MN_STATUS"])-->B
 ```
 
 ## Interesting things to look at
