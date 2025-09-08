@@ -1,5 +1,14 @@
 Internal notes describing observations of AdamNet timings with other peripherals. 
 
+## The lifecycle of a single block
+
+A Block is 1K of data from a disk or data pack. 
+
+```mermaid
+graph TD
+    MN_STATUS (14) --> NM_STATUS (84) --> MN_ACK (24)
+```
+
 ## Interesting things to look at
 
 TAPEUTL always reads blocks cleanly from the FujiNet. Are we messing up status timing?
