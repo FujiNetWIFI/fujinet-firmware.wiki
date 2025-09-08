@@ -5,12 +5,22 @@ Internal notes describing observations of AdamNet timings with other peripherals
 A Block is 1K of data from a disk or data pack. 
 
 ```mermaid
-graph TD
-["Big"
-    A(["(14) MN_STATUS"])-->B("(84) NM_STATUS")-->C(["(24) MN_ACK"])
-    D(["(D4) MN_READY"])-->E("(94) NM_ACK")-->F(["(64) MN_SEND"])-->G("(94) NM_ACK")
-    H(["(44) MN_RECEIVE"])-->I("(94) NM_ACK")-->J("(34) MN_CLR")-->K("(B4) NM_SEND")-->L(["(24) MN_ACK"]) ]
+stateDiagram-v2
+    [*] --> Adam_Sends_MN_STATUS
+
+    state "Adam sends MN_STATUS (0x14)" as Adam_Sends_MN_STATUS
+    Adam_Sends_MN_STATUS --> Peripheral_Responds_NM_STATUS
+
+    state "Peripheral responds NM_STATUS (0x84, 0x00, 0x04, 0x01, 0x40, 0x45)" as Peripheral_Responds_NM_STATUS
+    Peripheral_Responds_NM_STATUS --> Adam_Responds_NM_ACK
+
+    state "Adam responds NM_ACK (0x24)" as Adam_Responds_NM_ACK
+    Adam_Responds_NM_ACK --> [*]
 ```
+
+Each of the three packet states:
+
+* 
 
 ## Interesting things to look at
 
