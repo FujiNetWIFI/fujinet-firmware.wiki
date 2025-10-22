@@ -9,6 +9,10 @@ Please read [Contributing to the Project](https://github.com/FujiNetWIFI/fujinet
 * [[Development Env for Apps]]
 * [[FujiNet-Development-Guidelines]]
 
+# Funtional Areas
+
+* [[Using App Keys]]
+
 ### Firmware Code
 * [[Firmware-Code-Book-Blue]]
 
