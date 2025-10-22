@@ -47,6 +47,7 @@ Although there's currently no official registry for FujiNet Creator ID's, we wil
 | 0xFE0C | @fe(nr)oc(k) | 0x01 | config-ng |
 | 0xFEED | @TechCowboy |||
 | 0xB00B | @NZSPY |0x01 | [Fuji-Llama](https://github.com/NZSPY/Fuji-Llama) |
+| 0x0901 | @richstephens |||
 
 * Note: Creator ID range `0x0000`-`0x00FF` is **Reserved** for FujiNet use
 
