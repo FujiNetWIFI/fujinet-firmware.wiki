@@ -24,7 +24,9 @@ You can register your own creator ID, so others do not use it, by [editing the w
 
 The Lobby has a reserved creator ID 1 (0001). It stores the player name in 0001-01-00, which your game can read, or optionally set. 
 
-Other examples are [fujinet-config-ng](https://github.com/markjfisher/fujinet-config-ng/blob/master/src/common/preferences/cng_prefs.c) by Fenrock, using the details:
+Other examples are [fujinet-config-ng](https://github.com/markjfisher/fujinet-config-ng/blob/master/src/common/preferences/cng_prefs.c) by Fenrock, showing an example of versioning your appkeys for future proofing against changes in your app where you may need to persist new state.
+
+This is using the details:
 
 ```c
 #define FNC_CREATOR_ID 0xfe0c
