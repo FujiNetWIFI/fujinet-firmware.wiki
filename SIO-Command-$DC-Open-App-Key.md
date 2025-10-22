@@ -79,7 +79,8 @@ Key ID `0` is reserved for the player's name, and is meant to be used across all
 
 ## Examples
 
-See [appkey-sample in the fujinet-apps](https://github.com/FujiNetWIFI/fujinet-apps/tree/master/appkey-sample) repository.
+* [fujinet-lib examples for appkeys](https://github.com/FujiNetWIFI/fujinet-lib-examples/blob/main/fuji/appkey/src/main.c)
+* [appkey-sample in the fujinet-apps](https://github.com/FujiNetWIFI/fujinet-apps/tree/master/appkey-sample) repository.
 
 ## See Also
 
