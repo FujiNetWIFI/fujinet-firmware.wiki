@@ -45,6 +45,7 @@ Although there's currently no official registry for FujiNet Creator ID's, we wil
 | 0xDE17 | @delysio |||
 | 0xE41C | @ericcarrgh |||
 | 0xFE0C | @fe(nr)oc(k) | 0x01 | config-ng |
+| 0xFE0C | @fe(nr)oc(k) | 0x02 | bouncy-world-client |
 | 0xFEED | @TechCowboy |||
 | 0xB00B | @NZSPY |0x01 | [Fuji-Llama](https://github.com/NZSPY/Fuji-Llama) |
 | 0x0901 | @richstephens |||
