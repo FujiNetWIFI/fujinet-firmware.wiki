@@ -36,7 +36,7 @@ XROAR_DIR="$([[ "$(uname -s)" == "Darwin" ]] \
 default-machine Coco3-FujiNet
 
 machine Coco3-FujiNet
-  machine-desc "Tandy CoCo (NTSC)"
+  machine-desc "CoCo FujiNet-PC"
   machine-arch coco
   machine-keyboard coco
   bas bas14.rom
@@ -51,7 +51,7 @@ machine Coco3-FujiNet
   becker
   cart-becker
   cart-rom hdbdw3bc3.rom
-  becker-ip localhost
+  becker-ip 127.0.0.1
   becker-port 65504
   kbd-translate
 EOF
