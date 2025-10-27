@@ -40,7 +40,7 @@ and restart the service with:
 systemctl --user restart tnfsd
 ```
 
-# Setting up TNFS on Raspberry Pi or Linux
+# Setting up TNFS on Raspberry Pi or non-Arch Linux
 
 ## Easy
 Steve Boswell (@a8bit) has produced a pre-made Raspberry Pi image, which automatically sets up a TNFS server. Simply follow the instructions here:
