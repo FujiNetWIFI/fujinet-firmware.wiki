@@ -1,5 +1,6 @@
 * [Overview](#overview)
-* [Setting up TNFS on Raspberry Pi or Linux](#setting-up-tnfs-on-raspberry-pi-or-linux)
+* [Setting up TNFS on Arch Linux](#setting-up-tnfs-on-arch-linux)
+* [Setting up TNFS on Raspberry Pi or non-Arch Linux](#setting-up-tnfs-on-raspberry-pi-or-linux)
 * [Setting Up TNFS On Windows 10](#setting-up-tnfs-on-windows-10)
 * [Setting Up TNFS On macOS](#setting-up-tnfs-on-macos)
 * [Allow TNFS Access to the World](#allow-tnfs-access-to-the-world)
@@ -18,6 +19,26 @@ The project has current builds of the 64-bit Linux ("`tnfsd`") and 64-bit Window
 Recent builds for Linux/RasPi/Mac/Windows can also be found on the [FujiNet.online Download Page](https://fujinet.online/download/).   
 
 FujiNet has been tested accessing a TNFS server both on a local network and [across the internet](#allow-tnfs-access-to-the-world).
+
+# Setting up TNFS on Arch Linux
+
+An AUR repository exists for installing directly with `yay`:
+```shell
+yay -S tnfsd
+systemctl --user enable --now tnfsd
+```
+
+This uses the default directory `$HOME/TNFS` for file sharing.
+
+To change this directory, create the file `$HOME/.config/tnfsd/env` with contents:
+```
+TNFS_DIR=/path/you/want
+```
+
+and restart the service with:
+```
+systemctl --user restart tnfsd
+```
 
 # Setting up TNFS on Raspberry Pi or Linux
 
