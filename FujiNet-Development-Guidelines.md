@@ -61,28 +61,7 @@ Do your work on a feature branch. After the PR merges (rebased), you simply dele
 
 <img width="864" height="1120" alt="image" src="https://github.com/user-attachments/assets/082e71fa-66fa-473b-8591-6b918bba19ca" />
 
-```mermaid
----
-config:
-  theme: 'base'
-  gitGraph:
-    showBranches: false
-    showCommitLabel: true
-    mainBranchName: 'upstream-master'
----
-
-gitGraph BT:
-    commit id: "A"
-    commit id: "B"
-    branch feature-name
-    checkout feature-name
-    commit id: "F1"
-    commit id: "F2"
-    checkout upstream-master
-    merge feature-name id: "C"
-    commit id: "D"
-    commit id: "E"
-```
+The issue to the user is that F1 and F2 only exist in their repository now. So if they come from the user's `master` branch, the whole users master branch is out of sync with the upstream master. Feature branches avoid this issue as master will only contain changes and merges from the upstream repository.
 
 # How to work (step by step)
 
