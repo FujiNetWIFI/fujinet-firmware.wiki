@@ -39,6 +39,8 @@ This is the reason I started the [Fujinet Development Guidelines](https://github
 
 # Pull Requests from GitHub
 
+EDIT: this is old, using Rebase on PRs eliminates this problem.
+
 Unfortunately, because of how github works, it's impossible to completely remove merge commits, and they will happen as a result of the PR process.
 
 An example of a good simple PR merge is:
