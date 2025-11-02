@@ -100,8 +100,7 @@ The SHAs in upstream will differ from your branch's SHAs - that's expected.
 
 ```bash
 git switch master
-git fetch upstream
-git reset --hard upstream/master
+git pull
 git branch -D feature/short-description
 ```
 
