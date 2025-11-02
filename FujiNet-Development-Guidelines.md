@@ -43,21 +43,21 @@ git remote add upstream git@github.com:FujiNetWIFI/fujinet-apps.git
 
 # Doing New Development
 
-We are mostly using a "Rebase and Merge" strategy in GitHub, so it's important to use feature branches for your changes.
+We are mostly using a "Squash and Merge" strategy in GitHub, so it's important to use feature branches for your changes.
 
-# Why PRs must come from a branch, and not your `master` when using "Rebase and Merge"
+# Why PRs must come from a branch, and not your `master` when using "Squash and Merge"
 
 ## What the policy does:
 
-When we merge a PR with Rebase and merge, GitHub replays your commits on top of the current upstream history. That changes the commit IDs (SHAs) of your work when it lands in the main repo.
+When we merge a PR with Squash and Merge, GitHub merges all the commits of your PR into a single commit into master. That changes the commit IDs (SHAs) of your work into a new single commit ID (SHA) when it lands in the main repo.
 
 ## Why that breaks if you PR from your master:
 
-If your PR comes from your master, then after the rebase-merge, the upstream master has new SHAs for “your” commits, but your local master still has the old SHAs. Now your master is misaligned (diverged). Git/GitHub will prompt you to delete or reset your local commits because the history was rewritten by the rebase.
+If your PR comes from your master, then after the squash-merge, the upstream master has a new SHA for “your” commits, but your local master still has the old SHAs. Now your master is misaligned (diverged). Git/GitHub will prompt you to delete or reset your local commits because the history is different.
 
 ## Why branches fix this:
 
-Do your work on a feature branch. After the PR merges (rebased), you simply delete the branch. Your local master remains a clean tracking branch of upstream master (no local commits), so it never diverges or needs history surgery.
+Do your work on a feature branch. After the PR merges, you simply delete the branch. Your local master remains a clean tracking branch of upstream master (no local commits), so it never diverges or needs history surgery.
 
 <img width="864" height="1120" alt="image" src="https://github.com/user-attachments/assets/082e71fa-66fa-473b-8591-6b918bba19ca" />
 
@@ -93,7 +93,7 @@ git push -u origin feature/<short-description>
 
 ## Open a PR from your branch to upstream `master`
 
-The upstream repository will rebase and merge your commits.
+The upstream repository will squash and merge your commits.
 The SHAs in upstream will differ from your branch's SHAs - that's expected.
 
 ## After merge: delete the branch (on GitHub and/or locally)
