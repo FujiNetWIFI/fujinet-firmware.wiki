@@ -11,6 +11,12 @@ This is the starting page for all things FujiNet documentation.
 
 [![Main Virtualization](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/images/fn_menu_virt.png)](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/Toplevel-Virtualization)[![Main Miscellaneous](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/images/fn_menu_misc.png)](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/Toplevel-Miscellaneous)
 
+## FEP - FujiNet Enhancement Proposals
+1. [[FEP-001]] - Parsing URLs in Fujinet
+1. [[FEP-002]] - Lobby Server Game Results and Leaderboard
+1. [[FEP-003]] - The NetSIO Protocol (for Fujinet PC)
+1. [[FEP-004]] - The FujiNet Protocol (joke about the one ring here)
+
 
 Want to find out more? Here are three important documents:
 
@@ -20,10 +26,6 @@ Want to find out more? Here are three important documents:
 
 Once you have read those continue and set up a development environment (for all supported platforms you follow the same setup) and dive down into a specific platforms that FujiNet supports. There is ongoing work in more platforms than you see here! That work is often discussed in the Discord server. If there is something you see that is missing you can add it.
 
-## FEP - FujiNet Enhancement Proposal
-1. [[FEP-001]] - Parsing URLs in Fujinet
-2. [[FEP-002]] - Lobby Server Game Results and Leaderboard
-3. [[FEP-003]] - The NetSIO Protocol (for Fujinet PC)
 
 ***
 ## DEV NEWS
