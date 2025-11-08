@@ -9,6 +9,8 @@
 
 ## Emulating Atari ##
 * [[Run FujiNet with Altirra for Atari]] - Guide to running Altirra with a FujiNet-PC instance.
+* [[Run Fujinet with atari800]] - Guide to using the lightweight SDL (Linux/OSX/Win) classic atari 800 emulation
+* [[Run Fujinet with Atari800MacX]] - Guide to using the Macintosh GUI wrapped classic atari 800 emulation
 
 ## Emulating Color Computer ##
 * [[Run FujiNet with Xroar for CoCo]] - Guide to running Xroar and FujiNet-PC to enjoy the Coco FujiNet experience virtually.
