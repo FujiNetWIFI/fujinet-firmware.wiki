@@ -2,7 +2,7 @@
 * [Setting up TNFS on Arch Linux](#setting-up-tnfs-on-arch-linux)
 * [Setting up TNFS on Raspberry Pi or non-Arch Linux](#setting-up-tnfs-on-raspberry-pi-or-linux)
 * [Setting Up TNFS On Windows 10/11 manually](#setting-up-tnfs-on-windows-10)
-* [Setting Up TNFS on Windows 10/11 with Tnfsd.NET](#setting-up-tnfs-with-tnfsd.net)
+* [Setting Up TNFS on Windows 10/11 with Tnfsd.NET](#setting-up-tnfs-with-tnfsd\.net)
 * [Setting Up TNFS On macOS](#setting-up-tnfs-on-macos)
 * [Allow TNFS Access to the World](#allow-tnfs-access-to-the-world)
 * [TCP on TNFS](#TCP-on-TNFS)
