@@ -99,7 +99,7 @@ WantedBy=multi-user.target
 * systemctl restart smbd
 * verify that you can access the share on your tnfs from the desired hostname
 
-# Setting Up TNFS On Windows 10/11
+# Setting Up TNFS On Windows 10
 
 Give your Windows 10 PC a machine name, static IP address, and other values appropriate for your network. Typically a private home network will be in the “192.168.x.x” range, but there are other private ranges as well.  
 
