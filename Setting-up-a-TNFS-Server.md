@@ -130,9 +130,9 @@ Tnfsd.NET is a utility program to simplify installing and maintaining a TNFS Ser
 * Create a Windows Task Scheduler task to run it automatically whenever Windows starts. 
 * Optionally automatically set up a firewall exception for TNFS when creating the service. 
 
-When running, Tnfsd.NET will allow you to delete and recreate tnfsd at any time, as well as start/stop tnfsd.
+When running, Tnfsd.NET will allow you to delete and recreate tnfsd at any time, as well as start/stop tnfsd. The application will automatically minimize to a system tray icon with a right-click menu that will allow you to see the tnfsd service status, start and stop tnfsd, or restore the full application window.
 
-To run: Download the executable and the appsettings.json file from [h](https://github.com/RichStephens/Tnfsd.NET/releases/latest) and place them in any folder, then click on the executable to run it.
+To run: Download the executable and the appsettings.json file from [The Tnfsd.NET GitHub Release Page](https://github.com/RichStephens/Tnfsd.NET/releases/latest) and place them in any folder, then click on the executable to run it.
 
 NOTE: This application requires .NET 8.0 https://dotnet.microsoft.com/en-us/download/dotnet/8.0
 
