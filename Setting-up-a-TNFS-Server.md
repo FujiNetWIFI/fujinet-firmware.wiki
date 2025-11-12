@@ -1,7 +1,8 @@
 * [Overview](#overview)
 * [Setting up TNFS on Arch Linux](#setting-up-tnfs-on-arch-linux)
 * [Setting up TNFS on Raspberry Pi or non-Arch Linux](#setting-up-tnfs-on-raspberry-pi-or-linux)
-* [Setting Up TNFS On Windows 10](#setting-up-tnfs-on-windows-10)
+* [Setting Up TNFS On Windows 10/11 manually](#setting-up-tnfs-on-windows-10)
+* [Setting Up TNFS on Windows 10/11 with Tnfsd.NET](#setting-up-tnfs-with-tnfsd.net)
 * [Setting Up TNFS On macOS](#setting-up-tnfs-on-macos)
 * [Allow TNFS Access to the World](#allow-tnfs-access-to-the-world)
 * [TCP on TNFS](#TCP-on-TNFS)
@@ -98,7 +99,7 @@ WantedBy=multi-user.target
 * systemctl restart smbd
 * verify that you can access the share on your tnfs from the desired hostname
 
-# Setting Up TNFS On Windows 10
+# Setting Up TNFS On Windows 10/11
 
 Give your Windows 10 PC a machine name, static IP address, and other values appropriate for your network. Typically a private home network will be in the “192.168.x.x” range, but there are other private ranges as well.  
 
@@ -119,6 +120,21 @@ Right click Start, then click Computer Management. Click Task Scheduler. Click C
 At this point, the TNFS server should be set up for your internal network. You should be able to enter the IP address of the TNFS server into the Fujinet and be able to browse and load files from the “C:\tnfsroot” folder that exist on the Windows 10 PC.
 
 Once you have your TNFS server working, lock it down. Create a new user that has read only access to the tnfsroot folder, then make that new user the user account that runs the task created above and uncheck "Run with highest privileges". 
+
+# Setting up TNFS With Tnfsd.NET
+
+Tnfsd.NET is a utility program to simplify installing and maintaining a TNFS Server on a Windows 10/11 computer.  With Tnfsd.NET, you can:
+
+* Automatically download the latest version of tnfsd.exe and install it into a folder. 
+* Specify what folder you want to share with TNFS
+* Create a Windows Task Scheduler task to run it automatically whenever Windows starts. 
+* Optionally automatically set up a firewall exception for TNFS when creating the service. 
+
+When running, Tnfsd.NET will allow you to delete and recreate tnfsd at any time, as well as start/stop tnfsd.
+
+To run: Download the executable and the appsettings.json file from [h](https://github.com/RichStephens/Tnfsd.NET/releases/latest) and place them in any folder, then click on the executable to run it.
+
+NOTE: This application requires .NET 8.0 https://dotnet.microsoft.com/en-us/download/dotnet/8.0
 
 # Setting Up TNFS On macOS
 
