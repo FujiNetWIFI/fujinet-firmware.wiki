@@ -36,6 +36,7 @@ Although there's currently no official registry for FujiNet Creator ID's, we wil
 | 0x2222 | @shawnjefferson | 0x01 | Z-Machine Client |
 | 0x3022 | @mozzwald |||
 | 0x4E42 | @nwah |||
+| 0x5364 | @radioation |||
 | 0xB0C1 | @bocianu |0x01  | Weather |
 | 0xB177 | @billkendrick |0x01 | [APOD](http://newbreedsoftware.com/fujinet-apod/) |
 | 0xB177 | @billkendrick |0x02 | [ISS Tracker](http://newbreedsoftware.com/fujinet-iss-tracker/) |
@@ -65,6 +66,7 @@ Key ID `0` is reserved for the player's name, and is meant to be used across all
 | 0x0001 | FujiNet | 0x01  | 0x03 | Fujitzee |
 | 0x0001 | FujiNet | 0x01  | 0x04 | Fuji-Llama |
 | 0x0001 | FujiNet | 0x01  | 0x05 | Battleship |
+| 0x0001 | FujiNet | 0x01  | 0x06 | FujiFish Chess |
 
 ## Parameters
 
