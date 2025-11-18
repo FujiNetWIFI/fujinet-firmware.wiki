@@ -33,6 +33,7 @@ Although there's currently no official registry for FujiNet Creator ID's, we wil
 | 0x0001 | FujiNet | 0x01  | Lobby Client |
 | 0x0001 | FujiNet | 0x02  | FujiNet Config |
 | 0x0909 | @tschak909 | 0x01 | Reversi |
+| 0x0909 | @tschak909 | 0x02 | Tile Tool |
 | 0x2222 | @shawnjefferson | 0x01 | Z-Machine Client |
 | 0x3022 | @mozzwald |||
 | 0x4E42 | @nwah |||
