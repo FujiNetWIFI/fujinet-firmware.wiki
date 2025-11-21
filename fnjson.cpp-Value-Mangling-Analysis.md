@@ -81,6 +81,58 @@ The issue is NOT in:
 - The client-side parsing
 - The wire transmission
 
+## CRITICAL BUG: Buffer Handling in readValue()
+
+> [!CAUTION]
+> There is a **critical bug** in [fnjson.cpp:278-286](file:///Users/dillera/code/fujinet-firmware/lib/fnjson/fnjson.cpp#L278-L286) that could cause random/incorrect values!
+
+```cpp
+bool FNJSON::readValue(uint8_t *rx_buf, unsigned short len)
+{    
+    if (_item == nullptr)
+        return true; // error
+
+    memcpy(rx_buf, getValue(_item).data(), len);  // ⚠️ DANGEROUS!
+
+    return false; // no error.
+}
+```
+
+### The Problem
+
+The code creates a temporary `std::string` from `getValue(_item)`, calls `.data()` on it to get the pointer, then **immediately destroys the string** after the `memcpy`. This is undefined behavior because:
+
+1. `getValue(_item)` returns a temporary string
+2. `.data()` returns a pointer to the temporary's internal buffer
+3. The temporary is destroyed at the end of the expression
+4. `memcpy` may be reading from freed memory
+5. The buffer might contain garbage, old data, or corrupted values
+
+### Why This Causes Wrong Values
+
+When copying from freed memory:
+- You might get **leftover data from previous calls**
+- Buffer contents could be **partially overwritten**
+- Values from **different JSON fields** might bleed through
+- **Garbage memory** could be interpreted as numbers
+
+This explains seeing `56` instead of `57` or `955.9` instead of `974.0` - you're likely getting a mix of old values, garbage, or data from other JSON fields!
+
+### The Fix Required
+
+```cpp
+bool FNJSON::readValue(uint8_t *rx_buf, unsigned short len)
+{    
+    if (_item == nullptr)
+        return true; // error
+
+    std::string value = getValue(_item);  // Store in variable first!
+    memcpy(rx_buf, value.data(), std::min(len, (unsigned short)value.size()));
+
+    return false; // no error.
+}
+```
+
 ## Potential Solutions
 
 ### Option 1: Preserve Original String from JSON (Recommended)
@@ -125,3 +177,4 @@ Switch to a JSON parser that preserves original string representations, such as:
 - Main issue: [fnjson.cpp:166-273](file:///Users/dillera/code/fujinet-firmware/lib/fnjson/fnjson.cpp#L166-L273) (`FNJSON::getValue()`)
 - Helper function: [utils.cpp:1064-1066](file:///Users/dillera/code/fujinet-firmware/lib/utils/utils.cpp#L1064-L1066) (`isApproximatelyInteger()`)
 - Header: [fnjson.h](file:///Users/dillera/code/fujinet-firmware/lib/fnjson/fnjson.h)
+
