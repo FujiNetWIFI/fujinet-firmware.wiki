@@ -67,7 +67,7 @@ Key ID `0` is reserved for the player's name, and is meant to be used across all
 | 0x0001 | FujiNet | 0x01  | 0x03 | Fujitzee |
 | 0x0001 | FujiNet | 0x01  | 0x04 | Fuji-Llama |
 | 0x0001 | FujiNet | 0x01  | 0x05 | Battleship |
-| 0x0001 | FujiNet | 0x01  | 0x06 | FujiFish Chess |
+
 
 ## Parameters
 
