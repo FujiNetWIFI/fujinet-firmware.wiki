@@ -15,5 +15,8 @@
 ## Emulating Color Computer ##
 * [[Run FujiNet with Xroar for CoCo]] - Guide to running Xroar and FujiNet-PC to enjoy the Coco FujiNet experience virtually.
 
+## Emulating the MSX ##
+* [[Run FujiNet with OpenMSX]] - Guide to running OpenMSX and FujiNet-PC to develop the ROM firmware and OpenMSX extension.
+
 ## What is a Virtual FujiNet?
 [more words]
