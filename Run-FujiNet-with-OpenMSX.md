@@ -1,0 +1,24 @@
+# Emulate OpenMSX + FujiNet-PC
+
+Guide to running OpenMSX and FujiNet-PC to develop the ROM firmware and OpenMSX extension.
+
+### Requirements
+* Python
+* z88dk, compile guide at https://github.com/z88dk/z88dk/wiki/installation
+* OpenMSX with FujiNet extension from https://github.com/FujiNetWIFI/openMSX/tree/feat/fujinet
+
+### Build Fujinet
+```
+git clone git@github.com:FujiNetWIFI/fujinet-firmware.git
+cd fujinet-firmware
+git checkout fujiversal
+make rs232-lwm
+```
+### Edit fnconfig.ini to add port number and start fujinet
+* Use your favorite editor and open fnconfig.ini from subdirectory `build/dist`
+* In section `[BOIP]`, change line `port=` to:
+```
+port=65504
+```
+* And start the fujinet binary in the same directory.
+* Start OpenMSX and load the FujiNet extension and FujiNet ROM at share/extensions/fujinet-config.rom
