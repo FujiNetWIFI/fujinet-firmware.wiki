@@ -4,12 +4,17 @@ Guide to running OpenMSX and FujiNet-PC to develop the ROM firmware and OpenMSX 
 
 ### Requirements
 * Python
+* venv (Python virtual environment)
+* CMake
+* zlib (dev package)
+* OpenSSL (dev package)
+* Mbed TLS (dev package)
 * z88dk, compile guide at https://github.com/z88dk/z88dk/wiki/installation
 * OpenMSX with FujiNet extension from https://github.com/FujiNetWIFI/openMSX/tree/feat/fujinet
 
 ### Build Fujinet
 ```
-git clone git@github.com:FujiNetWIFI/fujinet-firmware.git
+git clone https://github.com/FujiNetWIFI/fujinet-firmware.git
 cd fujinet-firmware
 git checkout fujiversal
 make rs232-lwm
