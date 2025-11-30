@@ -9,6 +9,7 @@ Guide to running OpenMSX and FujiNet-PC to develop the ROM firmware and OpenMSX 
 * zlib (dev package)
 * OpenSSL (dev package)
 * Mbed TLS (dev package)
+* Expat XML parser library (dev package)
 * z88dk, compile guide at https://github.com/z88dk/z88dk/wiki/installation
 * OpenMSX with FujiNet extension from https://github.com/FujiNetWIFI/openMSX/tree/feat/fujinet
 
