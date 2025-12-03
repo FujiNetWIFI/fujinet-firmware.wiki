@@ -49,7 +49,7 @@ Although there's currently no official registry for FujiNet Creator ID's, we wil
 | 0xFE0C | @fe(nr)oc(k) | 0x01 | config-ng |
 | 0xFE0C | @fe(nr)oc(k) | 0x02 | bouncy-world-client |
 | 0xFEED | @TechCowboy |||
-| 0xB00B | @NZSPY |0x01 | [Fuji-Llama](https://github.com/NZSPY/Fuji-Llama) |
+| 0xB00B | @NZSPY |0x01 | [Fuji-Llama](https://github.com/NZSPY/Fuji-Rama) |
 | 0x0901 | @richstephens |||
 
 * Note: Creator ID range `0x0000`-`0x00FF` is **Reserved** for FujiNet use
@@ -65,7 +65,7 @@ Key ID `0` is reserved for the player's name, and is meant to be used across all
 | 0x0001 | FujiNet | 0x01  | 0x01 | 5 Card Stud / Poker |
 | 0x0001 | FujiNet | 0x01  | 0x02 | Reversi |
 | 0x0001 | FujiNet | 0x01  | 0x03 | Fujitzee |
-| 0x0001 | FujiNet | 0x01  | 0x04 | Fuji-Llama |
+| 0x0001 | FujiNet | 0x01  | 0x04 | Fuji-Rama |
 | 0x0001 | FujiNet | 0x01  | 0x05 | Battleship |
 
 
