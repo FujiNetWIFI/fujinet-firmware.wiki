@@ -218,3 +218,55 @@ wait "$PID_86"
 
 # Script will now exit → trap cleanup will kill FujiNet (if running)
 ```
+
+## A xdg-desktop file
+
+In addition, I have a Desktop file, so that I can launch the emulator directly from my Rofi launcher as "~/.local/share/applications/IBM 5150.desktop":
+
+```desktop
+[Desktop Entry]
+Name=IBM 5150 PC
+Exec="IBM 5150.sh"
+Comment=IBM 5150 PC with FujiNet-PC
+Terminal=false
+Icon=/home/thomc/Pictures/ibm-5150.png
+Type=Application
+Path=/home/thomc/Vintage/IBM 5150 PC
+```
+
+The Icon I use is attached here:
+<img width="640" height="640" alt="ibm-5150" src="https://github.com/user-attachments/assets/8bb77bd2-45f0-4db7-b2cb-f70894ea03c4" />
+
+## Inside the Guest PC
+
+The Guest PC (running inside 86Box) will need a copy of the FUJINET.SYS driver. Here is a [PC-DOS 2.10 Boot Disk with FUJINET.SYS](https://apps.irata.online/IBM_PC/fn-dos21.img)
+
+The CONFIG.SYS has a single line to load FUJINET.SYS:
+
+```
+DEVICE=FUJINET.SYS FUJI_PORT=1 FUJI_BPS=9600
+```
+
+| Option    | Description
+|---        |---
+| FUJI_PORT | COM Port number (1-4)
+| FUJI_BPS  | Baud rate (300-115200)
+
+If everything is set up as expected, the driver should present a banner with your serial port information, and show the time and date as acquired by the FujiNet:
+
+<img width="2118" height="1690" alt="image" src="https://github.com/user-attachments/assets/36b61836-d49b-4044-bbc6-73778732b581" />
+
+## Manipulating Disks
+
+Once the guest PC is started, you can use your web browser to access the web UI to mount disk images. Currently any raw disk image is supported, sector size is assumed to be 512 bytes. **Be sure to press the MOUNT ALL button after mounting a disk image.**
+
+<img width="2004" height="483" alt="image" src="https://github.com/user-attachments/assets/d51168b2-238f-4fa8-adf8-c103608c9e63" />
+
+
+## Using the Settings Menu
+
+**If you use the settings menu, you must re-start the emulator immediately after exiting, as 86Box will attempt to completely reset the machine, which will close the existing pty, and attempt to open a new one, that doesn't match with what the launcher script extracted.**
+
+## Using a different emulator?
+
+If you can, adapt these to your favorite emulator, and write a page, please.
