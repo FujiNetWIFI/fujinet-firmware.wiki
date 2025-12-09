@@ -6,7 +6,7 @@ _**Editor's Note**(If you're using Windows, We'd love adapting this example to u
 
 ```mermaid 
 flowchart LR 
-   A["FOO"] <--> B
+   A["FUJINET-RS232"] <--> B["/dev/pts/3"]
    B <--> C
 ```
 
