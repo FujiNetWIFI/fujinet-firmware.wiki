@@ -39,6 +39,71 @@ This file should be placed in a folder containing any of its dependencies, such 
 | Stop Bits                | 1
 | Baud Rate of Passthrough | 9600
 
+On my system, this file is placed in "/home/thomc/Vintage/IBM 5150 PC/86box.cfg"
+
+```
+[General]
+enable_overscan = 1
+host_cpu = AMD Ryzen Threadripper 9960X 24-Cores
+uuid = ab2666c6-d62a-5c37-a9b6-94fb30429c32
+vid_renderer = qt_vulkan
+vid_resize = 1
+video_filter_method = 0
+video_fullscreen_scale = 4
+
+[Machine]
+cpu_family = 8088
+cpu_multi = 1
+cpu_speed = 4772728
+cpu_use_dynarec = 0
+machine = ibmpc82
+mem_size = 256
+
+[Video]
+gfxcard = cga
+video_fullscreen_scale_maximized = 1
+
+[Input devices]
+keyboard_type = keyboard_pc_xt
+mouse_type = none
+
+[Network]
+net_01_link = 0
+net_02_link = 0
+net_03_link = 0
+net_04_link = 0
+
+[Storage controllers]
+cassette_enabled = 1
+fdc = fdc_xt
+
+[Floppy and CD-ROM drives]
+fdd_01_fn = Disks/fn-dos21.img
+fdd_01_image_history_01 = /home/thomc/Vintage/IBM 5160 PCXT/Disks/IBM PC-DOS 2.10 (5.25)/Disk01.img
+fdd_01_image_history_02 = /home/thomc/Vintage/IBM 5160 PCXT/fn-dos21.img
+fdd_01_image_history_03 = Disks/Congo Bongo (1984)(Sega)/Congo Bongo (1984)(Sega).img
+fdd_01_image_history_04 = Disks/Alley Cat (1984)(IBM - SynSoft)/Alley Cat (1984)(IBM - SynSoft).img
+fdd_02_image_history_01 = Disks/fn-dos21.img
+
+[Serial Passthrough Device #1]
+mode = 0
+data_bits = 8
+stop_bits = 1
+baudrate = 9600
+
+[Ports (COM & LPT)]
+serial1_passthrough_enabled = 1
+serial2_enabled = 0
+
+[IBM CGA]
+display_type = 0
+composite_type = 0
+rgb_type = 5
+double_type = 2
+font = 0
+snow_enabled = 1
+```
+
 ## The Launcher Script
 
 The Launcher script does the following:
