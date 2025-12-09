@@ -4,6 +4,7 @@ If you want to use or develop FujiNet applications for MS-DOS, and you don't hav
 
 * The emulator used here is 86Box.
 * 86Box is set up to use a specific .cfg file, instead of using the configuration menu.
+* /bin/bash is installed and available as a shell.
 
 _**Editor's Note**(If you're using Windows, We'd love adapting this example to use a virtual COM port such as [com0com](https://sourceforge.net/projects/com0com/)! Please add a page!)_
 
