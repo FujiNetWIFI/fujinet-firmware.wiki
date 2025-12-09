@@ -7,7 +7,7 @@ _**Editor's Note**(If you're using Windows, We'd love adapting this example to u
 ```mermaid 
 flowchart LR 
    A["FUJINET-RS232"] <--> B["/dev/pts/3"]
-   B <--> C
+   B <--> C["86Box"]
 ```
 
 To connect Fujinet-pc-rs232 to 86Box, a pseudo-tty (pty) is used. This is a type of virtual device that has some characteristics of a serial connection, as well as some characteristics of a TTY connection. When configured, 86Box will ask Linux to create the pty that fujinet-pc-rs232 can subsequently use.
