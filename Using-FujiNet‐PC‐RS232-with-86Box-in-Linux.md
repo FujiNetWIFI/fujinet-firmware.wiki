@@ -41,7 +41,7 @@ This file should be placed in a folder containing any of its dependencies, such 
 
 On my system, this file is placed in "/home/thomc/Vintage/IBM 5150 PC/86box.cfg"
 
-```
+```ini
 [General]
 enable_overscan = 1
 host_cpu = AMD Ryzen Threadripper 9960X 24-Cores
