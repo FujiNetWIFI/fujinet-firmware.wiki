@@ -1,5 +1,10 @@
 If you want to use or develop FujiNet applications for MS-DOS, and you don't have a FujiNet (yet), you can connect a copy of [FujiNet-PC](https://github.com/FujiNetWIFI/fujinet-firmware/releases) to an emulator, such as [QEMU](https://qemu.org/) or [86Box](https://86box.net) via a pseudo-TTY (pty) in Linux. This should be adaptable to MacOS as well, using the appropriate device names. (can someone add them?)
 
+## Basic Assumptions
+
+* The emulator used here is 86Box.
+* 86Box is set up to use a specific .cfg file, instead of using the configuration menu.
+
 _**Editor's Note**(If you're using Windows, We'd love adapting this example to use a virtual COM port such as [com0com](https://sourceforge.net/projects/com0com/)! Please add a page!)_
 
 ## How it's connected
