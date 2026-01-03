@@ -6,4 +6,7 @@
 * SD card to hold FujiNet configuration, 2GB to 32GB. Formatted FAT32.
 * A working WiFi Network
 
-## 
+## Firmware to Test
+
+The following firmware should be uploaded to your device using the FujiNet flasher:
+[fujinet-ATARI-PR-1108.zip](https://github.com/user-attachments/files/24419041/fujinet-ATARI-PR-1108.zip)
