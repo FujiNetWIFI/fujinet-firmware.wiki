@@ -15,4 +15,10 @@ A copy of the FujiNet Flasher is here: [FujiNet Flasher v1.5.0](https://github.c
 
 Once testing is completed, the most recent production firmware may be loaded back onto the FujiNet, if desired.
 
-## 
+## Procedure 1: Flash and verify Debug information
+
+## Procedure 2: Verify Boot into Config
+
+## Procedure 3: Verify WiFi Scan and Configuration
+
+## Procedure 4: Mount and boot Jumpman
