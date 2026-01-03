@@ -8,9 +8,11 @@
 
 ## Firmware to Test
 
-The following firmware should be uploaded to your device using the FujiNet flasher:
+Before testing, The following firmware should be uploaded to your device using the FujiNet flasher:
 [fujinet-ATARI-PR-1108.zip](https://github.com/user-attachments/files/24419041/fujinet-ATARI-PR-1108.zip)
+
+A copy of the FujiNet Flasher is here: [FujiNet Flasher v1.5.0](https://github.com/FujiNetWIFI/fujinet-flasher/releases/tag/v1.5.0)
 
 Once testing is completed, the most recent production firmware may be loaded back onto the FujiNet, if desired.
 
-
+## 
