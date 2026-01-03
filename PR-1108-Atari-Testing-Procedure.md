@@ -10,3 +10,7 @@
 
 The following firmware should be uploaded to your device using the FujiNet flasher:
 [fujinet-ATARI-PR-1108.zip](https://github.com/user-attachments/files/24419041/fujinet-ATARI-PR-1108.zip)
+
+Once testing is completed, the most recent production firmware may be loaded back onto the FujiNet, if desired.
+
+
