@@ -3,7 +3,7 @@
 * ATARI 400/800/XL/XE Computer with 48K RAM minimum
 * FujiNet connected to SIO port
 * NO other disk drives, printers, or other peripherals
-* SD card to hold FujiNet configuration, 2GB to 32GB. Formatted FAT32.
+* SD card to hold FujiNet configuration, 2GB to 32GB. Formatted FAT32, already used by FujiNet and having an fnconfig.ini
 * A working WiFi Network
 
 ## Firmware to Test
@@ -19,13 +19,14 @@ Once testing is completed, the most recent production firmware may be loaded bac
 
 ### Procedure 1: Flash and verify Debug information
 
-1. Download FujiNet Flasher, if not downloaded.
-2. Download the PR 1108 firmware, if not already downloaded.
-2. Load FujiNet Flasher.
-3. Press Browse next to "Custom Firmware File (optional)"
-4. Select the firmware file from above.
-5. Press "Flash FujiNet Firmware"
-6. Verify output is similar to:
+1. Power off ATARI, if not already powered off.
+2. Download FujiNet Flasher, if not downloaded.
+3. Download the PR 1108 firmware, if not already downloaded.
+4. Load FujiNet Flasher.
+5. Press Browse next to "Custom Firmware File (optional)"
+6. Select the firmware file from above.
+7. Press "Flash FujiNet Firmware"
+8. Verify output is similar to:
 
 ```
 Installing Custom Firmware
@@ -273,6 +274,51 @@ Showing logs:
 
 ### Procedure 2: Verify Boot into Config
 
+1. Turn On ATARI
+2. Verify that CONFIG boots.
+3. Verify that Host List and Drive Slots are present.
+4. Verify that fujinet.online is present as a host slot.
+
 ### Procedure 3: Verify WiFi Scan and Configuration
 
+1. Press C for config
+2. Verify network configuration matches your network.
+3. Press S, to change SSID
+4. Verify that "WELCOME TO FUJINET" screen appears
+5. Verify that MAC Address has a value (6 hex numbers separated by colons)
+6. Select your WiFi network.
+7. Enter Password
+8. Verify Wifi reconnects
+9. Verify back to HOST LIST DRIVE SLOTS screen
+
 ### Procedure 4: Mount and boot Jumpman
+
+1. Select '**fujinet.online**' from HOST LIST
+2. Verify the following DISK IMAGES list appears:
+```
+# ADAM/
+# APPLE2/
+# ATARI/
+# CBM/
+# COCO/
+# LINKS/
+```
+3. Select ATARI/
+4. Select games/
+5. Go to second page.
+6. Select Jumpman.atr
+7. Verify MOUNT TO DRIVE SLOT appears
+8. Verify the following file metadata
+```
+ FILE: Jumpman.atr
+MTIME: 2020-07-28 19:07:19
+ SIZE: 90 K
+```
+9. Select Slot 1
+10. Press RETURN for Read Only
+11. Verify that DISK IMAGES re-appears.
+12. Press ESC
+13. Verify HOST LIST/DRIVE SLOTS re-appears
+14. Verify Jumpman.atr is in slot 1.
+15. Hold down OPTION to boot. Keep Holding option.
+16. Verify that Jumpman PLEASE WAIT appears, and that Jumpman loads.
