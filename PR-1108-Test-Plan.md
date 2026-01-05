@@ -7,3 +7,4 @@ Please select the appropriate platform:
 * [[PR 1108 Apple2 Testing Procedure]]
 * [[PR 1108 CoCo Testing Procedure]]
 * [[PR 1108 RS232 Testing Procedure]]
+* [[PR 1108 C64 Testing Procedure]]
