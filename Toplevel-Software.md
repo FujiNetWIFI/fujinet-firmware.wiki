@@ -1,5 +1,9 @@
 Please read [Contributing to the Project](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/Contributing-to-the-Project)
 
+# New for 2026! 1108! 1108!
+* [[FujiNet Commands Reference]] - comprehensive command reference for Fujinet
+
+
 # Software Development for FujiNet
 
 * [[Board Bring Up Software]]
