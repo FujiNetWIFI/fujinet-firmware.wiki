@@ -6,6 +6,8 @@ This is a command for Device $70 - The FujiNet Device itself (see [[SIO-Commands
 
 Unmount device image in slot specified.
 
+This command effectively **ejects** the disk image from the slot, clearing the filename and properties associated with it.
+
 DAUX1 specifies the device slot to perform the operation on.
 
 DAUX1 value `0x1A` selects the cassette tape slot.
@@ -26,6 +28,13 @@ DAUX1 value `0x1A` selects the cassette tape slot.
 | DAUX2 | not used |
 
 ## Examples
+
+### Atari BASIC
+
+```basic
+REM Unmount/Eject D1: (CMD 233 '$E9', AUX1=0 [Slot 1])
+XIO 233,#1,0,0,"N:"
+```
 
 ### C
    
