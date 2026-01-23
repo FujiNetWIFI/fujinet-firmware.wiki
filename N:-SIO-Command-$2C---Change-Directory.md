@@ -39,6 +39,13 @@ It is possible to clear the prefix by sending either a completely zeroed buffer,
 
 ## Examples
 
+### Atari BASIC
+
+```basic
+REM Change Directory (CMD 44 'CHDIR')
+XIO 44,#1,0,0,"N:SUBDIR"
+```
+
 ### CC65
 
 ```

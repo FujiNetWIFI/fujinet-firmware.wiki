@@ -21,6 +21,13 @@ Sets the rate, in milliseconds to wait between asserting the PROCEED (interrupt)
 
 ## Examples
 
+### Atari BASIC
+
+```basic
+REM Set Timer Rate to 20ms (CMD 90 'Z', AUX1=20)
+XIO 90,#1,20,0,"N:"
+```
+
 ### CC65
 
 ```

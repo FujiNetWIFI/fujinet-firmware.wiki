@@ -22,6 +22,13 @@ Delete the file pointed to by a valid [[N: Devicespec]] to a new name. If the de
 
 ## Examples
 
+### Atari BASIC
+
+```basic
+REM Delete file (CMD 33 'DELETE')
+XIO 33,#1,0,0,"N:FILE"
+```
+
 ### CC65
 
 ```

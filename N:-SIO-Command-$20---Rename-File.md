@@ -28,6 +28,13 @@ N:TNFS://TMA-1/OLD.TXT,NEW.TXT
 
 ## Examples
 
+### Atari BASIC
+
+```basic
+REM Rename "OLD" to "NEW" (CMD 32 'RENAME')
+XIO 32,#1,0,0,"N:OLD,NEW"
+```
+
 ### CC65
 
 ```

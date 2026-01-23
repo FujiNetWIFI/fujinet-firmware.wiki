@@ -31,6 +31,16 @@ Fetch the number of bytes requested from the protocol channel opened previously 
 
 ### ATARI
 
+#### Atari BASIC
+
+```basic
+REM Read a string (terminated by EOL)
+INPUT #1,A$
+
+REM Read a single byte
+GET #1,B
+```
+
 #### CC65
 
 ```c

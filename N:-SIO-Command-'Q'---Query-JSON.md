@@ -22,6 +22,14 @@ Query the JSON parser to return specific pieces of information specified by the 
 
 ## Examples
 
+### Atari BASIC
+
+```basic
+REM QUERY JSON (CMD 81 'Q', AUX1=12)
+REM Note: Query string must start with /
+XIO 81,#1,12,0,"N:/some/key"
+```
+
 ### C
 
 ```

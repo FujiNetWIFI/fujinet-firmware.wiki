@@ -22,6 +22,13 @@ Causes the connection accepted by 'A' to be closed, without closing the parent (
 
 ## Examples
 
+### Atari BASIC
+
+```basic
+REM Close Client Connection (CMD 99 'c')
+XIO 99,#1,0,0,"N:"
+```
+
 ### CC65
 
 ```

@@ -22,6 +22,13 @@ Sets the password to be used for protocols that can specify a specific user for 
 
 ## Examples
 
+### Atari BASIC
+
+```basic
+REM Set Login Password (CMD 254 'SET PASSWORD')
+XIO 254,#1,0,0,"N:PASSWORD"
+```
+
 ### CC65
 
 ```

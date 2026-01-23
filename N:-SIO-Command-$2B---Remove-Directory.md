@@ -22,6 +22,13 @@ Remove the directory pointed to by a valid [[N: Devicespec]] to a new name. If t
 
 ## Examples
 
+### Atari BASIC
+
+```basic
+REM Remove Directory (CMD 43 'RMDIR')
+XIO 43,#1,0,0,"N:OLDDIR"
+```
+
 ### CC65
 
 ```

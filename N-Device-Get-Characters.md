@@ -28,4 +28,4 @@ The following will fetch the next available byte from the socket, and place in v
 
     GET #1,A
 
-TBD: I need a good example, here!
+

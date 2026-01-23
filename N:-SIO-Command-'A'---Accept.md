@@ -22,6 +22,13 @@ Accepts a pending client connection to a TCP server, and assigns it to the IOCB 
 
 ## Examples
 
+### Atari BASIC
+
+```basic
+REM Accept Connection (CMD 65 'A')
+XIO 65,#1,0,0,"N:"
+```
+
 ### CC65
 
 ```

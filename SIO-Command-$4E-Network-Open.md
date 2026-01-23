@@ -26,7 +26,14 @@ To be used, a valid Device Spec must be written to the buffer provided.
 
 ### CC65
 
-TBD: come back in here and put open example.
+#### Atari BASIC
+
+```basic
+REM Open Network Connection (CMD 79 'O', AUX1=12 [R/W])
+OPEN #1,12,0,"N:HTTP://EXAMPLE.COM/"
+```
+
+#### CC65
 
 ## See Also
 

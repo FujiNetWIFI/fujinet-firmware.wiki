@@ -27,6 +27,13 @@ Change the channel mode of the N: device.
 
 ## Examples
 
+### Atari BASIC
+
+```basic
+REM SET CHANNEL MODE JSON (CMD 252, AUX1=12, AUX2=1)
+XIO 252,#1,12,1,"N:"
+```
+
 ### C
 
 ```

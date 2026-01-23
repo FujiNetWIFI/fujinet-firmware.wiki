@@ -40,6 +40,13 @@ Close the N: device pointed to by DUNIT. This immediately closes the protocol in
 
 ### ATARI
 
+#### Atari BASIC
+
+```basic
+REM Close the channel
+CLOSE #1
+```
+
 #### CC65
 
 ```c

@@ -15,4 +15,9 @@ Standard CIO errors are returned, such as:
 
 ## Examples
 
-TBD: Atari BASIC doesn't use this function, so I need to find a good example.
+### Atari BASIC
+
+```basic
+REM Put Record (sends string + EOL)
+PRINT #1,"HELLO WORLD"
+```

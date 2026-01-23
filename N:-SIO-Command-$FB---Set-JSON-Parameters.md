@@ -29,6 +29,13 @@ JSON Channel mode must be set first.
 
 ## Examples
 
+### Atari BASIC
+
+```basic
+REM SET JSON LINE ENDING (CMD 251, AUX1=1, AUX2=10 [LF])
+XIO 251,#1,1,10,"N:"
+```
+
 ### C
 
 ```

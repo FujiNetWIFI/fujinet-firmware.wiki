@@ -22,6 +22,13 @@ Sets the login (username) to be used for protocols that can specify a specific u
 
 ## Examples
 
+### Atari BASIC
+
+```basic
+REM Set Login Username (CMD 253 'SET LOGIN')
+XIO 253,#1,0,0,"N:USERNAME"
+```
+
 ### CC65
 
 ```

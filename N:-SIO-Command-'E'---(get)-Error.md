@@ -29,6 +29,15 @@ Not needed for Atari
 
 ## Examples
 
+### Atari BASIC
+
+```basic
+REM Get Extended Error (CMD 69 'E')
+XIO 69,#1,0,0,"N:"
+GET #1,ERR
+PRINT "ERROR CODE: ";ERR
+```
+
 ### COLECO Adam
 
 #### Z88DK

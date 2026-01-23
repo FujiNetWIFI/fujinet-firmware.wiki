@@ -36,6 +36,16 @@ Write the requested number of bytes out to the protocol channel.
 
 ### ATARI
 
+#### Atari BASIC
+
+```basic
+REM Write a string (appends EOL)
+PRINT #1;"HELLO WORLD"
+
+REM Write a single byte
+PUT #1,65
+```
+
 #### CC65
 
 ```c

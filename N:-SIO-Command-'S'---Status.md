@@ -46,6 +46,21 @@ AdamNet has a specific STATUS command (which can be retrieved using the EOS REQU
 
 ## Examples
 
+### Atari BASIC
+
+```basic
+REM Request Status (CMD 83 'S')
+XIO 13,#1,0,0,"N:"
+
+REM Read DVSTAT results from OS variables 746-749 ($02EA)
+BW = PEEK(746) + PEEK(747)*256
+CONNECTED = PEEK(748)
+ERROR = PEEK(749)
+
+PRINT "BYTES WAITING: ";BW
+PRINT "CONNECTED: ";CONNECTED
+```
+
 ### ATARI
 
 #### CC65

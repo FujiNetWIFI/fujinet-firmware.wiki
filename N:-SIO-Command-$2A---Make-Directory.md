@@ -22,6 +22,13 @@ Makes a new directory at the path specified by [[N: Devicespec]], if the command
 
 ## Examples
 
+### Atari BASIC
+
+```basic
+REM Make Directory (CMD 42 'MKDIR')
+XIO 42,#1,0,0,"N:NEWDIR"
+```
+
 ### CC65
 
 ```

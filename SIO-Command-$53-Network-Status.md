@@ -35,7 +35,15 @@ For substatus, currently only 0 is implemented. But other substatuses might be i
 
 ### CC65
 
-TBD: come back in here and put open example.
+#### Atari BASIC
+
+```basic
+REM Get Status (CMD 83 'S')
+XIO 13,#1,0,0,"N:"
+REM PEEK 746-749 for DVSTAT
+```
+
+#### CC65
 
 ## See Also
 

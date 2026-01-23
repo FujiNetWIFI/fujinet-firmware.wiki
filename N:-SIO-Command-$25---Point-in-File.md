@@ -24,6 +24,13 @@ Set position within file.
 
 ## Examples
 
+### Atari BASIC
+
+```basic
+REM Point to position (Sector, Byte)
+POINT #1, SEC, BYT
+```
+
 ### CC65
 
 ```

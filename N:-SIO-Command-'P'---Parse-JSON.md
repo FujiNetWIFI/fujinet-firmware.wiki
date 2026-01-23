@@ -22,6 +22,13 @@ Parse the JSON data stream opened by the [[N: SIO Command 'O' - Open]] command. 
 
 ## Examples
 
+### Atari BASIC
+
+```basic
+REM PARSE JSON (CMD 80 'P', AUX1=12)
+XIO 80,#1,12,0,"N:"
+```
+
 ### C
 
 ```

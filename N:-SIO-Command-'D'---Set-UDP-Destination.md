@@ -30,6 +30,13 @@ Both hostname and port are required. An IP address can be used in place of hostn
 
 ## Examples
 
+### Atari BASIC
+
+```basic
+REM Set UDP Destination (CMD 68 'D')
+XIO 68,#1,0,0,"N:192.168.1.1:2000"
+```
+
 ### CC65
 
 ```
