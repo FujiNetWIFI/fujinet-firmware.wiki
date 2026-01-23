@@ -14,7 +14,7 @@ Query the JSON parser to return specific pieces of information specified by the 
 | DUNIT	| $01 - $04  	|
 | DCOMND | $51 'Q' |
 | DSTATS | $80 |
-| DBUF | Buffer pointing to device string containing query string e.g. "N:queryString" |
+| DBUF | Buffer pointing to device string containing query string e.g. "N:/queryString" |
 | DTIMLO | $0F |
 | DBYT | 256 |
 | DAUX1 | Use the same value passed to [[N: SIO Command 'O' - Open]] |

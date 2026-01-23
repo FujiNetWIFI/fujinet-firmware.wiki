@@ -114,7 +114,7 @@ JSON specifies a null value, meaning the key does not have a defined value. This
 Tenatively, the forward slash character is being used to indicate depth of an object or array element. e.g.
 
 ```
-Nx:test1/test2/test3
+Nx:/test1/test2/test3
 ```
 
 could select something from a JSON structure similar to:
