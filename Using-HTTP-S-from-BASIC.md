@@ -49,6 +49,38 @@ https://github.com/FujiNetWIFI/fujinet-platformio/wiki/HTTP-Set-Channel-Mode
 70 CLOSE #1:POKE 766,0:END 
 ```
 
+70 CLOSE #1:POKE 766,0:END 
+```
+
+## JSON Parsing (GET)
+
+The following example demonstrates how to download a JSON object, parse it using the FujiNet JSON parser, and query specific fields.
+
+```basic
+10 DIM A$(256)
+20 PRINT "DOWNLOADING JSON FROM:"
+30 PRINT "JSONPLACEHOLDER.TYPICODE.COM"
+40 OPEN #1,12,3,"N:HTTPS://JSONPLACEHOLDER.TYPICODE.COM/TODOS/1"
+50 REM SET CHANNEL MODE TO JSON (AUX1=12)
+60 XIO 252,#1,12,1,"N:"
+70 REM PARSE THE JSON (AUX1=12)
+80 XIO 80,#1,12,0,"N:"
+90 REM QUERY FOR USERID
+100 XIO 81,#1,12,0,"N:/userId"
+110 INPUT #1,A$:PRINT "USER ID  : ";A$
+120 REM QUERY FOR ID
+130 XIO 81,#1,12,0,"N:/id"
+140 INPUT #1,A$:PRINT "ID       : ";A$
+150 REM QUERY FOR TITLE
+160 XIO 81,#1,12,0,"N:/title"
+170 INPUT #1,A$:PRINT "TITLE    : ";A$
+180 REM QUERY FOR COMPLETED
+190 XIO 81,#1,12,0,"N:/completed"
+200 INPUT #1,A$:PRINT "COMPLETED: ";A$
+210 CLOSE #1
+220 END
+```
+
 ## Sending Data (POST)
 
 To send data to a server (e.g., via a JSON API), you use `AUX1=13`. This requires a "clean" transmission pattern to avoid ATASCII character set issues and buffer synchronization problems.
@@ -94,4 +126,48 @@ For a full guide and a copy-pasteable template for JSON operations, see: [[Atari
 * Line 60 uses INPUT to read one line of the body, subsequently display it, and loop.
 
 * Line 70 closes the channel, which closes the protocol, sets DSPFLAG back to normal, and ends the program.
+
+
+## JSON Parsing (POST)
+
+This example combines a JSON POST with parsing the response. **Note the critical transition from POST (13) to GET/Read (12) mode.**
+
+> [!IMPORTANT]
+> **Server Requirements**:
+> *   Do **NOT** send `Transfer-Encoding: identity`. Use `Content-Length`.
+> *   If returning large JSON bodies, use a `GET` loop instead of `INPUT` to avoid string overflow (Error 137).
+
+```basic
+10 REM --- SETUP ---
+20 DIM URL$(80), BODY$(256), CK$(40)
+30 DIM Q$(1), LB$(1), RB$(1), COL$(1)
+40 Q$=CHR$(34):LB$=CHR$(123):RB$=CHR$(125):COL$=CHR$(58)
+50 URL$="N:HTTP://192.168.1.49/INIT"
+60 REM --- BUILD JSON: {"firstName":"MIKE"} ---
+70 BODY$=LB$:BODY$(LEN(BODY$)+1)=Q$:BODY$(LEN(BODY$)+1)="firstName"
+80 BODY$(LEN(BODY$)+1)=Q$:BODY$(LEN(BODY$)+1)=COL$
+90 BODY$(LEN(BODY$)+1)=Q$:BODY$(LEN(BODY$)+1)="MIKE":BODY$(LEN(BODY$)+1)=Q$
+100 BODY$(LEN(BODY$)+1)=RB$
+110 REM --- 1. OPEN CONNECTION (POST MODE 13) ---
+120 OPEN #1,13,2,URL$
+130 REM --- 2. SET CONTENT-TYPE ---
+140 XIO 77,#1,13,3,"N:":PRINT #1;"Content-Type: application/json"
+150 REM --- 3. SEND BODY ---
+160 XIO 77,#1,13,4,"N:":PRINT #1;BODY$;
+170 REM --- 4. FLUSH (CRITICAL STEP!) ---
+180 XIO 15,#1,12,2,"N:"
+190 REM --- 5. SWITCH TO READ MODE (12) ---
+200 XIO 77,#1,12,0,"N:"
+210 STATUS #1,ST:REM CHECK STATUS TO WAKE BUFFER
+220 REM --- 6. PARSE JSON (AUX1=12) ---
+230 XIO 252,#1,12,1,"N:"
+240 XIO 80,#1,12,0,"N:"
+250 REM --- 7. EXTRACT COOKIE ---
+260 XIO 81,#1,12,0,"N:/data/cookie"
+270 TRAP 300:REM TRAP EOF
+280 GET #1,B:PRINT CHR$(B);:GOTO 280
+290 CLOSE #1:END
+300 PRINT :PRINT "DONE":CLOSE #1:END
+```
+
 
