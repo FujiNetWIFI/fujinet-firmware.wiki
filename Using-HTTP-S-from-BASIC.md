@@ -1,4 +1,31 @@
-Here is a piece of BASIC code, which uses the HTTP protocol adapter to access a local Raspberry Pi web server (and its default index page). It manually sets a Basic Authorization header via SET HEADERS, and proceeds to ask for the Date and Content-Length headers via COLLECT HEADERS. It then switches to GET HEADER mode, which starts the HTTP transaction, and retrieves the Date and Content-Length headers, followed by the body.
+## Simple HTTP GET Smoke Test
+
+Before diving into complex JSON or header manipulation, you can perform a simple connectivity test to verify your `N:` device and network connection are working. This basic example opens a connection to Google and reads the first line of the response.
+
+```basic
+10 DIM U$(100)
+20 U$="N:HTTP://GOOGLE.COM/"
+30 PRINT "Testing connection to ";U$
+40 TRAP 100
+50 OPEN #1,4,0,U$ 
+60 PRINT "Connection Successful!"
+70 GET #1,B:PRINT CHR$(B);
+80 IF B<>155 THEN 70
+100 PRINT "Error: ";PEEK(195)
+110 CLOSE #1
+120 END
+```
+
+*   **Line 10**: Sets up a URL string variable.
+*   **Line 20**: The `N:` devicespec for the connection.
+*   **Line 40**: Sets a `TRAP` to handle errors (like Error 136 at the end of data).
+*   **Line 50**: Opens the connection in mode 4 (Read).
+*   **Line 70**: Reads one byte (`GET`) and prints it.
+*   **Line 80**: Loops until a carriage return (155) is found, then proceeds to end.
+
+---
+
+## HTTP GET with Headers
 
 For more information on the HTTP Set Mode 'M' command, you can see this page:
 https://github.com/FujiNetWIFI/fujinet-platformio/wiki/HTTP-Set-Channel-Mode
@@ -21,6 +48,20 @@ https://github.com/FujiNetWIFI/fujinet-platformio/wiki/HTTP-Set-Channel-Mode
 60 INPUT #1,A$:? A$:GOTO 60
 70 CLOSE #1:POKE 766,0:END 
 ```
+
+## Sending Data (POST)
+
+To send data to a server (e.g., via a JSON API), you use `AUX1=13`. This requires a "clean" transmission pattern to avoid ATASCII character set issues and buffer synchronization problems.
+
+A robust POST pattern in BASIC looks like this:
+
+1.  **Open with `AUX2=2`** to ensure your line endings are Unix-compatible.
+2.  **Use `XIO 77 ... 4`** to switch to POST data mode.
+3.  **Use a semicolon (`;`)** at the end of your `PRINT` to prevent the Atari from adding an extra character.
+4.  **Issue `XIO 15`** to flush the write buffer immediately.
+5.  **Use `XIO 77 ... 0`** to switch to the response body.
+
+For a full guide and a copy-pasteable template for JSON operations, see: [[Atari BASIC JSON POST Best Practices]].
 
 * Line 0 sets up a temporary variable.
 

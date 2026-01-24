@@ -111,6 +111,7 @@ The current device ID for #FujiNet is $70. These commands affect operation of th
 * [[N: Game Developer Cheat Sheet]]
 * [[DOS XL Cheat Sheet]]
 * [[Using HTTP/S from BASIC]]
+* [[Atari BASIC JSON POST Best Practices]]
 * [[Using FujiNet from fig-FORTH]]
 * [[CONFIG HTTP API]]
 * [[Code Re-Org - Handling Different Systems]]

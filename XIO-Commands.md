@@ -9,7 +9,7 @@ The following table shows the currently proposed XIO commands
 | $0B       | Put Characters |
 | $0C       | Close |
 | $0D       | Status |
-| $0F       | Flush Writes |
+| $0F       | Flush Writes | Used to force buffered data to the network. Critical when using semicolons (;) in BASIC `PRINT` statements to avoid automatic EOLs.
 | $41 / 'A' | Accepts a pending client connection to a TCP server, and assigns it to the IOCB for input and output.
 | $FF       | [Reset FujiNet](SIO-Command-$FF-Reset-FujiNet) |
 
