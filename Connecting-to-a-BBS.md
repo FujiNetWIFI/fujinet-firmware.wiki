@@ -41,5 +41,5 @@
 
 ## Resources
 
-* More information on connecting to Atari BBSs is available [here](https://www.southernamis.com/how-to-connect).
-* A list of active Atari BBSs that your Fujinet can connect to is available [here](https://www.southernamis.com/atari-bbs-list).
+* [More information on connecting to Atari BBSs](https://www.southernamis.com/how-to-connect).
+* [A list of active Atari BBSs that your Fujinet can connect to](https://www.southernamis.com/atari-bbs-list).
