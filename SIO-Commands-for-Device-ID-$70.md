@@ -11,7 +11,7 @@ The following table shows the currently proposed SIO commands for Device $70 - T
 | $B3       | [[DIAGNOSTIC: Alter SIO Timing for T3]] |
 | $B4       | [[DIAGNOSTIC: Alter SIO Timing for T4]] |
 | $B5       | [[DIAGNOSTIC: Alter SIO Timing for T5]] |
-| $BB       | Generate GUID |
+| $BB       | [[Generate GUID]] |
 | $BC       | QR Input |
 | $BD       | QR Encode |
 | $BE       | QR Length |
