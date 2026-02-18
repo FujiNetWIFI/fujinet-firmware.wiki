@@ -21,8 +21,8 @@ encrypt_passphrase=0
 
 [WiFi]
 enabled=1
-SSID=[ssid]
-passphrase=[passwd]
+SSID=ssid
+passphrase=passwd
 
 [Bluetooth]
 devicename=SIO2BTFujiNet
