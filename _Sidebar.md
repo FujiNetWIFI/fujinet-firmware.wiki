@@ -16,6 +16,7 @@
   * [[Virtual FujiNet Quickstart Guide]]
   * [[ADAM FujiNet Quickstart Guide]]
   * [[Apple II & III FujiNet Quickstart Guide]]
+  * [[Color Computer Quickstart Guide]]
   * [[Commodore FujiNet Quickstart Guide]]
   * [[S100 FujiNet Quickstart Guide]]
   * [[Mac68k Quickstart Guide]]
