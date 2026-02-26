@@ -172,7 +172,7 @@ Check out a [small list of example TNFS hosts](https://github.com/FujiNetWIFI/fu
   8  Empty
 ```
 
-For each drive slot, you'll see, from right to left:
+For each drive slot, you'll see, from left to right:
 - the source of the disk image -- that is, which entry from the TNFS host list the disk came from; above, `/blank.atr` is from host #1, which is the local SD card
 - the drive slot ("1" through "8", corresponding to Atari disk drive devices `D1:` through `D8:`)
 - whether the disk image is mounted read-only (`R`) or read/write (`W`)
