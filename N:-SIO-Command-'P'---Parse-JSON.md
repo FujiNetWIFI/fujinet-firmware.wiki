@@ -4,7 +4,7 @@ This is a command for Devices $71-$78 - The N: Device (see [[SIO-Commands-for-De
 
 ## Description
 
-Parse the JSON data stream opened by the [[N: SIO Command 'O' - Open]] command. The data is loaded entirely into FujiNet memory, ready to be queried by the [[N: SIO Command $81 - Query JSON]] command. 
+Parse the JSON data stream opened by the [[N: SIO Command 'O' - Open]] command. The data is loaded entirely into FujiNet memory, ready to be queried by the [[N: SIO Command 'Q' - Query JSON]] command. 
 
 ## Parameters
 
