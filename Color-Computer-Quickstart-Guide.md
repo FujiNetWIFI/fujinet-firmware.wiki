@@ -1,1 +1,1 @@
-[FujiNet_For_CoCo_The_Basics.pdf](https://github.com/user-attachments/files/25392297/FujiNet_For_CoCo_The_Basics.pdf)
+[Fujinet For CoCo The Basics](https://github.com/FujiNetWIFI/fujinet-firmware/wiki/files/Fujinet_For_CoCo_The_Basics.pdf)
