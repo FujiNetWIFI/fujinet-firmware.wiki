@@ -177,3 +177,4 @@ Then, call "SIOV", as described above.
 ## FIXME
 - Is there a `Z:` handler equivalent that works with FujiNet?
 - Is there a better way to discuss the non-necessity of `DAUX1`/`DAUX2`, `DUNUSE` (aka `DRESVD`), and `DTIMLO`?
+- Should the Localized time command be documented ($9A)?
