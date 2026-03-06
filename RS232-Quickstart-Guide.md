@@ -1,7 +1,7 @@
 ## Table of Contents
 
 * [Overview](#Overview)
-* [Requirements] (#Requirements)
+* [Requirements](#Requirements)
 * [Hardware](#Hardware)
 * [Software](#Software)
   * [Driver](#Driver)
