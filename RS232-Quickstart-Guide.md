@@ -1,6 +1,7 @@
 ## Table of Contents
 
 * [Overview](#Overview)
+* [Requirements] (#Requirements)
 * [Hardware](#Hardware)
 * [Software](#Software)
   * [Driver](#Driver)
@@ -10,6 +11,13 @@
 ## Overview
 
 FujiNet RS232 currently targets MS-DOS (PC Compatible) systems over a serial port. Support for other serial devices will likely come in the future.
+
+## Requirements
+
+In addition to a MS-DOS (PC Compatible) computer, you also need:
+* USB-C 5V power source (1A or higher recommended)
+* FAT32 formatted SD card with fnconfig.ini file containing your local WiFi login credentials and serial baud rate
+* Method to copy the FUJINET.SYS driver onto your MS-DOS computer
 
 ## Hardware
 ### Description
