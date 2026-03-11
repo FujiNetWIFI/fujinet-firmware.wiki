@@ -29,4 +29,6 @@ host=localhost
 port=1985
 ```
 * And start the fujinet binary in the same directory.
-* Start OpenMSX and load the FujiNet extension and FujiNet ROM at share/extensions/fujinet-config.rom
+* Start OpenMSX and load the FujiNet extension
+* The FujiNet ROM is at share/extensions/fujinet-config.rom
+<img width="600" alt="Screenshot 2026-03-11 at 12 49 47 PM" src="https://github.com/user-attachments/assets/7ff8463b-a6e5-43c4-b8ed-4a02ba8f1376" />
