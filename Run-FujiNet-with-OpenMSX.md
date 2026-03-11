@@ -21,9 +21,12 @@ make rs232-lwm
 ```
 ### Edit fnconfig.ini to add port number and start fujinet
 * Use your favorite editor and open fnconfig.ini from subdirectory `build/dist`
-* In section `[BOIP]`, change line `port=` to:
+* In section `[BOIP]`, ensure it is enabled and port is 1985 (default if blank)
 ```
-port=65504
+[BOIP]
+enabled=1
+host=localhost
+port=1985
 ```
 * And start the fujinet binary in the same directory.
 * Start OpenMSX and load the FujiNet extension and FujiNet ROM at share/extensions/fujinet-config.rom
