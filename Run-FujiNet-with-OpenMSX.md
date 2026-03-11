@@ -17,7 +17,6 @@ Guide to running OpenMSX and FujiNet-PC to develop the ROM firmware and OpenMSX 
 ```
 git clone https://github.com/FujiNetWIFI/fujinet-firmware.git
 cd fujinet-firmware
-git checkout fujiversal
 make rs232-lwm
 ```
 ### Edit fnconfig.ini to add port number and start fujinet
