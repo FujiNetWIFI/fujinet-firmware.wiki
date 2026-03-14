@@ -5,7 +5,7 @@ Unlike prior serial-based FujiNets, on the MSX we connect directly to the data b
 
 The DBC handles ROM emulation as well as communicating with the ESP32-based FujiNet Core via USB serial. In emulation, the DBC is implemented as an openMSX extension, and can communicate over TCP with a software FujiNet running on your computer.
 
-#### Physical Configuration
+#### Physical Configuration (Planned)
 ```      
       Host                 DBC               FN Core
                    ,---------------------------------,
@@ -15,13 +15,23 @@ The DBC handles ROM emulation as well as communicating with the ESP32-based Fuji
 ```
 See: [fujinet-hardware](https://github.com/FujiNetWIFI/fujinet-hardware/tree/master/MSX)
 
+#### Physical Configuration (Prototype)
+```      
+      Host                 DBC               FN Core
+                   
+  MSX Computer <-------> RP2350B <-------> FujiNet-LWM
+                                            
+                                    USB        PC
+```
+See: [fujinet-hardware](https://github.com/FujiNetWIFI/fujinet-hardware/tree/master/MSX)
+
 #### Emulated Configuration
 ```
        Host                DBC               FN Core
 ,--------------------------------------,
 | Emulated MSX <-> FujiNet Extension <-|-> FujiNet-LWM
 `--------------------------------------' 
-               openMSX                         
+               openMSX                TCP      PC
 ```
 See: [[Run-FujiNet-with-OpenMSX]]
 
