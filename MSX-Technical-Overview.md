@@ -1,0 +1,42 @@
+# FujiNet for MSX Technical Overview
+
+## Components
+Unlike prior serial-based FujiNets, on the MSX we connect directly to the data bus through the cartridge slot. This Data Bus Controller (DBC) is implemented with an RP2350B, with GPIOs connected to address lines, data lines, and a few other signals.
+
+The DBC handles ROM emulation as well as communicating with the ESP32-based FujiNet Core via USB serial. In emulation, the DBC is implemented as an openMSX extension, and can communicate over TCP with a software FujiNet running on your computer.
+
+#### Physical Configuration
+```      
+      Host                 DBC               FN Core
+                   ,---------------------------------,
+  MSX Computer <---|---> RP2350B  <------->  ESP32   |
+                   `---------------------------------'
+                             FujiNet Cartridge  
+```
+See: [fujinet-hardware](https://github.com/FujiNetWIFI/fujinet-hardware/tree/master/MSX)
+
+#### Emulated Configuration
+```
+       Host                DBC               FN Core
+,--------------------------------------,
+| Emulated MSX <-> FujiNet Extension <-|-> FujiNet-LWM
+`--------------------------------------' 
+               openMSX                         
+```
+See: [[Run-FujiNet-with-OpenMSX]]
+
+## I/O
+
+## Serial Protocol
+
+## ROM Emulation
+
+## RAM Expansion
+
+## MSX BASIC Extensions
+
+## Disk Routines
+
+## MSX-DOS
+
+## Sound Chip Emulation
