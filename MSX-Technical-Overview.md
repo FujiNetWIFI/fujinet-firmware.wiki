@@ -27,7 +27,12 @@ See: [[Run-FujiNet-with-OpenMSX]]
 
 ## I/O
 
+The DBC handles memory-based I/O. There are 4 bytes reserved at the top of page 2 (0xBFFC-0xBFFF), which can be used to read and write data.
+
 ## Serial Protocol
+
+We use a SLIP-inspired protocol for sending and receiving command and data:
+https://github.com/FujiNetWIFI/fujinet-firmware/wiki/FEP-004
 
 ## ROM Emulation
 
