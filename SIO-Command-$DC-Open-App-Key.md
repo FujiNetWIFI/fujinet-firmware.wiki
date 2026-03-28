@@ -45,6 +45,7 @@ Although there's currently no official registry for FujiNet Creator ID's, we wil
 | 0xBEEF | @frachel (Schadret) |||
 | 0xD00D | @Brad | 0x01 | YAIL (Yet Another Image Loader) |
 | 0xDE17 | @delysio |||
+| 0xDEC0 | @demicode |||
 | 0xE41C | @ericcarrgh |||
 | 0xFE0C | @fe(nr)oc(k) | 0x01 | config-ng |
 | 0xFE0C | @fe(nr)oc(k) | 0x02 | bouncy-world-client |
