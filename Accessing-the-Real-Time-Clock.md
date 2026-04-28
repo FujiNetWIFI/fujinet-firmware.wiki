@@ -161,7 +161,8 @@ if (OS.dcb.dstats == 1 /* no error */) {
 Wade Ripkowski (of Inverse ATASCII podcast) posted examples in BASIC, Action!, and C (CC65) on his "Unfinished Bitness" blog: https://unfinishedbitness.info/tag/apetime/
 
 ## Full C example showing use of Get GMT and local time, and setting the timezone while showing results before and after the timezone change:
-`// ------------------------------------------------------------
+```C
+// ------------------------------------------------------------
 // Program: fujitime.c
 // Desc...: Gets date/time from FujiNet
 // Author.: Wade Ripkowski
@@ -296,7 +297,7 @@ void main(void)
     printf("\nLocal: Date: 20%02d.%02d.%02d\n", bDTL[APE_YEAR], bDTL[APE_MONTH], bDTL[APE_DAY]);
     printf("       Time: %02d:%02d:%02d\n", bDTL[APE_HOUR], bDTL[APE_MINUTE], bDTL[APE_SECOND]);
 }
-`
+```
 
 
 ## Changing timezone
