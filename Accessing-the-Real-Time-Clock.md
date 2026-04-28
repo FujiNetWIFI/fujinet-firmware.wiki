@@ -160,7 +160,7 @@ if (OS.dcb.dstats == 1 /* no error */) {
 ## Other examples
 Wade Ripkowski (of Inverse ATASCII podcast) posted examples in BASIC, Action!, and C (CC65) on his "Unfinished Bitness" blog: https://unfinishedbitness.info/tag/apetime/
 
-## Full C example showing use of Get GMT and local time, and setting the timezone while showing results before and after the timezone change:
+### Full C example showing use of Get GMT and local time, and setting the timezone while showing results before and after the timezone change:
 ```C
 // ------------------------------------------------------------
 // Program: fujitime.c
