@@ -299,7 +299,6 @@ void main(void)
 }
 ```
 
-
 ## Changing timezone
 It's possible to set your FujiNet's time zone via the device's web interface.
 
