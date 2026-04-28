@@ -158,12 +158,151 @@ if (OS.dcb.dstats == 1 /* no error */) {
 ```
 
 ## Other examples
-Wade Ripkowski (of Inverse ATASCII (🕭) podcast) posted examples in BASIC, Action!, and C (CC65) on his "Unfinished Bitness" blog: https://unfinishedbitness.info/tag/apetime/
+Wade Ripkowski (of Inverse ATASCII podcast) posted examples in BASIC, Action!, and C (CC65) on his "Unfinished Bitness" blog: https://unfinishedbitness.info/tag/apetime/
+
+## Full C example showing use of Get GMT and local time, and setting the timezone while showing results before and after the timezone change:
+`// ------------------------------------------------------------
+// Program: fujitime.c
+// Desc...: Gets date/time from FujiNet
+// Author.: Wade Ripkowski
+// Date...: 2023.02.09
+// Revised: 2026.04.28
+// Notes..: cl65 -v [-O] fujitime.c -o fujitime.xex
+// ------------------------------------------------------------
+
+// Pull in include files
+#include <stdio.h>
+#include <atari.h>
+#include <conio.h>
+#include <unistd.h>
+#include <string.h>
+
+// APE Time
+#define APE_DEVID        0x45
+#define APE_GET_TIME_GMT 0x93
+#define APE_GET_TIME_LCL 0x9A
+#define APE_SET_TIME_ZN  0x99
+
+#define APE_DAY     0
+#define APE_MONTH   1
+#define APE_YEAR    2
+#define APE_HOUR    3
+#define APE_MINUTE  4
+#define APE_SECOND  5
+
+// DCB (Device Control Block) modes
+#define DCB_NONE  0x00
+#define DCB_READ  0x40
+#define DCB_WRITE 0x80
+#define DCB_RW    0xC0
+
+// SIO call
+#define SIOV() (__asm__("JSR $E459"))
+
+
+// -----------------------------------
+// Proc..: void ApeSetTZ(char *cB)
+//         cB = pointer to string holding the timezone
+// Desc..: Sets the APE Timezone
+// -----------------------------------
+void ApeSetTZ(char *cB)
+{
+    // Setup DCB
+    // APETime=Device 69 ($45), Unit 1
+    // Set Time zone command=153 ($99)
+    OS.dcb.ddevic = APE_DEVID;
+    OS.dcb.dunit  = 1;
+    OS.dcb.dcomnd = APE_SET_TIME_ZN;
+    OS.dcb.dstats = DCB_WRITE;
+    OS.dcb.dbuf   = (void *) cB;
+    OS.dcb.dbyt   = strlen(cB);
+    OS.dcb.daux   = strlen(cB);
+    OS.dcb.dtimlo = 15;
+
+    // Call SIO
+    SIOV();
+}
+
+
+// -----------------------------------
+// Proc..: void ApeGet(char *cB, unsigned char cT)
+//         cB = pointer to string to hold result (6 bytes)
+//         cT = Type to get (GMT, Local)
+//              APE_GET_TIME_GMT = GMT
+//              APE_GET_TIME_LCL = Local
+// Desc..: Get date/time via APETIME protocol
+// Return: 6 bytes DMYHMS into cB
+// -----------------------------------
+void ApeGet(char *cB, unsigned char cT)
+{
+    // Setup DCB
+    // APETime=Device 69 ($45), Unit 1
+    // Time command=147 ($93)
+    // Get 6 bytes, timeout just over 15s
+    OS.dcb.ddevic = APE_DEVID;
+    OS.dcb.dunit  = 1;
+    OS.dcb.dcomnd = cT;
+    OS.dcb.dstats = DCB_READ;
+    OS.dcb.dbuf   = cB;
+    OS.dcb.dbyt   = 6;
+    OS.dcb.daux   = 0;
+    OS.dcb.dtimlo = 15;
+
+    // Call SIO
+    SIOV();
+}
+
+
+void main(void)
+{
+    // Storage for 6 bytes preset to 0, and timezone
+    char bDT[7]={ 0, 0, 0, 0, 0, 0 };
+    char bDTL[7]={ 0, 0, 0, 0, 0, 0 };
+    char cTZ[9];
+
+    printf("FujiNet APE Time\n\nBefore timezone set.\n");
+
+    // Call time routine with the storage array for GMT   (0x93)
+    ApeGet(bDT, APE_GET_TIME_GMT);
+
+    // What time is it?
+    printf("\nGMT:   Date: 20%02d.%02d.%02d\n", bDT[APE_YEAR], bDT[APE_MONTH], bDT[APE_DAY]);
+    printf("       Time: %02d:%02d:%02d\n", bDT[APE_HOUR], bDT[APE_MINUTE], bDT[APE_SECOND]);
+
+    // Call time routine with the storage array for Local   (0x9A)
+    ApeGet(bDTL, APE_GET_TIME_LCL);
+
+    // What time is it?
+    printf("\nLocal: Date: 20%02d.%02d.%02d\n", bDTL[APE_YEAR], bDTL[APE_MONTH], bDTL[APE_DAY]);
+    printf("       Time: %02d:%02d:%02d\n", bDTL[APE_HOUR], bDTL[APE_MINUTE], bDTL[APE_SECOND]);
+
+    // Set Timezone to EST5EDT   (0x99)
+    memset(cTZ, 0, 9);
+    strcpy(cTZ, "EST5EDT");
+    printf("\nTimezone set to: %s\n", cTZ);
+    ApeSetTZ(cTZ);
+
+    // Call time routine with the storage array for GMT   (0x93)
+    ApeGet(bDT, APE_GET_TIME_GMT);
+
+    // What time is it?
+    printf("\nGMT:   Date: 20%02d.%02d.%02d\n", bDT[APE_YEAR], bDT[APE_MONTH], bDT[APE_DAY]);
+    printf("       Time: %02d:%02d:%02d\n", bDT[APE_HOUR], bDT[APE_MINUTE], bDT[APE_SECOND]);
+
+    // Call time routine with the storage array for Local   (0x9A)
+    ApeGet(bDTL, APE_GET_TIME_LCL);
+
+    // What time is it?
+    printf("\nLocal: Date: 20%02d.%02d.%02d\n", bDTL[APE_YEAR], bDTL[APE_MONTH], bDTL[APE_DAY]);
+    printf("       Time: %02d:%02d:%02d\n", bDTL[APE_HOUR], bDTL[APE_MINUTE], bDTL[APE_SECOND]);
+}
+`
+
 
 ## Changing timezone
 It's possible to set your FujiNet's time zone via the device's web interface.
 
-You can also send a "SETTZ" ($99) request, using the following Device Control Block:
+You can also send a "SETTZ" ($99) request (to APE Time), using the following Device Control Block:
 * Set `DDEVIC` ($300) to $45, the APETIME device ID (aka `POKE 768,69`)
 * Set `DUNIT` ($301) to $01 (aka `POKE 769,1`)
 * Set `DCOMND` ($302) to $99, the APETIME "SETTZ" request (aka `POKE 770,153`)
@@ -172,9 +311,12 @@ You can also send a "SETTZ" ($99) request, using the following Device Control Bl
   * See https://github.com/nayarsystems/posix_tz_db/blob/master/zones.csv
   * e.g. `DIM A$(7):A$="EST5EDT":BHI=INT(ADR(A$))/256:BLO=ADR(A$)-(BHI*256):POKE 772,BLO:POKE 773,BHI`
 * Set `DBYTLO`/`DBYTHI` ($308,$309) to the length of the buffer (e.g., `POKE 776,LEN(A$):POKE 777,0`)
+* Set `DAUX` to the length of the buffer as well.
 Then, call "SIOV", as described above.
+
+Note: Setting the Timezone in APE Time is required once per Atari boot to get the localized time from APE (as of 2026.04.28).
 
 ## FIXME
 - Is there a `Z:` handler equivalent that works with FujiNet?
-- Is there a better way to discuss the non-necessity of `DAUX1`/`DAUX2`, `DUNUSE` (aka `DRESVD`), and `DTIMLO`?
-- Should the Localized time command be documented ($9A)?
+- Is there a better way to discuss the non-necessity of `DUNUSE` (aka `DRESVD`), and `DTIMLO`?
+- Should the Localized time command be documented ($9A)? YES
