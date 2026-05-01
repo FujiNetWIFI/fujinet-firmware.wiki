@@ -57,3 +57,61 @@ The following steps are to be followed when creating a release build:
     ```
 1. Commit the change and open a PR and merge it into `master`
 1. **NO TAG:** **Do not tag the `-dev` commit.** Tags are strictly for frozen release snapshots; the `-dev` string in the code is the only identifier needed to begin the next cycle.
+
+
+# FujiNet Hotfix Procedure
+
+Use this procedure when a critical bug must be fixed in a previous release (e.g., v1.6.0) while master is already far ahead.
+
+## Phase 1: Fix the Bug in Master
+**CRITICAL:** Never apply a fix that hasn't landed in master first to an old release. This ensures the bug does not "re-spawn" in the next major release.
+
+**Create a fix branch from master:**
+```bash
+git checkout master
+git pull
+git checkout -b fix/critical-bug-name
+```
+
+**Fix and Verify:** Apply the fix and test it against the current development environment.
+
+**Merge to Master:** Open a PR, get it approved by senior devs, and merge to master.
+
+## Phase 2: Create the Hotfix Release
+
+Backport that fix to the older version to create the point release (e.g., v1.6.1).
+
+### Create a Fix Branch from the old Tag:
+```bash
+git checkout -b fix/v1.6.x v1.6.0
+```
+(Replace v1.6.0 with the specific version users are reporting the bug against.)
+
+**Cherry-pick the fix:** Bring the specific fix from master into this maintenance branch:
+```bash
+git cherry-pick <commit-id-of-fix>
+```
+
+**Update Version:** Modify include/version.h to the new patch level:
+```bash
+./debug-version --set_version v1.6.1 > new_version.h
+mv new_version.h include/version.h
+```
+
+### Tag the Hotfix:
+```bash
+git commit -a -m "Bump version to v1.6.1 for hotfix"
+git tag -a v1.6.1 -m "FujiNet Firmware v1.6.1 Hotfix - May 2026"
+```
+
+### Push:
+```bash
+git push origin maint/v1.6.x --tags
+```
+
+## Phase 3: Version Re-Sync (The "Kickoff" Check)
+To prevent master from appearing "older" than the hotfix, we must ensure the development version is incremented.
+
+**Check master:** If master is currently at v1.6.1-dev, it is now technically "older" or conflicting with the v1.6.1 stable you just released.
+
+**Immediate Kickoff:** Run the Kickoff Procedure on master to move it to v1.6.2-dev. This ensures that any user building from the latest source is always on a higher version number than the latest hotfix.
