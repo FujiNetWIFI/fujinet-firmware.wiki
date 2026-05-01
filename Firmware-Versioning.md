@@ -28,10 +28,23 @@ The following steps are to be followed when creating a release build:
     ./debug-version --set_version v1.n.0 > new_version.h
     mv new_version.h include/version.h
     ```
-1. Commit the change and open a PR
-1. After PR is merged then `git checkout master ; git pull`
-1. Tag new release: `git tag -a v1.n.0 -m "FujiNet Firmware v1.n.0 May 2026"`
-1. Push new tag: `git push origin v1.n.0`
+1. Commit the change and open a PR  
+    ```
+    git commit -a
+    git push origin $(git symbolic-ref --short HEAD)
+    ```
+1. After PR is merged then  
+    ```
+    git checkout master ; git pull
+    ```
+1. Tag new release:  
+    ```
+    git tag -a v1.n.0 -m "FujiNet Firmware v1.n.0 May 2026"
+    ```
+1. Push new tag:  
+    ```
+    git push origin v1.n.0
+    ```
 
 ### **Phase 2: The Kickoff**
 *We do this immediately so that any code written after this moment is clearly marked as "Work in Progress." This prevents development builds from being misidentified as the stable release in bug reports.*
