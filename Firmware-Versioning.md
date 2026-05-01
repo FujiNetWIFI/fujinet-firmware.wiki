@@ -25,7 +25,7 @@ The following steps are to be followed when creating a release build:
     ```
 1. Modify `include/version.h` in `master` branch with version and version date/time.  
     ```
-    ./debug-version --set_version v1.n.0 > new_version.h
+    ./debug_version.py --set_version v1.n.0 > new_version.h
     mv new_version.h include/version.h
     ```
 1. Commit the change and open a PR  
@@ -55,7 +55,7 @@ The following steps are to be followed when creating a release build:
     ```
 1. Bump `include/version.h` to the next patch level with a `-dev` suffix (e.g., `v1.n.1-dev`)  
     ```
-    ./debug-version --set_version v1.n.1-dev > new_version.h
+    ./debug_version.py --set_version v1.n.1-dev > new_version.h
     mv new_version.h include/version.h
     ```
 1. Commit the change and open a PR and merge it into `master`
