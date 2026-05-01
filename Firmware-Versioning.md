@@ -49,7 +49,10 @@ The following steps are to be followed when creating a release build:
 ### **Phase 2: The Kickoff**
 *We do this immediately so that any code written after this moment is clearly marked as "Work in Progress." This prevents development builds from being misidentified as the stable release in bug reports.*
 
-1. Create a branch for the release: `git checkout -b kickoff/v1.n.1-dev`
+1. Create a branch for the release:  
+    ```
+    git checkout -b kickoff/v1.n.1-dev master
+    ```
 1. Bump `include/version.h` to the next patch level with a `-dev` suffix (e.g., `v1.n.1-dev`)  
     ```
     ./debug-version --set_version v1.n.1-dev > new_version.h
