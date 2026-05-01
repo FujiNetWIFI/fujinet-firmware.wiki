@@ -31,7 +31,7 @@ The following steps are to be followed when creating a release build:
 1. Commit the change and open a PR  
     ```
     git commit -a
-    git push origin $(git symbolic-ref --short HEAD)
+    git push -u origin $(git symbolic-ref --short HEAD)
     ```
 1. After PR is merged then  
     ```
