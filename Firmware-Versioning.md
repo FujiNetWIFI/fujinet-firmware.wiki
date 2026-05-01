@@ -14,11 +14,30 @@ In addition to the description, a change log is created in the release that can 
 
 The following steps are to be followed when creating a release build:
 
+### Phase 1: The Release
+
 1. Verify all platforms build with `master` branch (check Github Actions)
 1. Ensure latest CONFIG binary is pushed into all platforms on master
 1. Test that all officially released platforms can boot/use firmware built from `master` branch (as of July 2023: ATARI, APPLE2, ADAM)
-1. Modify `include/version.h` in `master` branch with new version and version date/time. Commit the change.
-1. Switch to release branch: `git checkout release`
-1. Merge with master: `git merge master`
-1. Tag new release: `git tag -a v1.0.0 -m "Short and sweet release description"`
-1. Push new tag: `git push origin v1.0.0`
+1. Create a new branch for the release: `git checkout -b release/v1.n.0 master`
+1. Modify `include/version.h` in `master` branch with version and version date/time.  
+    ```
+    ./debug-version --set_version v1.n.0 > new_version.h
+    mv new_version.h include/version.h
+    ```
+1. Commit the change and open a PR
+1. After PR is merged then `git checkout master ; git pull`
+1. Tag new release: `git tag -a v1.n.0 -m "FujiNet Firmware v1.n.0 May 2026"`
+1. Push new tag: `git push origin v1.n.0`
+
+### **Phase 2: The Kickoff**
+*We do this immediately so that any code written after this moment is clearly marked as "Work in Progress." This prevents development builds from being misidentified as the stable release in bug reports.*
+
+1. Create a branch for the release: `git checkout -b kickoff/v1.n.1-dev`
+1. Bump `include/version.h` to the next patch level with a `-dev` suffix (e.g., `v1.n.1-dev`)  
+    ```
+    ./debug-version --set_version v1.n.1-dev > new_version.h
+    mv new_version.h include/version.h
+    ```
+1. Commit the change and open a PR and merge it into `master`
+1. **NO TAG:** **Do not tag the `-dev` commit.** Tags are strictly for frozen release snapshots; the `-dev` string in the code is the only identifier needed to begin the next cycle.
