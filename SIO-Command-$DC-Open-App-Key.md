@@ -52,6 +52,7 @@ Although there's currently no official registry for FujiNet Creator ID's, we wil
 | 0xFEED | @TechCowboy |||
 | 0xB00B | @NZSPY |0x01 | [Fuji-Llama](https://github.com/NZSPY/Fuji-Rama) |
 | 0x0901 | @richstephens |0x01|FujiNet Stocks|
+| 0x0901 | @richstephens |0x02|CoCo3 vt100|
 
 * Note: Creator ID range `0x0000`-`0x00FF` is **Reserved** for FujiNet use
 
