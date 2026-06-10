@@ -2,7 +2,6 @@
 
 *Easy-to-follow instructions on setting up and using FujiNet CONFIG with your ADAM Family Computer System. Written for first-time FujiNet users — no networking experience required.*
 
-<!-- SCREENSHOT NEEDED (fig-hero): Photo of the ADAM FujiNet device sitting next to an ADAM console -->
 ![FujiNet for the Coleco ADAM](images/adam-fujinet-hero.jpg)
 
 ---
@@ -65,9 +64,6 @@ Before you begin, make sure you have everything:
 
 ## Know Your FujiNet
 
-<!-- PHOTO NEEDED (fig-parts): top view of ADAM FujiNet with parts labeled:
-     ADAMNET IN jack, ADAMNET OUT jack, microSD slot, power switch,
-     WiFi/BT/Bus LEDs, A / B / Safe Reset buttons, micro-USB port -->
 ![Parts of the ADAM FujiNet](images/adam-fujinet-parts.jpg)
 
 | Part | What it does |
@@ -95,7 +91,6 @@ Before you begin, make sure you have everything:
 5. If you have a microSD card, insert it into the card slot until it clicks.
 6. Slide the FujiNet's power switch to **ON**.
 
-<!-- PHOTO NEEDED (fig-hookup): FujiNet cabled to the ADAM's AdamNet port -->
 ![Hooking up](images/adam-fujinet-hookup.jpg)
 
 ## Turning On Your Computer
@@ -109,7 +104,8 @@ Before you begin, make sure you have everything:
    chime and see **WELCOME TO FUJINET** at the bottom of the screen.
 
 CONFIG lives inside the FujiNet and acts as the ADAM's boot device whenever the
-FujiNet has just been switched on. You never need to load it from tape or disk.
+FujiNet has just been switched on. You never need to load it from a digital
+data pack or disk.
 
 > **NOTE:** If a disk image is already mounted in disk slot 1 from a previous
 > session, the ADAM boots that software instead. See
@@ -134,9 +130,7 @@ writes them as **[ I ]** through **[ VI ]**.
 When network setup begins you will see **SCANNING FOR NETWORKS...** and then a
 list of the wireless networks FujiNet found (up to 16):
 
-<!-- SCREENSHOT NEEDED (fig-scan): CONFIG network list, several SSIDs with
-     signal-strength bars, smartkey labels HIDDEN SSID / RESCAN / SKIP -->
-![Network scan screen](images/config-wifi-scan.png)
+![Network scan screen](images/adam-config-wifi-scan.png)
 
 * Your FujiNet's **MAC address** is printed at the top of the screen — useful if
   your router filters devices.
@@ -162,8 +156,7 @@ password. Use **BACKSPACE** to fix mistakes.
 If you chose **HIDDEN SSID**, you'll first be asked to type the network's name
 (up to 32 characters), then the password.
 
-<!-- SCREENSHOT NEEDED (fig-password): password entry screen with smudge chars -->
-![Password entry](images/config-wifi-password.png)
+![Password entry](images/adam-config-wifi-password.png)
 
 ### Connecting
 
@@ -183,13 +176,13 @@ about 20 attempts, displaying **PLEASE WAIT...(ESC TO ABORT)**. Then:
 
 This is CONFIG's home screen, and the one you'll use most. It has two halves:
 
-<!-- SCREENSHOT NEEDED (fig-main-hosts): main screen, HOST SLOTS list active,
-     smartkeys SHOW CONFIG / EDIT SLOT / BOOT visible -->
-![Hosts and devices screen](images/config-main-hosts.png)
+![Hosts and devices screen](images/adam-config-main-hosts.png)
 
 * **HOST SLOTS** — eight remembered places software can come from. A host is
-  either a **TNFS server** on the Internet (such as `fujinet.online`) or the
-  FujiNet's own **SD card** (enter the name `SD`). Empty slots read `EMPTY`.
+  most often a **TNFS server** on the Internet (such as `fujinet.online`) or
+  the FujiNet's own **SD card** (enter the name `SD`) — but several other
+  server types work too; see the protocol table below. Empty slots read
+  `EMPTY`.
 * **DISK SLOTS** — the four virtual drives the ADAM sees. Each shows the disk
   image currently mounted in it, or `EMPTY` (nothing mounted), or `OFF`
   (that virtual drive is disabled).
@@ -210,11 +203,24 @@ screen always lists the active keys.
 | **[ VI ] BOOT** | Leave CONFIG and boot the ADAM with whatever is mounted |
 
 **To add a host:** highlight a slot, press **[ V ] EDIT SLOT**, type the host
-name, and press **RETURN**. Some names to try:
+name, and press **RETURN**.
 
-* `SD` — the microSD card inside your FujiNet
-* `fujinet.online` — the FujiNet project's public software server
-* Any TNFS server name or IP address, e.g. a server on your own PC
+Host slots speak several protocols. What you type determines what FujiNet
+connects to:
+
+| You type | FujiNet connects to |
+|---|---|
+| `SD` | The microSD card inside your FujiNet |
+| A plain name or IP address (e.g. `fujinet.online`) | A **TNFS server** — the default when no protocol is given |
+| `http://server/path` or `https://server/path` | A **web server**. FujiNet reads the server's index page and presents it as a browsable folder (works with most auto-generated directory listings) |
+| `smb://server/share` | A **Windows file share** (SMB). Credentials may be included: `smb://user:password@server/share` |
+| `nfs://server/export` | An **NFS server** |
+| `ftp://server` | An **FTP server** |
+
+Some names to try first: `SD`, `fujinet.online`, or the name/IP of a TNFS
+server running on your own PC.
+
+![Editing a host slot](images/adam-config-edit-host.png)
 
 **To clear a host:** edit the slot and backspace the name away, then press
 **RETURN**.
@@ -226,9 +232,7 @@ name, and press **RETURN**. Some names to try:
 
 Press **TAB** to move to the DISK SLOTS half:
 
-<!-- SCREENSHOT NEEDED (fig-main-disks): disk slots active with a mounted image,
-     smartkeys EJECT / ON-OFF TOGGLE / BOOT visible -->
-![Disk slots](images/config-main-disks.png)
+![Disk slots](images/adam-config-main-disks.png)
 
 | Key | Action |
 |---|---|
@@ -243,8 +247,8 @@ Press **TAB** to move to the DISK SLOTS half:
 Each slot's number is drawn on a colored tile: **blue** means the image is
 mounted read-only, **green** means read/write.
 
-**ON/OFF TOGGLE** is for owners of real hardware: if you have a physical disk or
-tape drive at the same ADAMnet address, switch the corresponding FujiNet slot
+**ON/OFF TOGGLE** is for owners of real hardware: if you have a physical disk
+drive or digital data drive at the same ADAMnet address, switch the corresponding FujiNet slot
 **OFF** so the two don't collide. A slot showing `OFF` ignores everything until
 toggled back on.
 
@@ -256,9 +260,7 @@ shown in the area below the disk slots.
 Highlight a host slot and press **RETURN**. CONFIG shows **OPENING...** and then
 lists the host's files:
 
-<!-- SCREENSHOT NEEDED (fig-browser): file list with folders and disk images,
-     [...] continuation marks, smartkeys UP / FILTER / BOOT -->
-![File browser](images/config-browser.png)
+![File browser](images/adam-config-browser.png)
 
 The host's name and your current folder path are shown at the top. Each entry
 carries a small icon showing what it is — a folder, a DDP (Digital Data Pack
@@ -308,9 +310,7 @@ Highlight a disk image in the browser and press **RETURN**. CONFIG shows the
 **FILE DETAILS** screen: the file's name, date, and size, along with your four
 disk slots:
 
-<!-- SCREENSHOT NEEDED (fig-select-slot): FILE DETAILS screen with slot list,
-     smartkeys EJECT / READ ONLY / READ WRITE -->
-![Select slot](images/config-select-slot.png)
+![Select slot](images/adam-config-select-slot.png)
 
 | Key | Action |
 |---|---|
@@ -355,6 +355,10 @@ new image, press **INSERT**:
    * **DDP:** 128K, 256K, or 320K — or **CUSTOM**
    * **DISK:** 160K, 320K, 720K, or 1440K — or **CUSTOM**
    * **CUSTOM** asks for the size as a number of 1K blocks.
+
+   > **NOTE:** 256K is the most common DDP size — it is the size of a
+   > standard digital data pack. 160K is the most common DSK size — the size
+   > of a standard Coleco Disk Drive disk.
 3. **PLEASE ENTER A FILENAME FOR THIS DISK/DDP:** — type a name (give it a
    `.ddp` or `.dsk` ending to match its type) and press **RETURN**. A blank name
    cancels.
@@ -367,9 +371,7 @@ new image, press **INSERT**:
    for the volume, and press **RETURN**. CONFIG writes the directory —
    **CREATING THE DIRECTORY. PLEASE WAIT.**
 
-<!-- SCREENSHOT NEEDED (fig-new-image): media type selection (DDP / DISK)
-     or the size-selection smartkey screen -->
-![Creating new media](images/config-new-image.png)
+![Creating new media](images/adam-config-new-image.png)
 
 You then return to the main screen with your fresh, formatted, writable disk
 ready in its slot.
@@ -390,9 +392,7 @@ keep it on your own card:
 5. Press **[ VI ] PERFORM COPY**. CONFIG shows **COPYING FILE...PLEASE WAIT.**
    with the source and destination paths.
 
-<!-- SCREENSHOT NEEDED (fig-copy): COPY TO HOST SLOT chooser, or the
-     COPYING FILE progress screen -->
-![Copying a file](images/config-copy.png)
+![Copying a file](images/adam-config-copy.png)
 
 When the copy finishes you are returned to the folder you copied from.
 
@@ -400,9 +400,7 @@ When the copy finishes you are returned to the folder you copied from.
 
 From the main screen's host half, press **[ IV ] SHOW CONFIG**:
 
-<!-- SCREENSHOT NEEDED (fig-info): SHOW CONFIG screen with network details and
-     PRINTER? YES / CHANGE SSID / RECONNECT smartkeys -->
-![Configuration screen](images/config-info.png)
+![Configuration screen](images/adam-config-info.png)
 
 | Field | Meaning |
 |---|---|
@@ -477,7 +475,7 @@ your program.
 | COULD NOT OPEN DIRECTORY | Path or filter problem | Press HOME, clear the filter, try again |
 | ERROR SETTING DISK MODE / can't mount READ/WRITE | Host or image is read-only | Public servers are usually read-only; copy the image to SD first |
 | Printer output vanishes | FujiNet printer set to YES | View captured output on the web page, or set PRINTER? to NO |
-| Real disk/tape drive conflicts with FujiNet | Both answer the same ADAMnet drive number | Switch the matching disk slot **OFF** with [ V ] ON/OFF TOGGLE |
+| Real disk drive or digital data drive conflicts with FujiNet | Both answer the same ADAMnet drive number | Switch the matching disk slot **OFF** with [ V ] ON/OFF TOGGLE |
 
 ## Key Reference Charts
 
@@ -554,18 +552,32 @@ your program.
   printer). FujiNet joins it as several devices at once.
 * **CONFIG** — the program in this guide; FujiNet's control panel, booted by the
   ADAM directly from the FujiNet.
-* **DDP** — a Digital Data Pack image file; ADAM tape software in a single file.
-* **Disk image** — a complete tape or disk stored as one file (.ddp, .dsk, .rom).
+* **DDP** — a Digital Data Pack image file; an entire ADAM digital data pack
+  in a single file.
+* **Disk image** — a complete digital data pack or disk stored as one file
+  (.ddp, .dsk, .rom).
 * **Disk slot** — one of FujiNet's four virtual drives. What is mounted in disk
   slot 1 is what the ADAM boots.
 * **EOS** — the Elementary Operating System, the ADAM's native OS. "Writing an
   EOS directory" is formatting an image so EOS programs can store files on it.
-* **Host** — a place disk images live: a TNFS server or FujiNet's SD card.
+* **FTP** — the File Transfer Protocol, a longtime Internet standard for
+  moving files. A host slot beginning `ftp://` browses an FTP server.
+* **Host** — a place disk images live: a TNFS, web (HTTP/HTTPS), SMB, NFS,
+  or FTP server — or FujiNet's SD card.
 * **Host slot** — one of eight remembered host names on the main screen.
+* **HTTP** — the protocol of the World Wide Web. A host slot beginning
+  `http://` or `https://` reads a web server's index page and presents it as
+  a browsable folder.
 * **MAC address** — a hardware serial number that identifies FujiNet to your
   network.
-* **Mount** — to load a disk image into a disk slot, like inserting a tape.
+* **Mount** — to load a disk image into a disk slot, like inserting a
+  digital data pack.
+* **NFS** — the Network File System, a file-sharing protocol commonly used on
+  UNIX™ systems. A host slot beginning `nfs://` browses an NFS server's
+  export.
 * **Read-only / Read-write** — whether programs may change the mounted image.
+* **SMB** — Server Message Block, the file-sharing protocol of Microsoft
+  Windows. A host slot beginning `smb://` browses a Windows shared folder.
 * **SSID** — the broadcast name of a wireless network.
 * **TNFS** — Trivial Network File System, the simple protocol FujiNet uses to
   browse Internet software servers.
@@ -580,6 +592,6 @@ your program.
 
 ---
 
-*FujiNet is an open-source community project. ADAM, SmartWRITER, SmartBASIC and
-ColecoVision are trademarks of their respective owners; they are used here in
-loving tribute.*
+*FujiNet is an open-source community project. ADAM, SmartWRITER, SmartBASIC,
+ColecoVision and UNIX are trademarks of their respective owners; they are used
+here in loving tribute.*
