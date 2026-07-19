@@ -24,7 +24,7 @@
 * [[FujiNet Flasher]]
 * [[Setting up a TNFS Server]]
 * [[FujiNet Configuration File: fnconfig.ini]]
-* AppKey Registry - [[SIO Command $DC Open App Key]]
+* AppKey Registry - [[AppKey-Registry-Page]]
 * [[CP-M Support]]
 * [[BBS]]
   * [[Connecting to a BBS]]
