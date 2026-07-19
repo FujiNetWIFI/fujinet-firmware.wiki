@@ -76,7 +76,7 @@ Key ID `0` is reserved for the player's name, and is meant to be used across all
 | 0x0001 | FujiNet | 0x01  | 0x05 | Battleship |
 | 0x0001 | FujiNet | 0x01  | 0x06 | Ur|
 | 0x0001 | FujiNet | 0x01  | 0x07 | Gorillas |
-| 0x0001 | FujiNet | 0x01  | 0x08 | Texas Holdem |
+| 0x0001 | FujiNet | 0x01  | 0x08 | Texas Hold'em |
 
 
 ## Parameters
