@@ -1,6 +1,6 @@
 This is a command for Device $70 - The FujiNet Device itself (see [[SIO-Commands-for-Device-ID-$70]]).
 
-For current AppKey registations and to add your own see [[ AppKey-Registry-Page/ ]]
+For current AppKey registations and to add your own see [[ AppKey-Registry-Page ]]
 
 # Open App Key ($DC)
 
