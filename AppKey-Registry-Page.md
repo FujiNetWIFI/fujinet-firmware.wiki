@@ -58,6 +58,7 @@ Although there's currently no official registry for FujiNet Creator ID's, we wil
 | 0x0901 | @richstephens |0x01|FujiNet Stocks|
 | 0x0901 | @richstephens |0x02|CoCo3 vt100|
 | 0x5552 | @slaapliedje |0x01|Ur|
+| 0xBEBE | @massive |0x01|Texas Hold 'Em|
 
 * Note: Creator ID range `0x0000`-`0x00FF` is **Reserved** for FujiNet use
 
