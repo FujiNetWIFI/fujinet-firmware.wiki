@@ -41,6 +41,7 @@ This is an unsigned 16-bit value, which should allow for more than enough creato
 | 0xB00B | @NZSPY |0x01 | [Fuji-Llama](https://github.com/NZSPY/Fuji-Rama) |
 | 0x0901 | @richstephens |0x01|FujiNet Stocks|
 | 0x0901 | @richstephens |0x02|CoCo3 vt100|
+| 0x0901 | @richstephens |0x03|Fujirkle|
 | 0x5552 | @slaapliedje |0x01|Ur|
 | 0xBEBE | @massive |0x01|Texas Hold 'Em|
 
@@ -62,6 +63,7 @@ Key ID `0` is reserved for the player's name, and is meant to be used across all
 | 0x0001 | FujiNet | 0x01  | 0x06 | Ur|
 | 0x0001 | FujiNet | 0x01  | 0x07 | Gorillas |
 | 0x0001 | FujiNet | 0x01  | 0x08 | Texas Hold'em |
+| 0x0001 | FujiNet | 0x01  | 0x09 | Fujirkle |
 
 
 ## Examples
