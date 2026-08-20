@@ -54,6 +54,7 @@
   * [[Commands for Device $09 (Network)]]
   * * [[Example Read JSON Data]]
 * [[Intellivision Programming|FujiNet Programming Guide for the Intellivision]]
+  * [[DIY FujiNet for the Intellivision]]
   * [[Fujinet Intellivision Mailbox Protocol]]
   * [[Intellivision Bring‐up Notes]]
 * [[Testing Plan]]
