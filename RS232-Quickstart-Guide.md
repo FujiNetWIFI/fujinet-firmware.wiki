@@ -55,7 +55,7 @@ DEVICE=FUJINET.SYS FUJI_BPS=9600 FUJI_PORT=2
 Update `fnconfig.ini`:
 
 ```
-[RS232]
+[Serial]
 baud=9600
 ```
 
