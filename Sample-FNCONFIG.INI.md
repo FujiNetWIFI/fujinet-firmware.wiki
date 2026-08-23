@@ -29,7 +29,7 @@ devicename=SIO2BTFujiNet
 enabled=0
 baud=19200
 
-[RS232]
+[Serial]
 baud=115200
 
 [Network]
