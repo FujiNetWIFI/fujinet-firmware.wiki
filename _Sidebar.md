@@ -35,6 +35,7 @@
   * [[Git Config Aliases]]
   * [[Git History Examples]]
   * [["upstream.sh" Script To Rebase Changes]]
+* [[The Network Protocol Handbook|FujiNet Network Protocol Handbook]]
 * [[Atari Programming]]
   * [[SIO Commands for Device ID $70]]
   * [[SIO Commands for Device IDs $71 to $78]]
