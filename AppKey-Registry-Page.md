@@ -19,9 +19,9 @@ This is an unsigned 16-bit value, which should allow for more than enough creato
 | 0x0909 | @tschak909 | 0x01 | Reversi |
 | 0x0909 | @tschak909 | 0x02 | Tile Tool |
 | 0x2222 | @shawnjefferson | 0x01 | Z-Machine Client |
-| 0x3022 | @mozzwald | 0x01 | AI SAM |
-| 0x3022 | @mozzwald | 0x02 | FujiRealm |
-| 0x3022 | @mozzwald | 0x03 | Maze War |
+| 0x3022 | @mozzwald | 0x01 | [AI SAM](https://github.com/mozzwald/fujinet-ai-sam) |
+| 0x3022 | @mozzwald | 0x02 | [FujiRealm](https://github.com/mozzwald/fujirealm-game-demo) |
+| 0x3022 | @mozzwald | 0x03 | [Maze War](https://github.com/mozzwald/fujinet-maze-war) |
 | 0x3022 | @mozzwald | 0x04 | FujiMaze 3D |
 | 0x4E42 | @nwah |||
 | 0x5364 | @radioation |||
