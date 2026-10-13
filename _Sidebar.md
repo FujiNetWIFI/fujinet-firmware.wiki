@@ -58,6 +58,7 @@
   * [[DIY FujiNet for the Intellivision]]
   * [[Fujinet Intellivision Mailbox Protocol]]
   * [[Intellivision Bring‐up Notes]]
+* [[NES Programming|FujiNet Programming Guide for the NES]]
 * [[Testing Plan]]
 * [[Hacker List]]
 * [[FujiNet VirtualMachine]]
