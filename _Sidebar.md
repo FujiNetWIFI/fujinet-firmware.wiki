@@ -60,6 +60,7 @@
   * [[Intellivision Bring‐up Notes]]
 * [[NES Programming|FujiNet Programming Guide for the NES]]
 * [[Atari 7800 Programming|FujiNet Programming Guide for the Atari 7800]]
+* [[RCA Studio II Programming|FujiNet Programming Guide for the RCA Studio II]]
 * [[Testing Plan]]
 * [[Hacker List]]
 * [[FujiNet VirtualMachine]]
