@@ -23,7 +23,7 @@ This is an unsigned 16-bit value, which should allow for more than enough creato
 | 0x3022 | @mozzwald | 0x02 | [FujiRealm](https://github.com/mozzwald/fujirealm-game-demo) |
 | 0x3022 | @mozzwald | 0x03 | [Maze War](https://github.com/mozzwald/fujinet-maze-war) |
 | 0x3022 | @mozzwald | 0x04 | FujiMaze 3D |
-| 0x4000 | @michaelsternberg | 0x0B | Syn-Ack Wire |
+| 0x4000 | @michaelsternberg | 0x01 | Syn-Ack Wire |
 | 0x4E42 | @nwah |||
 | 0x5364 | @radioation |||
 | 0x6502 | COMPUTE's Gazette | 0x01 | Gorillas |
