@@ -61,6 +61,7 @@
 * [[NES Programming|FujiNet Programming Guide for the NES]]
 * [[Atari 7800 Programming|FujiNet Programming Guide for the Atari 7800]]
 * [[RCA Studio II Programming|FujiNet Programming Guide for the RCA Studio II]]
+* [[Atari 5200 Programming|FujiNet Programming Guide for the Atari 5200]]
 * [[Testing Plan]]
 * [[Hacker List]]
 * [[FujiNet VirtualMachine]]
