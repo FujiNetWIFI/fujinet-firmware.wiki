@@ -123,18 +123,31 @@ Once you have your TNFS server working, lock it down. Create a new user that has
 
 # Setting up TNFS With Tnfsd.NET
 
-Tnfsd.NET is a utility program to simplify installing and maintaining a TNFS Server on a Windows 10/11 computer.  With Tnfsd.NET, you can:
+Tnfsd.NET sets up and manages a TNFS server on a Windows 10/11 computer. It runs tnfsd as a Windows service, so the server starts with Windows, before anyone signs in, and keeps running whether or not Tnfsd.NET is open.
 
-* Automatically download the latest version of tnfsd.exe and install it into a folder. 
-* Specify what folder you want to share with TNFS
-* Create a Windows Task Scheduler task to run it automatically whenever Windows starts. 
-* Optionally automatically set up a firewall exception for TNFS when creating the service. 
+To install, download and run `Tnfsd.NET.msi` from [the Tnfsd.NET GitHub release page](https://github.com/RichStephens/Tnfsd.NET/releases/latest). Nothing else needs to be installed first. The installer:
 
-When running, Tnfsd.NET will allow you to delete and recreate tnfsd at any time, as well as start/stop tnfsd. The application will automatically minimize to a system tray icon with a right-click menu that will allow you to see the tnfsd service status, start and stop tnfsd, or restore the full application window.
+* Opens TNFS port 16384 (TCP and UDP) in Windows Firewall.
+* Adds a Start menu shortcut and, optionally, a desktop shortcut.
+* Can launch Tnfsd.NET when it finishes.
 
-To run: Download the executable and the appsettings.json file from [The Tnfsd.NET GitHub Release Page](https://github.com/RichStephens/Tnfsd.NET/releases/latest) and place them in any folder, then click on the executable to run it.
+Then, in Tnfsd.NET:
 
-NOTE: This application requires .NET 8.0 https://dotnet.microsoft.com/en-us/download/dotnet/8.0
+1. For **Server folder**, choose the folder holding tnfsd.exe. If you don't have tnfsd yet, choose an empty folder and click **Download tnfsd into this folder** to get the latest release.
+2. For **Share folder**, choose the folder to share over TNFS, such as the one holding your disk images. It must be on this computer; network drives aren't supported yet.
+3. Click **Install Service**. Windows asks for administrator permission, then the service is installed and started.
+
+Once the service is installed:
+
+* Start and stop tnfsd from the window, or from the right-click menu of the system tray icon, without administrator rights.
+* When a newer tnfsd is released, Tnfsd.NET offers an **Update tnfsd** link that downloads it and restarts the service.
+* Click **View log** to watch the tnfsd log as it is written, or scroll back through it. The log file is in `%ProgramData%\Tnfsd.NET\logs`.
+* Check **Start Tnfsd.NET when I sign in** to have Tnfsd.NET start minimized to the system tray.
+* Click **Remove Service** to stop and remove the service.
+
+The service runs under its own limited account (`NT SERVICE\TNFSD`), which is only given access to the server folder, the share folder and its log folder.
+
+Uninstalling Tnfsd.NET from Windows Settings also removes the service and the firewall rules.
 
 # Setting Up TNFS On macOS
 
