@@ -21,6 +21,7 @@
   * [[S100 FujiNet Quickstart Guide]]
   * [[Mac68k Quickstart Guide]]
   * [[RS232 Quickstart Guide]]
+  * [[Atari 5200 Owner's Manual|FujiNet Owners Manual for the Atari 5200]]
 * [[FujiNet Flasher]]
 * [[Setting up a TNFS Server]]
 * [[FujiNet Configuration File: fnconfig.ini]]
