@@ -73,7 +73,8 @@ Key ID `0` is reserved for the player's name, and is meant to be used across all
 | 0x0001 | FujiNet | 0x01  | 0x0B | Syn-Ack Wire |
 | 0x0001 | FujiNet | 0x01  | 0x0C | Blackjack |
 | 0x0001 | FujiNet | 0x01  | 0x0D | Archon |
-
+| 0x0001 | FujiNet | 0x01  | 0x0E | FujiRealm |
+| 0x0001 | FujiNet | 0x01  | 0x0F | Maze War |
 
 ## Examples
 
