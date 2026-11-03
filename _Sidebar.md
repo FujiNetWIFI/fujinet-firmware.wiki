@@ -22,6 +22,7 @@
   * [[Mac68k Quickstart Guide]]
   * [[RS232 Quickstart Guide]]
   * [[Atari 5200 Owner's Manual|FujiNet Owners Manual for the Atari 5200]]
+  * [[Arcadia 2001 Owner's Manual|FujiNet Owners Manual for the Emerson Arcadia 2001]]
 * [[FujiNet Flasher]]
 * [[Setting up a TNFS Server]]
 * [[FujiNet Configuration File: fnconfig.ini]]
