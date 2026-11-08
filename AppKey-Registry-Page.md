@@ -18,6 +18,7 @@ This is an unsigned 16-bit value, which should allow for more than enough creato
 | 0x0001 | FujiNet | 0x02  | FujiNet Config |
 | 0x0909 | @tschak909 | 0x01 | Reversi |
 | 0x0909 | @tschak909 | 0x02 | Tile Tool |
+| 0x0909 | @tschak909 | 0x03 | [JLP + FujiNet test](https://github.com/FujiNetWIFI/fujinet-intv-jlp-test) (Intellivision; key 0x00, 64 bytes) |
 | 0x2222 | @shawnjefferson | 0x01 | Z-Machine Client |
 | 0x3022 | @mozzwald | 0x01 | [AI SAM](https://github.com/mozzwald/fujinet-ai-sam) |
 | 0x3022 | @mozzwald | 0x02 | [FujiRealm](https://github.com/mozzwald/fujirealm-game-demo) |
