@@ -33,7 +33,8 @@ The FujiNet Flasher tool will download the latest firmware, and upload it to you
 Run with administrator privileges
 
 ## macOS
-(Details needed.)
+Confirmed to work with FujiNet Web Flasher https://fujinet.online/flasher/
+(macOS 27.2, using non-Safari web browswer)
 
 ## Linux
 Run as root, e.g. `sudo ./FujiNet-Flasher`. Alternatively, add your 'regular' user to the appropriate 'group' on your system. For example, if your #FujiNet, via micro-USB cable, appears on your system as the device `/dev/ttyUSB0`, check which group the device is part of.
