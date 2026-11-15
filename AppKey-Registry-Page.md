@@ -76,6 +76,8 @@ Key ID `0` is reserved for the player's name, and is meant to be used across all
 | 0x0001 | FujiNet | 0x01  | 0x0D | Archon |
 | 0x0001 | FujiNet | 0x01  | 0x0E | FujiRealm |
 | 0x0001 | FujiNet | 0x01  | 0x0F | Maze War |
+| 0x0001 | FujiNet | 0x01  | 0x10 | FujiBlast |
+| 0x0001 | FujiNet | 0x01  | 0x11 | M.U.L.E. |
 
 ## Examples
 
