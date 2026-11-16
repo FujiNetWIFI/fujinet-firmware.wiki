@@ -25,7 +25,7 @@ This is an unsigned 16-bit value, which should allow for more than enough creato
 | 0x3022 | @mozzwald | 0x03 | [Maze War](https://github.com/mozzwald/fujinet-maze-war) |
 | 0x3022 | @mozzwald | 0x04 | FujiMaze 3D |
 | 0x4000 | @michaelsternberg | 0x01 | Syn-Ack Wire |
-| 0x4E42 | @nwah |||
+| 0x4E42 | @nwah | 0xF0 | Folo |
 | 0x5364 | @radioation |||
 | 0x6502 | COMPUTE's Gazette | 0x01 | Gorillas |
 | 0xB0C1 | @bocianu |0x01  | Weather |
@@ -78,6 +78,7 @@ Key ID `0` is reserved for the player's name, and is meant to be used across all
 | 0x0001 | FujiNet | 0x01  | 0x0F | Maze War |
 | 0x0001 | FujiNet | 0x01  | 0x10 | FujiBlast |
 | 0x0001 | FujiNet | 0x01  | 0x11 | M.U.L.E. |
+| 0x0001 | FujiNet | 0x01  | 0x12 | Folo |
 
 ## Examples
 
