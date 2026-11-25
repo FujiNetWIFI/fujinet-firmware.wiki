@@ -28,6 +28,7 @@ This is an unsigned 16-bit value, which should allow for more than enough creato
 | 0x4E42 | @nwah | 0xF0 | Folo |
 | 0x5364 | @radioation |||
 | 0x6502 | COMPUTE's Gazette | 0x01 | Gorillas |
+| 0x8080 | @apc / @a8jan | ||
 | 0xB0C1 | @bocianu |0x01  | Weather |
 | 0xB0C1 | @bocianu |0x02  | News |
 | 0xB177 | @billkendrick |0x01 | [APOD](http://newbreedsoftware.com/fujinet-apod/) |
