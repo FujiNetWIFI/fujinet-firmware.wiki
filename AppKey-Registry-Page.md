@@ -80,6 +80,7 @@ Key ID `0` is reserved for the player's name, and is meant to be used across all
 | 0x0001 | FujiNet | 0x01  | 0x10 | FujiBlast |
 | 0x0001 | FujiNet | 0x01  | 0x11 | M.U.L.E. |
 | 0x0001 | FujiNet | 0x01  | 0x12 | Folo |
+| 0x0001 | FujiNet | 0x01  | 0x2A | [RealSports Football (Atari 5200 netplay)](https://github.com/FujiNetWIFI/fujinet-atari5200-realsports-football) |
 
 ## Examples
 
