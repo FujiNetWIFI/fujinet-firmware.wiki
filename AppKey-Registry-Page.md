@@ -87,6 +87,7 @@ Key ID `0` is reserved for the player's name, and is meant to be used across all
 | 0x0001 | FujiNet | 0x01  | 0x2C | [Wizard of Wor (Atari 5200 netplay)](https://github.com/FujiNetWIFI/fujinet-atari5200-wizardofwor) |
 | 0x0001 | FujiNet | 0x01  | 0x2D | [RealSports Basketball (Atari 5200 netplay)](https://github.com/FujiNetWIFI/fujinet-atari5200-realsports-basketball) |
 | 0x0001 | FujiNet | 0x01  | 0x2E | [Mario Bros. (Atari 5200 netplay)](https://github.com/FujiNetWIFI/fujinet-atari5200-mario-bros) |
+| 0x0001 | FujiNet | 0x01  | 0x2F | [Castle Crisis (Atari 5200 netplay)](https://github.com/FujiNetWIFI/fujinet-atari5200-castle-crisis) |
 
 ## Examples
 
