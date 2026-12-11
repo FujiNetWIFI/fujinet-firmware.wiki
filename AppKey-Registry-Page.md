@@ -84,6 +84,7 @@ Key ID `0` is reserved for the player's name, and is meant to be used across all
 | 0x0001 | FujiNet | 0x01  | 0x12 | Folo |
 | 0x0001 | FujiNet | 0x01  | 0x18 | [Combat (Atari 2600 netplay)](https://github.com/FujiNetWIFI/fujinet-2600-combat) |
 | 0x0001 | FujiNet | 0x01  | 0x1B | [Dodge 'Em (Atari 2600 netplay)](https://github.com/FujiNetWIFI/fujinet-2600-dodgem) |
+| 0x0001 | FujiNet | 0x01  | 0x1D | [Basketball (Atari 2600 netplay)](https://github.com/FujiNetWIFI/fujinet-2600-basketball) |
 | 0x0001 | FujiNet | 0x01  | 0x2A | [RealSports Football (Atari 5200 netplay)](https://github.com/FujiNetWIFI/fujinet-atari5200-realsports-football) |
 | 0x0001 | FujiNet | 0x01  | 0x2B | [Ballblazer (Atari 5200 netplay)](https://github.com/FujiNetWIFI/fujinet-atari5200-ballblazer) |
 | 0x0001 | FujiNet | 0x01  | 0x2C | [Wizard of Wor (Atari 5200 netplay)](https://github.com/FujiNetWIFI/fujinet-atari5200-wizardofwor) |
