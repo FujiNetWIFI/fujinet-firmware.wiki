@@ -106,7 +106,7 @@ link to its own web server, and encodes that instead:
 ```
 https://github.com/FujiNetWIFI/fujinet-firmware/blob/master/lib/qrcode/qrmanager.cpp
    becomes
-http://192.168.1.42/url/0
+http://fujinet.local/url/0
 ```
 
 The FujiNet remembers the original URL under that number. When a phone opens the short link,
@@ -143,6 +143,3 @@ code that has to work anywhere or later.
 - **Apple II**: the screenshots draw the bitmap output on hi-res page 1 in mixed mode, as
   4×4 pixels per module for the 37×37 code and 6×6 for the 25×25 one, with the caption in the
   text lines. The program is linked at `$4000` so it stays clear of hi-res page 1.
-
-The screenshots were taken with FujiNet-PC, so their short links are
-`http://svart.local:8000/url/0`.
