@@ -200,3 +200,35 @@ code that has to work anywhere or later.
 - **Apple II**: the screenshots draw the bitmap output on hi-res page 1 in mixed mode, as
   4×4 pixels per module for the 37×37 code and 6×6 for the 25×25 one, with the caption in the
   text lines. The program is linked at `$4000` so it stays clear of hi-res page 1.
+
+## Checking for firmware support
+
+The commands on this page need a recent nightly build. Release 1.6.1 and earlier have QR
+commands only on the Atari and the Apple II, and an older version of them that ignores
+`shorten` and gets most output formats wrong. Other platforms get an error on older firmware.
+
+A failed call alone won't catch the old Atari and Apple II version, so encode a known string and
+check the result. `FUJINET` makes a version 1 code (21×21), which is 64 bytes as a bitmap:
+
+```c
+#include <stdbool.h>
+#include <fujinet-fuji.h>
+#include <fujinet-qrcode.h>
+
+static char probe[] = "FUJINET";
+
+bool qrcode_supported(void)
+{
+    unsigned long len = 0;
+
+    if (!fuji_qrcode_input(probe, 7))
+        return false;
+    if (!fuji_qrcode_encode(1, QR_ECC_LOW, false))
+        return false;
+    if (!fuji_qrcode_length(QR_OUTPUT_MODE_BITMAP, &len))
+        return false;
+    return len == 64;   /* 1 size byte + 21 rows of 3 bytes */
+}
+```
+
+Run the check once at startup. Your next encode replaces the code it leaves behind.
