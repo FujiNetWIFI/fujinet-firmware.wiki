@@ -191,3 +191,27 @@ coconet.ddns.net up
   Press CAPS, or `POKE 702,0`, before typing lowercase selectors.
 - Passing the query without a `CHR$(0)` at the end needs the latest firmware. On an older build,
   run `Q$(LEN(Q$)+1)=CHR$(0)` before each `XIO 81`.
+
+## Checking for firmware support
+
+The HTML parser currently needs a recent nightly build. Release 1.6.1 and earlier don't have it. Check
+for it after opening the page, so the program can ask the user to update instead of showing
+nothing:
+
+```c
+network_open(PAGE, OPEN_MODE_HTTP_GET, OPEN_TRANS_NONE);
+if (network_html_parse(PAGE) != FN_ERR_OK) {
+    printf("Update your FujiNet firmware to read web pages.\n");
+    network_close(PAGE);
+    return 1;
+}
+if (network_html_query(PAGE, "title", buf) <= 0)
+    printf("Nothing found. Your FujiNet firmware may be too old.\n");
+```
+
+- On the Atari, Lynx and RC2014, older firmware rejects the HTML parser, so
+  `network_html_parse()` returns an error. In Atari BASIC, `XIO 252` with mode 2 fails with
+  error 144.
+- On the Apple II, CoCo and Adam, older firmware ignores the choice of parser without an error.
+  Every query then comes back empty. Run a query you know matches the page, such as its
+  `title`, and treat an empty result as a sign of old firmware.
