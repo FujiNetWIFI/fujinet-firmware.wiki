@@ -171,3 +171,29 @@ New bring-up: Intellivision
 - Passing the query as a plain string needs the latest firmware. On an older build, the query
   must end in `CHR$(0)`: put it in a string variable `Q$`, run `Q$(LEN(Q$)+1)=CHR$(0)`, and pass
   `Q$` to `XIO 81`.
+
+## Checking for firmware support
+
+The XML parser needs a recent nightly build. Release 1.6.1 and earlier don't have it. Check
+for it when you choose the parser, so the program can ask the user to update instead of showing
+nothing:
+
+```c
+network_open(FEED, OPEN_MODE_HTTP_GET, OPEN_TRANS_NONE);
+if (network_set_parser(FEED, PARSER_XML) != FN_ERR_OK) {
+    printf("Update your FujiNet firmware to read XML.\n");
+    network_close(FEED);
+    return 1;
+}
+if (!NETCALL(NETCMD_PARSE, network_unit(FEED)))
+    printf("The document isn't well-formed XML.\n");
+else if (network_html_query(FEED, "/rss/channel/title", buf) <= 0)
+    printf("Nothing found. Your FujiNet firmware may be too old.\n");
+```
+
+- On the Atari, Lynx and RC2014, older firmware rejects the XML parser, so
+  `network_set_parser()` returns an error. In Atari BASIC, `XIO 252` with mode 3 fails with
+  error 144.
+- On the Apple II, CoCo and Adam, older firmware ignores the choice of parser without an error.
+  Every query then comes back empty. Run a query you know matches the document, such as the
+  feed's title, and treat an empty result as a sign of old firmware.
