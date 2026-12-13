@@ -18,6 +18,7 @@ Please read [Contributing to the Project](https://github.com/FujiNetWIFI/fujinet
 * [[Using App Keys]]
 * [[XML Parser]]
 * [[HTML Parser]]
+* [[QR Code Renderer]]
 
 ### Firmware Code
 * [[Firmware-Code-Book-Blue]]
