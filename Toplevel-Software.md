@@ -16,6 +16,8 @@ Please read [Contributing to the Project](https://github.com/FujiNetWIFI/fujinet
 # Funtional Areas
 
 * [[Using App Keys]]
+* [[XML Parser]]
+* [[HTML Parser]]
 
 ### Firmware Code
 * [[Firmware-Code-Book-Blue]]
