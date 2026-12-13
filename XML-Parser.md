@@ -1,5 +1,3 @@
-# XML Parser
-
 The XML parser lets an 8-bit program read values out of an XML document, such as an RSS or Atom
 feed, a podcast feed or an XML API response. The FujiNet fetches and parses the document. The
 program then asks for one value at a time with a path query, much like a JSON pointer with the
