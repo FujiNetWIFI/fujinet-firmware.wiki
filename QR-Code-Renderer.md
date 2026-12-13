@@ -18,6 +18,7 @@ Both encode the same 84-character URL, which needs a 37×37 code.
 | Choose an output format and get its length | `fuji_qrcode_length(mode, &len)` | `$BE` QRCODE_LENGTH |
 | Read the output | `fuji_qrcode_output(buf, len)` | `$BF` QRCODE_OUTPUT |
 
+## Using C with `fujinet-lib`
 `qrcode_create()` does all four in one call:
 
 ```c
@@ -44,6 +45,62 @@ The FujiNet keeps the encoded code until the next encode. Calling `fuji_qrcode_l
 with another mode re-renders it in that format, so one encode can be read as both ATASCII and a
 bitmap. `fuji_qrcode_output()` can read the output in pieces: each read continues where the
 last one stopped. Ask for every format you need before you read the last byte.
+
+## Atari BASIC
+
+The QR commands go to the FujiNet device itself (SIO device `$70`), not to `N:`, so BASIC
+can't reach them with `XIO`. Instead it fills in the SIO device control block at `$0300`, then
+calls SIOV through a 4-byte machine language routine (`PLA`, `JMP $E459`) placed at page 6.
+
+| Step | DCOMND | DSTATS | Buffer | DBYT | DAUX1, DAUX2 |
+|---|---|---|---|---|---|
+| Input | `$BC` (188) | `$80` write | the text | its length | its length (low, high) |
+| Encode | `$BD` (189) | `$00` none | | 0 | version, `shorten*16 + ecc` |
+| Length | `$BE` (190) | `$40` read | 4 bytes | 4 | output mode, 0 |
+| Output | `$BF` (191) | `$40` read | the output | its length | its length (low, high) |
+
+```basic
+10 REM QR CODE FROM THE FUJINET
+20 DIM U$(120),B$(400),L$(4)
+30 U$="https://fujinet.online/"
+40 SH=0:REM 1 = SHORTEN THE URL
+50 FOR I=0 TO 3:READ D:POKE 1536+I,D:NEXT I
+60 DATA 104,76,89,228
+100 REM INPUT: SEND THE TEXT
+110 C=188:ST=128:A=ADR(U$):N=LEN(U$):A1=N:A2=0:GOSUB 1000
+120 REM ENCODE: VERSION 0 = AUTO, ECC 0 = LOW
+130 C=189:ST=0:A=0:N=0:A1=0:A2=SH*16+0:GOSUB 1000
+140 REM LENGTH: MODE 4 = ATASCII
+150 C=190:ST=64:A=ADR(L$):N=4:A1=4:A2=0:GOSUB 1000
+160 L=PEEK(A)+256*PEEK(A+1)
+170 REM OUTPUT: READ L BYTES INTO B$
+180 B$(1)=" ":B$(L)=" ":B$(2)=B$
+190 C=191:ST=64:A=ADR(B$):N=L:A1=L-INT(L/256)*256:A2=INT(L/256):GOSUB 1000
+200 REM BYTE 1 IS THE SIZE IN MODULES
+210 W=INT((PEEK(A)+1)/2)
+220 POKE 709,0:POKE 710,14:POKE 712,14:POKE 752,1
+230 POKE 82,INT((40-W)/2):PRINT CHR$(125)
+240 PRINT B$(2,L);
+250 GOTO 250
+1000 REM SIO CALL TO THE FUJINET ($70)
+1010 POKE 768,112:POKE 769,1:POKE 770,C:POKE 771,ST
+1020 H=INT(A/256):POKE 772,A-H*256:POKE 773,H
+1030 POKE 774,15:H=INT(N/256):POKE 776,N-H*256:POKE 777,H
+1040 POKE 778,A1:POKE 779,A2
+1050 X=USR(1536)
+1060 IF PEEK(771)<>1 THEN PRINT "ERROR ";PEEK(771);" ON COMMAND ";C:END
+1070 RETURN
+```
+
+- Type the URL with caps lock off. In lowercase it counts as 23 bytes and makes a 25×25 code.
+  `HTTPS://FUJINET.ONLINE/` packs more tightly and fits in 21×21, but only a URL with no path
+  (or a path that ignores case) still works in uppercase.
+- Line 180 sets `B$` to length `L` before SIO fills it, so line 240 can print it as a string.
+- Line 230 sets the left margin (`LMARGN`, location 82) to center the code. The ATASCII rows end
+  in EOL, so each one starts at that margin.
+- After the call, SIO leaves its status in DSTATS (771): 1 is success.
+- The output needs one byte per 2×2 modules, plus one per row, plus one: `B$(400)` holds up to
+  a 37×37 code (381 bytes).
 
 ## Sizes
 
