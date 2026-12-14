@@ -46,6 +46,7 @@ This is an unsigned 16-bit value, which should allow for more than enough creato
 | 0xFE0C | @fe(nr)oc(k) | 0x02 | bouncy-world-client |
 | 0xFEED | @TechCowboy |||
 | 0xB00B | @NZSPY |0x01 | [Fuji-Llama](https://github.com/NZSPY/Fuji-Rama) |
+| 0x4950 | Intv Prime | 0x0A | Play Hub connection (Intellivision; key 0x00 console key, 16 bytes; key 0x01 install ID, 12 bytes) |
 | 0x0901 | @richstephens |0x01|FujiNet Stocks|
 | 0x0901 | @richstephens |0x02|CoCo3 vt100|
 | 0x0901 | @richstephens |0x03|Fujirkle|
