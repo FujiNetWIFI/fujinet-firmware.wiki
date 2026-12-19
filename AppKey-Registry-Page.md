@@ -55,7 +55,7 @@ This is an unsigned 16-bit value, which should allow for more than enough creato
 | 0x5552 | @slaapliedje |0x01|Ur|
 | 0xBEBE | @massive |0x01|Texas Hold 'Em|
 | 0x7800 | FujiNet Atari 7800 cart | 0x01 | High Score Cart RAM (keys 0x00-0x1F, 64 bytes each) |
-
+| 0xA8A8 | @Atari8guy | 0x01 | PLATOTerm VBXE |
 * Note: Creator ID range `0x0000`-`0x00FF` is **Reserved** for FujiNet use
 
 ### Lobby Client App Key IDs
